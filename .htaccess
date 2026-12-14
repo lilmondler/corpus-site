@@ -20,6 +20,11 @@ AddType font/woff2 .woff2
   RewriteRule ^ https://moncorpus.fr%{REQUEST_URI} [L,R=301]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://moncorpus.fr%{REQUEST_URI} [L,R=301]
+  # Прежние адреса рубрик блога (транслит) → французские; список — site.toml → old_slugs.
+  RewriteRule ^((?:en/|ru/)?blog/rubric/)slovar/?$ /$1vocabulaire/ [L,R=301]
+  RewriteRule ^((?:en/|ru/)?blog/rubric/)pole/?$ /$1terrain/ [L,R=301]
+  RewriteRule ^((?:en/|ru/)?blog/rubric/)metody/?$ /$1methodes/ [L,R=301]
+  RewriteRule ^((?:en/|ru/)?blog/rubric/)novosti/?$ /$1nouvelles/ [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>

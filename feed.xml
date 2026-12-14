@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>corpus — carnet</title>
+  <title>Corpus — carnet</title>
   <link>https://moncorpus.fr/blog/</link>
   <atom:link href="https://moncorpus.fr/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>corpus est une plateforme web pour conduire une enquête sociologique de bout en bout : personnes enquêtées et consentements, entretiens, notes de terrain, questionnaires, réseaux, codage et exports vers R. Chaque modification est tracée.</description>
+  <description>Corpus est une plateforme web pour conduire une enquête sociologique de bout en bout : personnes enquêtées et consentements, entretiens, notes de terrain, questionnaires, réseaux, codage et exports vers R. Chaque modification est tracée.</description>
   <language>fr</language>
   <item>
-    <title>L’analyse de réseaux dans corpus : du tableau de liens au graphe et aux indicateurs</title>
+    <title>L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs</title>
     <link>https://moncorpus.fr/blog/networks-over-coffee/</link>
     <guid isPermaLink="true">https://moncorpus.fr/blog/networks-over-coffee/</guid>
     <pubDate>Tue, 20 Oct 2026 09:00:00 +0000</pubDate>
     <category>méthodes</category>
-    <description>Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.</description>
-    <content:encoded><![CDATA[<p>En entretien, les gens citent sans cesse d’autres gens. « Un gars de mon village m’a fait venir sur un chantier. » « Mon frère m’a aidé à trouver un logement. » « Ma colocataire m’a trouvé mon premier boulot. » Ces mentions permettent de construire un réseau, à condition de les noter sous une forme homogène. Voici comment le faire dans corpus, et ce qu’il faut garder en tête pour l’interprétation.</p>
+    <description>Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans Corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.</description>
+    <content:encoded><![CDATA[<p>En entretien, les gens citent sans cesse d’autres gens. « Un gars de mon village m’a fait venir sur un chantier. » « Mon frère m’a aidé à trouver un logement. » « Ma colocataire m’a trouvé mon premier boulot. » Ces mentions permettent de construire un réseau, à condition de les noter sous une forme homogène. Voici comment le faire dans Corpus, et ce qu’il faut garder en tête pour l’interprétation.</p>
 <h2 id="étape-1-un-tableau-à-trois-colonnes">Étape 1. Un tableau à trois colonnes</h2>
 <p>Les données de départ sont un tableau à trois colonnes. Une ligne, un lien :</p>
 <table>
@@ -47,25 +47,25 @@
 </tr>
 </tbody>
 </table>
-<p>Quelques règles qui vous feront gagner une heure à l’étape suivante :</p>
+<p>Quelques règles qui facilitent l’étape suivante :</p>
 <ul>
-<li><strong>Les personnes sont désignées par des codes.</strong> Les personnes enquêtées ont leur propre code (P-014), et les personnes seulement évoquées en ont un distinct (N-02, « frère de P-022 »). Aucun nom ne doit figurer dans le tableau des liens : les images de réseaux ont une fâcheuse tendance à finir dans des présentations.</li>
+<li><strong>Les personnes sont désignées par des codes.</strong> Les personnes enquêtées ont leur propre code (P-014), et les personnes seulement évoquées en ont un distinct (N-02, « frère de P-022 »). Aucun nom ne doit figurer dans le tableau des liens : les représentations de réseaux sont souvent reprises dans des présentations.</li>
 <li><strong>Ce qui est identique s’écrit de façon identique.</strong> « P-14 », « P-014 » et « P 014 », ce sont trois personnes différentes pour n’importe quel logiciel. Même chose pour les types de liens : mettez-vous d’accord à l’avance sur une liste courte.</li>
 <li><strong>L’orientation, en connaissance de cause.</strong> « A aidé à trouver du travail » est un lien orienté : la première colonne, c’est la personne qui a aidé. « Même village » est un lien non orienté. En cas de doute, notez l’orientation : il est plus facile de la supprimer ensuite que de la reconstituer.</li>
 </ul>
 <h2 id="étape-2-importer">Étape 2. Importer</h2>
-<p>Dans corpus, le tableau peut être importé depuis un fichier XLSX ou CSV, ou tout simplement collé depuis le presse-papiers. Les en-têtes sont reconnus en russe, en anglais et en français, et un modèle avec les bonnes colonnes se télécharge directement depuis la page du réseau. Si vous avez une matrice d’adjacence plutôt qu’une liste de liens, elle convient aussi.</p>
+<p>Dans Corpus, le tableau peut être importé depuis un fichier XLSX ou CSV, ou tout simplement collé depuis le presse-papiers. Les en-têtes sont reconnus en russe, en anglais et en français, et un modèle avec les bonnes colonnes se télécharge directement depuis la page du réseau. Si vous avez une matrice d’adjacence plutôt qu’une liste de liens, elle convient aussi.</p>
 <p>Si les codes du tableau correspondent à ceux des personnes enquêtées de l’enquête, les nœuds récupèrent automatiquement leurs caractéristiques : âge, région, vague d’entretiens. Ce sera utile le jour où vous voudrez colorer le réseau par groupe.</p>
 <figure class="polaroid post-shot">
 <img class="polaroid-photo" src="/shots/fr/net-import.webp" alt="capture d’écran de la plateforme" loading="lazy" decoding="async">
-<figcaption>le tableau importé : corpus montre d’abord comment il a lu les colonnes</figcaption>
+<figcaption>le tableau importé : Corpus montre d’abord comment il a lu les colonnes</figcaption>
 </figure>
 <h2 id="étape-3-disposer">Étape 3. Disposer</h2>
 <p>Une disposition (layout), c’est une manière de placer les points sur le plan. Il en existe plusieurs, et elles répondent à des questions différentes :</p>
 <ul>
-<li><strong>par forces</strong> : les nœuds liés s’attirent, les autres se repoussent ; les groupes denses ressortent bien ;</li>
-<li><strong>Kamada–Kawai</strong> : cherche à ce que la distance sur l’image ressemble à la distance dans le réseau ;</li>
-<li><strong>en cercle</strong> : tous les nœuds sur une circonférence ; pour les petits réseaux, où il importe de voir chaque lien ;</li>
+<li><strong>par forces</strong> : les nœuds liés s’attirent, les autres se repoussent ; les groupes denses ressortent bien ;</li>
+<li><strong>Kamada–Kawai</strong> : cherche à ce que la distance sur l’image ressemble à la distance dans le réseau ;</li>
+<li><strong>en cercle</strong> : tous les nœuds sur une circonférence ; pour les petits réseaux, où il importe de voir chaque lien ;</li>
 <li><strong>par groupes</strong> : les nœuds d’un même groupe sont rapprochés, par exemple selon la région d’origine.</li>
 </ul>
 <p>On peut déplacer les nœuds à la main, et leur position est enregistrée. C’est pratique pour une illustration dans un chapitre, mais c’est le moment de s’arrêter pour dire une chose importante.</p>
@@ -78,12 +78,12 @@
 <h2 id="étape-4-calculer">Étape 4. Calculer</h2>
 <p>Quelques indicateurs à connaître de vue :</p>
 <ul>
-<li><strong>La densité</strong> : la part des liens effectivement présents parmi tous les liens possibles. Dans un réseau de 20 personnes, 190 liens non orientés sont possibles ; s’il y en a 19, la densité est de 0,1.</li>
+<li><strong>La densité</strong> : la part des liens effectivement présents parmi tous les liens possibles. Dans un réseau de 20 personnes, 190 liens non orientés sont possibles ; s’il y en a 19, la densité est de 0,1.</li>
 <li><strong>Le degré</strong> : le nombre de liens d’un nœud. Ce sont les « centres » les plus évidents du réseau.</li>
 <li><strong>L’intermédiarité</strong> (betweenness) : la fréquence à laquelle un nœud se trouve sur le plus court chemin entre deux autres. Dans les réseaux migratoires, c’est souvent la personne arrivée la première et qui « connaît tout le monde ». Par elle passent le travail, le logement et les nouvelles, et son absence couperait le réseau en morceaux.</li>
 <li><strong>Les communautés</strong> : des groupes plus fortement liés en interne qu’avec le reste du réseau.</li>
 </ul>
-<p>Et la principale réserve. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent celles et ceux dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
+<p>Et la principale réserve. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
 <figure class="polaroid post-shot">
 <img class="polaroid-photo" src="/shots/fr/net-metrics.webp" alt="capture d’écran de la plateforme" loading="lazy" decoding="async">
 <figcaption>les indicateurs du même réseau, avec un rappel de lecture</figcaption>
@@ -113,9 +113,9 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
     <guid isPermaLink="true">https://moncorpus.fr/blog/clinical-rigor/</guid>
     <pubDate>Tue, 13 Oct 2026 09:00:00 +0000</pubDate>
     <category>méthodes</category>
-    <description>ALCOA+, historique des modifications, contrôles de saisie, requêtes, double saisie et gel de la base : de quoi s’agit-il, et en quoi cela concerne aussi bien les qualitativistes que les quantitativistes ?</description>
-    <content:encoded><![CDATA[<p>Dans un essai clinique, une erreur dans les données peut coûter la santé de quelqu’un : si la mauvaise tension artérielle ou la mauvaise dose se glisse dans le tableau, c’est la conclusion sur le médicament qui devient fausse. En quelques décennies, toute une culture du traitement des données s’y est donc construite, avec ses règles, ses rôles et ses contrôles. Vue de l’extérieur, elle ressemble à de la bureaucratie. Vue de l’intérieur, c’est un ensemble d’habitudes qui permettent, des années plus tard, de répondre à la question « d’où vient ce chiffre ? » à partir des documents, et non de mémoire.</p>
-<p>Les données sociologiques portent elles aussi sur des personnes. Une erreur y tue rarement qui que ce soit, mais elle déplace les conclusions en silence, sans que personne ne s’en aperçoive. Voici six pratiques cliniques qui, à mon sens, méritent d’être transposées en sociologie. Pas telles quelles : dans leur logique.</p>
+    <description>ALCOA+, historique des modifications, contrôles de saisie, requêtes, double saisie et gel de la base : de quoi s’agit-il, et en quoi cela concerne aussi bien les qualitativistes que les quantitativistes ?</description>
+    <content:encoded><![CDATA[<p>Dans un essai clinique, une erreur dans les données peut coûter la santé de quelqu’un : si la mauvaise tension artérielle ou la mauvaise dose se glisse dans le tableau, c’est la conclusion sur le médicament qui devient fausse. En quelques décennies, toute une culture du traitement des données s’y est donc construite, avec ses règles, ses rôles et ses contrôles. Vue de l’extérieur, elle ressemble à de la bureaucratie. Vue de l’intérieur, c’est un ensemble d’habitudes qui permettent, des années plus tard, de répondre à la question « d’où vient ce chiffre ? » à partir des documents, et non de mémoire.</p>
+<p>Les données sociologiques portent elles aussi sur des personnes. Une erreur y a rarement des conséquences aussi graves, mais elle peut déplacer les conclusions sans que personne ne s’en aperçoive. Voici six pratiques cliniques qui, à mon sens, méritent d’être transposées en sociologie. Pas telles quelles : dans leur logique.</p>
 <h2 id="alcoa-neuf-questions-à-poser-à-chaque-donnée">ALCOA+ : neuf questions à poser à chaque donnée</h2>
 <p>L’acronyme est né à la FDA, l’autorité sanitaire américaine, et s’est enrichi depuis d’un « + ». Chaque lettre renvoie, en anglais, à une qualité attendue d’une donnée fiable. Ensemble, elles se lisent comme une liste de questions à poser à n’importe quelle donnée d’une enquête :</p>
 <table>
@@ -130,119 +130,117 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <tr>
 <td>A</td>
 <td>Attributable (attribuable)</td>
-<td>Qui l’a saisie, codée, corrigée ?</td>
+<td>Qui l’a saisie, codée, corrigée ?</td>
 </tr>
 <tr>
 <td>L</td>
 <td>Legible (lisible)</td>
-<td>Pourrai-je la relire sans le logiciel qui a servi à la produire ?</td>
+<td>Pourrai-je la relire sans le logiciel qui a servi à la produire ?</td>
 </tr>
 <tr>
 <td>C</td>
 <td>Contemporaneous (contemporaine)</td>
-<td>A-t-elle été notée sur le moment, ou reconstituée après coup ?</td>
+<td>A-t-elle été notée sur le moment, ou reconstituée après coup ?</td>
 </tr>
 <tr>
 <td>O</td>
 <td>Original (originale)</td>
-<td>Où est la source : l’enregistrement audio, le questionnaire papier, le premier fichier ?</td>
+<td>Où est la source : l’enregistrement audio, le questionnaire papier, le premier fichier ?</td>
 </tr>
 <tr>
 <td>A</td>
 <td>Accurate (exacte)</td>
-<td>Si elle a été corrigée, voit-on quoi et pourquoi ?</td>
+<td>Si elle a été corrigée, voit-on quoi et pourquoi ?</td>
 </tr>
 <tr>
 <td>C</td>
 <td>Complete (complète)</td>
-<td>Quelque chose a-t-il disparu sans bruit ?</td>
+<td>Quelque chose a-t-il disparu sans bruit ?</td>
 </tr>
 <tr>
 <td>C</td>
 <td>Consistent (cohérente)</td>
-<td>Les mêmes choses sont-elles notées de la même façon ?</td>
+<td>Les mêmes choses sont-elles notées de la même façon ?</td>
 </tr>
 <tr>
 <td>E</td>
 <td>Enduring (durable)</td>
-<td>Les données seront-elles encore exploitables pour une réanalyse dans dix ans ?</td>
+<td>Les données seront-elles encore exploitables pour une réanalyse dans dix ans ?</td>
 </tr>
 <tr>
 <td>A</td>
 <td>Available (disponible)</td>
-<td>Peut-on retrouver rapidement ce qu’il faut quand on nous le demande ?</td>
+<td>Peut-on retrouver rapidement ce qu’il faut quand on nous le demande ?</td>
 </tr>
 </tbody>
 </table>
 <p>Aucun de ces points n’exige une technique sophistiquée. Il faut seulement que la réponse à chaque question existe ailleurs que dans une tête : à côté des données.</p>
-<h2 id="lhistorique-des-modifications-une-mémoire-qui-ne-ment-pas">L’historique des modifications : une mémoire qui ne ment pas</h2>
-<p>Dans un essai clinique, toute modification d’une donnée laisse une trace : qui, quand, l’ancienne valeur, la nouvelle, le motif. C’est ce qu’on appelle l’audit trail. La trace ne peut pas être effacée ; on peut seulement ajouter une nouvelle modification par-dessus.</p>
+<h2 id="lhistorique-des-modifications-une-trace-qui-ne-sefface-pas">L’historique des modifications : une trace qui ne s’efface pas</h2>
+<p>Dans un essai clinique, toute modification d’une donnée laisse une trace : qui, quand, l’ancienne valeur, la nouvelle, le motif. C’est ce qu’on appelle l’audit trail. La trace ne peut pas être effacée ; on peut seulement ajouter une nouvelle modification par-dessus.</p>
 <p>Comparez avec le travail ordinaire dans un tableur. Vous remplacez « Seine-St-Denis » par « Seine-Saint-Denis » dans deux cents cellules, et c’est tout : le tableau est propre, mais on a perdu l’information qu’il ne l’était pas. Pour un seul remplacement, ce n’est pas grave. Pour quarante remplacements faits par trois personnes en six mois, c’est déjà un autre tableau, dont personne ne pourra reconstituer l’origine.</p>
-<p>La bonne nouvelle, c’est que cet historique peut être tenu automatiquement. Et si chaque entrée contient en plus l’empreinte de la précédente (une chaîne de hachage), même une modification faite directement dans la base devient visible.</p>
+<p>Cet historique peut être tenu automatiquement. Et si chaque entrée contient en plus l’empreinte de la précédente (une chaîne de hachage), même une modification faite directement dans la base devient visible.</p>
 <h2 id="les-contrôles-de-saisie-attraper-lerreur-tant-que-tout-le-monde-sen-souvient">Les contrôles de saisie : attraper l’erreur tant que tout le monde s’en souvient</h2>
 <p>Les edit checks sont des règles qui se déclenchent au moment de la saisie : un âge de 214 ans, une date d’entretien dans le futur, une ancienneté professionnelle supérieure à l’âge. En recherche clinique, on les rédige avant le début de l’étude, en même temps que les formulaires.</p>
 <p>L’idée centrale, c’est le temps. Une erreur repérée le jour de la saisie est corrigée par la personne qui a eu le questionnaire entre les mains. Une erreur découverte un an plus tard, pendant l’analyse, il faut la deviner.</p>
 <h2 id="les-requêtes-une-question-plutôt-quune-correction">Les requêtes : une question plutôt qu’une correction</h2>
-<p>Quand le data manager d’un essai clinique tombe sur une valeur étrange, il ne la corrige pas lui-même. Il ouvre une query, une question adressée à la personne qui a saisi la donnée : « Âge 214 : faute de frappe ? Merci de vérifier sur le document source. » La réponse et la correction sont conservées avec la question.</p>
+<p>Quand le data manager d’un essai clinique tombe sur une valeur étrange, il ne la corrige pas lui-même. Il ouvre une query, une question adressée à la personne qui a saisi la donnée : « Âge 214 : faute de frappe ? Merci de vérifier sur le document source. » La réponse et la correction sont conservées avec la question.</p>
 <p>En sociologie, la transposition est presque littérale. Le codeur lit dans un verbatim « je suis arrivé en 2009 », alors que, d’après le questionnaire, la personne enquêtée avait neuf ans à l’époque : on pose la question à l’enquêtrice, on ne corrige pas en douce. La personne qui a fait la transcription a noté « [inaudible 00:14:32] » : on interroge celle ou celui qui a mené l’entretien et qui s’en souvient peut-être. La différence est mince, mais elle est de principe : c’est la personne qui a un motif de corriger qui corrige, et ce motif reste consigné.</p>
-<h2 id="la-double-saisie-deux-personnes-valent-mieux-quune">La double saisie : deux personnes valent mieux qu’une</h2>
+<h2 id="la-double-saisie-deux-saisies-indépendantes">La double saisie : deux saisies indépendantes</h2>
 <p>En recherche clinique, les formulaires papier sont souvent saisis deux fois, par deux personnes indépendantes, puis les écarts sont confrontés au papier. C’est coûteux, mais le nombre d’erreurs de saisie chute radicalement.</p>
 <p>Pour trois cents questionnaires papier, cela représente deux jours de travail supplémentaires. En analyse qualitative, cette pratique a depuis longtemps une cousine : le double codage et le coefficient d’accord inter-codeurs (le kappa de Cohen, par exemple). La logique est la même : une seule paire d’yeux se trompe sans que cela se voie, deux paires se trompent de façon visible.</p>
 <h2 id="le-gel-de-la-base-le-moment-après-lequel-on-najuste-plus">Le gel de la base : le moment après lequel on n’ajuste plus</h2>
 <p>Avant l’analyse, la base d’un essai clinique est « gelée » : une fois le gel prononcé, toute modification passe par un dégel documenté. Cela protège contre la plus humaine des tentations : retoucher les données après avoir vu le résultat.</p>
 <p>En sociologie, le gel n’est pas une interdiction de changer d’avis. Une grille de codes qualitative vit et évolue, et c’est normal. Le gel, c’est la fixation d’un moment : « le chapitre 3 a été écrit à partir de ces données et de cette version des règles ». Si quelque chose change ensuite, le chapitre sait au moins sur quoi il s’appuyait.</p>
 <h2 id="ce-quil-vaut-mieux-ne-pas-importer">Ce qu’il vaut mieux ne pas importer</h2>
-<p>La culture clinique des données s’est développée dans un univers de régulateurs, d’assurances et de budgets considérables. Des procédures opératoires standardisées pour chaque geste, une signature sur chaque page, une validation des logiciels à prix d’or : la sociologie n’en a pas besoin, et n’en a pas les moyens. Ce dont elle a besoin, c’est de la logique : la source reste intacte, les modifications sont visibles, les décisions sont justifiées, les données sont vérifiées tôt.</p>
-<h2 id="comment-cest-fait-dans-corpus">Comment c’est fait dans corpus</h2>
-<p>Dans corpus, ces pratiques sont intégrées de façon à ce qu’on n’ait pas à y penser : le journal des actions, avec sa chaîne de hachage, se tient tout seul ; corriger un texte, c’est en créer une nouvelle version ; le nettoyage des questionnaires passe par des règles motivées, appliquées par-dessus les réponses brutes. Les contrôles de saisie, les requêtes, la double saisie des questionnaires papier, la vérification par rapport à la source et le gel des données avant l’analyse sont réunis dans le module <a href="../../features/#quality">« contrôles et requêtes »</a>.</p>]]></content:encoded>
+<p>La culture clinique des données s’est développée dans un univers de régulateurs, d’assurances et de budgets considérables. Des procédures opératoires standardisées pour chaque geste, une signature sur chaque page, une validation coûteuse des logiciels : la sociologie n’en a pas besoin, et n’en a pas les moyens. Ce dont elle a besoin, c’est de la logique : la source reste intacte, les modifications sont visibles, les décisions sont justifiées, les données sont vérifiées tôt.</p>
+<h2 id="comment-cest-fait-dans-corpus">Comment c’est fait dans Corpus</h2>
+<p>Dans Corpus, ces pratiques sont intégrées de façon à ce qu’on n’ait pas à y penser : le journal des actions, avec sa chaîne de hachage, se tient tout seul ; corriger un texte, c’est en créer une nouvelle version ; le nettoyage des questionnaires passe par des règles motivées, appliquées par-dessus les réponses brutes. Les contrôles de saisie, les requêtes, la double saisie des questionnaires papier, la vérification par rapport à la source et le gel des données avant l’analyse sont réunis dans le module <a href="../../features/#quality">« contrôles et requêtes »</a>.</p>]]></content:encoded>
   </item>
   <item>
-    <title>Qu’est-ce que corpus, et à quoi sert-il ?</title>
+    <title>Qu’est-ce que Corpus, et à quoi sert-il ?</title>
     <link>https://moncorpus.fr/blog/corpus/</link>
     <guid isPermaLink="true">https://moncorpus.fr/blog/corpus/</guid>
     <pubDate>Tue, 06 Oct 2026 09:00:00 +0000</pubDate>
     <category>nouvelles du produit</category>
     <description>Les tâches de l’enquête sociologique que la plateforme prend en charge, les logiciels qu’elle remplace, la gestion des données et leur hébergement.</description>
-    <content:encoded><![CDATA[<p><strong>corpus</strong> est une plateforme web pour conduire une enquête sociologique empirique. Elle réunit des outils que l’on trouve d’ordinaire dans des logiciels séparés : registre des personnes enquêtées et des consentements, entretiens et transcriptions, notes de terrain, questionnaires, données de réseau, codage, verbatims, bibliographie et export des données pour l’analyse statistique. Voici le problème qu’elle résout et comment elle fonctionne.</p>
+    <content:encoded><![CDATA[<p><strong>Corpus</strong> est une plateforme web pour conduire une enquête sociologique empirique. Elle réunit des outils que l’on trouve d’ordinaire dans des logiciels séparés : registre des personnes enquêtées et des consentements, entretiens et transcriptions, notes de terrain, questionnaires, données de réseau, codage, verbatims, bibliographie et export des données pour l’analyse statistique. Voici le problème qu’elle résout et comment elle fonctionne.</p>
 <h2 id="le-problème-une-enquête-de-nombreux-logiciels">Le problème : une enquête, de nombreux logiciels</h2>
 <p>Une enquête classique par entretiens et questionnaire se présente ainsi. Les enregistrements sont sur un dictaphone ou dans un service en ligne. Les transcriptions sont dans un traitement de texte, souvent en plusieurs versions. Le codage se fait dans un logiciel d’analyse qualitative. Le questionnaire passe par un service en ligne, et les réponses sont nettoyées à la main dans un tableur. Les réseaux sont dessinés dans un logiciel de graphes, la bibliographie est dans un gestionnaire de références, et les consentements signés dans un classeur papier.</p>
 <p>Chaque logiciel remplit bien sa fonction, mais ils ne sont pas reliés entre eux. Le lien tient aux noms de fichiers et à la mémoire de l’enquêteur. Il en découle des difficultés concrètes :</p>
 <ul>
-<li>une même personne enquêtée apparaît dans plusieurs fichiers sous des désignations différentes, et rapprocher son entretien, ses réponses et son consentement se fait à la main ;</li>
-<li>on ne sait plus quelle version de la transcription ou du tableau est la bonne, ni ce qui y a été modifié ;</li>
-<li>quelques mois plus tard, il est difficile de dire sur quels questionnaires a été calculé un pourcentage du chapitre, ou d’où vient un verbatim ;</li>
-<li>les noms et coordonnées des personnes enquêtées se retrouvent dans des noms de fichiers, des mails et sur des appareils personnels.</li>
+<li>une même personne enquêtée apparaît dans plusieurs fichiers sous des désignations différentes, et rapprocher son entretien, ses réponses et son consentement se fait à la main ;</li>
+<li>on ne sait plus quelle version de la transcription ou du tableau est la bonne, ni ce qui y a été modifié ;</li>
+<li>quelques mois plus tard, il est difficile de dire sur quels questionnaires a été calculé un pourcentage du chapitre, ou d’où vient un verbatim ;</li>
+<li>les noms et coordonnées des personnes enquêtées se retrouvent dans des noms de fichiers, des e-mails et sur des appareils personnels.</li>
 </ul>
 <h2 id="la-solution-une-seule-plateforme-pour-toute-lenquête">La solution : une seule plateforme pour toute l’enquête</h2>
-<p>Dans corpus, une enquête est un espace de travail unique. On y trouve :</p>
+<p>Dans Corpus, une enquête est un espace de travail unique. On y trouve :</p>
 <ul>
-<li><strong>le parcours de recherche</strong> : thème, problématique, question de recherche, hypothèses et méthodologie ; les modifications de la méthodologie sont enregistrées par versions justifiées ;</li>
-<li><strong>les personnes enquêtées et les consentements</strong> : chaque personne enquêtée est désignée par un code (par exemple P-014), son nom et ses coordonnées sont conservés à part, chiffrés ;</li>
-<li><strong>les entretiens et transcriptions</strong>, par versions : brute, nettoyée, anonymisée, traduite ;</li>
-<li><strong>les notes de terrain</strong>, avec les rubriques observation, propos, interprétation, réflexivité, et les archives de terrain ;</li>
-<li><strong>les questionnaires</strong> : éditeur, collecte par lien, saisie des questionnaires papier, règles de nettoyage et export vers R ;</li>
-<li><strong>le codage et les verbatims</strong> : grille de codage, codage des extraits, matrices codes × textes, accord inter-codeurs ;</li>
-<li><strong>les réseaux</strong> : un tableau « individu — type de lien — individu 2 » devient un graphe, avec ses indicateurs ;</li>
+<li><strong>le parcours de recherche</strong> : thème, problématique, question de recherche, hypothèses et méthodologie ; les modifications de la méthodologie sont enregistrées par versions justifiées ;</li>
+<li><strong>les personnes enquêtées et les consentements</strong> : chaque personne enquêtée est désignée par un code (par exemple P-014), son nom et ses coordonnées sont conservés à part, chiffrés ;</li>
+<li><strong>les entretiens et transcriptions</strong>, par versions : brute, nettoyée, anonymisée, traduite ;</li>
+<li><strong>les notes de terrain</strong>, avec les rubriques observation, propos, interprétation, réflexivité, et les archives de terrain ;</li>
+<li><strong>les questionnaires</strong> : éditeur, collecte par lien, saisie des questionnaires papier, règles de nettoyage et export vers R ;</li>
+<li><strong>le codage et les verbatims</strong> : grille de codage, codage des extraits, matrices codes × textes, accord inter-codeurs ;</li>
+<li><strong>les réseaux</strong> : un tableau « individu — type de lien — individu 2 » devient un graphe, avec ses indicateurs ;</li>
 <li><strong>la bibliographie</strong> : import RIS et CSL-JSON depuis un gestionnaire de références, mise en forme ISO 690 ou APA 7.</li>
 </ul>
 <p>Tous les matériaux sont reliés par le code de la personne enquêtée. Sa fiche donne accès à ses entretiens, ses réponses au questionnaire, ses verbatims et son consentement.</p>
 <h2 id="la-gestion-des-données">La gestion des données</h2>
-<p>Les règles de gestion des données de corpus viennent des essais cliniques, où elles sont fixées depuis longtemps par la norme ALCOA+ (voir <a href="../clinical-rigor/">l’article dédié</a>). Concrètement :</p>
+<p>Les règles de gestion des données de Corpus viennent des essais cliniques, où elles sont formalisées par les principes ALCOA+ (voir <a href="../clinical-rigor/">l’article dédié</a>). Concrètement :</p>
 <ul>
 <li><strong>Les données brutes ne sont jamais écrasées.</strong> Le fichier déposé, la première version de la transcription et les réponses brutes au questionnaire restent inchangés.</li>
 <li><strong>Chaque traitement crée une nouvelle version.</strong> Nettoyer un texte ou un questionnaire ne modifie pas les données par-dessus : une version est créée, qui indique à partir de quoi et comment elle a été obtenue.</li>
-<li><strong>Chaque action est inscrite au journal</strong> : qui, quoi, quand, la valeur avant et après. Les entrées sont liées par une chaîne de hachage ; une entrée passée ne peut pas être modifiée sans que cela se voie.</li>
+<li><strong>Chaque action est inscrite au journal</strong> : qui, quoi, quand, la valeur avant et après. Les entrées sont liées par une chaîne de hachage ; une entrée passée ne peut pas être modifiée sans que cela se voie.</li>
 <li><strong>Les décisions sont consignées avec leur justification.</strong> Par exemple : « on exclut les questionnaires remplis en moins d’une minute — signe d’un remplissage inattentif ».</li>
 <li><strong>Le consentement s’applique à tous les exports.</strong> Si une personne enquêtée retire son consentement, ses matériaux sont exclus des exports, des verbatims, des statistiques et de l’API.</li>
 </ul>
 <h2 id="lhébergement-des-données">L’hébergement des données</h2>
-<p>La plateforme et les données d’enquête sont hébergées chez un prestataire français, sur des serveurs situés en France, et ne sont pas transférées hors de l’Union européenne. L’université ou le laboratoire reste responsable du traitement des données personnelles au sens du RGPD ; corpus intervient comme sous-traitant, et le contrat de sous-traitance est en préparation pour le pilote. La connexion se fait par mot de passe et code à usage unique reçu par e-mail.</p>
-<h2 id="ce-que-corpus-nest-pas">Ce que corpus n’est pas</h2>
-<p>corpus n’analyse pas les entretiens à la place du chercheur : l’interprétation reste son travail. La plateforme ne remplace ni les logiciels statistiques, ni les langages de programmation, ni le traitement de texte : les données s’exportent dans des formats ouverts — CSV, JSON, DOCX, GraphML, script R — et restent lisibles sans corpus.</p>
-<h2 id="pourquoi-ce-nom">Pourquoi ce nom</h2>
-<p><em>Corpus</em> signifie « corps » en latin. En sociologie comme en linguistique, le mot désigne l’ensemble des matériaux sur lesquels repose l’analyse. C’est précisément ce que la plateforme conserve : tout ce dont sont faites les conclusions de l’enquête.</p>
+<p>Le serveur de la plateforme n’est pas encore en service et aucune donnée réelle n’est hébergée. Il est prévu d’héberger la plateforme et les données d’enquête en France, chez OVHcloud, sans transfert hors de l’Union européenne. L’université ou le laboratoire restera responsable du traitement des données personnelles au sens du RGPD ; Corpus interviendra comme sous-traitant, et le contrat de sous-traitance est en préparation pour le pilote. La connexion se fait par mot de passe et code à usage unique reçu par e-mail.</p>
+<h2 id="ce-que-corpus-nest-pas">Ce que Corpus n’est pas</h2>
+<p>Corpus n’analyse pas les entretiens à la place du chercheur : l’interprétation reste son travail. La plateforme ne remplace ni les logiciels statistiques, ni les langages de programmation, ni le traitement de texte : les données s’exportent dans des formats ouverts — CSV, JSON, DOCX, GraphML, script R — et restent exploitables sans Corpus.</p>
 <h2 id="comment-essayer">Comment essayer</h2>
-<p>corpus se prépare actuellement à un pilote avec des équipes de recherche. L’accès se fait sur invitation. Écrivez à l’adresse indiquée sur la page <a href="../../contacts/">contact</a> : nous vous ouvrirons une enquête de démonstration aux données fictives et, pour le pilote, un espace dédié à votre laboratoire.</p>]]></content:encoded>
+<p>Corpus se prépare actuellement à un pilote fermé avec des équipes de recherche ; l’accès se fera sur invitation. Écrivez à l’adresse indiquée sur la page <a href="../../contacts/">contact</a> : nous vous présenterons la plateforme sur une enquête de démonstration aux données fictives.</p>]]></content:encoded>
   </item>
 </channel>
 </rss>

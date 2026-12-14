@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L’analyse de réseaux dans corpus : du tableau de liens au graphe et aux indicateurs — blog corpus</title>
-  <meta name="description" content="Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.">
+  <title>L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs — blog Corpus</title>
+  <meta name="description" content="Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans Corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.">
   <meta name="author" content="Snezhana Galimova">
   <meta name="theme-color" content="#f5f1e9">
 <link rel="canonical" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="en" href="https://moncorpus.fr/en/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="ru" href="https://moncorpus.fr/ru/blog/networks-over-coffee/">
-<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="corpus — blog" href="/feed.xml">
+<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="Corpus — blog" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=a0a71840">
-  <link rel="stylesheet" href="/css/site.css?v=a0a71840">
-  <meta property="og:site_name" content="corpus">
+  <link rel="stylesheet" href="/css/fonts.css?v=31357f32">
+  <link rel="stylesheet" href="/css/site.css?v=31357f32">
+  <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="L’analyse de réseaux dans corpus : du tableau de liens au graphe et aux indicateurs — blog corpus">
-  <meta property="og:description" content="Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.">
+  <meta property="og:title" content="L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs — blog Corpus">
+  <meta property="og:description" content="Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans Corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.">
   <meta property="og:url" content="https://moncorpus.fr/blog/networks-over-coffee/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
   <meta property="og:image:width" content="1200">
@@ -29,17 +29,17 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=a0a71840"></script>
-  <script src="/js/gallery.js?v=a0a71840" defer></script>
+  <script src="/js/site.js?v=31357f32"></script>
+  <script src="/js/gallery.js?v=31357f32" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">aller au contenu</a>
-  <p class="stage-note" role="note">Projet en développement — pilote fermé. Aucune donnée réelle n’est encore hébergée.</p>
+  <p class="stage-note" role="note">Projet en développement ; pilote fermé en préparation. Aucune donnée réelle n’est hébergée.</p>
 
   <header class="masthead" data-masthead>
     <div class="wrap masthead-inner">
       <a class="logo" href="/">
-        <img src="/brand/wordmark.svg" alt="corpus — accueil" width="94" height="40">
+        <img src="/brand/wordmark.svg" alt="Corpus — accueil" width="94" height="40">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
               data-open="menu" data-close="fermer" hidden>menu</button>
@@ -57,7 +57,7 @@
           <li><a href="/en/blog/networks-over-coffee/" hreflang="en" lang="en" aria-label="English">en</a></li>
           <li><a href="/ru/blog/networks-over-coffee/" hreflang="ru" lang="ru" aria-label="русский">ru</a></li>
         </ul>
-        <a class="btn btn-small btn-primary" href="mailto:contact@moncorpus.fr?subject=Demande%20d%E2%80%99acc%C3%A8s%20de%20d%C3%A9monstration%20%C3%A0%20corpus">demander une démo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-small btn-primary" href="mailto:contact@moncorpus.fr?subject=Demande%20de%20d%C3%A9monstration%20de%20Corpus">demander une démo <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -65,9 +65,9 @@
   <main id="main" tabindex="-1">
 <article class="post wrap">
   <header class="post-head">
-    <p class="kicker"><a href="/blog/">blog</a> / <a href="/blog/rubric/metody/"><span class="rubric">§ 03 · méthodes</span></a></p>
-    <h1>L’analyse de réseaux dans corpus : du tableau de liens au graphe et aux indicateurs</h1>
-    <p class="post-summary">Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.</p>
+    <p class="kicker"><a href="/blog/">blog</a> / <a href="/blog/rubric/methodes/"><span class="rubric">§ 03 · méthodes</span></a></p>
+    <h1>L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs</h1>
+    <p class="post-summary">Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans Corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.</p>
     <dl class="post-meta">
       <div><dt>date</dt><dd><time datetime="2026-10-20">20 octobre 2026</time></dd></div>
       <div><dt>lecture</dt><dd>6 min de lecture</dd></div>
@@ -76,7 +76,7 @@
   </header>
 
   <div class="prose">
-    <p>En entretien, les gens citent sans cesse d’autres gens. « Un gars de mon village m’a fait venir sur un chantier. » « Mon frère m’a aidé à trouver un logement. » « Ma colocataire m’a trouvé mon premier boulot. » Ces mentions permettent de construire un réseau, à condition de les noter sous une forme homogène. Voici comment le faire dans corpus, et ce qu’il faut garder en tête pour l’interprétation.</p>
+    <p>En entretien, les gens citent sans cesse d’autres gens. « Un gars de mon village m’a fait venir sur un chantier. » « Mon frère m’a aidé à trouver un logement. » « Ma colocataire m’a trouvé mon premier boulot. » Ces mentions permettent de construire un réseau, à condition de les noter sous une forme homogène. Voici comment le faire dans Corpus, et ce qu’il faut garder en tête pour l’interprétation.</p>
 <h2 id="étape-1-un-tableau-à-trois-colonnes">Étape 1. Un tableau à trois colonnes</h2>
 <p>Les données de départ sont un tableau à trois colonnes. Une ligne, un lien :</p>
 <table>
@@ -110,18 +110,18 @@
 </tr>
 </tbody>
 </table>
-<p>Quelques règles qui vous feront gagner une heure à l’étape suivante :</p>
+<p>Quelques règles qui facilitent l’étape suivante :</p>
 <ul>
-<li><strong>Les personnes sont désignées par des codes.</strong> Les personnes enquêtées ont leur propre code (P-014), et les personnes seulement évoquées en ont un distinct (N-02, « frère de P-022 »). Aucun nom ne doit figurer dans le tableau des liens : les images de réseaux ont une fâcheuse tendance à finir dans des présentations.</li>
+<li><strong>Les personnes sont désignées par des codes.</strong> Les personnes enquêtées ont leur propre code (P-014), et les personnes seulement évoquées en ont un distinct (N-02, « frère de P-022 »). Aucun nom ne doit figurer dans le tableau des liens : les représentations de réseaux sont souvent reprises dans des présentations.</li>
 <li><strong>Ce qui est identique s’écrit de façon identique.</strong> « P-14 », « P-014 » et « P 014 », ce sont trois personnes différentes pour n’importe quel logiciel. Même chose pour les types de liens : mettez-vous d’accord à l’avance sur une liste courte.</li>
 <li><strong>L’orientation, en connaissance de cause.</strong> « A aidé à trouver du travail » est un lien orienté : la première colonne, c’est la personne qui a aidé. « Même village » est un lien non orienté. En cas de doute, notez l’orientation : il est plus facile de la supprimer ensuite que de la reconstituer.</li>
 </ul>
 <h2 id="étape-2-importer">Étape 2. Importer</h2>
-<p>Dans corpus, le tableau peut être importé depuis un fichier XLSX ou CSV, ou tout simplement collé depuis le presse-papiers. Les en-têtes sont reconnus en russe, en anglais et en français, et un modèle avec les bonnes colonnes se télécharge directement depuis la page du réseau. Si vous avez une matrice d’adjacence plutôt qu’une liste de liens, elle convient aussi.</p>
+<p>Dans Corpus, le tableau peut être importé depuis un fichier XLSX ou CSV, ou tout simplement collé depuis le presse-papiers. Les en-têtes sont reconnus en russe, en anglais et en français, et un modèle avec les bonnes colonnes se télécharge directement depuis la page du réseau. Si vous avez une matrice d’adjacence plutôt qu’une liste de liens, elle convient aussi.</p>
 <p>Si les codes du tableau correspondent à ceux des personnes enquêtées de l’enquête, les nœuds récupèrent automatiquement leurs caractéristiques : âge, région, vague d’entretiens. Ce sera utile le jour où vous voudrez colorer le réseau par groupe.</p>
 <figure class="polaroid post-shot">
 <img class="polaroid-photo" src="/shots/fr/net-import.webp" alt="capture d’écran de la plateforme" loading="lazy" decoding="async">
-<figcaption>le tableau importé : corpus montre d’abord comment il a lu les colonnes</figcaption>
+<figcaption>le tableau importé : Corpus montre d’abord comment il a lu les colonnes</figcaption>
 </figure>
 <h2 id="étape-3-disposer">Étape 3. Disposer</h2>
 <p>Une disposition (layout), c’est une manière de placer les points sur le plan. Il en existe plusieurs, et elles répondent à des questions différentes :</p>
@@ -146,7 +146,7 @@
 <li><strong>L’intermédiarité</strong> (betweenness) : la fréquence à laquelle un nœud se trouve sur le plus court chemin entre deux autres. Dans les réseaux migratoires, c’est souvent la personne arrivée la première et qui « connaît tout le monde ». Par elle passent le travail, le logement et les nouvelles, et son absence couperait le réseau en morceaux.</li>
 <li><strong>Les communautés</strong> : des groupes plus fortement liés en interne qu’avec le reste du réseau.</li>
 </ul>
-<p>Et la principale réserve. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent celles et ceux dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
+<p>Et la principale réserve. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
 <figure class="polaroid post-shot">
 <img class="polaroid-photo" src="/shots/fr/net-metrics.webp" alt="capture d’écran de la plateforme" loading="lazy" decoding="async">
 <figcaption>les indicateurs du même réseau, avec un rappel de lecture</figcaption>
@@ -184,8 +184,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-word">corpus <span class="pos">n. m., de l’enquête</span></p>
-      <p class="footer-def"><span class="struck">traitement de texte, tableur, questionnaires et dossier partagé.</span> <span class="hand">une seule plateforme pour toute l’enquête. Paris, 2026.</span></p>
+      <p class="footer-about"><b>Corpus</b> — plateforme web pour conduire une enquête sociologique de bout en bout. Projet indépendant, Paris.</p>
 
       <div class="footer-cols">
         <nav aria-label="Liens utiles">
@@ -203,21 +202,13 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
         <div>
           <h2>écrire</h2>
           <ul class="footer-links">
-<li><a href="mailto:contact@moncorpus.fr">e-mail</a></li><li><a href="https://www.linkedin.com/in/snezhana-galimova" rel="me">linkedin ↗</a></li><li><a href="https://www.instagram.com/raretarantul/" rel="me">instagram ↗</a></li>          </ul>
-        </div>
-        <div>
-          <h2>un carnet, trois projets</h2>
-          <ul class="footer-projects">
-            <li><b lang="ru">диспозитив</b> <span class="soon">bientôt</span></li>
-            <li><b lang="en">garbage</b> <span class="pos" lang="en">of Paris</span> <a href="https://garbageofparis.fr">garbageofparis.fr ↗</a></li>
-            <li><b>corpus</b> <span class="pos">vous êtes ici</span></li>
-          </ul>
+<li><a href="mailto:contact@moncorpus.fr">e-mail</a></li><li><a href="https://www.linkedin.com/in/snezhana-galimova" rel="me">linkedin ↗</a></li>          </ul>
         </div>
       </div>
 
       <div class="footer-base">
         <p>© 2026 Snezhana Galimova · <a href="/mentions-legales/">mentions légales</a> · <a href="/privacy/">confidentialité</a></p>
-        <p>ce site n’utilise ni traceurs, ni cookies, ni serveurs tiers. le journal d’audit n’existe que dans la plateforme. la plateforme n’intègre aucune IA : les données ne sont transmises à aucun service d’IA et ne servent pas à entraîner des modèles.</p>
+        <p>Ce site ne dépose aucun cookie, n’utilise aucun traceur et ne charge aucune ressource depuis un serveur tiers. Le journal d’audit n’existe que dans la plateforme. La plateforme n’intègre aucune IA : les données ne sont transmises à aucun service d’IA et ne servent pas à entraîner des modèles.</p>
         <a class="to-top" href="#main">↑ haut</a>
       </div>
     </div>

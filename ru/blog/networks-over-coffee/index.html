@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Сетевой анализ в corpus: от таблицы связей к графу и показателям — блог corpus</title>
-  <meta name="description" content="Пошагово: как записать связи, названные в интервью, в таблицу из трёх столбцов, загрузить её в corpus, выбрать раскладку, посчитать показатели и правильно их интерпретировать.">
+  <title>Сетевой анализ в Corpus: от таблицы связей к графу и показателям — блог Corpus</title>
+  <meta name="description" content="Пошагово: как записать связи, названные в интервью, в таблицу из трёх столбцов, загрузить её в Corpus, выбрать раскладку, посчитать показатели и правильно их интерпретировать.">
   <meta name="author" content="Снежана Галимова">
   <meta name="theme-color" content="#f5f1e9">
 <link rel="canonical" href="https://moncorpus.fr/ru/blog/networks-over-coffee/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="en" href="https://moncorpus.fr/en/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="ru" href="https://moncorpus.fr/ru/blog/networks-over-coffee/">
-<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="corpus — блог" href="/ru/feed.xml">
+<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="Corpus — блог" href="/ru/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/literata-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/caveat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=a0a71840">
-  <link rel="stylesheet" href="/css/site.css?v=a0a71840">
-  <meta property="og:site_name" content="corpus">
+  <link rel="stylesheet" href="/css/fonts.css?v=31357f32">
+  <link rel="stylesheet" href="/css/site.css?v=31357f32">
+  <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Сетевой анализ в corpus: от таблицы связей к графу и показателям — блог corpus">
-  <meta property="og:description" content="Пошагово: как записать связи, названные в интервью, в таблицу из трёх столбцов, загрузить её в corpus, выбрать раскладку, посчитать показатели и правильно их интерпретировать.">
+  <meta property="og:title" content="Сетевой анализ в Corpus: от таблицы связей к графу и показателям — блог Corpus">
+  <meta property="og:description" content="Пошагово: как записать связи, названные в интервью, в таблицу из трёх столбцов, загрузить её в Corpus, выбрать раскладку, посчитать показатели и правильно их интерпретировать.">
   <meta property="og:url" content="https://moncorpus.fr/ru/blog/networks-over-coffee/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
   <meta property="og:image:width" content="1200">
@@ -29,17 +29,17 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=a0a71840"></script>
-  <script src="/js/gallery.js?v=a0a71840" defer></script>
+  <script src="/js/site.js?v=31357f32"></script>
+  <script src="/js/gallery.js?v=31357f32" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">к содержанию</a>
-  <p class="stage-note" role="note">Проект в разработке — закрытый пилот. Реальные данные пока нигде не хранятся.</p>
+  <p class="stage-note" role="note">Проект в разработке — закрытый пилот. Реальных данных на платформе пока нет.</p>
 
   <header class="masthead" data-masthead>
     <div class="wrap masthead-inner">
       <a class="logo" href="/ru/">
-        <img src="/brand/wordmark.svg" alt="corpus — на главную" width="94" height="40">
+        <img src="/brand/wordmark.svg" alt="Corpus — на главную" width="94" height="40">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
               data-open="меню" data-close="закрыть" hidden>меню</button>
@@ -57,7 +57,7 @@
           <li><a href="/en/blog/networks-over-coffee/" hreflang="en" lang="en" aria-label="English">en</a></li>
           <li><span class="current" aria-current="true" title="русский">ru</span></li>
         </ul>
-        <a class="btn btn-small btn-primary" href="mailto:contact@moncorpus.fr?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B0%20%D0%BA%20corpus">запросить демо <span aria-hidden="true">→</span></a>
+        <a class="btn btn-small btn-primary" href="mailto:contact@moncorpus.fr?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20Corpus">запросить демо <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -65,9 +65,9 @@
   <main id="main" tabindex="-1">
 <article class="post wrap">
   <header class="post-head">
-    <p class="kicker"><a href="/ru/blog/">блог</a> / <a href="/ru/blog/rubric/metody/"><span class="rubric">§ 03 · методы</span></a></p>
-    <h1>Сетевой анализ в corpus: от таблицы связей к графу и показателям</h1>
-    <p class="post-summary">Пошагово: как записать связи, названные в интервью, в таблицу из трёх столбцов, загрузить её в corpus, выбрать раскладку, посчитать показатели и правильно их интерпретировать.</p>
+    <p class="kicker"><a href="/ru/blog/">блог</a> / <a href="/ru/blog/rubric/methodes/"><span class="rubric">§ 03 · методы</span></a></p>
+    <h1>Сетевой анализ в Corpus: от таблицы связей к графу и показателям</h1>
+    <p class="post-summary">Пошагово: как записать связи, названные в интервью, в таблицу из трёх столбцов, загрузить её в Corpus, выбрать раскладку, посчитать показатели и правильно их интерпретировать.</p>
     <dl class="post-meta">
       <div><dt>дата</dt><dd><time datetime="2026-10-20">20 октября 2026</time></dd></div>
       <div><dt>чтение</dt><dd>4 минуты чтения</dd></div>
@@ -76,7 +76,7 @@
   </header>
 
   <div class="prose">
-    <p>В интервью люди постоянно называют других людей. «Земляк позвал на стройку». «Брат помог с жильём». «Соседка по комнате нашла мне первую работу». Из таких упоминаний можно построить сеть, если записать их в единой форме. Ниже — как это сделать в corpus и что учитывать при интерпретации.</p>
+    <p>В интервью люди постоянно называют других людей. «Земляк позвал на стройку». «Брат помог с жильём». «Соседка по комнате нашла мне первую работу». Из таких упоминаний можно построить сеть, если записать их в единой форме. Ниже — как это сделать в Corpus и что учитывать при интерпретации.</p>
 <h2 id="шаг-1-таблица-из-трёх-столбцов">Шаг 1. Таблица из трёх столбцов</h2>
 <p>Исходные данные — таблица из трёх столбцов. Одна строка — одна связь:</p>
 <table>
@@ -110,18 +110,18 @@
 </tr>
 </tbody>
 </table>
-<p>Несколько правил, которые сэкономят час на следующем шаге:</p>
+<p>Несколько правил, которые упростят следующий шаг:</p>
 <ul>
-<li><strong>Люди — под кодами.</strong> Участники — своими кодами (P-014), а те, о ком только рассказали, — отдельными (N-02, «брат P-022»). Имён в таблице связей быть не должно: картинки сетей любят попадать в презентации.</li>
+<li><strong>Люди — под кодами.</strong> Участники — своими кодами (P-014), а те, о ком только рассказали, — отдельными (N-02, «брат P-022»). Имён в таблице связей быть не должно: изображения сетей часто попадают в презентации.</li>
 <li><strong>Одинаковое — одинаково.</strong> «P-14», «P-014» и «P 014» — три разных человека для любой программы. То же с типами связей: заранее договоритесь о коротком списке.</li>
 <li><strong>Направление — осознанно.</strong> «Помог с работой» — связь направленная: первый столбец — тот, кто помог. «Земляки» — ненаправленная. Если не уверены, запишите направление: выбросить его потом проще, чем восстановить.</li>
 </ul>
 <h2 id="шаг-2-загрузить">Шаг 2. Загрузить</h2>
-<p>В corpus таблицу можно загрузить из файла XLSX или CSV или просто вставить из буфера. Заголовки понимаются на русском, английском и французском, а шаблон с правильными столбцами можно скачать прямо на странице сети. Если у вас вместо списка связей матрица смежности — подойдёт и она.</p>
+<p>В Corpus таблицу можно загрузить из файла XLSX или CSV или просто вставить из буфера. Заголовки понимаются на русском, английском и французском, а шаблон с правильными столбцами можно скачать прямо на странице сети. Если у вас вместо списка связей матрица смежности — подойдёт и она.</p>
 <p>Если коды в таблице совпадают с кодами участников исследования, узлы сами получат их признаки: возраст, регион, волну интервью. Это пригодится, когда захочется раскрасить сеть по группам.</p>
 <figure class="polaroid post-shot">
 <img class="polaroid-photo" src="/shots/ru/net-import.webp" alt="снимок экрана платформы" loading="lazy" decoding="async">
-<figcaption>загруженная таблица: corpus сначала показывает, как понял столбцы</figcaption>
+<figcaption>загруженная таблица: Corpus сначала показывает, как понял столбцы</figcaption>
 </figure>
 <h2 id="шаг-3-разложить">Шаг 3. Разложить</h2>
 <p>Раскладка — это способ расставить точки на плоскости. Их несколько, и они отвечают на разные вопросы:</p>
@@ -184,8 +184,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-word">corpus <span class="pos">сущ., исследования</span></p>
-      <p class="footer-def"><span class="struck">редактор, таблицы, опросы и папка в облаке.</span> <span class="hand">одна платформа для всего исследования. Париж, 2026.</span></p>
+      <p class="footer-about"><b>Corpus</b> — веб-платформа для социологического исследования целиком. Независимый проект, Париж.</p>
 
       <div class="footer-cols">
         <nav aria-label="Служебные ссылки">
@@ -203,21 +202,13 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
         <div>
           <h2>связаться</h2>
           <ul class="footer-links">
-<li><a href="mailto:contact@moncorpus.fr">почта</a></li><li><a href="https://www.linkedin.com/in/snezhana-galimova" rel="me">linkedin ↗</a></li><li><a href="https://www.instagram.com/raretarantul/" rel="me">instagram ↗</a></li>          </ul>
-        </div>
-        <div>
-          <h2>одна тетрадь, три проекта</h2>
-          <ul class="footer-projects">
-            <li><b lang="ru">диспозитив</b> <span class="soon">скоро</span></li>
-            <li><b lang="en">garbage</b> <span class="pos" lang="en">of Paris</span> <a href="https://garbageofparis.fr">garbageofparis.fr ↗</a></li>
-            <li><b>corpus</b> <span class="pos">вы здесь</span></li>
-          </ul>
+<li><a href="mailto:contact@moncorpus.fr">почта</a></li><li><a href="https://www.linkedin.com/in/snezhana-galimova" rel="me">linkedin ↗</a></li>          </ul>
         </div>
       </div>
 
       <div class="footer-base">
         <p>© 2026 Снежана Галимова · <a href="/ru/mentions-legales/">правовая информация</a> · <a href="/ru/privacy/">конфиденциальность</a></p>
-        <p>на этом сайте нет трекеров, cookies и чужих серверов. журнал действий ведётся только в платформе. в самой платформе нет ИИ: данные не уходят в нейросети и не используются для обучения моделей.</p>
+        <p>На этом сайте нет трекеров, cookies и чужих серверов. Журнал действий ведётся только в платформе. В самой платформе нет ИИ: данные не передаются сервисам ИИ и не используются для обучения моделей.</p>
         <a class="to-top" href="#main">↑ наверх</a>
       </div>
     </div>

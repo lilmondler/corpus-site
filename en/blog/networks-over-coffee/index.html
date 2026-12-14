@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Network analysis in corpus: from a tie table to a graph and its measures — corpus notebook</title>
-  <meta name="description" content="Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to corpus, choose a layout, compute the measures and interpret them correctly.">
+  <title>Network analysis in Corpus: from a tie table to a graph and its measures — Corpus notebook</title>
+  <meta name="description" content="Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.">
   <meta name="author" content="Snezhana Galimova">
   <meta name="theme-color" content="#f5f1e9">
 <link rel="canonical" href="https://moncorpus.fr/en/blog/networks-over-coffee/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="en" href="https://moncorpus.fr/en/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="ru" href="https://moncorpus.fr/ru/blog/networks-over-coffee/">
-<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="corpus — notebook" href="/en/feed.xml">
+<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="Corpus — notebook" href="/en/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=a0a71840">
-  <link rel="stylesheet" href="/css/site.css?v=a0a71840">
-  <meta property="og:site_name" content="corpus">
+  <link rel="stylesheet" href="/css/fonts.css?v=31357f32">
+  <link rel="stylesheet" href="/css/site.css?v=31357f32">
+  <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Network analysis in corpus: from a tie table to a graph and its measures — corpus notebook">
-  <meta property="og:description" content="Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to corpus, choose a layout, compute the measures and interpret them correctly.">
+  <meta property="og:title" content="Network analysis in Corpus: from a tie table to a graph and its measures — Corpus notebook">
+  <meta property="og:description" content="Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.">
   <meta property="og:url" content="https://moncorpus.fr/en/blog/networks-over-coffee/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
   <meta property="og:image:width" content="1200">
@@ -29,8 +29,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=a0a71840"></script>
-  <script src="/js/gallery.js?v=a0a71840" defer></script>
+  <script src="/js/site.js?v=31357f32"></script>
+  <script src="/js/gallery.js?v=31357f32" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -39,7 +39,7 @@
   <header class="masthead" data-masthead>
     <div class="wrap masthead-inner">
       <a class="logo" href="/en/">
-        <img src="/brand/wordmark.svg" alt="corpus — home" width="94" height="40">
+        <img src="/brand/wordmark.svg" alt="Corpus — home" width="94" height="40">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
               data-open="menu" data-close="close" hidden>menu</button>
@@ -57,7 +57,7 @@
           <li><span class="current" aria-current="true" title="English">en</span></li>
           <li><a href="/ru/blog/networks-over-coffee/" hreflang="ru" lang="ru" aria-label="русский">ru</a></li>
         </ul>
-        <a class="btn btn-small btn-primary" href="mailto:contact@moncorpus.fr?subject=corpus%20demo%20access%20request">request a demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-small btn-primary" href="mailto:contact@moncorpus.fr?subject=Corpus%20demo%20request">request a demo <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -65,18 +65,18 @@
   <main id="main" tabindex="-1">
 <article class="post wrap">
   <header class="post-head">
-    <p class="kicker"><a href="/en/blog/">blog</a> / <a href="/en/blog/rubric/metody/"><span class="rubric">§ 03 · methods</span></a></p>
-    <h1>Network analysis in corpus: from a tie table to a graph and its measures</h1>
-    <p class="post-summary">Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to corpus, choose a layout, compute the measures and interpret them correctly.</p>
+    <p class="kicker"><a href="/en/blog/">blog</a> / <a href="/en/blog/rubric/methodes/"><span class="rubric">§ 03 · methods</span></a></p>
+    <h1>Network analysis in Corpus: from a tie table to a graph and its measures</h1>
+    <p class="post-summary">Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.</p>
     <dl class="post-meta">
       <div><dt>date</dt><dd><time datetime="2026-10-20">October 20, 2026</time></dd></div>
-      <div><dt>reading</dt><dd>6 min read</dd></div>
+      <div><dt>reading</dt><dd>5 min read</dd></div>
       <div><dt>author</dt><dd>Snezhana Galimova</dd></div>
     </dl>
   </header>
 
   <div class="prose">
-    <p>In interviews, people constantly mention other people. “A guy from my home town got me onto a building site.” “My brother helped me find a place to live.” “My flatmate found me my first job.” These mentions can be turned into a network if they are recorded in a consistent form. Here is how to do it in corpus, and what to keep in mind when interpreting the result.</p>
+    <p>In interviews, people constantly mention other people. “A guy from my home town got me onto a building site.” “My brother helped me find a place to live.” “My flatmate found me my first job.” These mentions can be turned into a network if they are recorded in a consistent form. Here is how to do it in Corpus, and what to keep in mind when interpreting the result.</p>
 <h2 id="step-1-a-three-column-table">Step 1. A three-column table</h2>
 <p>The starting point is a three-column table. One row, one tie:</p>
 <table>
@@ -110,18 +110,18 @@
 </tr>
 </tbody>
 </table>
-<p>A few rules that will save you an hour at the next step:</p>
+<p>A few rules that make the next step easier:</p>
 <ul>
-<li><strong>People are behind codes.</strong> Participants get their own codes (P-014), and people who were only mentioned get separate ones (N-02, “P-022’s brother”). There should be no names in the tie table: network pictures have a habit of ending up in presentations.</li>
+<li><strong>People are behind codes.</strong> Participants get their own codes (P-014), and people who were only mentioned get separate ones (N-02, “P-022’s brother”). There should be no names in the tie table: network images are often reused in presentations.</li>
 <li><strong>The same thing, written the same way.</strong> “P-14”, “P-014” and “P 014” are three different people to any software. The same goes for tie types: agree on a short list in advance.</li>
 <li><strong>Direction, on purpose.</strong> “Helped find work” is a directed tie: the first column is the person who helped. “Same home town” is undirected. If in doubt, record the direction: it is easier to drop it later than to reconstruct it.</li>
 </ul>
 <h2 id="step-2-upload">Step 2. Upload</h2>
-<p>In corpus, you can upload the table as an XLSX or CSV file, or simply paste it from the clipboard. Headers are recognised in Russian, English and French, and a template with the right columns can be downloaded straight from the network page. If you have an adjacency matrix rather than a list of ties, that works too.</p>
+<p>In Corpus, you can upload the table as an XLSX or CSV file, or simply paste it from the clipboard. Headers are recognised in Russian, English and French, and a template with the right columns can be downloaded straight from the network page. If you have an adjacency matrix rather than a list of ties, that works too.</p>
 <p>If the codes in the table match the codes of the study’s participants, the nodes automatically pick up their attributes: age, region, interview wave. That comes in handy when you want to colour the network by group.</p>
 <figure class="polaroid post-shot">
 <img class="polaroid-photo" src="/shots/en/net-import.webp" alt="platform screenshot" loading="lazy" decoding="async">
-<figcaption>the imported table: corpus first shows how it read the columns</figcaption>
+<figcaption>the imported table: Corpus first shows how it read the columns</figcaption>
 </figure>
 <h2 id="step-3-lay-it-out">Step 3. Lay it out</h2>
 <p>A layout is a way of placing the points on a plane. There are several, and they answer different questions:</p>
@@ -184,8 +184,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-word">corpus <span class="pos">n., of research</span></p>
-      <p class="footer-def"><span class="struck">word processor, spreadsheets, surveys and a shared folder.</span> <span class="hand">one platform for the whole study. Paris, 2026.</span></p>
+      <p class="footer-about"><b>Corpus</b> — a web platform for running a sociological study end to end. Independent project, Paris.</p>
 
       <div class="footer-cols">
         <nav aria-label="Useful links">
@@ -203,21 +202,13 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
         <div>
           <h2>get in touch</h2>
           <ul class="footer-links">
-<li><a href="mailto:contact@moncorpus.fr">e-mail</a></li><li><a href="https://www.linkedin.com/in/snezhana-galimova" rel="me">linkedin ↗</a></li><li><a href="https://www.instagram.com/raretarantul/" rel="me">instagram ↗</a></li>          </ul>
-        </div>
-        <div>
-          <h2>one notebook, three projects</h2>
-          <ul class="footer-projects">
-            <li><b lang="ru">диспозитив</b> <span class="soon">soon</span></li>
-            <li><b lang="en">garbage</b> <span class="pos" lang="en">of Paris</span> <a href="https://garbageofparis.fr">garbageofparis.fr ↗</a></li>
-            <li><b>corpus</b> <span class="pos">you are here</span></li>
-          </ul>
+<li><a href="mailto:contact@moncorpus.fr">e-mail</a></li><li><a href="https://www.linkedin.com/in/snezhana-galimova" rel="me">linkedin ↗</a></li>          </ul>
         </div>
       </div>
 
       <div class="footer-base">
         <p>© 2026 Snezhana Galimova · <a href="/en/mentions-legales/">legal notice</a> · <a href="/en/privacy/">privacy</a></p>
-        <p>this site uses no trackers, no cookies and no third-party servers. the audit trail lives only inside the platform. the platform has no built-in AI: data is never sent to AI services or used to train models.</p>
+        <p>This site uses no trackers or cookies and loads nothing from third-party servers. The audit trail exists only inside the platform. The platform has no built-in AI: data is never sent to AI services or used to train models.</p>
         <a class="to-top" href="#main">↑ top</a>
       </div>
     </div>
