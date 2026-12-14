@@ -236,7 +236,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <li><strong>Consent applies to every export.</strong> If a participant withdraws consent, their material is removed from exports, quotes, statistics and the API.</li>
 </ul>
 <h2 id="where-the-data-is-stored">Where the data is stored</h2>
-<p>The platform’s server is not yet in service and no real data is hosted. The plan is to host the platform and study data in France, with OVHcloud, with no transfer outside the European Union. The university or lab will remain the data controller under the GDPR; Corpus will act as the processor, and the corresponding agreement is being prepared for the pilot. Sign-in uses a password and a one-time code sent by email.</p>
+<p>The platform’s server is not yet in service and no real data is hosted. The plan is to host the platform and study data in the European Union, with no transfer outside the EU. The institution (university or research organisation) will remain the data controller under the GDPR; each party’s role will be set out in a contract (GDPR art. 28) signed before any real data is uploaded. Sign-in uses a password and a one-time code sent by email.</p>
 <h2 id="what-corpus-is-not">What Corpus is not</h2>
 <p>Corpus does not analyse interviews for the researcher: interpretation remains their work. It does not replace statistical packages, programming languages or a word processor: data exports to open formats — CSV, JSON, DOCX, GraphML, an R script — and stays readable without Corpus.</p>
 <h2 id="how-to-try-it">How to try it</h2>
