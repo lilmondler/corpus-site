@@ -34,7 +34,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
-  <p class="stage-note" role="note">In development — closed pilot. No real data is hosted yet.</p>
+  <p class="stage-note" role="note">In development; closed pilot in preparation. No real data is hosted.</p>
 
   <header class="masthead" data-masthead>
     <div class="wrap masthead-inner">
@@ -140,16 +140,16 @@
 <h2 id="the-audit-trail-a-record-that-cannot-be-erased">The audit trail: a record that cannot be erased</h2>
 <p>In a clinical trial, every change to a record leaves a trace: who, when, the old value, the new value, the reason. This is called an audit trail. The trace cannot be deleted; you can only add a new change on top.</p>
 <p>Compare this with ordinary work in a spreadsheet. You replace “Manc” with “Manchester” in two hundred cells, and that’s it: the spreadsheet is clean, and the knowledge that it was ever messy is gone. For a single replacement, that doesn’t matter much. For forty replacements made by three people over six months, it is a different spreadsheet altogether, and nobody will be able to reconstruct where it came from.</p>
-<p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), even an edit made directly in the database will show up.</p>
+<p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), an edit made directly in the database breaks the chain, which verification brings to light.</p>
 <h2 id="edit-checks-catch-the-error-while-everyone-still-remembers">Edit checks: catch the error while everyone still remembers</h2>
 <p>Edit checks are rules that fire at the moment of entry: an age of 214, an interview date in the future, more years in work than years alive. In clinical research they are written before the study begins, alongside the forms.</p>
 <p>The key idea is timing. An error found on the day of entry is corrected by the person who had the questionnaire in their hands. An error found a year later, during analysis, has to be guessed at.</p>
 <h2 id="queries-a-question-instead-of-a-correction">Queries: a question instead of a correction</h2>
 <p>When a clinical data manager sees an odd value, they don’t correct it themselves. They raise a query, a question to whoever entered the data: “Age 214 — a typo? Please check against the source document.” The answer and the correction are stored together with the question.</p>
-<p>In sociology this carries over almost word for word. A coder reads “I arrived in 2009” in a transcript, but according to the questionnaire the participant was nine at the time: that is a question for the interviewer, not a silent fix. A transcriber has marked “[inaudible 00:14:32]”: that is a question for the person who conducted the interview and may remember. The difference is small but fundamental: the correction is made by the person who has grounds for it, and those grounds stay on record.</p>
+<p>In sociology this carries over almost word for word. A coder reads “I arrived in France in 2009” in a transcript, but according to the questionnaire the participant arrived there in 2015: that is a question for the interviewer, not something to correct on one’s own initiative. A transcriber has marked “[inaudible 00:14:32]”: that is a question for the person who conducted the interview and may remember. The difference is small but fundamental: the correction is made by the person who has grounds for it, and those grounds stay on record.</p>
 <h2 id="double-data-entry-two-independent-entries">Double data entry: two independent entries</h2>
 <p>In clinical trials, paper forms are often entered twice, by two people working independently, and the discrepancies are then checked against the paper. It is expensive, but the number of entry errors drops dramatically.</p>
-<p>For three hundred paper questionnaires, that is a couple of extra days. In qualitative analysis this practice has long had a close relative: double coding and inter-coder agreement (Cohen’s kappa, for example). The logic is the same: one pair of eyes makes mistakes unnoticed; two pairs make them noticeable.</p>
+<p>In qualitative analysis this practice has long had a close relative: double coding and inter-coder agreement (Cohen’s kappa, for example). The logic is the same: one pair of eyes makes mistakes unnoticed; two pairs make them noticeable.</p>
 <h2 id="database-lock-the-point-after-which-nothing-gets-adjusted">Database lock: the point after which nothing gets adjusted</h2>
 <p>Before analysis, a clinical database is “locked”: after the lock, changes are possible only through a documented unlock. This guards against the most human of temptations — tweaking the data once you have seen the result.</p>
 <p>For a sociologist, a lock is not a ban on changing your mind. A qualitative codebook lives and changes, and that is fine. A lock fixes a moment: “chapter 3 was written on this data and this version of the rules”. If something changes later, the chapter at least knows what it was based on.</p>
@@ -199,7 +199,7 @@
 
       <div class="footer-base">
         <p>© 2026 Snezhana Galimova · <a href="/en/mentions-legales/">legal notice</a> · <a href="/en/privacy/">privacy</a></p>
-        <p>This site uses no trackers or cookies and loads nothing from third-party servers. The audit trail exists only inside the platform. The platform has no built-in AI: data is never sent to AI services or used to train models.</p>
+        <p>This site uses no trackers or cookies and loads nothing from third-party servers. The platform has no built-in AI: data is never sent to AI services or used to train models.</p>
         <a class="to-top" href="#main">↑ top</a>
       </div>
     </div>

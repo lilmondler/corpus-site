@@ -113,14 +113,14 @@
 <p>Quelques règles qui facilitent l’étape suivante :</p>
 <ul>
 <li><strong>Les personnes sont désignées par des codes.</strong> Les personnes enquêtées ont leur propre code (P-014), et les personnes seulement évoquées en ont un distinct (N-02, « frère de P-022 »). Aucun nom ne doit figurer dans le tableau des liens : les représentations de réseaux sont souvent reprises dans des présentations.</li>
-<li><strong>Ce qui est identique s’écrit de façon identique.</strong> « P-14 », « P-014 » et « P 014 », ce sont trois personnes différentes pour n’importe quel logiciel. Même chose pour les types de liens : mettez-vous d’accord à l’avance sur une liste courte.</li>
+<li><strong>Ce qui est identique s’écrit de façon identique.</strong> Pour un logiciel, « P-14 », « P-014 » et « P 014 » désignent trois personnes différentes. Même chose pour les types de liens : mettez-vous d’accord à l’avance sur une liste courte.</li>
 <li><strong>L’orientation, en connaissance de cause.</strong> « A aidé à trouver du travail » est un lien orienté : la première colonne, c’est la personne qui a aidé. « Même village » est un lien non orienté. En cas de doute, notez l’orientation : il est plus facile de la supprimer ensuite que de la reconstituer.</li>
 </ul>
 <h2 id="étape-2-importer">Étape 2. Importer</h2>
 <p>Dans Corpus, le tableau peut être importé depuis un fichier XLSX ou CSV, ou tout simplement collé depuis le presse-papiers. Les en-têtes sont reconnus en russe, en anglais et en français, et un modèle avec les bonnes colonnes se télécharge directement depuis la page du réseau. Si vous avez une matrice d’adjacence plutôt qu’une liste de liens, elle convient aussi.</p>
 <p>Si les codes du tableau correspondent à ceux des personnes enquêtées de l’enquête, les nœuds récupèrent automatiquement leurs caractéristiques : âge, région, vague d’entretiens. Ce sera utile le jour où vous voudrez colorer le réseau par groupe.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/net-import.webp" alt="capture d’écran de la plateforme" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/net-import.webp" alt="le tableau importé : Corpus montre d’abord comment il a lu les colonnes" loading="lazy" decoding="async">
 <figcaption>le tableau importé : Corpus montre d’abord comment il a lu les colonnes</figcaption>
 </figure>
 <h2 id="étape-3-disposer">Étape 3. Disposer</h2>
@@ -135,20 +135,20 @@
 <p class="aside">l’image n’est pas une conclusion, c’est une invitation à retourner au tableau.</p>
 <p>Une disposition peut dessiner un « cluster » là où il n’y en a pas, et cacher un lien derrière un autre nœud. Tout ce que vous avez vu sur l’image, vérifiez-le par les chiffres.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/network.webp" alt="capture d’écran de la plateforme" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/network.webp" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
 <figcaption>« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces</figcaption>
 </figure>
 <h2 id="étape-4-calculer">Étape 4. Calculer</h2>
 <p>Quelques indicateurs à connaître de vue :</p>
 <ul>
 <li><strong>La densité</strong> : la part des liens effectivement présents parmi tous les liens possibles. Dans un réseau de 20 personnes, 190 liens non orientés sont possibles ; s’il y en a 19, la densité est de 0,1.</li>
-<li><strong>Le degré</strong> : le nombre de liens d’un nœud. Ce sont les « centres » les plus évidents du réseau.</li>
-<li><strong>L’intermédiarité</strong> (betweenness) : la fréquence à laquelle un nœud se trouve sur le plus court chemin entre deux autres. Dans les réseaux migratoires, c’est souvent la personne arrivée la première et qui « connaît tout le monde ». Par elle passent le travail, le logement et les nouvelles, et son absence couperait le réseau en morceaux.</li>
+<li><strong>Le degré</strong> : le nombre de liens d’un nœud. Les nœuds de degré élevé sont les « centres » les plus visibles du réseau.</li>
+<li><strong>L’intermédiarité</strong> (betweenness) : la fréquence à laquelle un nœud se trouve sur le plus court chemin entre deux autres. Dans les réseaux migratoires, c’est souvent la personne arrivée la première et qui « connaît tout le monde ». Par elle passent le travail, le logement et les nouvelles, et son retrait peut fragmenter le réseau.</li>
 <li><strong>Les communautés</strong> : des groupes plus fortement liés en interne qu’avec le reste du réseau.</li>
 </ul>
 <p>Et la principale réserve. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/net-metrics.webp" alt="capture d’écran de la plateforme" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/net-metrics.webp" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
 <figcaption>les indicateurs du même réseau, avec un rappel de lecture</figcaption>
 </figure>
 <h2 id="étape-5-enregistrer-pour-retrouver-dans-un-an">Étape 5. Enregistrer pour retrouver dans un an</h2>
@@ -158,12 +158,12 @@
 g &lt;- read_graph(&quot;network.graphml&quot;, format = &quot;graphml&quot;)
 sort(betweenness(g), decreasing = TRUE)[1:5]
 </code></pre>
-<h2 id="check-list">Check-list</h2>
+<h2 id="récapitulatif">Récapitulatif</h2>
 <ol>
 <li>Trois colonnes : individu, type de lien, individu 2.</li>
 <li>Des codes au lieu des noms, une graphie uniforme, une liste courte de types.</li>
 <li>Importer, vérifier que les nœuds correspondent bien aux personnes enquêtées.</li>
-<li>Disposer de deux façons différentes et comparer.</li>
+<li>Essayer deux dispositions différentes et les comparer.</li>
 <li>Calculer la densité, le degré, l’intermédiarité.</li>
 <li>Rédiger un mémo : ce qui manque dans ce réseau, et pourquoi.</li>
 <li>Enregistrer un instantané dans les archives.</li>
@@ -208,7 +208,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 
       <div class="footer-base">
         <p>© 2026 Snezhana Galimova · <a href="/mentions-legales/">mentions légales</a> · <a href="/privacy/">confidentialité</a></p>
-        <p>Ce site ne dépose aucun cookie, n’utilise aucun traceur et ne charge aucune ressource depuis un serveur tiers. Le journal d’audit n’existe que dans la plateforme. La plateforme n’intègre aucune IA : les données ne sont transmises à aucun service d’IA et ne servent pas à entraîner des modèles.</p>
+        <p>Ce site ne dépose aucun cookie, n’utilise aucun traceur et ne charge aucune ressource depuis un serveur tiers. La plateforme n’intègre aucune IA : les données ne sont transmises à aucun service d’IA et ne servent pas à entraîner des modèles.</p>
         <a class="to-top" href="#main">↑ haut</a>
       </div>
     </div>

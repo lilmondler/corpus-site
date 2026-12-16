@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fonctionnalités — Corpus</title>
-  <meta name="description" content="Ce que fait Corpus : entretiens et transcriptions, notes de terrain et archives, codage et verbatims, réseaux, questionnaires et nettoyage pour R, statistiques, dictionnaires, contrôles et requêtes, bibliographie, journal d’audit, travail en équipe.">
+  <meta name="description" content="Ce que fait Corpus : entretiens et transcriptions, notes de terrain et archives, codage et verbatims, réseaux, questionnaires et nettoyage pour R, statistiques, dictionnaires, contrôles de qualité des données, bibliographie, journal d’audit, travail en équipe.">
   <meta name="author" content="Snezhana Galimova">
   <meta name="theme-color" content="#f5f1e9">
 <link rel="canonical" href="https://moncorpus.fr/features/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/features/">
@@ -20,7 +20,7 @@
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fonctionnalités — Corpus">
-  <meta property="og:description" content="Ce que fait Corpus : entretiens et transcriptions, notes de terrain et archives, codage et verbatims, réseaux, questionnaires et nettoyage pour R, statistiques, dictionnaires, contrôles et requêtes, bibliographie, journal d’audit, travail en équipe.">
+  <meta property="og:description" content="Ce que fait Corpus : entretiens et transcriptions, notes de terrain et archives, codage et verbatims, réseaux, questionnaires et nettoyage pour R, statistiques, dictionnaires, contrôles de qualité des données, bibliographie, journal d’audit, travail en équipe.">
   <meta property="og:url" content="https://moncorpus.fr/features/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
   <meta property="og:image:width" content="1200">
@@ -156,7 +156,7 @@
   <div class="module-text">
     <p class="sec-no">§ 02 <span class="sticker sticker-field">terrain</span></p>
     <h2 id="participants-title">Personnes enquêtées et consentements</h2>
-    <p class="module-lead">Le registre des personnes avec qui l’enquête travaille. Dans tous les matériaux, une personne est désignée par un code (P-001) et, si besoin, un pseudonyme ; son nom et ses coordonnées sont conservés à part, chiffrés. Les consentements et leurs retraits sont suivis ici.</p>
+    <p class="module-lead">Le registre des personnes enquêtées. Dans tous les matériaux, une personne est désignée par un code (P-001) et, si besoin, un pseudonyme ; son nom et ses coordonnées sont conservés à part, chiffrés. Les consentements et leurs retraits sont suivis ici.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
 <li>codes, pseudonymes, rôle sur le terrain et variables de l’enquête : région, âge, génération</li><li>statut du consentement, date, scan ou enregistrement du consentement</li><li>nom et coordonnées dans un bloc chiffré ; chaque consultation est inscrite au journal</li><li>après un retrait, les entretiens, transcriptions, verbatims et réponses de la personne enquêtée sont exclus de tous les exports</li><li>effacement des données personnelles à la demande de la personne enquêtée</li>    </ul>
@@ -178,14 +178,14 @@
     <p class="module-lead">L’entretien est conservé avec tout ce qu’on en sait : quand, où, avec qui, qui l’a mené, quel consentement a été signé. La transcription n’est pas un fichier unique mais une chaîne de versions : de la transcription brute au texte anonymisé et traduit.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
-<li>métadonnées de la rencontre et personnes enquêtées sous code P-001, avec repérage des locuteurs</li><li>audio et vidéo à côté du texte ; transcriptions depuis .txt, .docx, .srt, .vtt et la sortie JSON des outils de reconnaissance vocale</li><li>versions du texte brut → nettoyage → normalisation → anonymisation → traduction, chacune avec sa recette</li><li>comparaison de deux versions : chaque mot modifié est visible</li><li>noms et coordonnées des personnes enquêtées chiffrés, consentements scannés visibles par deux rôles seulement</li>    </ul>
+<li>métadonnées de la rencontre et personnes enquêtées sous code P-001, avec repérage des locuteurs</li><li>audio et vidéo à côté du texte ; transcriptions depuis .txt, .docx, .srt, .vtt et la sortie JSON des outils de reconnaissance vocale</li><li>versions du texte brut → nettoyage → normalisation → anonymisation → traduction, chacune avec le détail des opérations appliquées</li><li>comparaison de deux versions : chaque mot modifié est visible</li><li>noms et coordonnées des personnes enquêtées chiffrés, consentements scannés visibles par deux rôles seulement</li>    </ul>
     <p class="outputs"><span>en sortie</span> corpus.jsonl · corpus.json · DOCX · Markdown</p>
   </div>
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-l">
-  <img class="polaroid-photo" src="/shots/fr/interviews.webp" alt="Écran d’un entretien : métadonnées à gauche, transcription avec locuteurs à droite." loading="lazy" decoding="async">
-  <figcaption>transcription, version 3 sur 4</figcaption>
+  <img class="polaroid-photo" src="/shots/fr/interviews.webp" alt="Liste des entretiens : code, thème, date, personne enquêtée, type, lieu, médias et étape de traitement." loading="lazy" decoding="async">
+  <figcaption>4 entretiens de la vague 1</figcaption>
 </figure>
 
   </div>
@@ -203,8 +203,8 @@
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-r">
-  <img class="polaroid-photo" src="/shots/fr/fieldnotes.webp" alt="Note de terrain découpée en rubriques et dossiers des archives de terrain." loading="lazy" decoding="async">
-  <figcaption>note du 14 mars, rubrique « propos »</figcaption>
+  <img class="polaroid-photo" src="/shots/fr/fieldnotes.webp" alt="Notes de terrain : filtres et une note développée avec son lieu, ses étiquettes et son texte." loading="lazy" decoding="async">
+  <figcaption>note du 7 mars, au marché</figcaption>
 </figure>
 
   </div>
@@ -222,7 +222,7 @@
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-l">
-  <img class="polaroid-photo" src="/shots/fr/text.webp" alt="Texte d’entretien avec passages surlignés en jaune et liste de codes à droite." loading="lazy" decoding="async">
+  <img class="polaroid-photo" src="/shots/fr/text.webp" alt="Texte d’entretien avec des passages surlignés par code et la liste des codes à droite." loading="lazy" decoding="async">
   <figcaption>passage → code → verbatim</figcaption>
 </figure>
 
@@ -235,14 +235,14 @@
     <p class="module-lead">Une table « individu — type de lien — individu 2 », venue d’un fichier XLSX ou CSV ou simplement collée, devient un réseau qu’on peut déplacer à la main, disposer, mesurer et enregistrer comme image directement dans les archives de terrain.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
-<li>import d’une liste de liens ou d’une matrice d’adjacence ; nœuds tirés du registre des personnes enquêtées</li><li>placement : par forces (Kamada-Kawai…), en cercle, par groupes ; le glisser-déposer est conservé</li><li>indicateurs : densité, degré, centralité d’intermédiarité, communautés</li><li>image PNG et SVG, copie dans le presse-papiers, cliché dans la galerie ou les archives</li><li>transformations de tables : liste de liens ↔ matrice, format large ↔ long</li>    </ul>
+<li>import d’une liste de liens ou d’une matrice d’adjacence ; nœuds tirés du registre des personnes enquêtées</li><li>disposition : par forces, Kamada-Kawai, en cercle, par groupes ; les positions déplacées à la main sont conservées</li><li>indicateurs : densité, degré, centralité d’intermédiarité, communautés</li><li>image PNG et SVG, copie dans le presse-papiers, cliché dans la galerie ou les archives</li><li>transformations de tables : liste de liens ↔ matrice, format large ↔ long</li>    </ul>
     <p class="outputs"><span>en sortie</span> PNG · SVG · GraphML · GEXF · matrice · R (igraph)</p>
   </div>
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-r">
-  <img class="polaroid-photo" src="/shots/fr/network.webp" alt="Graphe : nœuds : personnes enquêtées, liens de plusieurs types, panneau d’indicateurs." loading="lazy" decoding="async">
-  <figcaption>réseau de compatriotes, 23 nœuds</figcaption>
+  <img class="polaroid-photo" src="/shots/fr/network.webp" alt="Graphe orienté : personnes enquêtées et leur entourage, liens de plusieurs types, panneau de disposition." loading="lazy" decoding="async">
+  <figcaption>« qui a aidé à l’arrivée » : 17 nœuds</figcaption>
 </figure>
 
   </div>
@@ -260,8 +260,8 @@
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-l">
-  <img class="polaroid-photo" src="/shots/fr/survey.webp" alt="Liste des règles de nettoyage, chacune avec sa raison et le nombre de réponses concernées." loading="lazy" decoding="async">
-  <figcaption>règle n° 4 : exclure les questionnaires remplis en moins d’une minute</figcaption>
+  <img class="polaroid-photo" src="/shots/fr/survey.webp" alt="Éditeur de questionnaire : questions avec leur variable et leur type, lien de collecte des réponses." loading="lazy" decoding="async">
+  <figcaption>questionnaire : 9 variables, 72 réponses</figcaption>
 </figure>
 
   </div>
@@ -270,17 +270,17 @@
   <div class="module-text">
     <p class="sec-no">§ 08 <span class="sticker sticker-analysis">analyse</span></p>
     <h2 id="stats-title">Statistiques</h2>
-    <p class="module-lead">Les premières questions aux données — « combien ? », « chez qui plus souvent ? » — ne devraient pas exiger d’exporter vers un autre logiciel. Les tableaux sont calculés sur les réponses nettoyées et savent sur quelle version des règles ils reposent. Pour un vrai modèle, R reste le meilleur choix — et l’export existe déjà.</p>
+    <p class="module-lead">Les premières questions aux données — « combien ? », « chez qui plus souvent ? » — ne devraient pas exiger d’exporter vers un autre logiciel. Les tableaux sont calculés sur les réponses nettoyées ; chacun indique la version des règles de nettoyage sur laquelle il repose. La modélisation statistique se fait dans R, vers lequel les données s’exportent.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
-<li>fréquences et statistiques descriptives par variable du questionnaire</li><li>tableaux croisés par groupes de personnes enquêtées</li><li>chaque tableau sait sur quelles données et quelles règles de nettoyage il est construit</li>    </ul>
+<li>fréquences et statistiques descriptives par variable du questionnaire</li><li>tableaux croisés par groupes de personnes enquêtées</li><li>chaque tableau indique les données et les règles de nettoyage sur lesquelles il est construit</li>    </ul>
     <p class="outputs"><span>en sortie</span> CSV · XLSX</p>
   </div>
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-r">
-  <img class="polaroid-photo" src="/shots/fr/stats.webp" alt="Tableau croisé avec effectifs et pourcentages." loading="lazy" decoding="async">
-  <figcaption>tableau 2 : âge × type de commune</figcaption>
+  <img class="polaroid-photo" src="/shots/fr/stats.webp" alt="Page des statistiques : statistiques descriptives, tableau croisé, comparaison de groupes, corrélations, fiabilité de l’échelle, valeurs manquantes." loading="lazy" decoding="async">
+  <figcaption>six outils sur les données nettoyées</figcaption>
 </figure>
 
   </div>
@@ -289,7 +289,7 @@
   <div class="module-text">
     <p class="sec-no">§ 09 <span class="sticker sticker-project">enquête</span></p>
     <h2 id="dictionaries-title">Dictionnaires</h2>
-    <p class="module-lead">« Paris », « Paris 11e » et « PARIS » sont trois villes différentes pour n’importe quel logiciel. Les dictionnaires de l’enquête conservent les valeurs admises et les règles de remplacement, pour que régions, professions et types de lieux soient écrits de la même façon dans tous les entretiens et questionnaires.</p>
+    <p class="module-lead">« Paris », « Paris 11e » et « PARIS » sont, pour un logiciel, trois valeurs différentes. Les dictionnaires de l’enquête conservent les valeurs admises et les règles de remplacement, pour que régions, professions et types de lieux soient écrits de la même façon dans tous les entretiens et questionnaires.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
 <li>listes de valeurs pour les paramètres de l’enquête : région, génération, type de lieu</li><li>dictionnaire d’anonymisation : quoi remplacer, et par quoi, dans les textes</li><li>dictionnaires pour le codage par lexique : mots et expressions qui signalent un code</li><li>transfert des dictionnaires d’une enquête à l’autre avec le modèle d’enquête</li>    </ul>
@@ -298,8 +298,8 @@
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-l">
-  <img class="polaroid-photo" src="/shots/fr/codebook.webp" alt="Dictionnaire d’enquête : valeurs et leurs variantes d’écriture." loading="lazy" decoding="async">
-  <figcaption>dictionnaire « type de commune », 6 valeurs</figcaption>
+  <img class="polaroid-photo" src="/shots/fr/dictionaries.webp" alt="Dictionnaires : listes de valeurs de l’enquête avec leur source, leur version et leur statut ; à droite, des dictionnaires intégrés à ajouter." loading="lazy" decoding="async">
+  <figcaption>3 dictionnaires de l’enquête, versionnés</figcaption>
 </figure>
 
   </div>
@@ -311,14 +311,14 @@
     <p class="module-lead">Les données sont vérifiées par des règles dès la saisie ; une valeur douteuse fait l’objet d’une demande de vérification adressée à la personne qui l’a saisie ; la base est gelée avant l’analyse. Chaque correction reste ainsi documentée.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
-<li>contrôles à la saisie : plages, champs obligatoires, contradictions logiques</li><li>requêtes : question sur une valeur, réponse de l’auteur, clôture — le tout dans l’historique</li><li>double saisie des questionnaires papier et rapprochement des écarts</li><li>gel des données avant l’analyse : quoi, par qui et quand</li>    </ul>
+<li>contrôles à la saisie : plages, champs obligatoires, contradictions logiques</li><li>requêtes (demandes de vérification) : question sur une valeur, réponse de la personne qui l’a saisie, clôture — le tout dans l’historique</li><li>double saisie des questionnaires papier et rapprochement des écarts</li><li>gel des données avant l’analyse : quoi, par qui et quand</li>    </ul>
     <p class="outputs"><span>en sortie</span> rapport de contrôles · journal des requêtes</p>
   </div>
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-r">
-  <img class="polaroid-photo" src="/shots/fr/quality.webp" alt="Liste des requêtes sur les données avec les statuts « ouverte », « répondue », « close »." loading="lazy" decoding="async">
-  <figcaption>requête n° 12 : âge 214 ?</figcaption>
+  <img class="polaroid-photo" src="/shots/fr/quality.webp" alt="Contrôles et requêtes : compteurs, filtres et liste des requêtes avec leur statut." loading="lazy" decoding="async">
+  <figcaption>5 requêtes ouvertes, 15 contrôles actifs</figcaption>
 </figure>
 
   </div>
@@ -327,17 +327,17 @@
   <div class="module-text">
     <p class="sec-no">§ 11 <span class="sticker sticker-surveys">questionnaires et sources</span></p>
     <h2 id="bibliography-title">Bibliographie</h2>
-    <p class="module-lead">Les sources vivent à côté des données : un livre, un article ou une page web peut être rattaché à un verbatim ou à un mémo. Saisie manuelle dans les champs CSL-JSON, import depuis un gestionnaire de références, copie de la page web au cas où elle disparaîtrait.</p>
+    <p class="module-lead">Les sources vivent à côté des données : un livre, un article ou une page web peut être rattaché à un verbatim ou à un mémo. Saisie manuelle dans les champs CSL-JSON, import depuis un gestionnaire de références et dépôt d’une copie de la page web (PDF ou HTML), au cas où elle disparaîtrait.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
-<li>saisie manuelle, import RIS et CSL-JSON depuis un gestionnaire de références</li><li>copie de la page web avec date de consultation</li><li>mise en forme ISO 690 et APA 7 ; export BibTeX, RIS, CSL-JSON</li>    </ul>
+<li>saisie manuelle, import RIS et CSL-JSON depuis un gestionnaire de références</li><li>dépôt d’une copie de la page web (PDF ou HTML) avec date de consultation</li><li>mise en forme ISO 690 et APA 7 ; export BibTeX, RIS, CSL-JSON</li>    </ul>
     <p class="outputs"><span>en sortie</span> BibTeX · RIS · CSL-JSON</p>
   </div>
   <div class="module-shot">
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-l">
-  <img class="polaroid-photo" src="/shots/fr/bibliography.webp" alt="Fiche d’une source avec ses champs CSL-JSON et la référence mise en forme." loading="lazy" decoding="async">
-  <figcaption>source [14], consultée le 02/10/2026</figcaption>
+  <img class="polaroid-photo" src="/shots/fr/bibliography.webp" alt="Bibliographie : sources mises en forme, mots-clés et formats d’export." loading="lazy" decoding="async">
+  <figcaption>4 sources, norme ISO 690</figcaption>
 </figure>
 
   </div>
@@ -346,7 +346,7 @@
   <div class="module-text">
     <p class="sec-no">§ 12 <span class="sticker sticker-quality">qualité des données</span></p>
     <h2 id="audit-title">Journal d’audit</h2>
-    <p class="module-lead">Chaque création, modification, suppression, dépôt, export et consultation du nom d’une personne enquêtée est consigné automatiquement. Les entrées sont liées par une chaîne de hachage : si quelqu’un corrige discrètement une entrée directement dans la base, la vérification montre l’endroit de la rupture. À côté, un journal des décisions où le chercheur écrit pourquoi.</p>
+    <p class="module-lead">Chaque création, modification, suppression, dépôt, export et consultation du nom d’une personne enquêtée est consigné automatiquement. Les entrées sont liées par une chaîne de hachage : si une entrée est modifiée directement dans la base, la chaîne est rompue et la vérification signale l’endroit de la rupture. À côté, un journal des décisions où le chercheur écrit pourquoi.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
 <li>journal d’audit : utilisateur, heure du serveur, champs « avant » et « après »</li><li>chaîne de hachage et vérification de l’intégrité du journal et des fichiers</li><li>journal des décisions : « on exclut…, parce que… » — les entrées ne s’effacent pas</li><li>paquet de données avec inventaire et sha256 pour l’archivage ou un dépôt</li>    </ul>
@@ -356,7 +356,7 @@
     <p class="shot-label">à quoi ça ressemble</p>
     <figure class="polaroid tilt-r">
   <img class="polaroid-photo" src="/shots/fr/audit.webp" alt="Journal d’audit : lignes avec heure, auteur, action et champs modifiés." loading="lazy" decoding="async">
-  <figcaption>entrée 9 816 : avant « Paris 11e », après « Paris »</figcaption>
+  <figcaption>entrée 56 : requête Q-0002 close</figcaption>
 </figure>
 
   </div>
@@ -365,7 +365,7 @@
   <div class="module-text">
     <p class="sec-no">§ 13 <span class="sticker sticker-project">enquête</span></p>
     <h2 id="team-title">Travail en équipe</h2>
-    <p class="module-lead">On mène rarement une enquête seul. Chacun dans l’équipe a son rôle et ses droits : la personne qui code ne voit pas les noms des personnes enquêtées, le lecteur ne peut rien modifier, et la responsable voit qui a fait quoi.</p>
+    <p class="module-lead">On mène rarement une enquête seul. Chacun dans l’équipe a son rôle et ses droits : la personne qui code ne voit pas les noms des personnes enquêtées, la personne en lecture seule ne peut rien modifier, et la personne responsable voit l’historique des actions de chacun.</p>
     <h3 class="small-head">ce qu’il fait</h3>
     <ul class="dash-list">
 <li>rôles : responsable, chercheur, codeur, lecteur — droits vérifiés sur chaque page</li><li>interface en français, anglais et russe ; le journal s’affiche dans la langue de chacun</li><li>API REST avec jetons personnels — pour vos scripts R ou autres</li><li>notifications ; échanges sur les requêtes qualité</li>    </ul>
@@ -394,7 +394,7 @@
         <li>import et export des questionnaires aux formats des logiciels statistiques (.sav, .dta) et DDI Codebook ;</li>
         <li>synchronisation de la transcription avec l’enregistrement par horodatage ;</li>
         <li>notes de terrain sur téléphone, sans connexion ;</li>
-        <li>transcription audio — en local, sans que les enregistrements quittent la plateforme.</li>
+        <li>transcription automatique de l’audio, sans envoi des enregistrements à un service externe.</li>
       </ul>
       <p class="receipt-foot">Vos suggestions sont les bienvenues : <a href="/contacts/">page contact</a>.</p>
     </div>
@@ -439,7 +439,7 @@
 
       <div class="footer-base">
         <p>© 2026 Snezhana Galimova · <a href="/mentions-legales/">mentions légales</a> · <a href="/privacy/">confidentialité</a></p>
-        <p>Ce site ne dépose aucun cookie, n’utilise aucun traceur et ne charge aucune ressource depuis un serveur tiers. Le journal d’audit n’existe que dans la plateforme. La plateforme n’intègre aucune IA : les données ne sont transmises à aucun service d’IA et ne servent pas à entraîner des modèles.</p>
+        <p>Ce site ne dépose aucun cookie, n’utilise aucun traceur et ne charge aucune ressource depuis un serveur tiers. La plateforme n’intègre aucune IA : les données ne sont transmises à aucun service d’IA et ne servent pas à entraîner des modèles.</p>
         <a class="to-top" href="#main">↑ haut</a>
       </div>
     </div>

@@ -57,7 +57,7 @@
 <p>In Corpus, you can upload the table as an XLSX or CSV file, or simply paste it from the clipboard. Headers are recognised in Russian, English and French, and a template with the right columns can be downloaded straight from the network page. If you have an adjacency matrix rather than a list of ties, that works too.</p>
 <p>If the codes in the table match the codes of the study’s participants, the nodes automatically pick up their attributes: age, region, interview wave. That comes in handy when you want to colour the network by group.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-import.webp" alt="platform screenshot" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-import.webp" alt="the imported table: Corpus first shows how it read the columns" loading="lazy" decoding="async">
 <figcaption>the imported table: Corpus first shows how it read the columns</figcaption>
 </figure>
 <h2 id="step-3-lay-it-out">Step 3. Lay it out</h2>
@@ -72,20 +72,20 @@
 <p class="aside">a picture is not a finding, it’s a reason to look at the table.</p>
 <p>A layout can draw a “cluster” where there is none, and hide a tie behind another node. Whatever you see in the picture, check it with numbers.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/network.webp" alt="platform screenshot" loading="lazy" decoding="async">
-<figcaption>“who helped on arrival”: 17 nodes, force-directed layout</figcaption>
+<img class="polaroid-photo" src="/shots/en/network.webp" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
+<figcaption>“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout</figcaption>
 </figure>
 <h2 id="step-4-run-the-numbers">Step 4. Run the numbers</h2>
 <p>A few measures worth knowing by sight:</p>
 <ul>
 <li><strong>Density</strong>: the share of ties present out of all possible ties. In a network of 20 people, 190 undirected ties are possible; if there are 19, the density is 0.1.</li>
-<li><strong>Degree</strong>: how many ties a node has. These are the most obvious “centres” of the network.</li>
-<li><strong>Betweenness</strong>: how often a node lies on the shortest path between others. In migration networks, this is often the person who arrived first and “knows everyone”. Work, housing and news pass through them, and without them the network would fall apart.</li>
+<li><strong>Degree</strong>: how many ties a node has. Nodes with a high degree are the most visible “centres” of the network.</li>
+<li><strong>Betweenness</strong>: how often a node lies on the shortest path between others. In migration networks, this is often the person who arrived first and “knows everyone”. Work, housing and news pass through them, and removing them can fragment the network.</li>
 <li><strong>Communities</strong>: groups that are more closely connected internally than to the rest.</li>
 </ul>
 <p>And the main caveat. A network built from twenty interviews is not the network of a community; it is a network of what was told. It contains the people who were remembered and whom the interviewees chose to name. A missing node here is not a random gap but a sociological fact, and one worth noting in a memo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-metrics.webp" alt="platform screenshot" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-metrics.webp" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
 <figcaption>metrics for the same network, with a reading guide</figcaption>
 </figure>
 <h2 id="step-5-save-it-so-you-can-find-it-in-a-year">Step 5. Save it so you can find it in a year</h2>
@@ -178,16 +178,16 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <h2 id="the-audit-trail-a-record-that-cannot-be-erased">The audit trail: a record that cannot be erased</h2>
 <p>In a clinical trial, every change to a record leaves a trace: who, when, the old value, the new value, the reason. This is called an audit trail. The trace cannot be deleted; you can only add a new change on top.</p>
 <p>Compare this with ordinary work in a spreadsheet. You replace “Manc” with “Manchester” in two hundred cells, and that’s it: the spreadsheet is clean, and the knowledge that it was ever messy is gone. For a single replacement, that doesn’t matter much. For forty replacements made by three people over six months, it is a different spreadsheet altogether, and nobody will be able to reconstruct where it came from.</p>
-<p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), even an edit made directly in the database will show up.</p>
+<p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), an edit made directly in the database breaks the chain, which verification brings to light.</p>
 <h2 id="edit-checks-catch-the-error-while-everyone-still-remembers">Edit checks: catch the error while everyone still remembers</h2>
 <p>Edit checks are rules that fire at the moment of entry: an age of 214, an interview date in the future, more years in work than years alive. In clinical research they are written before the study begins, alongside the forms.</p>
 <p>The key idea is timing. An error found on the day of entry is corrected by the person who had the questionnaire in their hands. An error found a year later, during analysis, has to be guessed at.</p>
 <h2 id="queries-a-question-instead-of-a-correction">Queries: a question instead of a correction</h2>
 <p>When a clinical data manager sees an odd value, they don’t correct it themselves. They raise a query, a question to whoever entered the data: “Age 214 — a typo? Please check against the source document.” The answer and the correction are stored together with the question.</p>
-<p>In sociology this carries over almost word for word. A coder reads “I arrived in 2009” in a transcript, but according to the questionnaire the participant was nine at the time: that is a question for the interviewer, not a silent fix. A transcriber has marked “[inaudible 00:14:32]”: that is a question for the person who conducted the interview and may remember. The difference is small but fundamental: the correction is made by the person who has grounds for it, and those grounds stay on record.</p>
+<p>In sociology this carries over almost word for word. A coder reads “I arrived in France in 2009” in a transcript, but according to the questionnaire the participant arrived there in 2015: that is a question for the interviewer, not something to correct on one’s own initiative. A transcriber has marked “[inaudible 00:14:32]”: that is a question for the person who conducted the interview and may remember. The difference is small but fundamental: the correction is made by the person who has grounds for it, and those grounds stay on record.</p>
 <h2 id="double-data-entry-two-independent-entries">Double data entry: two independent entries</h2>
 <p>In clinical trials, paper forms are often entered twice, by two people working independently, and the discrepancies are then checked against the paper. It is expensive, but the number of entry errors drops dramatically.</p>
-<p>For three hundred paper questionnaires, that is a couple of extra days. In qualitative analysis this practice has long had a close relative: double coding and inter-coder agreement (Cohen’s kappa, for example). The logic is the same: one pair of eyes makes mistakes unnoticed; two pairs make them noticeable.</p>
+<p>In qualitative analysis this practice has long had a close relative: double coding and inter-coder agreement (Cohen’s kappa, for example). The logic is the same: one pair of eyes makes mistakes unnoticed; two pairs make them noticeable.</p>
 <h2 id="database-lock-the-point-after-which-nothing-gets-adjusted">Database lock: the point after which nothing gets adjusted</h2>
 <p>Before analysis, a clinical database is “locked”: after the lock, changes are possible only through a documented unlock. This guards against the most human of temptations — tweaking the data once you have seen the result.</p>
 <p>For a sociologist, a lock is not a ban on changing your mind. A qualitative codebook lives and changes, and that is fine. A lock fixes a moment: “chapter 3 was written on this data and this version of the rules”. If something changes later, the chapter at least knows what it was based on.</p>
@@ -231,16 +231,16 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <ul>
 <li><strong>Raw data is never overwritten.</strong> The uploaded file, the first transcript version and the raw survey answers stay unchanged.</li>
 <li><strong>Every processing step creates a new version.</strong> Cleaning a text or a survey does not edit the data in place; it creates a version that records what it was made from and how.</li>
-<li><strong>Every action is logged</strong>: who, what, when, the value before and after. Entries are linked in a hash chain, so a past entry cannot be changed unnoticed.</li>
+<li><strong>Every change is logged</strong>: who, what, when, the value before and after. Entries are linked in a hash chain: altering an entry breaks the chain, and verification shows where.</li>
 <li><strong>Decisions are recorded with their reasons.</strong> For example: “we exclude questionnaires completed in under a minute — a sign of careless answering”.</li>
 <li><strong>Consent applies to every export.</strong> If a participant withdraws consent, their material is removed from exports, quotes, statistics and the API.</li>
 </ul>
 <h2 id="where-the-data-is-stored">Where the data is stored</h2>
-<p>The platform’s server is not yet in service and no real data is hosted. The plan is to host the platform and study data in the European Union, with no transfer outside the EU. The institution (university or research organisation) will remain the data controller under the GDPR; each party’s role will be set out in a contract (GDPR art. 28) signed before any real data is uploaded. Sign-in uses a password and a one-time code sent by email.</p>
+<p>The platform’s server is not yet in service and no real data is hosted. The plan is to host the platform and study data in the European Union, with no transfer outside the EU. The institution (university or research organisation) will be the data controller under the GDPR; each party’s role will be set out in a contract (GDPR art. 28) signed before any real data is uploaded. Sign-in uses a password and a one-time code sent by email.</p>
 <h2 id="what-corpus-is-not">What Corpus is not</h2>
 <p>Corpus does not analyse interviews for the researcher: interpretation remains their work. It does not replace statistical packages, programming languages or a word processor: data exports to open formats — CSV, JSON, DOCX, GraphML, an R script — and stays readable without Corpus.</p>
 <h2 id="how-to-try-it">How to try it</h2>
-<p>Corpus is currently preparing a closed pilot with research teams; access will be by invitation. Write to the address on the <a href="../../contacts/">contact</a> page: we will present the platform to you on a demo study with fictional data.</p>]]></content:encoded>
+<p>A closed pilot for research teams is being prepared; access will be by invitation. Write to the address on the <a href="../../contacts/">contact</a> page: we will present the platform to you on a demo study with fictional data.</p>]]></content:encoded>
   </item>
 </channel>
 </rss>
