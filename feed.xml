@@ -57,7 +57,7 @@
 <p>Dans Corpus, le tableau peut être importé depuis un fichier XLSX ou CSV, ou tout simplement collé depuis le presse-papiers. Les en-têtes sont reconnus en russe, en anglais et en français, et un modèle avec les bonnes colonnes se télécharge directement depuis la page du réseau. Si vous avez une matrice d’adjacence plutôt qu’une liste de liens, elle convient aussi.</p>
 <p>Si les codes du tableau correspondent à ceux des personnes enquêtées de l’enquête, les nœuds récupèrent automatiquement leurs caractéristiques : âge, région, vague d’entretiens. Ce sera utile le jour où vous voudrez colorer le réseau par groupe.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/net-import.webp" alt="le tableau importé : Corpus montre d’abord comment il a lu les colonnes" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/net-import.webp?v=e0dd0b02" alt="le tableau importé : Corpus montre d’abord comment il a lu les colonnes" loading="lazy" decoding="async">
 <figcaption>le tableau importé : Corpus montre d’abord comment il a lu les colonnes</figcaption>
 </figure>
 <h2 id="étape-3-disposer">Étape 3. Disposer</h2>
@@ -72,7 +72,7 @@
 <p class="aside">l’image n’est pas une conclusion, c’est une invitation à retourner au tableau.</p>
 <p>Une disposition peut dessiner un « cluster » là où il n’y en a pas, et cacher un lien derrière un autre nœud. Tout ce que vous avez vu sur l’image, vérifiez-le par les chiffres.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/network.webp" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/network.webp?v=f50f1199" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
 <figcaption>« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces</figcaption>
 </figure>
 <h2 id="étape-4-calculer">Étape 4. Calculer</h2>
@@ -85,7 +85,7 @@
 </ul>
 <p>Et la principale réserve. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/net-metrics.webp" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/net-metrics.webp?v=8e0aed34" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
 <figcaption>les indicateurs du même réseau, avec un rappel de lecture</figcaption>
 </figure>
 <h2 id="étape-5-enregistrer-pour-retrouver-dans-un-an">Étape 5. Enregistrer pour retrouver dans un an</h2>

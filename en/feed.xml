@@ -57,7 +57,7 @@
 <p>In Corpus, you can upload the table as an XLSX or CSV file, or simply paste it from the clipboard. Headers are recognised in Russian, English and French, and a template with the right columns can be downloaded straight from the network page. If you have an adjacency matrix rather than a list of ties, that works too.</p>
 <p>If the codes in the table match the codes of the study’s participants, the nodes automatically pick up their attributes: age, region, interview wave. That comes in handy when you want to colour the network by group.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-import.webp" alt="the imported table: Corpus first shows how it read the columns" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-import.webp?v=d1e00c8c" alt="the imported table: Corpus first shows how it read the columns" loading="lazy" decoding="async">
 <figcaption>the imported table: Corpus first shows how it read the columns</figcaption>
 </figure>
 <h2 id="step-3-lay-it-out">Step 3. Lay it out</h2>
@@ -72,7 +72,7 @@
 <p class="aside">a picture is not a finding, it’s a reason to look at the table.</p>
 <p>A layout can draw a “cluster” where there is none, and hide a tie behind another node. Whatever you see in the picture, check it with numbers.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/network.webp" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/network.webp?v=a55be8bf" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
 <figcaption>“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout</figcaption>
 </figure>
 <h2 id="step-4-run-the-numbers">Step 4. Run the numbers</h2>
@@ -85,7 +85,7 @@
 </ul>
 <p>And the main caveat. A network built from twenty interviews is not the network of a community; it is a network of what was told. It contains the people who were remembered and whom the interviewees chose to name. A missing node here is not a random gap but a sociological fact, and one worth noting in a memo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-metrics.webp" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=39ac3d53" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
 <figcaption>metrics for the same network, with a reading guide</figcaption>
 </figure>
 <h2 id="step-5-save-it-so-you-can-find-it-in-a-year">Step 5. Save it so you can find it in a year</h2>
