@@ -88,13 +88,16 @@ main:focus { outline: none; }
   border: 1px solid var(--line-strong); border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
 .menu-toggle[hidden] { display: none !important; }
 @media (max-width: 960px) {
-  .masthead-inner { flex-wrap: wrap; }
+  .masthead-inner { flex-wrap: wrap; min-height: 0; padding-block: .75rem; row-gap: .5rem; }
   .js .menu-toggle { display: inline-block; }
   .js .masthead[data-open="false"] .site-nav { display: none; }
   .site-nav { width: 100%; flex-direction: column; align-items: stretch; gap: 1rem; padding: .25rem 0 1.25rem; margin: 0; }
-  .site-nav > ul { flex-direction: column; }
-  .site-nav > ul a { font-size: 1.125rem; padding: .7rem .25rem; border-radius: 0; border-bottom: 1px solid var(--line); }
-  .lang-switch { border: 0; padding: 0; }
+  .site-nav > ul:not(.lang-switch) { flex-direction: column; }
+  .site-nav > ul:not(.lang-switch) a { font-size: 1.125rem; padding: .7rem .25rem; border-radius: 0; border-bottom: 1px solid var(--line); }
+  /* Языки на телефоне: одна строка слева, все три одного размера; текущий выделен рамкой. */
+  .lang-switch { flex-direction: row; gap: .4rem; border: 0; padding: 0; }
+  .lang-switch a, .lang-switch span { font-size: .875rem; padding: .45rem .7rem; border: 1px solid transparent; }
+  .lang-switch .current { border-color: var(--line-strong); }
   .site-nav .btn { align-self: flex-start; }
 }
 
