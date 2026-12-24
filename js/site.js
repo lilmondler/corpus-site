@@ -1,10 +1,10 @@
 /* Единственный скрипт сайта. Без него всё работает: меню видно строкой, ленты листаются
-   пальцем и колесом, блоки видны сразу. С ним — меню под кнопкой на телефоне, кнопки ←/→
+   пальцем и колесом, блоки видны сразу. С ним: меню под кнопкой на телефоне, кнопки ←/→
    у лент, точки у карусели статей, мягкое появление блоков при прокрутке.
    Движение выключается, если в системе включено «уменьшить движение». */
 (function () {
   // Скрипт подключён в <head> без defer: класс js ставится до первой отрисовки, чтобы блоки
-  // с плавным появлением не мигали. Всё остальное — после разбора страницы.
+  // с плавным появлением не мигали. Всё остальное: после разбора страницы.
   document.documentElement.classList.add("js");
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
@@ -137,6 +137,16 @@ function init() {
       }, 7000);
     }
   });
+
+
+  /* --- Ссылка на ответ в «Вопросах» раскрывает его --- */
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === "DETAILS") el.open = true;
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
 
   /* --- Мягкое появление блоков --- */
   var blocks = document.querySelectorAll(".reveal");

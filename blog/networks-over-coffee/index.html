@@ -3,23 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs — blog Corpus</title>
+  <title>L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs · blog Corpus</title>
   <meta name="description" content="Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans Corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.">
   <meta name="author" content="Snezhana Galimova">
-  <meta name="theme-color" content="#f5f1e9">
+  <meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="en" href="https://moncorpus.fr/en/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="ru" href="https://moncorpus.fr/ru/blog/networks-over-coffee/">
-<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="Corpus — blog" href="/feed.xml">
+<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="Corpus · blog" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
-  <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=31357f32">
-  <link rel="stylesheet" href="/css/site.css?v=31357f32">
+  <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=0b2d421a">
+  <link rel="stylesheet" href="/css/site.css?v=0b2d421a">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs — blog Corpus">
+  <meta property="og:title" content="L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs · blog Corpus">
   <meta property="og:description" content="Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans Corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.">
   <meta property="og:url" content="https://moncorpus.fr/blog/networks-over-coffee/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
@@ -29,8 +28,8 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=31357f32"></script>
-  <script src="/js/gallery.js?v=31357f32" defer></script>
+  <script src="/js/site.js?v=0b2d421a"></script>
+  <script src="/js/gallery.js?v=0b2d421a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">aller au contenu</a>
@@ -39,7 +38,7 @@
   <header class="masthead" data-masthead>
     <div class="wrap masthead-inner">
       <a class="logo" href="/">
-        <img src="/brand/wordmark.svg" alt="Corpus — accueil" width="94" height="40">
+        <img src="/brand/wordmark.svg" alt="Corpus, accueil" width="94" height="40">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
               data-open="menu" data-close="fermer" hidden>menu</button>
@@ -76,7 +75,7 @@
   </header>
 
   <div class="prose">
-    <p>En entretien, les gens citent sans cesse d’autres gens. « Un gars de mon village m’a fait venir sur un chantier. » « Mon frère m’a aidé à trouver un logement. » « Ma colocataire m’a trouvé mon premier boulot. » Ces mentions permettent de construire un réseau, à condition de les noter sous une forme homogène. Voici comment le faire dans Corpus, et ce qu’il faut garder en tête pour l’interprétation.</p>
+    <p>En entretien, les gens citent sans cesse d’autres gens. « Un gars de mon village m’a fait venir sur un chantier. » « Mon frère m’a aidé à trouver un logement. » « Ma colocataire m’a trouvé mon premier boulot. » Avec ces mentions, on peut construire un réseau, à condition de les noter toujours de la même façon. Voici comment le faire dans Corpus, et ce qu’il faut garder en tête pour l’interprétation.</p>
 <h2 id="étape-1-un-tableau-à-trois-colonnes">Étape 1. Un tableau à trois colonnes</h2>
 <p>Les données de départ sont un tableau à trois colonnes. Une ligne, un lien :</p>
 <table>
@@ -114,41 +113,41 @@
 <ul>
 <li><strong>Les personnes sont désignées par des codes.</strong> Les personnes enquêtées ont leur propre code (P-014), et les personnes seulement évoquées en ont un distinct (N-02, « frère de P-022 »). Aucun nom ne doit figurer dans le tableau des liens : les représentations de réseaux sont souvent reprises dans des présentations.</li>
 <li><strong>Ce qui est identique s’écrit de façon identique.</strong> Pour un logiciel, « P-14 », « P-014 » et « P 014 » désignent trois personnes différentes. Même chose pour les types de liens : mettez-vous d’accord à l’avance sur une liste courte.</li>
-<li><strong>L’orientation, en connaissance de cause.</strong> « A aidé à trouver du travail » est un lien orienté : la première colonne, c’est la personne qui a aidé. « Même village » est un lien non orienté. En cas de doute, notez l’orientation : il est plus facile de la supprimer ensuite que de la reconstituer.</li>
+<li><strong>Décidez du sens des liens.</strong> « A aidé à trouver du travail » est un lien orienté : la première colonne, c’est la personne qui a aidé. « Même village » est un lien non orienté. En cas de doute, notez l’orientation : il est plus facile de la supprimer ensuite que de la reconstituer.</li>
 </ul>
 <h2 id="étape-2-importer">Étape 2. Importer</h2>
-<p>Dans Corpus, le tableau peut être importé depuis un fichier XLSX ou CSV, ou tout simplement collé depuis le presse-papiers. Les en-têtes sont reconnus en russe, en anglais et en français, et un modèle avec les bonnes colonnes se télécharge directement depuis la page du réseau. Si vous avez une matrice d’adjacence plutôt qu’une liste de liens, elle convient aussi.</p>
+<p>Dans Corpus, le tableau peut être importé depuis un fichier XLSX ou CSV, ou tout simplement collé depuis le presse-papiers. Les en-têtes sont reconnus en français, en anglais et en russe, et un modèle avec les bonnes colonnes se télécharge directement depuis la page du réseau. Si vous avez une matrice d’adjacence plutôt qu’une liste de liens, elle convient aussi.</p>
 <p>Si les codes du tableau correspondent à ceux des personnes enquêtées de l’enquête, les nœuds récupèrent automatiquement leurs caractéristiques : âge, région, vague d’entretiens. Ce sera utile le jour où vous voudrez colorer le réseau par groupe.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/net-import.webp?v=e0dd0b02" alt="le tableau importé : Corpus montre d’abord comment il a lu les colonnes" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/net-import.webp?v=78c42ec2" alt="le tableau importé : Corpus montre d’abord comment il a lu les colonnes" loading="lazy" decoding="async">
 <figcaption>le tableau importé : Corpus montre d’abord comment il a lu les colonnes</figcaption>
 </figure>
 <h2 id="étape-3-disposer">Étape 3. Disposer</h2>
-<p>Une disposition (layout), c’est une manière de placer les points sur le plan. Il en existe plusieurs, et elles répondent à des questions différentes :</p>
+<p>Une disposition (layout), c’est une façon de placer les points sur l’image. Il en existe plusieurs, et elles répondent à des questions différentes :</p>
 <ul>
 <li><strong>par forces</strong> : les nœuds liés s’attirent, les autres se repoussent ; les groupes denses ressortent bien ;</li>
-<li><strong>Kamada–Kawai</strong> : cherche à ce que la distance sur l’image ressemble à la distance dans le réseau ;</li>
+<li><strong>Kamada-Kawai</strong> : cherche à ce que la distance sur l’image ressemble à la distance dans le réseau ;</li>
 <li><strong>en cercle</strong> : tous les nœuds sur une circonférence ; pour les petits réseaux, où il importe de voir chaque lien ;</li>
 <li><strong>par groupes</strong> : les nœuds d’un même groupe sont rapprochés, par exemple selon la région d’origine.</li>
 </ul>
 <p>On peut déplacer les nœuds à la main, et leur position est enregistrée. C’est pratique pour une illustration dans un chapitre, mais c’est le moment de s’arrêter pour dire une chose importante.</p>
 <p class="aside">l’image n’est pas une conclusion, c’est une invitation à retourner au tableau.</p>
-<p>Une disposition peut dessiner un « cluster » là où il n’y en a pas, et cacher un lien derrière un autre nœud. Tout ce que vous avez vu sur l’image, vérifiez-le par les chiffres.</p>
+<p>Une disposition peut faire apparaître un groupe là où il n’y en a pas, et cacher un lien derrière un autre nœud. Tout ce que vous avez vu sur l’image, vérifiez-le par les chiffres.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/network.webp?v=f50f1199" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/network.webp?v=8a3f2d18" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
 <figcaption>« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces</figcaption>
 </figure>
 <h2 id="étape-4-calculer">Étape 4. Calculer</h2>
-<p>Quelques indicateurs à connaître de vue :</p>
+<p>Quelques indicateurs à connaître :</p>
 <ul>
 <li><strong>La densité</strong> : la part des liens effectivement présents parmi tous les liens possibles. Dans un réseau de 20 personnes, 190 liens non orientés sont possibles ; s’il y en a 19, la densité est de 0,1.</li>
 <li><strong>Le degré</strong> : le nombre de liens d’un nœud. Les nœuds de degré élevé sont les « centres » les plus visibles du réseau.</li>
 <li><strong>L’intermédiarité</strong> (betweenness) : la fréquence à laquelle un nœud se trouve sur le plus court chemin entre deux autres. Dans les réseaux migratoires, c’est souvent la personne arrivée la première et qui « connaît tout le monde ». Par elle passent le travail, le logement et les nouvelles, et son retrait peut fragmenter le réseau.</li>
 <li><strong>Les communautés</strong> : des groupes plus fortement liés en interne qu’avec le reste du réseau.</li>
 </ul>
-<p>Et la principale réserve. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
+<p>Et la réserve la plus importante. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/net-metrics.webp?v=8e0aed34" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/net-metrics.webp?v=a6d7681c" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
 <figcaption>les indicateurs du même réseau, avec un rappel de lecture</figcaption>
 </figure>
 <h2 id="étape-5-enregistrer-pour-retrouver-dans-un-an">Étape 5. Enregistrer pour retrouver dans un an</h2>
@@ -168,23 +167,23 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <li>Rédiger un mémo : ce qui manque dans ce réseau, et pourquoi.</li>
 <li>Enregistrer un instantané dans les archives.</li>
 </ol>
-<p>Chaque étape — import du tableau, disposition, capture — est conservée dans l’enquête : un an plus tard, on sait à partir de quelles données a été construit le réseau du chapitre.</p>
+<p>Chaque étape (import du tableau, disposition, capture) est conservée dans l’enquête : un an plus tard, on sait à partir de quelles données a été construit le réseau du chapitre.</p>
   </div>
 
   <footer class="post-foot">
-    <nav class="prev-next" aria-label="Notes voisines">
+    <nav class="prev-next" aria-label="Autres articles">
       <a class="pn pn-prev" href="/blog/clinical-rigor/" rel="prev">
-        <span class="pn-label">← plus ancienne</span><span class="pn-title">Ce que la sociologie peut apprendre des essais cliniques</span>
+        <span class="pn-label">← article précédent</span><span class="pn-title">Ce que la sociologie peut apprendre des essais cliniques</span>
       </a>
     </nav>
-    <p class="more"><a href="/blog/">toutes les notes</a> · <a href="/feed.xml">rss</a> · <a href="/contacts/">écrire à l’autrice</a></p>
+    <p class="more"><a href="/blog/">tous les articles</a> · <a href="/feed.xml">rss</a> · <a href="/contacts/">écrire à l’autrice</a></p>
   </footer>
 </article>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-about"><b>Corpus</b> — plateforme web pour conduire une enquête sociologique de bout en bout. Projet indépendant, Paris.</p>
+      <p class="footer-about"><b>Corpus</b>, plateforme web pour conduire une enquête sociologique de bout en bout. Projet indépendant, Paris.</p>
 
       <div class="footer-cols">
         <nav aria-label="Liens utiles">

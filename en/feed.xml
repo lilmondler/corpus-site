@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Corpus — notebook</title>
+  <title>Corpus · blog</title>
   <link>https://moncorpus.fr/en/blog/</link>
   <atom:link href="https://moncorpus.fr/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Corpus is a web platform for running a sociological study end to end: participants and consent, interviews, field notes, surveys, networks, coding and exports to R. Every change is logged.</description>
@@ -13,7 +13,7 @@
     <pubDate>Tue, 20 Oct 2026 09:00:00 +0000</pubDate>
     <category>methods</category>
     <description>Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.</description>
-    <content:encoded><![CDATA[<p>In interviews, people constantly mention other people. “A guy from my home town got me onto a building site.” “My brother helped me find a place to live.” “My flatmate found me my first job.” These mentions can be turned into a network if they are recorded in a consistent form. Here is how to do it in Corpus, and what to keep in mind when interpreting the result.</p>
+    <content:encoded><![CDATA[<p>In interviews, people constantly mention other people. “A guy from my home town got me onto a building site.” “My brother helped me find a place to live.” “My flatmate found me my first job.” These mentions can be turned into a network, as long as you record them the same way every time. Here is how to do it in Corpus, and what to keep in mind when interpreting the result.</p>
 <h2 id="step-1-a-three-column-table">Step 1. A three-column table</h2>
 <p>The starting point is a three-column table. One row, one tie:</p>
 <table>
@@ -49,34 +49,34 @@
 </table>
 <p>A few rules that make the next step easier:</p>
 <ul>
-<li><strong>People are behind codes.</strong> Participants get their own codes (P-014), and people who were only mentioned get separate ones (N-02, “P-022’s brother”). There should be no names in the tie table: network images are often reused in presentations.</li>
+<li><strong>Use codes for people.</strong> Participants get their own codes (P-014), and people who were only mentioned get separate ones (N-02, “P-022’s brother”). There should be no names in the tie table: network images are often reused in presentations.</li>
 <li><strong>The same thing, written the same way.</strong> “P-14”, “P-014” and “P 014” are three different people to any software. The same goes for tie types: agree on a short list in advance.</li>
-<li><strong>Direction, on purpose.</strong> “Helped find work” is a directed tie: the first column is the person who helped. “Same home town” is undirected. If in doubt, record the direction: it is easier to drop it later than to reconstruct it.</li>
+<li><strong>Decide on direction.</strong> “Helped find work” is a directed tie: the first column is the person who helped. “Same home town” is undirected. If in doubt, record the direction: it is easier to drop it later than to reconstruct it.</li>
 </ul>
 <h2 id="step-2-upload">Step 2. Upload</h2>
-<p>In Corpus, you can upload the table as an XLSX or CSV file, or simply paste it from the clipboard. Headers are recognised in Russian, English and French, and a template with the right columns can be downloaded straight from the network page. If you have an adjacency matrix rather than a list of ties, that works too.</p>
+<p>In Corpus, you can upload the table as an XLSX or CSV file, or simply paste it from the clipboard. Headers are recognised in French, English and Russian, and a template with the right columns can be downloaded straight from the network page. If you have an adjacency matrix rather than a list of ties, that works too.</p>
 <p>If the codes in the table match the codes of the study’s participants, the nodes automatically pick up their attributes: age, region, interview wave. That comes in handy when you want to colour the network by group.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-import.webp?v=d1e00c8c" alt="the imported table: Corpus first shows how it read the columns" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-import.webp?v=97a2a737" alt="the imported table: Corpus first shows how it read the columns" loading="lazy" decoding="async">
 <figcaption>the imported table: Corpus first shows how it read the columns</figcaption>
 </figure>
 <h2 id="step-3-lay-it-out">Step 3. Lay it out</h2>
-<p>A layout is a way of placing the points on a plane. There are several, and they answer different questions:</p>
+<p>A layout is a way of placing the dots in the picture. There are several, and they answer different questions:</p>
 <ul>
 <li><strong>force-directed</strong>: connected nodes attract, unconnected ones repel; dense groups stand out clearly;</li>
-<li><strong>Kamada–Kawai</strong>: tries to make distance in the picture resemble distance in the network;</li>
+<li><strong>Kamada-Kawai</strong>: tries to make distance in the picture resemble distance in the network;</li>
 <li><strong>circle</strong>: all the nodes around a circle; for small networks where you need to see every tie;</li>
 <li><strong>by group</strong>: nodes from the same group are placed together, for example by region of origin.</li>
 </ul>
 <p>You can drag nodes around by hand, and their positions are saved. That is useful for an illustration in a chapter, but this is the moment to stop and say something important.</p>
 <p class="aside">a picture is not a finding, it’s a reason to look at the table.</p>
-<p>A layout can draw a “cluster” where there is none, and hide a tie behind another node. Whatever you see in the picture, check it with numbers.</p>
+<p>A layout can make a group appear where there is none, and hide a tie behind another node. Whatever you see in the picture, check it with numbers.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/network.webp?v=a55be8bf" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/network.webp?v=d774f14e" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
 <figcaption>“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout</figcaption>
 </figure>
 <h2 id="step-4-run-the-numbers">Step 4. Run the numbers</h2>
-<p>A few measures worth knowing by sight:</p>
+<p>A few measures worth knowing:</p>
 <ul>
 <li><strong>Density</strong>: the share of ties present out of all possible ties. In a network of 20 people, 190 undirected ties are possible; if there are 19, the density is 0.1.</li>
 <li><strong>Degree</strong>: how many ties a node has. Nodes with a high degree are the most visible “centres” of the network.</li>
@@ -85,7 +85,7 @@
 </ul>
 <p>And the main caveat. A network built from twenty interviews is not the network of a community; it is a network of what was told. It contains the people who were remembered and whom the interviewees chose to name. A missing node here is not a random gap but a sociological fact, and one worth noting in a memo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=39ac3d53" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=c3d27c21" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
 <figcaption>metrics for the same network, with a reading guide</figcaption>
 </figure>
 <h2 id="step-5-save-it-so-you-can-find-it-in-a-year">Step 5. Save it so you can find it in a year</h2>
@@ -105,7 +105,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <li>Write a memo: what is missing from this network and why.</li>
 <li>Save a snapshot to the archive.</li>
 </ol>
-<p>Every step — table upload, layout, snapshot — is kept in the study, so a year later you can see which data the network in your chapter was built from.</p>]]></content:encoded>
+<p>Every step (table upload, layout, snapshot) is kept in the study, so a year later you can see which data the network in your chapter was built from.</p>]]></content:encoded>
   </item>
   <item>
     <title>What sociologists can learn from clinical trials</title>
@@ -115,7 +115,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
     <category>methods</category>
     <description>ALCOA+, audit trails, edit checks, queries, double data entry and database lock: what they are, and why they matter to qualitative and quantitative researchers alike.</description>
     <content:encoded><![CDATA[<p>In a clinical trial, an error in the data can cost someone their health: if the wrong blood pressure or the wrong dose ends up in the spreadsheet, the conclusion about the drug will be wrong. Over the decades, a whole culture of data handling has grown up there, with its own rules, roles and checks. From the outside, it looks like bureaucracy. From the inside, it is a set of habits that make it possible, years later, to answer the question “where does this figure come from?” from the records rather than from memory.</p>
-<p>Sociological data is about people too. An error in it rarely has consequences that serious, but it can shift the conclusions without anyone noticing. Below are six clinical practices that I think are worth bringing into sociology. Not wholesale, but in their logic.</p>
+<p>Sociological data is about people too. An error in it rarely has consequences that serious, but it can shift the conclusions without anyone noticing. Below are six clinical practices that I think are worth bringing into sociology. Not wholesale, but in spirit.</p>
 <h2 id="alcoa-nine-questions-for-any-record">ALCOA+: nine questions for any record</h2>
 <p>The acronym originated at the FDA, the US regulator, and has since acquired a plus. It reads well as a checklist of questions to ask of any record in a study:</p>
 <table>
@@ -178,23 +178,23 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <h2 id="the-audit-trail-a-record-that-cannot-be-erased">The audit trail: a record that cannot be erased</h2>
 <p>In a clinical trial, every change to a record leaves a trace: who, when, the old value, the new value, the reason. This is called an audit trail. The trace cannot be deleted; you can only add a new change on top.</p>
 <p>Compare this with ordinary work in a spreadsheet. You replace “Manc” with “Manchester” in two hundred cells, and that’s it: the spreadsheet is clean, and the knowledge that it was ever messy is gone. For a single replacement, that doesn’t matter much. For forty replacements made by three people over six months, it is a different spreadsheet altogether, and nobody will be able to reconstruct where it came from.</p>
-<p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), an edit made directly in the database breaks the chain, which verification brings to light.</p>
+<p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), an edit made behind the system’s back breaks the chain, and the check shows it.</p>
 <h2 id="edit-checks-catch-the-error-while-everyone-still-remembers">Edit checks: catch the error while everyone still remembers</h2>
 <p>Edit checks are rules that fire at the moment of entry: an age of 214, an interview date in the future, more years in work than years alive. In clinical research they are written before the study begins, alongside the forms.</p>
 <p>The key idea is timing. An error found on the day of entry is corrected by the person who had the questionnaire in their hands. An error found a year later, during analysis, has to be guessed at.</p>
 <h2 id="queries-a-question-instead-of-a-correction">Queries: a question instead of a correction</h2>
-<p>When a clinical data manager sees an odd value, they don’t correct it themselves. They raise a query, a question to whoever entered the data: “Age 214 — a typo? Please check against the source document.” The answer and the correction are stored together with the question.</p>
+<p>When a clinical data manager sees an odd value, they don’t correct it themselves. They raise a query, a question to whoever entered the data: “Age 214: a typo? Please check against the source document.” The answer and the correction are stored together with the question.</p>
 <p>In sociology this carries over almost word for word. A coder reads “I arrived in France in 2009” in a transcript, but according to the questionnaire the participant arrived there in 2015: that is a question for the interviewer, not something to correct on one’s own initiative. A transcriber has marked “[inaudible 00:14:32]”: that is a question for the person who conducted the interview and may remember. The difference is small but fundamental: the correction is made by the person who has grounds for it, and those grounds stay on record.</p>
 <h2 id="double-data-entry-two-independent-entries">Double data entry: two independent entries</h2>
 <p>In clinical trials, paper forms are often entered twice, by two people working independently, and the discrepancies are then checked against the paper. It is expensive, but the number of entry errors drops dramatically.</p>
 <p>In qualitative analysis this practice has long had a close relative: double coding and inter-coder agreement (Cohen’s kappa, for example). The logic is the same: one pair of eyes makes mistakes unnoticed; two pairs make them noticeable.</p>
 <h2 id="database-lock-the-point-after-which-nothing-gets-adjusted">Database lock: the point after which nothing gets adjusted</h2>
-<p>Before analysis, a clinical database is “locked”: after the lock, changes are possible only through a documented unlock. This guards against the most human of temptations — tweaking the data once you have seen the result.</p>
-<p>For a sociologist, a lock is not a ban on changing your mind. A qualitative codebook lives and changes, and that is fine. A lock fixes a moment: “chapter 3 was written on this data and this version of the rules”. If something changes later, the chapter at least knows what it was based on.</p>
+<p>Before analysis, a clinical database is “locked”: after the lock, changes are possible only through a documented unlock. This guards against the most human of temptations: tweaking the data once you have seen the result.</p>
+<p>For a sociologist, a lock is not a ban on changing your mind. A qualitative codebook lives and changes, and that is fine. A lock fixes a moment: “chapter 3 was written on this data and this version of the rules”. If something changes later, you at least know what the chapter was based on.</p>
 <h2 id="what-is-not-worth-importing">What is not worth importing</h2>
 <p>Clinical data culture grew up in a world of regulators, insurers and enormous budgets. Standard operating procedures for every action, a signature on every page, software validation at great expense: sociology does not need any of this and could not afford it anyway. What it needs is the logic: the source stays intact, changes are visible, decisions are explained, and data is checked early.</p>
 <h2 id="how-it-works-in-corpus">How it works in Corpus</h2>
-<p>In Corpus, these practices are built in so that you don’t have to remember them: the hash-chained activity log keeps itself, correcting a text creates a new version, and cleaning survey data means applying rules, each with a reason, on top of the raw responses. Edit checks, queries, double entry of paper questionnaires, source verification and data freeze before analysis are all part of the <a href="../../features/#quality">“checks and queries”</a> module.</p>]]></content:encoded>
+<p>In Corpus, these practices are built in so that you don’t have to remember them: the hash-chained activity log keeps itself, correcting a text creates a new version, and cleaning survey data means applying rules, each with a reason, on top of the raw responses. Edit checks, queries, double entry of paper questionnaires, source verification and data lock before analysis are all part of the <a href="../../features/#quality">“checks and queries”</a> module.</p>]]></content:encoded>
   </item>
   <item>
     <title>What Corpus is and why it exists</title>
@@ -203,7 +203,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
     <pubDate>Tue, 06 Oct 2026 09:00:00 +0000</pubDate>
     <category>product news</category>
     <description>Which research tasks the platform covers, which programs it replaces, how it handles data and where the data is stored.</description>
-    <content:encoded><![CDATA[<p><strong>Corpus</strong> is a web platform for running an empirical sociological study. It brings together tools that are usually spread across separate programs: a register of participants and consent, interviews and transcripts, field notes, surveys, network data, coding, quotes, a bibliography and data export for statistical analysis. Below: the problem it solves and how it works.</p>
+    <content:encoded><![CDATA[<p><strong>Corpus</strong> is a web platform for running an empirical sociological study. It brings together tools that are usually spread across separate programs: a register of participants and consent, interviews and transcripts, field notes, surveys, network data, coding, quotes, a bibliography and data export for statistical analysis. Here is the problem it solves and how it works.</p>
 <h2 id="the-problem-one-study-many-programs">The problem: one study, many programs</h2>
 <p>A typical study with interviews and a survey looks like this. Recordings sit on a voice recorder or in a cloud service. Transcripts are in a word processor, often in several versions. Coding happens in qualitative analysis software. The survey runs in an online survey tool, and responses are cleaned by hand in a spreadsheet. Networks are drawn in separate graph software, references live in a reference manager, and signed consent forms sit in a paper binder.</p>
 <p>Each program does its own job well, but they are not connected. What links them is file names and the researcher’s memory. This creates practical problems:</p>
@@ -216,13 +216,13 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <h2 id="the-solution-one-platform-for-the-whole-study">The solution: one platform for the whole study</h2>
 <p>In Corpus, a study is a single workspace. It contains:</p>
 <ul>
-<li><strong>the research path</strong>: topic, problem statement, research question, hypotheses and methodology; changes to the methodology are saved as versions with a reason;</li>
+<li><strong>the research path</strong>: topic, problem statement, research question, hypotheses and methodology; every change to the methodology creates a new version, with its reason;</li>
 <li><strong>participants and consent</strong>: each participant has a code (for example P-014); names and contact details are stored separately and encrypted;</li>
 <li><strong>interviews and transcripts</strong>, versioned: raw, cleaned, anonymised, translated;</li>
-<li><strong>field notes</strong>, with sections for observation, quotes, interpretation and reflexivity, plus a field archive;</li>
+<li><strong>field notes</strong>, with sections for observation, what people said, interpretation and reflexivity, plus a field archive;</li>
 <li><strong>surveys</strong>: a builder, collection by link, entry of paper questionnaires, cleaning rules and export to R;</li>
-<li><strong>coding and quotes</strong>: a codebook, coding of passages, codes × texts matrices, inter-coder agreement;</li>
-<li><strong>networks</strong>: an “individual — tie type — individual 2” table becomes a graph with its measures;</li>
+<li><strong>coding and quotes</strong>: a codebook, coding of passages, codes × interviews tables, agreement between coders;</li>
+<li><strong>networks</strong>: an “individual, tie type, individual 2” table becomes a graph with its measures;</li>
 <li><strong>bibliography</strong>: RIS and CSL-JSON import from reference managers, ISO 690 or APA 7 formatting.</li>
 </ul>
 <p>All materials are linked through the participant code. A participant’s page opens their interviews, survey answers, quotes and consent.</p>
@@ -231,16 +231,16 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <ul>
 <li><strong>Raw data is never overwritten.</strong> The uploaded file, the first transcript version and the raw survey answers stay unchanged.</li>
 <li><strong>Every processing step creates a new version.</strong> Cleaning a text or a survey does not edit the data in place; it creates a version that records what it was made from and how.</li>
-<li><strong>Every change is logged</strong>: who, what, when, the value before and after. Entries are linked in a hash chain: altering an entry breaks the chain, and verification shows where.</li>
-<li><strong>Decisions are recorded with their reasons.</strong> For example: “we exclude questionnaires completed in under a minute — a sign of careless answering”.</li>
-<li><strong>Consent applies to every export.</strong> If a participant withdraws consent, their material is removed from exports, quotes, statistics and the API.</li>
+<li><strong>Every change is logged</strong>: who, what, when, the value before and after. Entries are linked to each other (a hash chain): if an entry is changed outside Corpus, the check shows where.</li>
+<li><strong>Decisions are recorded with their reasons.</strong> For example: “we exclude questionnaires completed in under a minute: a sign of careless answering”.</li>
+<li><strong>Withdrawing consent applies everywhere.</strong> If a participant withdraws consent, their material is removed from exports, quotes, statistics and the API.</li>
 </ul>
 <h2 id="where-the-data-is-stored">Where the data is stored</h2>
 <p>The platform’s server is not yet in service and no real data is hosted. The plan is to host the platform and study data in the European Union, with no transfer outside the EU. The institution (university or research organisation) will be the data controller under the GDPR; each party’s role will be set out in a contract (GDPR art. 28) signed before any real data is uploaded. Sign-in uses a password and a one-time code sent by email.</p>
 <h2 id="what-corpus-is-not">What Corpus is not</h2>
-<p>Corpus does not analyse interviews for the researcher: interpretation remains their work. It does not replace statistical packages, programming languages or a word processor: data exports to open formats — CSV, JSON, DOCX, GraphML, an R script — and stays readable without Corpus.</p>
+<p>Corpus does not analyse interviews for the researcher: interpretation remains their work. It does not replace statistical packages, programming languages or a word processor: data exports to open formats (CSV, JSON, DOCX, GraphML, an R script) and stays readable without Corpus.</p>
 <h2 id="how-to-try-it">How to try it</h2>
-<p>A closed pilot for research teams is being prepared; access will be by invitation. Write to the address on the <a href="../../contacts/">contact</a> page: we will present the platform to you on a demo study with fictional data.</p>]]></content:encoded>
+<p>A closed pilot for research teams is being prepared; access will be by invitation. Write to the address on the <a href="../../contacts/">contact</a> page: we will show you the platform on a demo study with fictional data.</p>]]></content:encoded>
   </item>
 </channel>
 </rss>

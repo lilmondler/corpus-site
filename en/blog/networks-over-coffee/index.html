@@ -3,23 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Network analysis in Corpus: from a tie table to a graph and its measures — Corpus notebook</title>
+  <title>Network analysis in Corpus: from a tie table to a graph and its measures · Corpus notebook</title>
   <meta name="description" content="Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.">
   <meta name="author" content="Snezhana Galimova">
-  <meta name="theme-color" content="#f5f1e9">
+  <meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://moncorpus.fr/en/blog/networks-over-coffee/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="en" href="https://moncorpus.fr/en/blog/networks-over-coffee/">
   <link rel="alternate" hreflang="ru" href="https://moncorpus.fr/ru/blog/networks-over-coffee/">
-<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="Corpus — notebook" href="/en/feed.xml">
+<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/networks-over-coffee/">  <link rel="alternate" type="application/rss+xml" title="Corpus · blog" href="/en/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
-  <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=31357f32">
-  <link rel="stylesheet" href="/css/site.css?v=31357f32">
+  <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=0b2d421a">
+  <link rel="stylesheet" href="/css/site.css?v=0b2d421a">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Network analysis in Corpus: from a tie table to a graph and its measures — Corpus notebook">
+  <meta property="og:title" content="Network analysis in Corpus: from a tie table to a graph and its measures · Corpus notebook">
   <meta property="og:description" content="Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.">
   <meta property="og:url" content="https://moncorpus.fr/en/blog/networks-over-coffee/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
@@ -29,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=31357f32"></script>
-  <script src="/js/gallery.js?v=31357f32" defer></script>
+  <script src="/js/site.js?v=0b2d421a"></script>
+  <script src="/js/gallery.js?v=0b2d421a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -39,7 +38,7 @@
   <header class="masthead" data-masthead>
     <div class="wrap masthead-inner">
       <a class="logo" href="/en/">
-        <img src="/brand/wordmark.svg" alt="Corpus — home" width="94" height="40">
+        <img src="/brand/wordmark.svg" alt="Corpus, home" width="94" height="40">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
               data-open="menu" data-close="close" hidden>menu</button>
@@ -76,7 +75,7 @@
   </header>
 
   <div class="prose">
-    <p>In interviews, people constantly mention other people. “A guy from my home town got me onto a building site.” “My brother helped me find a place to live.” “My flatmate found me my first job.” These mentions can be turned into a network if they are recorded in a consistent form. Here is how to do it in Corpus, and what to keep in mind when interpreting the result.</p>
+    <p>In interviews, people constantly mention other people. “A guy from my home town got me onto a building site.” “My brother helped me find a place to live.” “My flatmate found me my first job.” These mentions can be turned into a network, as long as you record them the same way every time. Here is how to do it in Corpus, and what to keep in mind when interpreting the result.</p>
 <h2 id="step-1-a-three-column-table">Step 1. A three-column table</h2>
 <p>The starting point is a three-column table. One row, one tie:</p>
 <table>
@@ -112,34 +111,34 @@
 </table>
 <p>A few rules that make the next step easier:</p>
 <ul>
-<li><strong>People are behind codes.</strong> Participants get their own codes (P-014), and people who were only mentioned get separate ones (N-02, “P-022’s brother”). There should be no names in the tie table: network images are often reused in presentations.</li>
+<li><strong>Use codes for people.</strong> Participants get their own codes (P-014), and people who were only mentioned get separate ones (N-02, “P-022’s brother”). There should be no names in the tie table: network images are often reused in presentations.</li>
 <li><strong>The same thing, written the same way.</strong> “P-14”, “P-014” and “P 014” are three different people to any software. The same goes for tie types: agree on a short list in advance.</li>
-<li><strong>Direction, on purpose.</strong> “Helped find work” is a directed tie: the first column is the person who helped. “Same home town” is undirected. If in doubt, record the direction: it is easier to drop it later than to reconstruct it.</li>
+<li><strong>Decide on direction.</strong> “Helped find work” is a directed tie: the first column is the person who helped. “Same home town” is undirected. If in doubt, record the direction: it is easier to drop it later than to reconstruct it.</li>
 </ul>
 <h2 id="step-2-upload">Step 2. Upload</h2>
-<p>In Corpus, you can upload the table as an XLSX or CSV file, or simply paste it from the clipboard. Headers are recognised in Russian, English and French, and a template with the right columns can be downloaded straight from the network page. If you have an adjacency matrix rather than a list of ties, that works too.</p>
+<p>In Corpus, you can upload the table as an XLSX or CSV file, or simply paste it from the clipboard. Headers are recognised in French, English and Russian, and a template with the right columns can be downloaded straight from the network page. If you have an adjacency matrix rather than a list of ties, that works too.</p>
 <p>If the codes in the table match the codes of the study’s participants, the nodes automatically pick up their attributes: age, region, interview wave. That comes in handy when you want to colour the network by group.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-import.webp?v=d1e00c8c" alt="the imported table: Corpus first shows how it read the columns" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-import.webp?v=97a2a737" alt="the imported table: Corpus first shows how it read the columns" loading="lazy" decoding="async">
 <figcaption>the imported table: Corpus first shows how it read the columns</figcaption>
 </figure>
 <h2 id="step-3-lay-it-out">Step 3. Lay it out</h2>
-<p>A layout is a way of placing the points on a plane. There are several, and they answer different questions:</p>
+<p>A layout is a way of placing the dots in the picture. There are several, and they answer different questions:</p>
 <ul>
 <li><strong>force-directed</strong>: connected nodes attract, unconnected ones repel; dense groups stand out clearly;</li>
-<li><strong>Kamada–Kawai</strong>: tries to make distance in the picture resemble distance in the network;</li>
+<li><strong>Kamada-Kawai</strong>: tries to make distance in the picture resemble distance in the network;</li>
 <li><strong>circle</strong>: all the nodes around a circle; for small networks where you need to see every tie;</li>
 <li><strong>by group</strong>: nodes from the same group are placed together, for example by region of origin.</li>
 </ul>
 <p>You can drag nodes around by hand, and their positions are saved. That is useful for an illustration in a chapter, but this is the moment to stop and say something important.</p>
 <p class="aside">a picture is not a finding, it’s a reason to look at the table.</p>
-<p>A layout can draw a “cluster” where there is none, and hide a tie behind another node. Whatever you see in the picture, check it with numbers.</p>
+<p>A layout can make a group appear where there is none, and hide a tie behind another node. Whatever you see in the picture, check it with numbers.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/network.webp?v=a55be8bf" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/network.webp?v=d774f14e" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
 <figcaption>“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout</figcaption>
 </figure>
 <h2 id="step-4-run-the-numbers">Step 4. Run the numbers</h2>
-<p>A few measures worth knowing by sight:</p>
+<p>A few measures worth knowing:</p>
 <ul>
 <li><strong>Density</strong>: the share of ties present out of all possible ties. In a network of 20 people, 190 undirected ties are possible; if there are 19, the density is 0.1.</li>
 <li><strong>Degree</strong>: how many ties a node has. Nodes with a high degree are the most visible “centres” of the network.</li>
@@ -148,7 +147,7 @@
 </ul>
 <p>And the main caveat. A network built from twenty interviews is not the network of a community; it is a network of what was told. It contains the people who were remembered and whom the interviewees chose to name. A missing node here is not a random gap but a sociological fact, and one worth noting in a memo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=39ac3d53" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=c3d27c21" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
 <figcaption>metrics for the same network, with a reading guide</figcaption>
 </figure>
 <h2 id="step-5-save-it-so-you-can-find-it-in-a-year">Step 5. Save it so you can find it in a year</h2>
@@ -168,23 +167,23 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <li>Write a memo: what is missing from this network and why.</li>
 <li>Save a snapshot to the archive.</li>
 </ol>
-<p>Every step — table upload, layout, snapshot — is kept in the study, so a year later you can see which data the network in your chapter was built from.</p>
+<p>Every step (table upload, layout, snapshot) is kept in the study, so a year later you can see which data the network in your chapter was built from.</p>
   </div>
 
   <footer class="post-foot">
-    <nav class="prev-next" aria-label="Neighbouring notes">
+    <nav class="prev-next" aria-label="More posts">
       <a class="pn pn-prev" href="/en/blog/clinical-rigor/" rel="prev">
-        <span class="pn-label">← earlier</span><span class="pn-title">What sociologists can learn from clinical trials</span>
+        <span class="pn-label">← previous post</span><span class="pn-title">What sociologists can learn from clinical trials</span>
       </a>
     </nav>
-    <p class="more"><a href="/en/blog/">all notes</a> · <a href="/en/feed.xml">rss</a> · <a href="/en/contacts/">write to the author</a></p>
+    <p class="more"><a href="/en/blog/">all posts</a> · <a href="/en/feed.xml">rss</a> · <a href="/en/contacts/">write to the author</a></p>
   </footer>
 </article>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-about"><b>Corpus</b> — a web platform for running a sociological study end to end. Independent project, Paris.</p>
+      <p class="footer-about"><b>Corpus</b>, a web platform for running a sociological study end to end. Independent project, Paris.</p>
 
       <div class="footer-cols">
         <nav aria-label="Useful links">

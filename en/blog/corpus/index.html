@@ -3,23 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What Corpus is and why it exists — Corpus notebook</title>
+  <title>What Corpus is and why it exists · Corpus notebook</title>
   <meta name="description" content="Which research tasks the platform covers, which programs it replaces, how it handles data and where the data is stored.">
   <meta name="author" content="Snezhana Galimova">
-  <meta name="theme-color" content="#f5f1e9">
+  <meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://moncorpus.fr/en/blog/corpus/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/blog/corpus/">
   <link rel="alternate" hreflang="en" href="https://moncorpus.fr/en/blog/corpus/">
   <link rel="alternate" hreflang="ru" href="https://moncorpus.fr/ru/blog/corpus/">
-<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/corpus/">  <link rel="alternate" type="application/rss+xml" title="Corpus — notebook" href="/en/feed.xml">
+<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/corpus/">  <link rel="alternate" type="application/rss+xml" title="Corpus · blog" href="/en/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
-  <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=31357f32">
-  <link rel="stylesheet" href="/css/site.css?v=31357f32">
+  <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=0b2d421a">
+  <link rel="stylesheet" href="/css/site.css?v=0b2d421a">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="What Corpus is and why it exists — Corpus notebook">
+  <meta property="og:title" content="What Corpus is and why it exists · Corpus notebook">
   <meta property="og:description" content="Which research tasks the platform covers, which programs it replaces, how it handles data and where the data is stored.">
   <meta property="og:url" content="https://moncorpus.fr/en/blog/corpus/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
@@ -29,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=31357f32"></script>
-  <script src="/js/gallery.js?v=31357f32" defer></script>
+  <script src="/js/site.js?v=0b2d421a"></script>
+  <script src="/js/gallery.js?v=0b2d421a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -39,7 +38,7 @@
   <header class="masthead" data-masthead>
     <div class="wrap masthead-inner">
       <a class="logo" href="/en/">
-        <img src="/brand/wordmark.svg" alt="Corpus — home" width="94" height="40">
+        <img src="/brand/wordmark.svg" alt="Corpus, home" width="94" height="40">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
               data-open="menu" data-close="close" hidden>menu</button>
@@ -76,7 +75,7 @@
   </header>
 
   <div class="prose">
-    <p><strong>Corpus</strong> is a web platform for running an empirical sociological study. It brings together tools that are usually spread across separate programs: a register of participants and consent, interviews and transcripts, field notes, surveys, network data, coding, quotes, a bibliography and data export for statistical analysis. Below: the problem it solves and how it works.</p>
+    <p><strong>Corpus</strong> is a web platform for running an empirical sociological study. It brings together tools that are usually spread across separate programs: a register of participants and consent, interviews and transcripts, field notes, surveys, network data, coding, quotes, a bibliography and data export for statistical analysis. Here is the problem it solves and how it works.</p>
 <h2 id="the-problem-one-study-many-programs">The problem: one study, many programs</h2>
 <p>A typical study with interviews and a survey looks like this. Recordings sit on a voice recorder or in a cloud service. Transcripts are in a word processor, often in several versions. Coding happens in qualitative analysis software. The survey runs in an online survey tool, and responses are cleaned by hand in a spreadsheet. Networks are drawn in separate graph software, references live in a reference manager, and signed consent forms sit in a paper binder.</p>
 <p>Each program does its own job well, but they are not connected. What links them is file names and the researcher’s memory. This creates practical problems:</p>
@@ -89,13 +88,13 @@
 <h2 id="the-solution-one-platform-for-the-whole-study">The solution: one platform for the whole study</h2>
 <p>In Corpus, a study is a single workspace. It contains:</p>
 <ul>
-<li><strong>the research path</strong>: topic, problem statement, research question, hypotheses and methodology; changes to the methodology are saved as versions with a reason;</li>
+<li><strong>the research path</strong>: topic, problem statement, research question, hypotheses and methodology; every change to the methodology creates a new version, with its reason;</li>
 <li><strong>participants and consent</strong>: each participant has a code (for example P-014); names and contact details are stored separately and encrypted;</li>
 <li><strong>interviews and transcripts</strong>, versioned: raw, cleaned, anonymised, translated;</li>
-<li><strong>field notes</strong>, with sections for observation, quotes, interpretation and reflexivity, plus a field archive;</li>
+<li><strong>field notes</strong>, with sections for observation, what people said, interpretation and reflexivity, plus a field archive;</li>
 <li><strong>surveys</strong>: a builder, collection by link, entry of paper questionnaires, cleaning rules and export to R;</li>
-<li><strong>coding and quotes</strong>: a codebook, coding of passages, codes × texts matrices, inter-coder agreement;</li>
-<li><strong>networks</strong>: an “individual — tie type — individual 2” table becomes a graph with its measures;</li>
+<li><strong>coding and quotes</strong>: a codebook, coding of passages, codes × interviews tables, agreement between coders;</li>
+<li><strong>networks</strong>: an “individual, tie type, individual 2” table becomes a graph with its measures;</li>
 <li><strong>bibliography</strong>: RIS and CSL-JSON import from reference managers, ISO 690 or APA 7 formatting.</li>
 </ul>
 <p>All materials are linked through the participant code. A participant’s page opens their interviews, survey answers, quotes and consent.</p>
@@ -104,32 +103,32 @@
 <ul>
 <li><strong>Raw data is never overwritten.</strong> The uploaded file, the first transcript version and the raw survey answers stay unchanged.</li>
 <li><strong>Every processing step creates a new version.</strong> Cleaning a text or a survey does not edit the data in place; it creates a version that records what it was made from and how.</li>
-<li><strong>Every change is logged</strong>: who, what, when, the value before and after. Entries are linked in a hash chain: altering an entry breaks the chain, and verification shows where.</li>
-<li><strong>Decisions are recorded with their reasons.</strong> For example: “we exclude questionnaires completed in under a minute — a sign of careless answering”.</li>
-<li><strong>Consent applies to every export.</strong> If a participant withdraws consent, their material is removed from exports, quotes, statistics and the API.</li>
+<li><strong>Every change is logged</strong>: who, what, when, the value before and after. Entries are linked to each other (a hash chain): if an entry is changed outside Corpus, the check shows where.</li>
+<li><strong>Decisions are recorded with their reasons.</strong> For example: “we exclude questionnaires completed in under a minute: a sign of careless answering”.</li>
+<li><strong>Withdrawing consent applies everywhere.</strong> If a participant withdraws consent, their material is removed from exports, quotes, statistics and the API.</li>
 </ul>
 <h2 id="where-the-data-is-stored">Where the data is stored</h2>
 <p>The platform’s server is not yet in service and no real data is hosted. The plan is to host the platform and study data in the European Union, with no transfer outside the EU. The institution (university or research organisation) will be the data controller under the GDPR; each party’s role will be set out in a contract (GDPR art. 28) signed before any real data is uploaded. Sign-in uses a password and a one-time code sent by email.</p>
 <h2 id="what-corpus-is-not">What Corpus is not</h2>
-<p>Corpus does not analyse interviews for the researcher: interpretation remains their work. It does not replace statistical packages, programming languages or a word processor: data exports to open formats — CSV, JSON, DOCX, GraphML, an R script — and stays readable without Corpus.</p>
+<p>Corpus does not analyse interviews for the researcher: interpretation remains their work. It does not replace statistical packages, programming languages or a word processor: data exports to open formats (CSV, JSON, DOCX, GraphML, an R script) and stays readable without Corpus.</p>
 <h2 id="how-to-try-it">How to try it</h2>
-<p>A closed pilot for research teams is being prepared; access will be by invitation. Write to the address on the <a href="../../contacts/">contact</a> page: we will present the platform to you on a demo study with fictional data.</p>
+<p>A closed pilot for research teams is being prepared; access will be by invitation. Write to the address on the <a href="../../contacts/">contact</a> page: we will show you the platform on a demo study with fictional data.</p>
   </div>
 
   <footer class="post-foot">
-    <nav class="prev-next" aria-label="Neighbouring notes">
+    <nav class="prev-next" aria-label="More posts">
       <a class="pn pn-next" href="/en/blog/clinical-rigor/" rel="next">
-        <span class="pn-label">later →</span><span class="pn-title">What sociologists can learn from clinical trials</span>
+        <span class="pn-label">next post →</span><span class="pn-title">What sociologists can learn from clinical trials</span>
       </a>
     </nav>
-    <p class="more"><a href="/en/blog/">all notes</a> · <a href="/en/feed.xml">rss</a> · <a href="/en/contacts/">write to the author</a></p>
+    <p class="more"><a href="/en/blog/">all posts</a> · <a href="/en/feed.xml">rss</a> · <a href="/en/contacts/">write to the author</a></p>
   </footer>
 </article>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-about"><b>Corpus</b> — a web platform for running a sociological study end to end. Independent project, Paris.</p>
+      <p class="footer-about"><b>Corpus</b>, a web platform for running a sociological study end to end. Independent project, Paris.</p>
 
       <div class="footer-cols">
         <nav aria-label="Useful links">

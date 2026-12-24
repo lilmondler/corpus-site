@@ -3,23 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What sociologists can learn from clinical trials — Corpus notebook</title>
+  <title>What sociologists can learn from clinical trials · Corpus notebook</title>
   <meta name="description" content="ALCOA+, audit trails, edit checks, queries, double data entry and database lock: what they are, and why they matter to qualitative and quantitative researchers alike.">
   <meta name="author" content="Snezhana Galimova">
-  <meta name="theme-color" content="#f5f1e9">
+  <meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://moncorpus.fr/en/blog/clinical-rigor/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/blog/clinical-rigor/">
   <link rel="alternate" hreflang="en" href="https://moncorpus.fr/en/blog/clinical-rigor/">
   <link rel="alternate" hreflang="ru" href="https://moncorpus.fr/ru/blog/clinical-rigor/">
-<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/clinical-rigor/">  <link rel="alternate" type="application/rss+xml" title="Corpus — notebook" href="/en/feed.xml">
+<link rel="alternate" hreflang="x-default" href="https://moncorpus.fr/blog/clinical-rigor/">  <link rel="alternate" type="application/rss+xml" title="Corpus · blog" href="/en/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
-  <link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=31357f32">
-  <link rel="stylesheet" href="/css/site.css?v=31357f32">
+  <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=0b2d421a">
+  <link rel="stylesheet" href="/css/site.css?v=0b2d421a">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="What sociologists can learn from clinical trials — Corpus notebook">
+  <meta property="og:title" content="What sociologists can learn from clinical trials · Corpus notebook">
   <meta property="og:description" content="ALCOA+, audit trails, edit checks, queries, double data entry and database lock: what they are, and why they matter to qualitative and quantitative researchers alike.">
   <meta property="og:url" content="https://moncorpus.fr/en/blog/clinical-rigor/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
@@ -29,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=31357f32"></script>
-  <script src="/js/gallery.js?v=31357f32" defer></script>
+  <script src="/js/site.js?v=0b2d421a"></script>
+  <script src="/js/gallery.js?v=0b2d421a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -39,7 +38,7 @@
   <header class="masthead" data-masthead>
     <div class="wrap masthead-inner">
       <a class="logo" href="/en/">
-        <img src="/brand/wordmark.svg" alt="Corpus — home" width="94" height="40">
+        <img src="/brand/wordmark.svg" alt="Corpus, home" width="94" height="40">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
               data-open="menu" data-close="close" hidden>menu</button>
@@ -77,7 +76,7 @@
 
   <div class="prose">
     <p>In a clinical trial, an error in the data can cost someone their health: if the wrong blood pressure or the wrong dose ends up in the spreadsheet, the conclusion about the drug will be wrong. Over the decades, a whole culture of data handling has grown up there, with its own rules, roles and checks. From the outside, it looks like bureaucracy. From the inside, it is a set of habits that make it possible, years later, to answer the question “where does this figure come from?” from the records rather than from memory.</p>
-<p>Sociological data is about people too. An error in it rarely has consequences that serious, but it can shift the conclusions without anyone noticing. Below are six clinical practices that I think are worth bringing into sociology. Not wholesale, but in their logic.</p>
+<p>Sociological data is about people too. An error in it rarely has consequences that serious, but it can shift the conclusions without anyone noticing. Below are six clinical practices that I think are worth bringing into sociology. Not wholesale, but in spirit.</p>
 <h2 id="alcoa-nine-questions-for-any-record">ALCOA+: nine questions for any record</h2>
 <p>The acronym originated at the FDA, the US regulator, and has since acquired a plus. It reads well as a checklist of questions to ask of any record in a study:</p>
 <table>
@@ -140,42 +139,42 @@
 <h2 id="the-audit-trail-a-record-that-cannot-be-erased">The audit trail: a record that cannot be erased</h2>
 <p>In a clinical trial, every change to a record leaves a trace: who, when, the old value, the new value, the reason. This is called an audit trail. The trace cannot be deleted; you can only add a new change on top.</p>
 <p>Compare this with ordinary work in a spreadsheet. You replace “Manc” with “Manchester” in two hundred cells, and that’s it: the spreadsheet is clean, and the knowledge that it was ever messy is gone. For a single replacement, that doesn’t matter much. For forty replacements made by three people over six months, it is a different spreadsheet altogether, and nobody will be able to reconstruct where it came from.</p>
-<p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), an edit made directly in the database breaks the chain, which verification brings to light.</p>
+<p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), an edit made behind the system’s back breaks the chain, and the check shows it.</p>
 <h2 id="edit-checks-catch-the-error-while-everyone-still-remembers">Edit checks: catch the error while everyone still remembers</h2>
 <p>Edit checks are rules that fire at the moment of entry: an age of 214, an interview date in the future, more years in work than years alive. In clinical research they are written before the study begins, alongside the forms.</p>
 <p>The key idea is timing. An error found on the day of entry is corrected by the person who had the questionnaire in their hands. An error found a year later, during analysis, has to be guessed at.</p>
 <h2 id="queries-a-question-instead-of-a-correction">Queries: a question instead of a correction</h2>
-<p>When a clinical data manager sees an odd value, they don’t correct it themselves. They raise a query, a question to whoever entered the data: “Age 214 — a typo? Please check against the source document.” The answer and the correction are stored together with the question.</p>
+<p>When a clinical data manager sees an odd value, they don’t correct it themselves. They raise a query, a question to whoever entered the data: “Age 214: a typo? Please check against the source document.” The answer and the correction are stored together with the question.</p>
 <p>In sociology this carries over almost word for word. A coder reads “I arrived in France in 2009” in a transcript, but according to the questionnaire the participant arrived there in 2015: that is a question for the interviewer, not something to correct on one’s own initiative. A transcriber has marked “[inaudible 00:14:32]”: that is a question for the person who conducted the interview and may remember. The difference is small but fundamental: the correction is made by the person who has grounds for it, and those grounds stay on record.</p>
 <h2 id="double-data-entry-two-independent-entries">Double data entry: two independent entries</h2>
 <p>In clinical trials, paper forms are often entered twice, by two people working independently, and the discrepancies are then checked against the paper. It is expensive, but the number of entry errors drops dramatically.</p>
 <p>In qualitative analysis this practice has long had a close relative: double coding and inter-coder agreement (Cohen’s kappa, for example). The logic is the same: one pair of eyes makes mistakes unnoticed; two pairs make them noticeable.</p>
 <h2 id="database-lock-the-point-after-which-nothing-gets-adjusted">Database lock: the point after which nothing gets adjusted</h2>
-<p>Before analysis, a clinical database is “locked”: after the lock, changes are possible only through a documented unlock. This guards against the most human of temptations — tweaking the data once you have seen the result.</p>
-<p>For a sociologist, a lock is not a ban on changing your mind. A qualitative codebook lives and changes, and that is fine. A lock fixes a moment: “chapter 3 was written on this data and this version of the rules”. If something changes later, the chapter at least knows what it was based on.</p>
+<p>Before analysis, a clinical database is “locked”: after the lock, changes are possible only through a documented unlock. This guards against the most human of temptations: tweaking the data once you have seen the result.</p>
+<p>For a sociologist, a lock is not a ban on changing your mind. A qualitative codebook lives and changes, and that is fine. A lock fixes a moment: “chapter 3 was written on this data and this version of the rules”. If something changes later, you at least know what the chapter was based on.</p>
 <h2 id="what-is-not-worth-importing">What is not worth importing</h2>
 <p>Clinical data culture grew up in a world of regulators, insurers and enormous budgets. Standard operating procedures for every action, a signature on every page, software validation at great expense: sociology does not need any of this and could not afford it anyway. What it needs is the logic: the source stays intact, changes are visible, decisions are explained, and data is checked early.</p>
 <h2 id="how-it-works-in-corpus">How it works in Corpus</h2>
-<p>In Corpus, these practices are built in so that you don’t have to remember them: the hash-chained activity log keeps itself, correcting a text creates a new version, and cleaning survey data means applying rules, each with a reason, on top of the raw responses. Edit checks, queries, double entry of paper questionnaires, source verification and data freeze before analysis are all part of the <a href="../../features/#quality">“checks and queries”</a> module.</p>
+<p>In Corpus, these practices are built in so that you don’t have to remember them: the hash-chained activity log keeps itself, correcting a text creates a new version, and cleaning survey data means applying rules, each with a reason, on top of the raw responses. Edit checks, queries, double entry of paper questionnaires, source verification and data lock before analysis are all part of the <a href="../../features/#quality">“checks and queries”</a> module.</p>
   </div>
 
   <footer class="post-foot">
-    <nav class="prev-next" aria-label="Neighbouring notes">
+    <nav class="prev-next" aria-label="More posts">
       <a class="pn pn-prev" href="/en/blog/corpus/" rel="prev">
-        <span class="pn-label">← earlier</span><span class="pn-title">What Corpus is and why it exists</span>
+        <span class="pn-label">← previous post</span><span class="pn-title">What Corpus is and why it exists</span>
       </a>
       <a class="pn pn-next" href="/en/blog/networks-over-coffee/" rel="next">
-        <span class="pn-label">later →</span><span class="pn-title">Network analysis in Corpus: from a tie table to a graph and its measures</span>
+        <span class="pn-label">next post →</span><span class="pn-title">Network analysis in Corpus: from a tie table to a graph and its measures</span>
       </a>
     </nav>
-    <p class="more"><a href="/en/blog/">all notes</a> · <a href="/en/feed.xml">rss</a> · <a href="/en/contacts/">write to the author</a></p>
+    <p class="more"><a href="/en/blog/">all posts</a> · <a href="/en/feed.xml">rss</a> · <a href="/en/contacts/">write to the author</a></p>
   </footer>
 </article>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-about"><b>Corpus</b> — a web platform for running a sociological study end to end. Independent project, Paris.</p>
+      <p class="footer-about"><b>Corpus</b>, a web platform for running a sociological study end to end. Independent project, Paris.</p>
 
       <div class="footer-cols">
         <nav aria-label="Useful links">
