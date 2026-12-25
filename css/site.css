@@ -354,6 +354,40 @@ main:focus { outline: none; }
 .status { font-size: .75rem; color: var(--grey); }
 @media (max-width: 860px) { .module { grid-template-columns: 1fr; } .module-flip .module-text { order: 0; } }
 
+/* Страница приложения для телефона (mobile/): установка, снимки экрана, шаги */
+.entry-title .sticker { font-size: .8125rem; margin-left: .5rem; position: relative; top: -.35em; }
+.demo-note { max-width: 46rem; margin: 1.75rem 0 0; padding: .9rem 1.2rem; background: var(--blue-soft); border-radius: var(--radius); color: var(--ink); font-size: .9375rem; }
+.install-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.install-grid .card h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.install-grid .status { font-family: var(--mono); font-weight: 400; }
+.install-grid ol { margin: 0; padding-left: 1.2rem; color: var(--ink-2); font-size: .9375rem; }
+.install-grid ol li { margin-bottom: .55rem; padding-left: .15rem; }
+.install-grid .card .card-note { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--grey); font-size: .875rem; }
+.mono-addr { font-family: var(--mono); font-size: .875em; color: var(--ink); white-space: nowrap; }
+.qr-card img { display: block; width: 148px; height: 148px; margin: 0 0 1rem -6px; }
+.qr-card p { margin-bottom: .75rem; }
+.phone-strip { list-style: none; margin: 0 0 clamp(2.5rem, 5vw, 3.5rem); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); max-width: 46rem; }
+.phone-strip figure { margin: 0; }
+.phone-strip img { display: block; width: 100%; height: auto; background: var(--card); border: 1px solid var(--line-strong); border-radius: clamp(1rem, 2.4vw, 1.75rem); }
+.phone-strip figcaption { margin-top: .8rem; text-align: center; color: var(--grey); font-size: .875rem; }
+.use-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.use-steps li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+.use-steps .pair-no { margin-bottom: .9rem; }
+.use-steps h3 { font-size: 1.125rem; margin-bottom: .5rem; }
+.use-steps p { color: var(--ink-2); font-size: .9375rem; margin: 0; }
+.use-steps + .mini-cards { margin-top: 1rem; }
+.move-list, .limits-list { max-width: 46rem; }
+.move-list li { margin-bottom: .6rem; padding-left: .2rem; }
+.section.mob-last { padding-bottom: var(--space); }
+@media (max-width: 1000px) { .use-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .install-grid { grid-template-columns: 1fr; } .qr-card { display: none; } }
+@media (max-width: 720px) {
+  .phone-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; max-width: none; }
+  .phone-strip li { scroll-snap-align: start; }
+  .use-steps { grid-template-columns: 1fr; gap: .75rem; }
+  .use-steps li { padding: 1.25rem 1.4rem; }
+}
+
 /* «Квитанции», листки, стикеры старых шаблонов → спокойные карточки */
 .receipt, .closing-sheet, .sticky-note, .index-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
   padding: clamp(1.5rem, 3vw, 2.25rem); box-shadow: none; transform: none; }

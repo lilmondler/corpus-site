@@ -2,7 +2,7 @@
    Le « paquet » exporté (ZIP : paquet.json + fichiers/) est le format que la plateforme importera. */
 'use strict';
 (function () {
-  var VERSION = '0.1.1-demo';
+  var VERSION = '0.1.2-demo';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
 
@@ -41,7 +41,7 @@
       iosSteps: ['Ouvrez cette page dans Safari.', 'Touchez le bouton Partager.', 'Choisissez «\u00a0Sur l’écran d’accueil\u00a0».'],
       iosNote: 'Sur iPhone, l’application installée garde ses données à part de Safari\u00a0: installez-la d’abord, saisissez ensuite.',
       androidSteps: ['Ouvrez le menu du navigateur (les trois points).', 'Choisissez «\u00a0Installer l’application\u00a0» ou «\u00a0Ajouter à l’écran d’accueil\u00a0».'],
-      offline: 'Fonctionne sans réseau', about: 'Version', types: {note: 'Note', photo: 'Photo', audio: 'Audio', document: 'Document'},
+      offline: 'Fonctionne sans réseau', guide: 'Mode d’emploi', about: 'Version', types: {note: 'Note', photo: 'Photo', audio: 'Audio', document: 'Document'},
       tags: {note: 'NOTE', photo: 'PHOTO', audio: 'AUDIO', document: 'DOC'}
     },
     en: {
@@ -77,7 +77,7 @@
       iosSteps: ['Open this page in Safari.', 'Tap the Share button.', 'Choose “Add to Home Screen”.'],
       iosNote: 'On iPhone, the installed app keeps its data separate from Safari: install it first, then start entering data.',
       androidSteps: ['Open the browser menu (the three dots).', 'Choose “Install app” or “Add to Home screen”.'],
-      offline: 'Works without a network', about: 'Version', types: {note: 'Note', photo: 'Photo', audio: 'Audio', document: 'Document'},
+      offline: 'Works without a network', guide: 'How to use it', about: 'Version', types: {note: 'Note', photo: 'Photo', audio: 'Audio', document: 'Document'},
       tags: {note: 'NOTE', photo: 'PHOTO', audio: 'AUDIO', document: 'DOC'}
     },
     ru: {
@@ -113,7 +113,7 @@
       iosSteps: ['Откройте эту страницу в Safari.', 'Нажмите кнопку «Поделиться».', 'Выберите «На экран “Домой”».'],
       iosNote: 'На iPhone у установленного приложения своё хранилище, отдельное от Safari: сначала установите его, потом вносите данные.',
       androidSteps: ['Откройте меню браузера (три точки).', 'Выберите «Установить приложение» или «Добавить на главный экран».'],
-      offline: 'Работает без сети', about: 'Версия', types: {note: 'Заметка', photo: 'Фото', audio: 'Аудио', document: 'Документ'},
+      offline: 'Работает без сети', guide: 'Как пользоваться', about: 'Версия', types: {note: 'Заметка', photo: 'Фото', audio: 'Аудио', document: 'Документ'},
       tags: {note: 'ЗАМ', photo: 'ФОТО', audio: 'АУДИО', document: 'ДОК'}
     }
   };
@@ -144,6 +144,8 @@
     if (Array.isArray(c)) { c.forEach(function (x) { append(e, x); }); return; }
     e.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
   }
+  var GUIDE = {fr: '../mobile/', en: '../en/mobile/', ru: '../ru/mobile/'};
+  function guideLink() { return h('a', {class: 'link guide', href: GUIDE[lang] || GUIDE.fr, text: t('guide')}); }
   var SVGNS = 'http://www.w3.org/2000/svg';
   function icon(paths) {
     var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
@@ -435,6 +437,7 @@
         standalone() ? null : installCard()
       ];
       shell({demo: true}, content);
+      root.appendChild(guideLink());
       root.appendChild(h('p', {class: 'foot', text: t('offline') + ' · ' + t('about') + ' ' + VERSION}));
     });
   }
@@ -689,6 +692,7 @@
         if (!window.confirm(t('wipeQ'))) return;
         wipeAll().then(function () { setLS('ct-draft', '{}'); setLS('ct-links', '[]'); delLS('ct-last-link'); toast(t('wiped')); location.hash = '#/'; }).catch(fail);
       }}, t('wipe')),
+      guideLink(),
       h('p', {class: 'foot', text: 'Corpus terrain · ' + VERSION})]);
   }
 
