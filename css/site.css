@@ -74,7 +74,7 @@ main:focus { outline: none; }
 .logo img { display: block; height: 32px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: 1.4rem; margin-left: auto; }
 .site-nav > ul { display: flex; gap: .2rem; list-style: none; margin: 0; padding: 0; }
-.site-nav > ul a { display: block; padding: .45rem .7rem; border-radius: 8px; color: var(--ink-2);
+.site-nav > ul a { display: block; white-space: nowrap; padding: .45rem .7rem; border-radius: 8px; color: var(--ink-2);
   text-decoration: none; font-size: .9375rem; font-weight: 500; }
 .site-nav > ul a:hover { color: var(--ink); background: var(--bg-soft); }
 .site-nav > ul a[aria-current="page"] { color: var(--ink); }
@@ -87,7 +87,17 @@ main:focus { outline: none; }
 .menu-toggle { display: none; margin-left: auto; font: 500 .9375rem var(--sans); color: var(--ink); background: var(--card);
   border: 1px solid var(--line-strong); border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
 .menu-toggle[hidden] { display: none !important; }
-@media (max-width: 960px) {
+/* Меню целиком помещается в строку только от 1141 px (самое длинное: русское). Уже: кнопка «меню».
+   От 1141 до 1280 px шапка ужата, чтобы пункты не переносились и кнопка не уезжала за край. */
+@media (min-width: 1141px) and (max-width: 1280px) {
+  .masthead-inner { gap: 1rem; }
+  .site-nav { gap: .8rem; }
+  .site-nav > ul a { padding-inline: .45rem; font-size: .875rem; }
+  .lang-switch { padding-left: .6rem; }
+  .lang-switch a, .lang-switch span { padding-inline: .35rem; }
+  .site-nav .btn-small { padding-inline: .85rem; font-size: .875rem; }
+}
+@media (max-width: 1140px) {
   .masthead-inner { flex-wrap: wrap; min-height: 0; padding-block: .75rem; row-gap: .5rem; }
   .js .menu-toggle { display: inline-block; }
   .js .masthead[data-open="false"] .site-nav { display: none; }
@@ -688,3 +698,38 @@ html.lb-open { overflow: hidden; }
 .about-photo { margin: 0 0 1.75rem; }
 .about-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-lift); }
 @media (max-width: 860px) { .about-photo { max-width: 16rem; margin-inline: auto; } }
+
+/* --- Главная, декабрь 2026: первый экран с перечнем «что внутри», пары снимков, журнал ---------- */
+.hero-title-long { font-size: clamp(2.25rem, 5.6vw, 4.5rem); max-width: 22ch; line-height: 1.08; letter-spacing: -.035em; }
+.hero-inside { list-style: none; margin: 1.75rem auto 0; padding: 0; max-width: 64rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.hero-inside li { padding: .4rem .9rem; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; color: #e6e3dd; font-size: .9375rem; line-height: 1.3; }
+.hero-note { margin: 1.25rem auto 0; max-width: 40rem; color: var(--on-dark-2); font-size: .9375rem; }
+.hero-for a { margin-left: .25rem; white-space: nowrap; }
+.shots-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+.shots-2 figure { margin: 0; }
+.shots-2 img, .prov-journal img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lift); background: var(--card); }
+.shots-2 figcaption, .prov-journal figcaption { margin-top: .9rem; font-size: .9375rem; font-weight: 500; color: var(--ink-2); }
+.shots-caption { margin: 1.25rem 0 0; font-size: .875rem; color: var(--grey); }
+.atelier-shots + .atelier-next { margin-top: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 760px) { .shots-2 { grid-template-columns: 1fr; gap: 2rem; } }
+.prov-journal { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: clamp(3rem, 6vw, 4.5rem); }
+.prov-journal figure { margin: 0; min-width: 0; }
+.prov-journal h3 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.prov-journal h3:not(:first-child) { margin-top: 1.75rem; }
+.prov-journal p { color: var(--ink-2); margin: 0; }
+.prov-journal .prov-origin { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .9375rem; color: var(--grey); }
+@media (max-width: 860px) { .prov-journal { grid-template-columns: 1fr; } }
+.cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cards-4 { grid-template-columns: 1fr; } }
+.card .pair-no { margin-bottom: .9rem; }
+.more-note { color: var(--ink-2); font-size: .9375rem; }
+.pilot-note { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .9375rem; color: var(--grey); max-width: 40rem; }
+img[data-gallery] { cursor: zoom-in; }
+@media (max-width: 600px) {
+  .hero-inside { gap: .4rem; margin-top: 1.4rem; }
+  .hero-inside li { font-size: .8125rem; padding: .3rem .7rem; }
+  .hero .btn, .pocket .btn, .pilot .btn { white-space: normal; }
+}
+.sec-head-wide { max-width: 58rem; }
+.sec-head-wide .sec-lead { max-width: 46rem; }
