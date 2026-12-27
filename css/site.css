@@ -683,3 +683,7 @@ html.lb-open { overflow: hidden; }
   .hl .btn, .hl-close .btn { white-space: normal; }
 }
 @media print { .hl-dark { background: none !important; color: var(--ink); } .hl-dark h2 { color: var(--ink); } }
+.atelier-next { max-width: 44rem; margin: clamp(2.5rem, 5vw, 4rem) auto clamp(1.5rem, 3vw, 2rem); text-align: center; }
+.about-photo { margin: 0 0 1.5rem; max-width: 20rem; }
+.about-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-lift); }
+@media (max-width: 860px) { .about-photo { max-width: 16rem; margin-inline: auto; } }

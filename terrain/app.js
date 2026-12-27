@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.2.1';
+  var VERSION = '0.2.2';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -24,7 +24,7 @@
       when: 'Date et heure', place: 'Lieu', placePh: 'Marché d’Aligre, allée centrale', placeHint: 'En mots. L’application ne demande jamais votre position.',
       folder: 'Enquête', folderPh: 'Par exemple : Marchés de quartier', folderHint: 'Facultatif. Pour ranger vos notes par enquête.',
       addCamera: 'Prendre une photo', addPhoto: 'Ajouter des photos', addFile: 'Joindre un fichier', fileHint: 'Audio du dictaphone, PDF… 120 Mo au plus par fichier.',
-      gps: 'Les photos gardent leur qualité. Les coordonnées GPS et les autres données cachées sont retirées.',
+      gps: 'Les photos JPEG gardent leur taille et leur qualité. Les autres images (PNG, WebP) deviennent des JPEG, ramenés à 4096 px de côté s’ils sont plus grands. Les coordonnées GPS et les autres données cachées sont retirées.',
       attached: 'Photos et fichiers', remove: 'Retirer', removeQ: 'Retirer ce fichier de la note ?',
       more: 'Pour la plateforme Corpus (facultatif)', moreHint: 'Utile seulement si vous transférez ensuite vos notes vers la plateforme.',
       kind: 'Nature de la note', observation: 'Observation', interpretation: 'Interprétation', reflexivite: 'Réflexivité',
@@ -126,7 +126,7 @@
       when: 'Date and time', place: 'Place', placePh: 'Street market, central aisle', placeHint: 'In words. The app never asks for your location.',
       folder: 'Study', folderPh: 'For example: Neighbourhood markets', folderHint: 'Optional. To sort your notes by study.',
       addCamera: 'Take a photo', addPhoto: 'Add photos', addFile: 'Attach a file', fileHint: 'Voice recording, PDF… 120 MB at most per file.',
-      gps: 'Photos keep their quality. GPS coordinates and other hidden data are removed.',
+      gps: 'JPEG photos keep their size and quality. Other images (PNG, WebP) become JPEGs, reduced to 4096 px on the longest side if they are larger. GPS coordinates and other hidden data are removed.',
       attached: 'Photos and files', remove: 'Remove', removeQ: 'Remove this file from the note?',
       more: 'For the Corpus platform (optional)', moreHint: 'Only useful if you later transfer your notes to the platform.',
       kind: 'Kind of note', observation: 'Observation', interpretation: 'Interpretation', reflexivite: 'Reflexivity',
@@ -228,7 +228,7 @@
       when: 'Дата и время', place: 'Место', placePh: 'Рынок, центральный ряд', placeHint: 'Словами. Приложение никогда не запрашивает геопозицию.',
       folder: 'Исследование', folderPh: 'Например: Районные рынки', folderHint: 'По желанию. Чтобы разложить заметки по исследованиям.',
       addCamera: 'Снять фото', addPhoto: 'Добавить фото', addFile: 'Прикрепить файл', fileHint: 'Запись с диктофона, PDF… Не больше 120 МБ на файл.',
-      gps: 'Фото сохраняют качество. Координаты GPS и другие скрытые данные удаляются.',
+      gps: 'Фото JPEG сохраняют размер и качество. Другие изображения (PNG, WebP) становятся JPEG и уменьшаются до 4096 px по длинной стороне, если они больше. Координаты GPS и другие скрытые данные удаляются.',
       attached: 'Фото и файлы', remove: 'Убрать', removeQ: 'Убрать этот файл из заметки?',
       more: 'Для платформы Corpus (необязательно)', moreHint: 'Нужно, только если потом переносите заметки в платформу.',
       kind: 'Вид заметки', observation: 'Наблюдение', interpretation: 'Интерпретация', reflexivite: 'Рефлексия',
@@ -915,6 +915,21 @@
   /* ------------------------------------------------------------------ écrans */
   var root = document.getElementById('app');
   var deferredInstall = null, leave = null, incoming = null, flushNow = null;
+  /* Mise à jour en attente. working : une archive ou un paquet se prépare, ou attend d'être partagé ; picking : l'appareil
+     photo ou la galerie est ouvert (la page est alors cachée, et la recharger perdrait la photo). */
+  var updateState = '', working = false, picking = false;
+  function inField() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); }
+  /* Recharge si rien n'est en cours. Page cachée : on recharge même si le curseur est resté dans un champ, le texte étant
+     d'abord enregistré. Rend true si le rechargement est parti. */
+  function applyUpdate() {
+    if (updateState !== 'waiting' || working || picking || uploads > 0) return false;
+    if (document.visibilityState !== 'hidden' && (inField() || sheet)) return false;
+    updateState = 'reloading';
+    var go = function () { location.reload(); };
+    try { Promise.resolve(flushNow ? flushNow() : null).then(go, go); } catch (e) { go(); }
+    return true;
+  }
+  var uploads = 0;
   function standalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
   function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 
@@ -963,9 +978,30 @@
   var sheet = null, sheetFrom = null;
   function closeSheet() {
     if (!sheet) return;
-    sheet.remove(); sheet = null; document.documentElement.classList.remove('sheet-open');
+    sheet.remove(); sheet = null; document.documentElement.classList.remove('sheet-open'); behindSheet(false);
     if (sheetFrom && document.contains(sheetFrom)) { try { sheetFrom.focus({preventScroll: true}); } catch (e) { /* sans importance */ } }
     sheetFrom = null;
+    setTimeout(applyUpdate, 0);
+  }
+  /* Derrière la feuille, la page ne reçoit ni le toucher, ni le clavier, ni le lecteur d'écran. */
+  function behindSheet(on) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === sheet || el.tagName === 'SCRIPT') return;
+      if (on) { if (!el.inert) { el.inert = true; el.setAttribute('data-behind', ''); } }
+      else if (el.hasAttribute('data-behind')) { el.inert = false; el.removeAttribute('data-behind'); }
+    });
+  }
+  /* Tab tourne dans la feuille : du dernier bouton au premier, et retour. */
+  function sheetTab(ev) {
+    if (ev.key !== 'Tab' || !sheet) return;
+    var box = sheet.querySelector('.sheet');
+    var stops = Array.prototype.filter.call(box.querySelectorAll('a[href], button, input, select, textarea, [tabindex="0"]'), function (el) {
+      return !el.disabled && !el.hidden && el.getClientRects().length;
+    });
+    var at = stops.indexOf(document.activeElement);
+    if (!stops.length) { ev.preventDefault(); box.focus(); return; }
+    if (ev.shiftKey && at <= 0) { ev.preventDefault(); stops[stops.length - 1].focus(); }
+    else if (!ev.shiftKey && (at === -1 || at === stops.length - 1)) { ev.preventDefault(); stops[0].focus(); }
   }
   function openSheet(title, parts, outside) {
     var from = sheet ? sheetFrom : document.activeElement;
@@ -975,7 +1011,7 @@
     var box = h('section', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sheet-title', tabindex: '-1'},
       h('div', {class: 'sheet-head'}, h('h2', {id: 'sheet-title', text: title}), x), parts);
     sheet = h('div', {class: 'sheet-back', onclick: function (ev) { if (ev.target === sheet) closeSheet(); }}, box, outside);
-    document.body.appendChild(sheet); document.documentElement.classList.add('sheet-open');
+    document.body.appendChild(sheet); document.documentElement.classList.add('sheet-open'); behindSheet(true);
     try { box.focus({preventScroll: true}); } catch (e) { /* sans importance */ }
   }
   function istep(n, ic, title, sub) {
@@ -1249,13 +1285,13 @@
       }
       function addFiles(files) {
         files.forEach(function (f) {
-          busy++; busyLine.hidden = false;
+          busy++; uploads++; busyLine.hidden = false;
           queue = queue.then(function () { return ingest(f); }).then(function (got) {
             if (gone) return;
             return attach(got.att, got.files).then(paintAtt);
           }).catch(function (err) {
             if (err && (err.message === 'tooBig' || err.message === 'badImage')) toast(t(err.message)); else fail(err);
-          }).then(function () { busy--; busyLine.hidden = busy <= 0; });
+          }).then(function () { busy--; uploads--; busyLine.hidden = busy <= 0; });
         });
       }
       var more = h('details', {class: 'more'}, h('summary', null, t('more')), h('div', {class: 'more-body'},
@@ -1350,16 +1386,16 @@
       form.addEventListener('change', function () { out.textContent = ''; recount(); });
       form.addEventListener('submit', function (ev) {
         ev.preventDefault(); if (buildBtn.disabled) return;
-        buildBtn.disabled = true; buildBtn.textContent = t('building') + '…'; out.textContent = '';
+        buildBtn.disabled = true; buildBtn.textContent = t('building') + '…'; out.textContent = ''; working = true;
         buildArchive(options(), function (i, n) { buildBtn.textContent = t('building') + ' ' + i + ' / ' + n; }).then(function (res) {
           buildBtn.disabled = false; buildBtn.textContent = t('build');
-          if (!res) { out.appendChild(h('p', {class: 'note', text: t('nothing')})); return; }
+          if (!res) { working = false; out.appendChild(h('p', {class: 'note', text: t('nothing')})); return; }
           if (lastUrl) URL.revokeObjectURL(lastUrl);
           lastUrl = outcome(out, res, {ready: t('ready'), share: t('share'), download: t('download'), next: true}, 'archived_at', function () {
             return allItems().then(function (xs) { items = xs; purge.hidden = !xs.some(function (e) { return e.archived_at; }); });
           });
           if (res.blob.size > MAIL_LIMIT) out.appendChild(h('p', {class: 'note warn', text: t('heavy')}));
-        }).catch(function (e) { buildBtn.disabled = false; buildBtn.textContent = t('build'); out.appendChild(h('p', {class: 'note warn', role: 'alert', text: t('archFail')})); if (window.console) console.error(e); });
+        }).catch(function (e) { working = false; buildBtn.disabled = false; buildBtn.textContent = t('build'); out.appendChild(h('p', {class: 'note warn', role: 'alert', text: t('archFail')})); if (window.console) console.error(e); });
       });
       var purge = h('button', {class: 'btn danger', type: 'button', hidden: !hasOld, onclick: function () {
         if (!window.confirm(t('purgeQ'))) return;
@@ -1388,10 +1424,10 @@
       form.addEventListener('submit', function (ev) {
         ev.preventDefault(); if (buildBtn.disabled) return;
         setLS('ct-study-code', val(form, 'code'));
-        buildBtn.disabled = true; buildBtn.textContent = t('building') + '…'; out.textContent = '';
+        buildBtn.disabled = true; buildBtn.textContent = t('building') + '…'; out.textContent = ''; working = true;
         buildPackage(val(form, 'scope') !== 'all').then(function (res) {
           buildBtn.disabled = false; buildBtn.textContent = t('pkgBuild');
-          if (!res) { out.appendChild(h('p', {class: 'note', text: t('nothing')})); return; }
+          if (!res) { working = false; out.appendChild(h('p', {class: 'note', text: t('nothing')})); return; }
           if (lastUrl) URL.revokeObjectURL(lastUrl);
           lastUrl = outcome(out, res, {ready: t('pkgReady'), share: t('pkgShare'), download: t('pkgDownload')}, 'exported_at', function () {
             return allItems().then(function (xs) {
@@ -1399,7 +1435,7 @@
             });
           });
           if (res.skipped) out.appendChild(h('p', {class: 'note', text: t('pkgSkipped')}));
-        }).catch(function (e) { buildBtn.disabled = false; buildBtn.textContent = t('pkgBuild'); out.appendChild(h('p', {class: 'note warn', role: 'alert', text: t('archFail')})); if (window.console) console.error(e); });
+        }).catch(function (e) { working = false; buildBtn.disabled = false; buildBtn.textContent = t('pkgBuild'); out.appendChild(h('p', {class: 'note warn', role: 'alert', text: t('archFail')})); if (window.console) console.error(e); });
       });
       shell({back: '#/archive', backLabel: t('tabArchive')}, [form]);
     }).catch(fail);
@@ -1480,11 +1516,24 @@
     else home();
   }
   function route() {
+    /* picking aussi : un vieux Safari ne dit pas que la galerie a été refermée sans choix (pas d'évènement cancel),
+       et la mise à jour attendrait pour toujours. Changer d'écran prouve que la galerie n'est plus ouverte. */
+    working = false; picking = false; setTimeout(applyUpdate, 0);
     var before = leave; leave = null;
     (before ? before().catch(function (e) { if (window.console) console.error(e); }) : Promise.resolve()).then(render);
   }
   window.addEventListener('hashchange', route);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && flushNow) flushNow(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (flushNow) flushNow();
+    applyUpdate();
+  });
+  /* Le curseur quitte un champ : s'il n'entre pas dans un autre, la mise à jour en attente peut passer. */
+  document.addEventListener('focusout', function () { if (updateState === 'waiting') setTimeout(applyUpdate, 120); });
+  document.addEventListener('click', function (ev) { if (ev.target && ev.target.type === 'file') picking = true; }, true);
+  ['change', 'cancel'].forEach(function (name) {
+    document.addEventListener(name, function (ev) { if (ev.target && ev.target.type === 'file') { picking = false; setTimeout(applyUpdate, 120); } }, true);
+  });
   window.addEventListener('pagehide', function () { if (flushNow) flushNow(); });
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferredInstall = e; delLS('ct-installed');
@@ -1494,7 +1543,7 @@
   window.addEventListener('appinstalled', function () {
     deferredInstall = null; setLS('ct-installed', '1'); closeSheet(); toast(t('installedToast')); refreshHome();
   });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && sheet) closeSheet(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && sheet) closeSheet(); else sheetTab(ev); });
   /* Clavier : on mesure ce qu'il cache, pour que les messages restent visibles et que le champ en cours ne passe pas dessous. */
   function keyboard() {
     var vv = window.visualViewport; if (!vv) return;
@@ -1510,12 +1559,12 @@
   }
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', keyboard); window.visualViewport.addEventListener('scroll', keyboard); }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    /* Une nouvelle version prend la main : on recharge une fois, sauf pendant l'écriture d'une note. */
-    var hadWorker = !!navigator.serviceWorker.controller, reloaded = false;
+    /* Une nouvelle version prend la main : on recharge une fois, mais jamais sous les doigts (voir applyUpdate). */
+    var hadWorker = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (!hadWorker || reloaded) return;
-      reloaded = true;
-      if (flushNow || sheet) toast(t('updated')); else location.reload();
+      if (!hadWorker || updateState) return;
+      updateState = 'waiting';
+      if (!applyUpdate()) toast(t('updated'));
     });
     navigator.serviceWorker.register('sw.js').catch(function () { /* hors ligne indisponible : l'application marche quand même */ });
   }
