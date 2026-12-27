@@ -1,8 +1,8 @@
-/* Corpus terrain (démo) : l'application s'ouvre sans réseau. Aucune donnée n'est envoyée. */
+/* Corpus terrain : l'application s'ouvre sans réseau. Aucune donnée n'est envoyée. */
 'use strict';
-const CACHE = 'corpus-terrain-0.1.2';
+const CACHE = 'corpus-terrain-0.2.0';
 const ASSETS = [
-  './', 'index.html', 'app.css?v=0.1.2', 'app.js?v=0.1.2', 'manifest.json',
+  './', 'index.html', 'app.css?v=0.2.0', 'app.js?v=0.2.0', 'manifest.json',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   '../fonts/onest-latin-wght-normal.woff2', '../fonts/onest-cyrillic-wght-normal.woff2',
   '../fonts/ibm-plex-mono-latin-500-normal.woff2', '../fonts/ibm-plex-mono-cyrillic-500-normal.woff2'

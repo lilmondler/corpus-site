@@ -4,7 +4,7 @@
   <title>Corpus · blog</title>
   <link>https://moncorpus.fr/en/blog/</link>
   <atom:link href="https://moncorpus.fr/en/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Corpus is a web platform for running a sociological study end to end: participants and consent, interviews, field notes, surveys, networks, coding and exports to R. Every change is logged.</description>
+  <description>Twelve folders, three programs? Corpus holds a whole sociological study in one place: interviews, surveys, networks, statistics with their R code and the manuscript. Every figure keeps its source.</description>
   <language>en</language>
   <item>
     <title>Network analysis in Corpus: from a tie table to a graph and its measures</title>
@@ -72,7 +72,7 @@
 <p class="aside">a picture is not a finding, it’s a reason to look at the table.</p>
 <p>A layout can make a group appear where there is none, and hide a tie behind another node. Whatever you see in the picture, check it with numbers.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/network.webp?v=d774f14e" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/network.webp?v=2f2d09f9" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
 <figcaption>“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout</figcaption>
 </figure>
 <h2 id="step-4-run-the-numbers">Step 4. Run the numbers</h2>
@@ -85,7 +85,7 @@
 </ul>
 <p>And the main caveat. A network built from twenty interviews is not the network of a community; it is a network of what was told. It contains the people who were remembered and whom the interviewees chose to name. A missing node here is not a random gap but a sociological fact, and one worth noting in a memo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=c3d27c21" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=e3a8cc53" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
 <figcaption>metrics for the same network, with a reading guide</figcaption>
 </figure>
 <h2 id="step-5-save-it-so-you-can-find-it-in-a-year">Step 5. Save it so you can find it in a year</h2>

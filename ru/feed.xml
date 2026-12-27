@@ -4,7 +4,7 @@
   <title>Corpus · блог</title>
   <link>https://moncorpus.fr/ru/blog/</link>
   <atom:link href="https://moncorpus.fr/ru/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Corpus: веб-платформа для ведения социологического исследования целиком: участники и согласия, интервью, полевые заметки, анкеты, сети, кодирование и выгрузка в R. Каждое изменение записывается в журнал.</description>
+  <description>Двенадцать папок, три программы? Corpus собирает всё социологическое исследование в одном месте: интервью, анкеты, сети, статистика с кодом R и рукопись. У каждой цифры есть источник.</description>
   <language>ru</language>
   <item>
     <title>Сетевой анализ в Corpus: от таблицы связей к графу и показателям</title>
@@ -72,7 +72,7 @@
 <p class="aside">картинка не вывод, а повод посмотреть в таблицу.</p>
 <p>Раскладка может нарисовать группу там, где её нет, и спрятать связь за другим узлом. Всё, что вы увидели на картинке, проверьте числами.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/ru/network.webp?v=d160bff8" alt="«кто помог при переезде»: 17 узлов, пружинная раскладка" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/ru/network.webp?v=9653486f" alt="«кто помог при переезде»: 17 узлов, пружинная раскладка" loading="lazy" decoding="async">
 <figcaption>«кто помог при переезде»: 17 узлов, пружинная раскладка</figcaption>
 </figure>
 <h2 id="шаг-4-посчитать">Шаг 4. Посчитать</h2>
@@ -85,7 +85,7 @@
 </ul>
 <p>И главная оговорка. Сеть, собранная из двадцати интервью, показывает не сообщество, а то, что о нём рассказали. В неё попали те, кого вспомнили и кого решили назвать. Пропущенный узел здесь не случайный пропуск, а социологический факт, который стоит отметить в мемо.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/ru/net-metrics.webp?v=7b4674f0" alt="показатели той же сети и подсказка, как их читать" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/ru/net-metrics.webp?v=92571ca3" alt="показатели той же сети и подсказка, как их читать" loading="lazy" decoding="async">
 <figcaption>показатели той же сети и подсказка, как их читать</figcaption>
 </figure>
 <h2 id="шаг-5-сохранить-так-чтобы-найти-через-год">Шаг 5. Сохранить так, чтобы найти через год</h2>

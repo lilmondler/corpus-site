@@ -14,6 +14,10 @@
 
 function init() {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Ролик на первом экране идёт сам и без звука; тем, кто просил меньше движения, он не запускается.
+  if (reduce) Array.prototype.forEach.call(document.querySelectorAll("video[data-quiet-motion]"), function (video) {
+    video.removeAttribute("autoplay"); video.pause();
+  });
 
   /* --- «Проявка» снимков и линия происхождения: при появлении на экране --- */
   (function () {

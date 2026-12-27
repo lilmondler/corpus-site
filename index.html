@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Corpus · toute votre enquête au même endroit, du consentement à la citation</title>
-  <meta name="description" content="Corpus est une plateforme web pour conduire une enquête sociologique de bout en bout : personnes enquêtées et consentements, entretiens, notes de terrain, questionnaires, réseaux, codage et exports vers R. Chaque modification est tracée.">
+  <title>Corpus · toute l’enquête sociologique au même endroit, du terrain au manuscrit</title>
+  <meta name="description" content="Douze dossiers, trois logiciels ? Corpus réunit toute l’enquête sociologique au même endroit : entretiens, questionnaires, réseaux, statistiques avec leur code R et manuscrit. Chaque chiffre garde sa source.">
   <meta name="author" content="Snezhana Galimova">
   <meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://moncorpus.fr/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/">
@@ -14,12 +14,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=870c9c93">
-  <link rel="stylesheet" href="/css/site.css?v=870c9c93">
+  <link rel="stylesheet" href="/css/fonts.css?v=e266dd1a">
+  <link rel="stylesheet" href="/css/site.css?v=e266dd1a">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Corpus · toute votre enquête au même endroit, du consentement à la citation">
-  <meta property="og:description" content="Corpus est une plateforme web pour conduire une enquête sociologique de bout en bout : personnes enquêtées et consentements, entretiens, notes de terrain, questionnaires, réseaux, codage et exports vers R. Chaque modification est tracée.">
+  <meta property="og:title" content="Corpus · toute l’enquête sociologique au même endroit, du terrain au manuscrit">
+  <meta property="og:description" content="Douze dossiers, trois logiciels ? Corpus réunit toute l’enquête sociologique au même endroit : entretiens, questionnaires, réseaux, statistiques avec leur code R et manuscrit. Chaque chiffre garde sa source.">
   <meta property="og:url" content="https://moncorpus.fr/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
   <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=870c9c93"></script>
-  <script src="/js/gallery.js?v=870c9c93" defer></script>
+  <script src="/js/site.js?v=e266dd1a"></script>
+  <script src="/js/gallery.js?v=e266dd1a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">aller au contenu</a>
@@ -44,6 +44,7 @@
               data-open="menu" data-close="fermer" hidden>menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Rubriques du site">
         <ul>
+          <li><a href="/points-forts/">points forts</a></li>
           <li><a href="/features/">fonctionnalités</a></li>
           <li><a href="/gallery/">galerie</a></li>
           <li><a href="/blog/">blog</a></li>
@@ -65,50 +66,104 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
     <p class="eyebrow">Plateforme web pour l’enquête sociologique</p>
-    <h1 class="hero-title" id="hero-title">Votre enquête.<br><span>Tout au même endroit.</span></h1>
-    <p class="hero-lead">Entretiens, questionnaires, réseaux et codage dans un seul espace. Chaque citation et chaque chiffre gardent la trace de leur source.</p>
+    <h1 class="hero-title" id="hero-title">Douze dossiers, trois logiciels.<br><span>Un seul endroit.</span></h1>
+    <p class="hero-lead">Corpus réunit toute votre enquête, du premier entretien au dernier chapitre. Chaque citation et chaque chiffre gardent le lien vers leur source.</p>
     <div class="actions">
       <a class="btn btn-primary" href="mailto:contact@moncorpus.fr?subject=Demande%20de%20d%C3%A9monstration%20de%20Corpus">demander une démo <span aria-hidden="true">→</span></a>
-      <a class="link-quiet" href="#how">comment ça marche</a>
+      <a class="btn" href="/mobile/">Essayer le carnet gratuit</a>
     </div>
     <figure class="hero-video">
-      <video controls preload="none" playsinline width="1920" height="1080"
-             poster="/video/corpus-showreel-poster.jpg?v=5d98f28c"
-             aria-label="Présentation de Corpus en vidéo, 15 secondes, avec musique, sans parole." aria-describedby="showreel-desc">
-        <source src="/video/corpus-showreel.mp4?v=c9443646" type="video/mp4">
+      <video autoplay muted loop playsinline controls preload="metadata" width="1280" height="720" data-quiet-motion
+             poster="/video/corpus-hook-fr.jpg?v=b784bf8a"
+             aria-label="Corpus en 18 secondes, sans son. Le texte à l’écran change vite." aria-describedby="showreel-desc">
+        <source src="/video/corpus-hook-fr.mp4?v=ec5c87f1" type="video/mp4">
         Votre navigateur ne lit pas cette vidéo.
       </video>
       <figcaption>
-        <span class="video-meta">Corpus en 15 secondes · données fictives</span>
+        <span class="video-meta">Corpus en 18 secondes · sans son · données fictives</span>
         <details class="video-desc"><summary>Description de la vidéo</summary>
-          <p id="showreel-desc">La vidéo montre : « Votre enquête. Tout au même endroit. » ; une fenêtre de Corpus avec un entretien et une citation codée ; « Entretiens. Questionnaires. Réseaux. » ; une citation reliée à son entretien et au consentement : « Chaque citation connaît sa source. » ; « Sans IA. Rien ne se perd. » ; le logo et moncorpus.fr. Les données montrées sont fictives.</p>
+          <p id="showreel-desc">La vidéo affiche tour à tour : « Douze dossiers. Trois logiciels. Un seul endroit. » ; puis cinq écrans de Corpus légendés « Coder », « Compter », « Relier », « Composer », « Écrire » ; « Chaque chiffre sait d’où il vient : consentement, entretien, citation, chapitre » ; l’écran du carnet de terrain gratuit sur téléphone ; le logo et l’adresse moncorpus.fr. Toutes les données sont fictives.</p>
         </details>
       </figcaption>
     </figure>
-    <p class="hero-for"><b>Pour qui :</b> étudiants de master et doctorants, laboratoires et équipes de recherche, enseignants en méthodologie.</p>
+    <p class="hero-for"><b>Qui le fait :</b> une étudiante en sociologie (M2, Sorbonne Université) qui travaille dans le logiciel d’essais cliniques. Pilote fermé en préparation ; tout ce que vous voyez ici repose sur des données fictives.</p>
   </div>
 </section>
 
-<section class="band" id="problem" aria-labelledby="problem-title">
+<section class="band" id="atelier" aria-labelledby="atelier-title">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">01 · le problème</p>
-      <h2 id="problem-title">Une enquête, trop de fichiers.</h2>
-      <p class="sec-lead">Enregistrements, transcriptions, questionnaire, tableur, consentements papier. Souvent, le lien entre tout cela n’existe que dans les noms de fichiers et dans la mémoire de l’enquêteur.</p>
+      <p class="sec-no">01 · l’atelier et la rédaction</p>
+      <h2 id="atelier-title">Étalez tout. Puis écrivez le chapitre.</h2>
+      <p class="sec-lead">Une citation dans un fichier, un tableau dans un autre, une hypothèse au dos d’un ticket. Dans l’Atelier, ce sont des blocs : vous les déplacez, vous les empilez, vous composez le chapitre.</p>
     </header>
-    <ol class="pairs">
-      <li class="reveal"><span class="pair-no">01</span><h3>Tout au même endroit</h3><p class="now">L’entretien, sa transcription, les réponses au questionnaire et le consentement sont rattachés à la même personne, sous un code (par exemple P-014).</p><p class="was">Avant : un dictaphone, des e-mails, du papier, plusieurs tableaux.</p></li>
-      <li class="reveal"><span class="pair-no">02</span><h3>Chaque version conservée</h3><p class="now">Quand vous nettoyez ou anonymisez une transcription, Corpus crée une nouvelle version. L’original reste intact.</p><p class="was">Avant : « final », « final_2 », « final_corr ».</p></li>
-      <li class="reveal"><span class="pair-no">03</span><h3>Chaque chiffre a sa source</h3><p class="now">Un pourcentage renvoie aux réponses qui l’ont produit. Une citation renvoie à l’entretien et à la ligne d’où elle vient.</p><p class="was">Avant : d’où vient ce 38&nbsp;% ? Il faut s’en souvenir.</p></li>
-      <li class="reveal"><span class="pair-no">04</span><h3>Les personnes protégées</h3><p class="now">Les noms et coordonnées des personnes enquêtées sont chiffrés et n’apparaissent dans aucun export.</p><p class="was">Avant : des noms dans les noms de fichiers.</p></li>
+    <ol class="net-steps">
+      <li class="reveal"><span class="pair-no">01</span><h3>Envoyez une citation</h3><p>Sélectionnez un passage de l’entretien : il devient une carte. Elle dit qui parle et quand, et garde le lien vers la source.</p></li>
+      <li class="reveal"><span class="pair-no">02</span><h3>Posez un tableau croisé</h3><p>Il vient des réponses à votre questionnaire. Vous indiquez s’il confirme, contredit ou nuance l’hypothèse.</p></li>
+      <li class="reveal"><span class="pair-no">03</span><h3>Composez le chapitre</h3><p>Chaque pile devient une partie : pour, contre, nuances. Vous écrivez la suite dans la Rédaction et vous exportez vers Word, avec sommaire, notes de bas de page et bibliographie.</p></li>
     </ol>
+    <div class="atelier-shots">
+      <figure class="reveal">
+        <img src="/shots/fr/atelier.webp?v=63878ed3" alt="Une planche de l’Atelier : citations, tableau, photo, note de terrain et idées rangés en piles ; au milieu, une hypothèse et un tableau croisé qui la nuance." width="1600" height="1000" loading="lazy" decoding="async">
+        <figcaption>Une planche de l’Atelier · données fictives</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="/shots/fr/atelier-chapter.webp?v=0156238a" alt="Composition du chapitre : à gauche le choix des piles, à droite l’aperçu avec l’hypothèse, les citations pour et contre et un tableau croisé." width="1600" height="1000" loading="lazy" decoding="async">
+        <figcaption>De la planche au chapitre · données fictives</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-soft" id="stats" aria-labelledby="stats-title">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="sec-no">02 · statistiques</p>
+      <h2 id="stats-title">Des statistiques sans code. Et le code avec.</h2>
+      <p class="sec-lead">Vous déposez une variable, le résultat apparaît. Chaque calcul arrive avec son code R : votre jury peut le refaire, ligne par ligne.</p>
+    </header>
+    <ol class="net-steps">
+      <li class="reveal"><span class="pair-no">01</span><h3>Déposez une variable</h3><p>Les analyses en haut, les variables à gauche, le résultat à droite. Pas de bouton « Calculer ».</p></li>
+      <li class="reveal"><span class="pair-no">02</span><h3>Lisez le résultat</h3><p>Tris à plat, tableaux croisés, comparaisons, corrélations, régressions linéaire et logistique, ACM. Si les effectifs sont trop faibles pour se fier au p, Corpus l’écrit sous le tableau.</p></li>
+      <li class="reveal"><span class="pair-no">03</span><h3>Emportez le script</h3><p>Tous vos calculs dans un seul script R, téléchargé avec les données.</p></li>
+    </ol>
+    <div class="atelier-shots">
+      <figure class="reveal">
+        <img src="/shots/fr/stats.webp?v=ef43de51" alt="L’écran Statistiques : le ruban des analyses (description, tableaux, comparaison, régressions), le choix des données et la liste des outils." width="1600" height="1000" loading="lazy" decoding="async">
+        <figcaption>L’écran Statistiques · données fictives</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark pocket-band" id="terrain" aria-labelledby="pocket-title">
+  <div class="wrap pocket">
+    <div class="pocket-text reveal">
+      <p class="sec-no">03 · dans la poche</p>
+      <h2 id="pocket-title">Un carnet de terrain gratuit, dès aujourd’hui.</h2>
+      <p class="sec-lead">Pas besoin d’attendre la plateforme. Corpus terrain s’utilise seul, sur votre téléphone : vous notez, vous photographiez, même sans réseau. Vous repartez avec un document Word par note.</p>
+      <ul class="pocket-facts">
+        <li>Gratuit, sans inscription</li>
+        <li>Fonctionne sans réseau</li>
+        <li>Rien ne quitte le téléphone</li>
+        <li>Export en documents Word</li>
+      </ul>
+      <p class="actions">
+        <a class="btn btn-primary" href="/terrain/">Ouvrir l’application <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/mobile/">Voir comment ça marche</a>
+      </p>
+    </div>
+    <div class="pocket-phones reveal">
+      <img src="/img/terrain/home.fr.webp?v=a64f9f1a" alt="Écran d’accueil de Corpus terrain : Nouvelle note, Photo, Audio, Document, puis le carnet rangé par jour." width="780" height="1688" loading="lazy" decoding="async">
+      <img src="/img/terrain/note.fr.webp?v=54f30de3" alt="Une note de Corpus terrain avec son titre, sa date, son texte et deux photos." width="780" height="1688" loading="lazy" decoding="async">
+    </div>
   </div>
 </section>
 
 <div id="how">
 <section class="band wrap provenance" aria-labelledby="prov-title" data-draw>
-  <p class="sec-no">02 · comment ça marche</p>
-  <h2 class="prov-title" id="prov-title">Du consentement à l’export, sans rien perdre.</h2>
+  <p class="sec-no">04 · traçabilité</p>
+  <h2 class="prov-title" id="prov-title">« D’où vient ce chiffre ? » Suivez le fil.</h2>
   <div class="prov-track">
     <span class="prov-rail" aria-hidden="true"></span>
     <ol class="prov-stops">
@@ -119,7 +174,7 @@
       <li><span class="prov-dot" aria-hidden="true"></span><b>export R</b><span>tableau des codes</span></li>
     </ol>
   </div>
-  <p class="prov-note">Vous ajoutez une personne et son consentement, puis l’entretien et sa transcription. Vous codez les passages importants. À l’export, chaque citation garde le lien vers sa transcription, son entretien et le consentement. Chaque modification est inscrite au journal.</p>
+  <p class="prov-note">Une citation renvoie à sa transcription, à son entretien et au consentement. Un pourcentage renvoie aux réponses qui l’ont produit. L’original n’est jamais écrasé : chaque correction crée une version, avec son motif, et s’inscrit au journal.</p>
 </section>
 
 </div>
@@ -127,9 +182,9 @@
 <section class="band band-soft" id="reseaux" aria-labelledby="net-title">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">03 · sociologie des réseaux</p>
-      <h2 id="net-title">Étudier les liens entre les personnes.</h2>
-      <p class="sec-lead">En entretien, on parle sans cesse des autres : le cousin qui a aidé à trouver un logement, la voisine qui a parlé d’un premier emploi. L’analyse de réseaux étudie ces liens : qui est relié à qui, qui sert d’intermédiaire, quels groupes se forment. Dans Corpus, vous notez les liens dans un simple tableau et la plateforme dessine le réseau.</p>
+      <p class="sec-no">05 · réseaux</p>
+      <h2 id="net-title">Du tableau « qui a aidé qui » au graphe.</h2>
+      <p class="sec-lead">En entretien, on parle sans cesse des autres : le cousin qui a trouvé le logement, la voisine qui a parlé du premier emploi. Notez ces liens en trois colonnes. Corpus dessine le réseau.</p>
     </header>
     <ol class="net-steps">
       <li class="reveal"><span class="pair-no">01</span><h3>Notez les liens</h3><p>Trois colonnes : individu, type de lien, individu 2. Un fichier XLSX ou CSV, ou un simple copier-coller.</p></li>
@@ -157,48 +212,54 @@
 <section class="band" id="inside" aria-labelledby="inside-title">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">04 · aperçu</p>
-      <h2 id="inside-title">Qualitatif et quantitatif, au même endroit.</h2>
-      <p class="sec-lead">Captures de la plateforme sur une enquête de démonstration aux données fictives. Tout s’exporte dans des formats ouverts (CSV, JSON, DOCX, R, GraphML), lisibles sans Corpus.</p>
+      <p class="sec-no">06 · qualitatif et quantitatif</p>
+      <h2 id="inside-title">Codez les entretiens. Collectez les questionnaires.</h2>
+      <p class="sec-lead">Les deux moitiés de l’enquête vivent sous les mêmes codes de personnes. Et vous repartez quand vous voulez : tout s’exporte en formats ouverts (CSV, JSON, DOCX, R, GraphML), lisibles sans Corpus.</p>
     </header>
     <ul class="shots-grid">
       <li class="shot-card reveal">
         <figure class="polaroid">
-  <img class="polaroid-photo" src="/shots/fr/text.webp?v=de7d92ae" alt="Un entretien en cours de codage : extraits surlignés, codes et codeurs." loading="lazy" decoding="async" width="1600" height="1000">
+  <img class="polaroid-photo" src="/shots/fr/text.webp?v=72bde220" alt="Un entretien en cours de codage : extraits surlignés, codes et codeurs." loading="lazy" decoding="async" width="1600" height="1000">
   <figcaption>Codage d’un entretien</figcaption>
 </figure>
 
-        <p class="shot-note">Vous surlignez un passage et lui donnez un code, ou vous le gardez comme citation.</p>
+        <p class="shot-note">Surlignez un passage, donnez-lui un code ou gardez-le comme citation.</p>
       </li>
       <li class="shot-card reveal">
         <figure class="polaroid">
-  <img class="polaroid-photo" src="/shots/fr/survey.webp?v=aa599ab2" alt="L’éditeur de questionnaire avec ses questions et la collecte des réponses." loading="lazy" decoding="async" width="1600" height="1000">
+  <img class="polaroid-photo" src="/shots/fr/survey.webp?v=cd478d3a" alt="L’éditeur de questionnaire avec ses questions et la collecte des réponses." loading="lazy" decoding="async" width="1600" height="1000">
   <figcaption>Questionnaire</figcaption>
 </figure>
 
-        <p class="shot-note">Collecte par lien, nettoyage des réponses avec une raison pour chaque règle, export vers R.</p>
+        <p class="shot-note">Collectez par lien. Nettoyez avec un motif pour chaque règle. Exportez vers R.</p>
       </li>
       <li class="shot-card reveal">
         <figure class="polaroid">
-  <img class="polaroid-photo" src="/shots/fr/audit.webp?v=287b01bb" alt="Le journal d’audit : qui, quoi, quand, avant et après." loading="lazy" decoding="async" width="1600" height="1000">
+  <img class="polaroid-photo" src="/shots/fr/audit.webp?v=0f1c919a" alt="Le journal d’audit : qui, quoi, quand, avant et après." loading="lazy" decoding="async" width="1600" height="1000">
   <figcaption>Journal</figcaption>
 </figure>
 
-        <p class="shot-note">Qui a modifié quoi et quand, avec la valeur avant et après.</p>
+        <p class="shot-note">Qui a modifié quoi, et quand. Avec la valeur avant et après.</p>
       </li>
     </ul>
-    <p class="more"><a class="link-arrow" href="/features/">Toutes les fonctionnalités</a></p>
+    <p class="more more-row"><a class="btn btn-primary" href="/points-forts/">Les huit points forts <span aria-hidden="true">→</span></a> <a class="link-arrow" href="/features/">Les quatorze modules</a></p>
   </div>
 </section>
 
-<section class="band" aria-labelledby="principles-title">
-  <div class="wrap principles">
+<section class="band band-soft" id="donnees" aria-labelledby="data-title">
+  <div class="wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">05 · intégrité des données</p>
-      <h2 id="principles-title">ALCOA+</h2>
-      <p class="sec-lead">Des règles de qualité des données venues de la recherche clinique, appliquées à l’enquête sociologique. L’idée est simple : pour chaque donnée, on sait qui l’a saisie ou modifiée, quand et pourquoi.</p>
+      <p class="sec-no">07 · données et sécurité</p>
+      <h2 id="data-title">Les personnes enquêtées d’abord.</h2>
+      <p class="sec-lead">Des règles de qualité des données venues de la recherche clinique (ALCOA+), appliquées à l’enquête sociologique. Pour chaque donnée, on sait qui l’a saisie ou modifiée, quand et pourquoi.</p>
     </header>
-    <figure class="alcoa reveal" aria-labelledby="alcoa-title">
+    <ul class="cards cards-4">
+      <li class="card reveal"><h3>Des codes, pas des noms</h3><p>Chaque personne reçoit un code, par exemple P-014. Les noms et coordonnées sont chiffrés, rangés à part des entretiens, absents de tous les exports.</p></li>
+      <li class="card reveal"><h3>Retrait</h3><p>Une personne retire son consentement ? Ses entretiens, citations et réponses sortent de tous les exports.</p></li>
+      <li class="card reveal"><h3>Accès et journal</h3><p>Mot de passe et code reçu par e-mail. Des rôles pour chaque enquête. Chaque modification est inscrite au journal.</p></li>
+      <li class="card reveal"><h3>RGPD</h3><p>Lors du pilote, l’établissement sera responsable de traitement. Aucune donnée réelle avant la signature d’un contrat (art. 28 du RGPD).</p></li>
+    </ul>
+    <figure class="alcoa alcoa-inline reveal" aria-labelledby="alcoa-title">
       <figcaption class="visually-hidden" id="alcoa-title">ALCOA+ : principes appliqués dans Corpus</figcaption>
       <ul class="alcoa-grid">
         <li><b aria-hidden="true">A</b><span>attribuable</span><small>auteur de chaque saisie</small></li>
@@ -213,21 +274,6 @@
       </ul>
       <p class="alcoa-note">Les lettres viennent des mots anglais (Attributable, Legible, Contemporaneous…). Les cinq premiers principes forment l’acronyme ALCOA d’origine ; les quatre suivants ont été ajoutés avec ALCOA+.</p>
     </figure>
-  </div>
-</section>
-
-<section class="band band-soft" aria-labelledby="data-title">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="sec-no">06 · données et sécurité</p>
-      <h2 id="data-title">Les personnes enquêtées d’abord.</h2>
-    </header>
-    <ul class="cards cards-4">
-      <li class="card reveal"><h3>RGPD</h3><p>Lors du pilote, l’établissement sera responsable de traitement. Aucune donnée réelle avant la signature d’un contrat (art. 28 du RGPD).</p></li>
-      <li class="card reveal"><h3>Noms chiffrés</h3><p>Les noms et coordonnées sont chiffrés et rangés à part des entretiens. Les scans de consentement ne sont visibles que par les rôles autorisés.</p></li>
-      <li class="card reveal"><h3>Retrait</h3><p>Si une personne retire son consentement, ses entretiens, citations et réponses sont exclus de tous les exports.</p></li>
-      <li class="card reveal"><h3>Accès et journal</h3><p>Mot de passe et code reçu par e-mail. Des rôles pour chaque enquête. Chaque modification est inscrite au journal.</p></li>
-    </ul>
     <div class="no-ai reveal" id="no-ai-note">
       <p class="no-ai-title">Sans IA. Rien ne se perd.</p>
       <p>Corpus ne contient aucune fonction d’intelligence artificielle, n’envoie rien à un service d’IA et n’entraîne aucun modèle. L’interprétation reste le travail du sociologue. <a href="#no-ai">En savoir plus</a></p>
@@ -238,17 +284,17 @@
 <section class="band" id="questions" aria-labelledby="faq-title">
   <div class="wrap faq-wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">07 · questions</p>
-      <h2 id="faq-title">Questions fréquentes</h2>
+      <p class="sec-no">08 · questions</p>
+      <h2 id="faq-title">Sept questions avant de demander une démo.</h2>
     </header>
     <div class="faq reveal">
       <details>
         <summary>À qui s’adresse Corpus ?</summary>
-        <p>Aux étudiants de master et aux doctorants, pour un mémoire ou une thèse, du thème jusqu’à l’analyse. Aux laboratoires et aux équipes qui mènent une enquête à plusieurs, avec des rôles (le codeur, par exemple, ne voit pas les noms). Aux enseignants en méthodologie : une enquête de démonstration aux données fictives montre tout le parcours, et un mode pédagogique pour le M1 est en préparation.</p>
+        <p>Aux étudiants de master et aux doctorants : un mémoire ou une thèse, du thème jusqu’au manuscrit. Aux laboratoires et aux équipes qui enquêtent à plusieurs, avec des rôles (le codeur, par exemple, ne voit pas les noms). Aux enseignants en méthodologie : une enquête de démonstration aux données fictives montre tout le parcours, et un mode pédagogique pour le M1 est en préparation.</p>
       </details>
       <details>
         <summary>Faut-il savoir programmer ?</summary>
-        <p>Non. Corpus s’utilise dans le navigateur, comme un site. L’export vers R existe pour ceux qui veulent aller plus loin, mais il n’est pas nécessaire.</p>
+        <p>Non. Corpus s’utilise dans le navigateur, comme un site. Le code R est fourni pour qui veut refaire les calculs. Personne n’est obligé de l’ouvrir.</p>
       </details>
       <details id="no-ai">
         <summary>Corpus utilise-t-il l’intelligence artificielle ?</summary>
@@ -270,7 +316,7 @@
       </details>
       <details>
         <summary>Comment accéder à Corpus ?</summary>
-        <p>Corpus n’est pas encore ouvert. L’accès se fera sur invitation, dans le cadre d’un pilote fermé. Écrivez-nous : nous vous présenterons la plateforme sur une enquête de démonstration aux données fictives.</p>
+        <p>Corpus n’est pas encore ouvert. L’accès se fera sur invitation, dans le cadre d’un pilote fermé. Écrivez-nous : nous vous montrons la plateforme sur une enquête de démonstration aux données fictives. Le carnet de terrain, lui, est déjà ouvert à tous.</p>
       </details>
       <details>
         <summary>Combien coûte Corpus ?</summary>
@@ -280,31 +326,12 @@
   </div>
 </section>
 
-<section class="band band-soft" aria-labelledby="pilot-title">
-  <div class="wrap pilot">
-    <div class="reveal">
-      <p class="sec-no">08 · état du projet</p>
-      <h2 id="pilot-title">Pilote fermé en préparation.</h2>
-      <p class="sec-lead">Corpus est un projet indépendant, conçu et développé à Paris par Snezhana Galimova, étudiante en Master 2 de sociologie à Sorbonne Université et salariée d’une entreprise qui développe des logiciels pour les essais cliniques. Il n’est rattaché à aucun établissement. Le serveur qui accueillera les données n’est pas encore en service, et aucune donnée réelle n’est hébergée.</p>
-      <div class="actions"><a class="btn btn-primary" href="mailto:contact@moncorpus.fr?subject=Demande%20de%20d%C3%A9monstration%20de%20Corpus">demander une démo <span aria-hidden="true">→</span></a> <a class="link-quiet" href="/about/">à propos</a></div>
-    </div>
-    <dl class="facts reveal" aria-label="État des lieux">
-      <div><dt>langues</dt><dd>fr · en · ru</dd></div>
-      <div><dt>accès</dt><dd>sur invitation</dd></div>
-      <div><dt>connexion</dt><dd>mot de passe + code</dd></div>
-      <div><dt>intelligence artificielle</dt><dd>aucune</dd></div>
-      <div><dt>traceurs · cookies</dt><dd>0 · 0</dd></div>
-      <div><dt>pilote</dt><dd>en préparation</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="blog-title">
+<section class="band band-soft" aria-labelledby="blog-title">
   <div class="wrap">
     <div class="sec-row">
       <header class="sec-head">
-        <p class="sec-no">09 · blog</p>
-        <h2 id="blog-title">Blog</h2>
+        <p class="sec-no">à lire · blog</p>
+        <h2 id="blog-title">La méthode, pas à pas.</h2>
       </header>
       <a class="link-arrow" href="/blog/">Tous les articles</a>
     </div>
@@ -339,6 +366,25 @@
 </li>    </ul>
   </div>
 </section>
+
+<section class="band" id="projet" aria-labelledby="pilot-title">
+  <div class="wrap pilot">
+    <div class="reveal">
+      <p class="sec-no">09 · le projet</p>
+      <h2 id="pilot-title">Demandez une démo. Ou commencez par le carnet.</h2>
+      <p class="sec-lead">Corpus est conçu et développé à Paris par Snezhana Galimova, étudiante en Master 2 de sociologie à Sorbonne Université et salariée d’une entreprise qui développe des logiciels pour les essais cliniques. Projet indépendant, rattaché à aucun établissement. Le pilote fermé se prépare : le serveur qui accueillera les données n’est pas encore en service, et aucune donnée réelle n’est hébergée.</p>
+      <div class="actions"><a class="btn btn-primary" href="mailto:contact@moncorpus.fr?subject=Demande%20de%20d%C3%A9monstration%20de%20Corpus">demander une démo <span aria-hidden="true">→</span></a> <a class="btn" href="/mobile/">Essayer le carnet gratuit</a> <a class="link-quiet" href="/about/">à propos</a></div>
+    </div>
+    <dl class="facts reveal" aria-label="État des lieux">
+      <div><dt>langues</dt><dd>fr · en · ru</dd></div>
+      <div><dt>accès</dt><dd>sur invitation</dd></div>
+      <div><dt>connexion</dt><dd>mot de passe + code</dd></div>
+      <div><dt>intelligence artificielle</dt><dd>aucune</dd></div>
+      <div><dt>traceurs · cookies</dt><dd>0 · 0</dd></div>
+      <div><dt>pilote</dt><dd>en préparation</dd></div>
+    </dl>
+  </div>
+</section>
   </main>
 
   <footer class="site-footer">
@@ -349,13 +395,14 @@
         <nav aria-label="Liens utiles">
           <h2>le site</h2>
           <ul class="footer-links">
+<li><a href="/points-forts/">points forts</a></li>
 <li><a href="/features/">fonctionnalités</a></li>
 <li><a href="/gallery/">galerie</a></li>
 <li><a href="/blog/">blog</a></li>
 <li><a href="/about/">à propos</a></li>
 <li><a href="/team/">équipe</a></li>
 <li><a href="/contacts/">contact</a></li>
-            <li><a href="/mobile/">application pour téléphone (démo)</a></li>
+            <li><a href="/mobile/">carnet pour téléphone (gratuit)</a></li>
             <li><a href="/feed.xml">rss</a></li>
           </ul>
         </nav>

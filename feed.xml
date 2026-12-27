@@ -4,7 +4,7 @@
   <title>Corpus · blog</title>
   <link>https://moncorpus.fr/blog/</link>
   <atom:link href="https://moncorpus.fr/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>Corpus est une plateforme web pour conduire une enquête sociologique de bout en bout : personnes enquêtées et consentements, entretiens, notes de terrain, questionnaires, réseaux, codage et exports vers R. Chaque modification est tracée.</description>
+  <description>Douze dossiers, trois logiciels ? Corpus réunit toute l’enquête sociologique au même endroit : entretiens, questionnaires, réseaux, statistiques avec leur code R et manuscrit. Chaque chiffre garde sa source.</description>
   <language>fr</language>
   <item>
     <title>L’analyse de réseaux dans Corpus : du tableau de liens au graphe et aux indicateurs</title>
@@ -72,7 +72,7 @@
 <p class="aside">l’image n’est pas une conclusion, c’est une invitation à retourner au tableau.</p>
 <p>Une disposition peut faire apparaître un groupe là où il n’y en a pas, et cacher un lien derrière un autre nœud. Tout ce que vous avez vu sur l’image, vérifiez-le par les chiffres.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/network.webp?v=8a3f2d18" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/network.webp?v=5a833c0d" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
 <figcaption>« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces</figcaption>
 </figure>
 <h2 id="étape-4-calculer">Étape 4. Calculer</h2>
@@ -85,7 +85,7 @@
 </ul>
 <p>Et la réserve la plus importante. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/net-metrics.webp?v=a6d7681c" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/net-metrics.webp?v=3cc4aca7" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
 <figcaption>les indicateurs du même réseau, avec un rappel de lecture</figcaption>
 </figure>
 <h2 id="étape-5-enregistrer-pour-retrouver-dans-un-an">Étape 5. Enregistrer pour retrouver dans un an</h2>

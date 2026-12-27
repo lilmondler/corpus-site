@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Corpus · всё исследование в одном месте, от согласия до цитаты</title>
-  <meta name="description" content="Corpus: веб-платформа для ведения социологического исследования целиком: участники и согласия, интервью, полевые заметки, анкеты, сети, кодирование и выгрузка в R. Каждое изменение записывается в журнал.">
+  <title>Corpus · всё социологическое исследование в одном месте, от поля до рукописи</title>
+  <meta name="description" content="Двенадцать папок, три программы? Corpus собирает всё социологическое исследование в одном месте: интервью, анкеты, сети, статистика с кодом R и рукопись. У каждой цифры есть источник.">
   <meta name="author" content="Снежана Галимова">
   <meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://moncorpus.fr/ru/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/">
@@ -14,12 +14,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=870c9c93">
-  <link rel="stylesheet" href="/css/site.css?v=870c9c93">
+  <link rel="stylesheet" href="/css/fonts.css?v=e266dd1a">
+  <link rel="stylesheet" href="/css/site.css?v=e266dd1a">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Corpus · всё исследование в одном месте, от согласия до цитаты">
-  <meta property="og:description" content="Corpus: веб-платформа для ведения социологического исследования целиком: участники и согласия, интервью, полевые заметки, анкеты, сети, кодирование и выгрузка в R. Каждое изменение записывается в журнал.">
+  <meta property="og:title" content="Corpus · всё социологическое исследование в одном месте, от поля до рукописи">
+  <meta property="og:description" content="Двенадцать папок, три программы? Corpus собирает всё социологическое исследование в одном месте: интервью, анкеты, сети, статистика с кодом R и рукопись. У каждой цифры есть источник.">
   <meta property="og:url" content="https://moncorpus.fr/ru/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
   <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=870c9c93"></script>
-  <script src="/js/gallery.js?v=870c9c93" defer></script>
+  <script src="/js/site.js?v=e266dd1a"></script>
+  <script src="/js/gallery.js?v=e266dd1a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">к содержанию</a>
@@ -44,6 +44,7 @@
               data-open="меню" data-close="закрыть" hidden>меню</button>
       <nav class="site-nav" id="site-nav" aria-label="Разделы сайта">
         <ul>
+          <li><a href="/ru/points-forts/">главное</a></li>
           <li><a href="/ru/features/">возможности</a></li>
           <li><a href="/ru/gallery/">галерея</a></li>
           <li><a href="/ru/blog/">блог</a></li>
@@ -65,50 +66,104 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
     <p class="eyebrow">Веб-платформа для социологического исследования</p>
-    <h1 class="hero-title" id="hero-title">Ваше исследование.<br><span>Всё в одном месте.</span></h1>
-    <p class="hero-lead">Интервью, анкеты, сети и кодирование в одном пространстве. У каждой цитаты и каждой цифры виден источник.</p>
+    <h1 class="hero-title" id="hero-title">Двенадцать папок, три программы.<br><span>Одно место.</span></h1>
+    <p class="hero-lead">Corpus собирает всё исследование, от первого интервью до последней главы. Каждая цитата и каждая цифра помнят свой источник.</p>
     <div class="actions">
       <a class="btn btn-primary" href="mailto:contact@moncorpus.fr?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20Corpus">запросить демо <span aria-hidden="true">→</span></a>
-      <a class="link-quiet" href="#how">как это работает</a>
+      <a class="btn" href="/ru/mobile/">Попробовать блокнот бесплатно</a>
     </div>
     <figure class="hero-video">
-      <video controls preload="none" playsinline width="1920" height="1080"
-             poster="/video/corpus-showreel-poster.jpg?v=5d98f28c"
-             aria-label="Видео о Corpus, 15 секунд, с музыкой, без голоса (текст на экране на французском)." aria-describedby="showreel-desc">
-        <source src="/video/corpus-showreel.mp4?v=c9443646" type="video/mp4">
+      <video autoplay muted loop playsinline controls preload="metadata" width="1280" height="720" data-quiet-motion
+             poster="/video/corpus-hook-ru.jpg?v=175f8a48"
+             aria-label="Corpus за 18 секунд, без звука. Текст на экране сменяется быстро." aria-describedby="showreel-desc">
+        <source src="/video/corpus-hook-ru.mp4?v=b3bf6111" type="video/mp4">
         Ваш браузер не воспроизводит это видео.
       </video>
       <figcaption>
-        <span class="video-meta">Corpus за 15 секунд · данные вымышленные</span>
+        <span class="video-meta">Corpus за 18 секунд · без звука · данные вымышленные</span>
         <details class="video-desc"><summary>Описание видео</summary>
-          <p id="showreel-desc">В видео: «Ваше исследование. Всё в одном месте.»; окно Corpus с интервью и закодированной цитатой; «Интервью. Анкеты. Сети.»; цитата, связанная с интервью и согласием: «У каждой цитаты есть источник.»; «Без ИИ. Ничего не теряется.»; логотип и moncorpus.fr. Все данные в видео вымышленные.</p>
+          <p id="showreel-desc">В видео по очереди появляются слова: «Двенадцать папок. Три программы. Одно место.»; затем пять экранов Corpus с подписями «Кодировать», «Считать», «Связывать», «Собирать», «Писать»; «Каждая цифра знает, откуда она: согласие, интервью, цитата, глава»; экран бесплатного полевого блокнота на телефоне; логотип и адрес moncorpus.fr. Все данные вымышленные.</p>
         </details>
       </figcaption>
     </figure>
-    <p class="hero-for"><b>Для кого:</b> магистранты и аспиранты, лаборатории и исследовательские группы, преподаватели методологии.</p>
+    <p class="hero-for"><b>Кто делает:</b> студентка-социолог (M2, Sorbonne Université), которая работает в разработке программ для клинических исследований. Готовим закрытый пилот; все данные на этом сайте вымышленные.</p>
   </div>
 </section>
 
-<section class="band" id="problem" aria-labelledby="problem-title">
+<section class="band" id="atelier" aria-labelledby="atelier-title">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">01 · проблема</p>
-      <h2 id="problem-title">Одно исследование, слишком много файлов.</h2>
-      <p class="sec-lead">Записи, расшифровки, анкета, таблицы, бумажные согласия. Часто всё это связывают только названия файлов и память исследователя.</p>
+      <p class="sec-no">01 · мастерская и рукопись</p>
+      <h2 id="atelier-title">Разложите всё. Потом напишите главу.</h2>
+      <p class="sec-lead">Цитата в одном файле, таблица в другом, гипотеза на обороте чека. В «Мастерской» всё это блоки: вы их двигаете, складываете в стопки и собираете главу.</p>
     </header>
-    <ol class="pairs">
-      <li class="reveal"><span class="pair-no">01</span><h3>Всё в одном месте</h3><p class="now">Интервью, его расшифровка, ответы на анкету и согласие привязаны к одному участнику под шифром (например, P-014).</p><p class="was">Раньше: диктофон, письма, бумага, несколько таблиц.</p></li>
-      <li class="reveal"><span class="pair-no">02</span><h3>Все версии сохраняются</h3><p class="now">Когда вы чистите или анонимизируете расшифровку, Corpus создаёт новую версию. Оригинал остаётся нетронутым.</p><p class="was">Раньше: «финал», «финал_2», «финал_правки».</p></li>
-      <li class="reveal"><span class="pair-no">03</span><h3>У каждой цифры есть источник</h3><p class="now">Процент ведёт к ответам, из которых он посчитан. Цитата ведёт к интервью и строке, откуда она взята.</p><p class="was">Раньше: откуда эти 38 %? Приходится вспоминать.</p></li>
-      <li class="reveal"><span class="pair-no">04</span><h3>Участники защищены</h3><p class="now">Имена и контакты участников зашифрованы и не попадают ни в одну выгрузку.</p><p class="was">Раньше: имена в названиях файлов.</p></li>
+    <ol class="net-steps">
+      <li class="reveal"><span class="pair-no">01</span><h3>Отправьте цитату</h3><p>Выделите фразу в интервью, и она станет карточкой. На ней видно, кто это сказал и когда, рядом ссылка на источник.</p></li>
+      <li class="reveal"><span class="pair-no">02</span><h3>Положите таблицу сопряжённости</h3><p>Она строится по ответам вашей анкеты. Вы отмечаете: подтверждает гипотезу, спорит с ней или уточняет.</p></li>
+      <li class="reveal"><span class="pair-no">03</span><h3>Соберите главу</h3><p>Каждая стопка становится разделом: за, против, уточняют. Дальше вы пишете в «Рукописи» и выгружаете в Word с оглавлением, сносками и списком литературы.</p></li>
     </ol>
+    <div class="atelier-shots">
+      <figure class="reveal">
+        <img src="/shots/ru/atelier.webp?v=17ce7d51" alt="Доска «Мастерской»: цитаты, таблица, фото, заметка и мысли разложены по стопкам; в средней стопке гипотеза и таблица, которая её уточняет." width="1600" height="1000" loading="lazy" decoding="async">
+        <figcaption>Доска в «Мастерской» · данные вымышленные</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="/shots/ru/atelier-chapter.webp?v=e6d09f25" alt="Сборка главы: слева выбор стопок, справа предпросмотр с гипотезой, цитатами за и против и таблицей сопряжённости." width="1600" height="1000" loading="lazy" decoding="async">
+        <figcaption>От доски к главе · данные вымышленные</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-soft" id="stats" aria-labelledby="stats-title">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="sec-no">02 · статистика</p>
+      <h2 id="stats-title">Статистика без кода. И код в придачу.</h2>
+      <p class="sec-lead">Кладёте переменную в поле, и результат появляется сам. К каждому расчёту приложен код R: комиссия может повторить его строка за строкой.</p>
+    </header>
+    <ol class="net-steps">
+      <li class="reveal"><span class="pair-no">01</span><h3>Положите переменную</h3><p>Анализы сверху, переменные слева, результат справа. Кнопки «Посчитать» нет.</p></li>
+      <li class="reveal"><span class="pair-no">02</span><h3>Прочитайте результат</h3><p>Частоты, таблицы сопряжённости, сравнения, корреляции, линейная и логистическая регрессии, анализ соответствий. Если ожидаемые частоты малы и p доверять нельзя, Corpus пишет об этом под таблицей.</p></li>
+      <li class="reveal"><span class="pair-no">03</span><h3>Заберите скрипт</h3><p>Все расчёты собираются в один файл R. Он скачивается вместе с данными.</p></li>
+    </ol>
+    <div class="atelier-shots">
+      <figure class="reveal">
+        <img src="/shots/ru/stats.webp?v=3bc5f7c1" alt="Экран «Статистика»: лента анализов (описание, таблицы, сравнение, регрессии), выбор данных и список инструментов." width="1600" height="1000" loading="lazy" decoding="async">
+        <figcaption>Экран «Статистика» · данные вымышленные</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark pocket-band" id="terrain" aria-labelledby="pocket-title">
+  <div class="wrap pocket">
+    <div class="pocket-text reveal">
+      <p class="sec-no">03 · в кармане</p>
+      <h2 id="pocket-title">Бесплатный полевой блокнот уже сегодня.</h2>
+      <p class="sec-lead">Платформу ждать не нужно. Corpus terrain работает сам по себе, на вашем телефоне: вы пишете и снимаете, даже без сети. А забираете документ Word на каждую заметку.</p>
+      <ul class="pocket-facts">
+        <li>Бесплатно, без регистрации</li>
+        <li>Работает без сети</li>
+        <li>Ничего не покидает телефон</li>
+        <li>Выгрузка в документы Word</li>
+      </ul>
+      <p class="actions">
+        <a class="btn btn-primary" href="/terrain/">Открыть приложение <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/ru/mobile/">Как это работает</a>
+      </p>
+    </div>
+    <div class="pocket-phones reveal">
+      <img src="/img/terrain/home.ru.webp?v=26e06049" alt="Главный экран Corpus terrain: «Новая заметка», «Фото», «Аудио», «Документ», ниже блокнот по дням." width="780" height="1688" loading="lazy" decoding="async">
+      <img src="/img/terrain/note.ru.webp?v=a4b0c824" alt="Заметка в Corpus terrain: название, дата, текст и два фото." width="780" height="1688" loading="lazy" decoding="async">
+    </div>
   </div>
 </section>
 
 <div id="how">
 <section class="band wrap provenance" aria-labelledby="prov-title" data-draw>
-  <p class="sec-no">02 · как это работает</p>
-  <h2 class="prov-title" id="prov-title">От согласия до выгрузки, ничего не теряя.</h2>
+  <p class="sec-no">04 · происхождение данных</p>
+  <h2 class="prov-title" id="prov-title">«Откуда эта цифра?» Идите по линии.</h2>
   <div class="prov-track">
     <span class="prov-rail" aria-hidden="true"></span>
     <ol class="prov-stops">
@@ -119,7 +174,7 @@
       <li><span class="prov-dot" aria-hidden="true"></span><b>выгрузка в R</b><span>таблица кодов</span></li>
     </ol>
   </div>
-  <p class="prov-note">Вы добавляете участника и его согласие, потом интервью и расшифровку. Отмечаете кодами важные фрагменты. В выгрузке каждая цитата остаётся связанной с расшифровкой, интервью и согласием. Каждое изменение записывается в журнал.</p>
+  <p class="prov-note">Цитата ведёт к расшифровке, интервью и согласию. Процент ведёт к ответам, из которых он посчитан. Оригинал не перезаписывается: каждая правка создаёт новую версию с причиной и попадает в журнал.</p>
 </section>
 
 </div>
@@ -127,9 +182,9 @@
 <section class="band band-soft" id="reseaux" aria-labelledby="net-title">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">03 · социология сетей</p>
-      <h2 id="net-title">Изучать связи между людьми.</h2>
-      <p class="sec-lead">В интервью люди постоянно говорят о других: двоюродный брат помог найти жильё, соседка подсказала, где найти первую работу. Сетевой анализ изучает эти связи: кто с кем связан, кто служит посредником, какие складываются группы. В Corpus вы записываете связи в простую таблицу, а платформа рисует сеть.</p>
+      <p class="sec-no">05 · сети</p>
+      <h2 id="net-title">От таблицы «кто кому помог» к графу.</h2>
+      <p class="sec-lead">В интервью люди постоянно говорят о других: двоюродный брат нашёл жильё, соседка подсказала первую работу. Запишите эти связи в три столбца. Corpus нарисует сеть.</p>
     </header>
     <ol class="net-steps">
       <li class="reveal"><span class="pair-no">01</span><h3>Запишите связи</h3><p>Три столбца: индивид, тип связи, индивид 2. Файл XLSX или CSV или просто вставка из буфера.</p></li>
@@ -157,48 +212,54 @@
 <section class="band" id="inside" aria-labelledby="inside-title">
   <div class="wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">04 · что внутри</p>
-      <h2 id="inside-title">Качественное и количественное в одном месте.</h2>
-      <p class="sec-lead">Скриншоты платформы на демо-исследовании с вымышленными данными. Всё выгружается в открытых форматах (CSV, JSON, DOCX, R, GraphML), которые читаются без Corpus.</p>
+      <p class="sec-no">06 · качественное и количественное</p>
+      <h2 id="inside-title">Кодируйте интервью. Собирайте анкеты.</h2>
+      <p class="sec-lead">Обе половины исследования живут под одними шифрами участников. И уйти можно в любой момент: всё выгружается в открытых форматах (CSV, JSON, DOCX, R, GraphML), которые читаются без Corpus.</p>
     </header>
     <ul class="shots-grid">
       <li class="shot-card reveal">
         <figure class="polaroid">
-  <img class="polaroid-photo" src="/shots/ru/text.webp?v=f24f9391" alt="Интервью в процессе кодирования: выделенные фрагменты, коды и кодировщики." loading="lazy" decoding="async" width="1600" height="1000">
+  <img class="polaroid-photo" src="/shots/ru/text.webp?v=0d8337b6" alt="Интервью в процессе кодирования: выделенные фрагменты, коды и кодировщики." loading="lazy" decoding="async" width="1600" height="1000">
   <figcaption>Кодирование интервью</figcaption>
 </figure>
 
-        <p class="shot-note">Выделяете фрагмент и даёте ему код или сохраняете как цитату.</p>
+        <p class="shot-note">Выделите фрагмент, дайте ему код или сохраните как цитату.</p>
       </li>
       <li class="shot-card reveal">
         <figure class="polaroid">
-  <img class="polaroid-photo" src="/shots/ru/survey.webp?v=d7c66b1a" alt="Редактор анкеты с вопросами и сбором ответов." loading="lazy" decoding="async" width="1600" height="1000">
+  <img class="polaroid-photo" src="/shots/ru/survey.webp?v=5a441d2d" alt="Редактор анкеты с вопросами и сбором ответов." loading="lazy" decoding="async" width="1600" height="1000">
   <figcaption>Анкета</figcaption>
 </figure>
 
-        <p class="shot-note">Сбор ответов по ссылке, очистка с причиной для каждого правила, выгрузка в R.</p>
+        <p class="shot-note">Собирайте ответы по ссылке. Чистите с причиной для каждого правила. Выгружайте в R.</p>
       </li>
       <li class="shot-card reveal">
         <figure class="polaroid">
-  <img class="polaroid-photo" src="/shots/ru/audit.webp?v=537456b7" alt="Журнал аудита: кто, что, когда, до и после." loading="lazy" decoding="async" width="1600" height="1000">
+  <img class="polaroid-photo" src="/shots/ru/audit.webp?v=8015481a" alt="Журнал аудита: кто, что, когда, до и после." loading="lazy" decoding="async" width="1600" height="1000">
   <figcaption>Журнал</figcaption>
 </figure>
 
-        <p class="shot-note">Кто что изменил и когда, со значением до и после.</p>
+        <p class="shot-note">Кто что изменил и когда. Со значением до и после.</p>
       </li>
     </ul>
-    <p class="more"><a class="link-arrow" href="/ru/features/">Все возможности</a></p>
+    <p class="more more-row"><a class="btn btn-primary" href="/ru/points-forts/">Восемь сильных сторон <span aria-hidden="true">→</span></a> <a class="link-arrow" href="/ru/features/">Все четырнадцать модулей</a></p>
   </div>
 </section>
 
-<section class="band" aria-labelledby="principles-title">
-  <div class="wrap principles">
+<section class="band band-soft" id="donnees" aria-labelledby="data-title">
+  <div class="wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">05 · целостность данных</p>
-      <h2 id="principles-title">ALCOA+</h2>
-      <p class="sec-lead">Правила качества данных из клинических исследований, перенесённые в социологию. Идея простая: про каждую запись известно, кто её внёс или изменил, когда и почему.</p>
+      <p class="sec-no">07 · данные и безопасность</p>
+      <h2 id="data-title">Сначала участники.</h2>
+      <p class="sec-lead">Правила качества данных из клинических исследований (ALCOA+), перенесённые в социологию. Про каждую запись известно, кто её внёс или изменил, когда и почему.</p>
     </header>
-    <figure class="alcoa reveal" aria-labelledby="alcoa-title">
+    <ul class="cards cards-4">
+      <li class="card reveal"><h3>Шифры, а не имена</h3><p>Каждый участник получает шифр, например P-014. Имена и контакты зашифрованы, хранятся отдельно от интервью и не попадают ни в одну выгрузку.</p></li>
+      <li class="card reveal"><h3>Отзыв согласия</h3><p>Участник отозвал согласие? Его интервью, цитаты и ответы исчезают из всех выгрузок.</p></li>
+      <li class="card reveal"><h3>Доступ и журнал</h3><p>Пароль и код из письма. Роли в каждом исследовании. Каждое изменение записывается в журнал.</p></li>
+      <li class="card reveal"><h3>GDPR</h3><p>Во время пилота за обработку данных отвечает учреждение. Реальные данные появятся только после подписания договора (ст. 28 GDPR).</p></li>
+    </ul>
+    <figure class="alcoa alcoa-inline reveal" aria-labelledby="alcoa-title">
       <figcaption class="visually-hidden" id="alcoa-title">ALCOA+: принципы, которые соблюдает Corpus</figcaption>
       <ul class="alcoa-grid">
         <li><b aria-hidden="true">A</b><span>атрибутируемость</span><small>автор каждой записи</small></li>
@@ -213,21 +274,6 @@
       </ul>
       <p class="alcoa-note">Буквы взяты из английских слов. Первые пять принципов составляют исходный набор ALCOA; остальные четыре добавлены в ALCOA+.</p>
     </figure>
-  </div>
-</section>
-
-<section class="band band-soft" aria-labelledby="data-title">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="sec-no">06 · данные и безопасность</p>
-      <h2 id="data-title">Сначала участники.</h2>
-    </header>
-    <ul class="cards cards-4">
-      <li class="card reveal"><h3>GDPR</h3><p>Во время пилота за обработку данных отвечает учреждение. Реальные данные появятся только после подписания договора (ст. 28 GDPR).</p></li>
-      <li class="card reveal"><h3>Имена зашифрованы</h3><p>Имена и контакты зашифрованы и хранятся отдельно от интервью. Сканы согласий видят только роли с допуском.</p></li>
-      <li class="card reveal"><h3>Отзыв согласия</h3><p>Если участник отзывает согласие, его интервью, цитаты и ответы исключаются из всех выгрузок.</p></li>
-      <li class="card reveal"><h3>Доступ и журнал</h3><p>Пароль и код из письма. Роли в каждом исследовании. Каждое изменение записывается в журнал.</p></li>
-    </ul>
     <div class="no-ai reveal" id="no-ai-note">
       <p class="no-ai-title">Без ИИ. Ничего не теряется.</p>
       <p>В Corpus нет функций искусственного интеллекта, он ничего не отправляет в сервисы ИИ и не обучает модели. Интерпретация остаётся работой социолога. <a href="#no-ai">Подробнее</a></p>
@@ -238,17 +284,17 @@
 <section class="band" id="questions" aria-labelledby="faq-title">
   <div class="wrap faq-wrap">
     <header class="sec-head reveal">
-      <p class="sec-no">07 · вопросы</p>
-      <h2 id="faq-title">Частые вопросы</h2>
+      <p class="sec-no">08 · вопросы</p>
+      <h2 id="faq-title">Семь вопросов перед тем, как запросить демо.</h2>
     </header>
     <div class="faq reveal">
       <details>
         <summary>Для кого Corpus?</summary>
-        <p>Для магистрантов и аспирантов: магистерская работа или диссертация, от темы до анализа. Для лабораторий и групп, которые ведут исследование вместе, с ролями (например, кодировщик не видит имён). Для преподавателей методологии: демо-исследование с вымышленными данными показывает весь путь, а для первого года магистратуры (M1) готовится учебный режим.</p>
+        <p>Для магистрантов и аспирантов: магистерская работа или диссертация, от темы до рукописи. Для лабораторий и групп, которые ведут исследование вместе, с ролями (например, кодировщик не видит имён). Для преподавателей методологии: демо-исследование с вымышленными данными показывает весь путь, а для первого года магистратуры (M1) готовится учебный режим.</p>
       </details>
       <details>
         <summary>Нужно ли уметь программировать?</summary>
-        <p>Нет. Corpus работает в браузере, как обычный сайт. Выгрузка в R есть для тех, кто хочет пойти дальше, но она не обязательна.</p>
+        <p>Нет. Corpus работает в браузере, как обычный сайт. Код R приложен для тех, кто хочет повторить расчёты. Открывать его не обязательно.</p>
       </details>
       <details id="no-ai">
         <summary>Использует ли Corpus искусственный интеллект?</summary>
@@ -270,7 +316,7 @@
       </details>
       <details>
         <summary>Как получить доступ?</summary>
-        <p>Corpus пока не открыт. Доступ будет по приглашению, в рамках закрытого пилота. Напишите нам: мы покажем платформу на демо-исследовании с вымышленными данными.</p>
+        <p>Corpus пока не открыт. Доступ будет по приглашению, в рамках закрытого пилота. Напишите нам: мы покажем платформу на демо-исследовании с вымышленными данными. А полевой блокнот уже открыт для всех.</p>
       </details>
       <details>
         <summary>Сколько стоит Corpus?</summary>
@@ -280,31 +326,12 @@
   </div>
 </section>
 
-<section class="band band-soft" aria-labelledby="pilot-title">
-  <div class="wrap pilot">
-    <div class="reveal">
-      <p class="sec-no">08 · состояние проекта</p>
-      <h2 id="pilot-title">Готовим закрытый пилот.</h2>
-      <p class="sec-lead">Corpus делает в Париже Снежана Галимова, студентка магистратуры M2 по социологии в Сорбоннском университете (Sorbonne Université). Она также работает в компании, которая разрабатывает программы для клинических исследований. Это независимый проект, он не связан ни с одним университетом. Сервер для данных ещё не запущен, реальных данных в Corpus нет.</p>
-      <div class="actions"><a class="btn btn-primary" href="mailto:contact@moncorpus.fr?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20Corpus">запросить демо <span aria-hidden="true">→</span></a> <a class="link-quiet" href="/ru/about/">обо мне</a></div>
-    </div>
-    <dl class="facts reveal" aria-label="Состояние проекта">
-      <div><dt>языки</dt><dd>fr · en · ru</dd></div>
-      <div><dt>доступ</dt><dd>по приглашению</dd></div>
-      <div><dt>вход</dt><dd>пароль + код</dd></div>
-      <div><dt>искусственный интеллект</dt><dd>нет</dd></div>
-      <div><dt>трекеры · cookies</dt><dd>0 · 0</dd></div>
-      <div><dt>пилот</dt><dd>готовится</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="blog-title">
+<section class="band band-soft" aria-labelledby="blog-title">
   <div class="wrap">
     <div class="sec-row">
       <header class="sec-head">
-        <p class="sec-no">09 · блог</p>
-        <h2 id="blog-title">Блог</h2>
+        <p class="sec-no">почитать · блог</p>
+        <h2 id="blog-title">Метод, шаг за шагом.</h2>
       </header>
       <a class="link-arrow" href="/ru/blog/">Все статьи</a>
     </div>
@@ -339,6 +366,25 @@
 </li>    </ul>
   </div>
 </section>
+
+<section class="band" id="projet" aria-labelledby="pilot-title">
+  <div class="wrap pilot">
+    <div class="reveal">
+      <p class="sec-no">09 · проект</p>
+      <h2 id="pilot-title">Запросите демо. Или начните с блокнота.</h2>
+      <p class="sec-lead">Corpus делает в Париже Снежана Галимова, студентка магистратуры M2 по социологии в Сорбоннском университете (Sorbonne Université). Она также работает в компании, которая разрабатывает программы для клинических исследований. Проект независимый, он не связан ни с одним университетом. Закрытый пилот готовится: сервер для данных ещё не запущен, реальных данных в Corpus нет.</p>
+      <div class="actions"><a class="btn btn-primary" href="mailto:contact@moncorpus.fr?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20Corpus">запросить демо <span aria-hidden="true">→</span></a> <a class="btn" href="/ru/mobile/">Попробовать блокнот бесплатно</a> <a class="link-quiet" href="/ru/about/">обо мне</a></div>
+    </div>
+    <dl class="facts reveal" aria-label="Состояние проекта">
+      <div><dt>языки</dt><dd>fr · en · ru</dd></div>
+      <div><dt>доступ</dt><dd>по приглашению</dd></div>
+      <div><dt>вход</dt><dd>пароль + код</dd></div>
+      <div><dt>искусственный интеллект</dt><dd>нет</dd></div>
+      <div><dt>трекеры · cookies</dt><dd>0 · 0</dd></div>
+      <div><dt>пилот</dt><dd>готовится</dd></div>
+    </dl>
+  </div>
+</section>
   </main>
 
   <footer class="site-footer">
@@ -349,13 +395,14 @@
         <nav aria-label="Служебные ссылки">
           <h2>сайт</h2>
           <ul class="footer-links">
+<li><a href="/ru/points-forts/">главное</a></li>
 <li><a href="/ru/features/">возможности</a></li>
 <li><a href="/ru/gallery/">галерея</a></li>
 <li><a href="/ru/blog/">блог</a></li>
 <li><a href="/ru/about/">обо мне</a></li>
 <li><a href="/ru/team/">команда</a></li>
 <li><a href="/ru/contacts/">контакты</a></li>
-            <li><a href="/ru/mobile/">приложение для телефона (демо)</a></li>
+            <li><a href="/ru/mobile/">блокнот для телефона (бесплатно)</a></li>
             <li><a href="/ru/feed.xml">rss</a></li>
           </ul>
         </nav>

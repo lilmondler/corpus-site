@@ -1,13 +1,13 @@
 {
-  "name": "Corpus terrain (démo)",
+  "name": "Corpus terrain",
   "short_name": "Terrain",
-  "description": "Notes de terrain, photos et documents sur le téléphone, puis un paquet à transférer vers Corpus.",
+  "description": "Carnet de terrain : notes, photos, audio et documents sur le téléphone, sans réseau, puis une archive en documents Word.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fafaf8",
+  "background_color": "#0f0e0d",
   "theme_color": "#0f0e0d",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
