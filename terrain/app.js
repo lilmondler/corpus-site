@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.2.0';
+  var VERSION = '0.2.1';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -12,17 +12,18 @@
   /* Le français s'écrit ici avec des espaces ordinaires : nb() pose les insécables avant : ; ? ! et dans « ». */
   var T = {
     fr: {
-      keep: 'Conservé sur ce téléphone', keepSub: 'Rien n’est envoyé. Ni compte ni nuage.',
+      keep: 'Tout reste sur ce téléphone.', keepSub: 'Ni compte ni nuage.',
       newNote: 'Nouvelle note', newNoteD: 'Écrire, puis ajouter des photos', photo: 'Photo', audio: 'Audio', doc: 'Document',
       search: 'Rechercher dans le carnet', today: 'Aujourd’hui', yesterday: 'Hier', allFolders: 'Tout',
-      empty: 'Votre carnet est vide. Commencez par une note : une observation, une idée, une photo.',
+      empty: 'Votre carnet est vide. Touchez « Nouvelle note ». Elle ressemblera à ceci :',
+      exTag: 'Exemple', exTitle: 'Observation au marché', exMeta: '10:12 · Marché d’Aligre', exText: 'Les habitués saluent le primeur par son prénom. Deux étals affichent leurs prix à la craie.',
       noResult: 'Rien ne correspond à cette recherche.', notArchived: 'pas encore dans une archive', backupHint: 'Ces notes n’existent que sur ce téléphone. Faites une archive régulièrement : un navigateur peut effacer les données d’un site resté longtemps fermé.', backupGo: 'Faire une archive',
       nPhotos: ['photo', 'photos'], nFiles: ['fichier', 'fichiers'], nNotes: ['note', 'notes'],
       tabHome: 'Carnet', tabArchive: 'Archive', tabWhy: 'Pourquoi', settings: 'Réglages', back: 'Carnet', backTo: 'Retour',
-      title: 'Titre', titlePh: 'Titre, par exemple : Observation au marché', text: 'Texte', textPh: 'Ce que vous voyez, entendez, comprenez…',
+      title: 'Titre', titlePh: 'Titre de la note', text: 'Texte', textPh: 'Ce que vous voyez, entendez, comprenez…',
       when: 'Date et heure', place: 'Lieu', placePh: 'Marché d’Aligre, allée centrale', placeHint: 'En mots. L’application ne demande jamais votre position.',
       folder: 'Enquête', folderPh: 'Par exemple : Marchés de quartier', folderHint: 'Facultatif. Pour ranger vos notes par enquête.',
-      addPhoto: 'Ajouter des photos', addFile: 'Joindre un fichier', fileHint: 'Audio du dictaphone, PDF… 120 Mo au plus par fichier.',
+      addCamera: 'Prendre une photo', addPhoto: 'Ajouter des photos', addFile: 'Joindre un fichier', fileHint: 'Audio du dictaphone, PDF… 120 Mo au plus par fichier.',
       gps: 'Les photos gardent leur qualité. Les coordonnées GPS et les autres données cachées sont retirées.',
       attached: 'Photos et fichiers', remove: 'Retirer', removeQ: 'Retirer ce fichier de la note ?',
       more: 'Pour la plateforme Corpus (facultatif)', moreHint: 'Utile seulement si vous transférez ensuite vos notes vers la plateforme.',
@@ -87,27 +88,44 @@
       persistOff: 'Le navigateur peut effacer ces données s’il manque de place. Sur iPhone, Safari les efface aussi après sept jours sans utilisation si l’application n’est pas installée. Installez l’application et exportez souvent.',
       advanced: 'Transfert vers la plateforme Corpus', studyCode: 'Code de l’étude', studyCodePh: 'MIGR-26-FR', device: 'Nom de cet appareil', devicePh: 'Téléphone de S.',
       wipe: 'Tout effacer sur ce téléphone', wipeQ: 'Effacer TOUTES les notes, photos et fichiers du carnet sur ce téléphone ? C’est définitif.', wiped: 'Tout a été effacé',
-      install: 'Installer sur l’écran d’accueil', installBtn: 'Installer', installed: 'L’application est installée.',
-      iosSteps: ['Ouvrez cette page dans Safari.', 'Touchez le bouton Partager.', 'Choisissez « Sur l’écran d’accueil ».'],
+      install: 'Installer sur l’écran d’accueil', installApp: 'Installer l’application', installSub: 'Gratuit, en deux gestes', installPhone: 'Installer sur mon téléphone', installed: 'L’application est installée.',
+      later: 'Plus tard', close: 'Fermer', insT: 'Installer Corpus terrain', insLead: 'Gratuit, sans inscription. Deux gestes suffisent.',
+      iosShare: 'Touchez Partager', iosShareSub: 'Le carré avec une flèche, en bas de l’écran.', iosShareSubPad: 'Le carré avec une flèche, en haut à droite.',
+      iosDots: 'Touchez « … », puis « Partager »', iosDotsSub: 'Les trois points, à côté de la barre d’adresse.',
+      iosAltOld: 'Pas de bouton Partager ? Touchez d’abord « … », puis « Partager ».', iosAltNew: 'Vous voyez déjà le bouton Partager, un carré avec une flèche ? Touchez-le directement.',
+      iosAdd: 'Choisissez « Sur l’écran d’accueil »', iosAddSub: 'Faites défiler le menu si besoin, puis touchez « Ajouter ».',
+      iosOpen: 'Ouvrez « Terrain »', iosOpenSub: 'Depuis sa nouvelle icône, une première fois avec une connexion.',
+      here: 'Le bouton est ici', hereBar: 'Le bouton est dans la barre de Safari',
       iosNote: 'Sur iPhone, l’application installée garde ses données à part de Safari : installez-la d’abord, écrivez ensuite.',
-      androidSteps: ['Ouvrez le menu du navigateur (les trois points).', 'Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».'],
+      iosHas: 'Vous avez déjà écrit ici. Ces notes ne suivront pas dans l’application installée : faites d’abord une archive.',
+      iosNoMenu: 'Pas de « Sur l’écran d’accueil » dans le menu ? Ouvrez d’abord cette page dans Safari.',
+      safariT: 'Ouvrez cette page dans Safari', safariLead: 'Ici, l’installation est impossible. Copiez le lien, ouvrez Safari et collez-le dans la barre d’adresse.',
+      chromeT: 'Ouvrez cette page dans Chrome', chromeLead: 'Ici, l’installation est impossible. Copiez le lien, ouvrez Chrome et collez-le dans la barre d’adresse.',
+      copy: 'Copier le lien', copied: 'Lien copié', copyFail: 'Copie impossible. Sélectionnez le lien et copiez-le.',
+      andLead: 'Touchez le bouton, puis confirmez « Installer ».', andMenu: 'Ouvrez le menu du navigateur', andMenuSub: 'Les trois points, en haut à droite.',
+      andAdd: 'Choisissez « Installer l’application »', andAddSub: 'Ou « Ajouter à l’écran d’accueil », puis confirmez.',
+      pcLead: 'Visez ce code avec l’appareil photo du téléphone : l’installation s’ouvre.', pcBtn: 'Installer sur cet ordinateur', pcOr: 'Ou ouvrez cette adresse sur le téléphone :',
+      installedToast: 'Installée. Ouvrez « Terrain » depuis l’écran d’accueil.', updated: 'Application mise à jour',
+      nextT: 'Et maintenant ?', nextIos: 'Touchez « Partager l’archive », puis « Mail » pour vous l’envoyer, ou « AirDrop » vers un Mac.', nextAndroid: 'Touchez « Partager l’archive », puis Gmail, Drive ou Quick Share.',
+      nextDl: 'Touchez « Télécharger l’archive » : elle arrive dans vos téléchargements.', nextPc: 'Sur l’ordinateur, ouvrez le fichier ZIP : un document Word par note.',
       closeTabs: 'Fermez les autres onglets de Corpus terrain pour terminer la mise à jour.', closeTabsSafe: 'Vos notes sont intactes. L’application reprendra toute seule.', offline: 'Fonctionne sans réseau', guide: 'Mode d’emploi', about: 'Version', free: 'Gratuit, sans inscription',
       pkgT: 'Paquet pour Corpus', pkgLead: 'Pour celles et ceux qui utilisent la plateforme Corpus : un fichier ZIP que la plateforme importe dans votre enquête. Pour lire vos notes sur l’ordinateur, préférez l’archive Word.',
       pkgWhat: 'Contenu', pkgNew: 'Le nouveau depuis le dernier paquet', pkgAll: 'Tout le carnet', pkgBuild: 'Créer le paquet', pkgShare: 'Partager le paquet', pkgDownload: 'Télécharger le paquet',
       pkgReady: 'Paquet prêt', pkgSkipped: 'Les fichiers qui ne sont ni des images ni de l’audio restent hors du paquet : ils sont dans l’archive Word.'
     },
     en: {
-      keep: 'Kept on this phone', keepSub: 'Nothing is sent. No account, no cloud.',
+      keep: 'Everything stays on this phone.', keepSub: 'No account, no cloud.',
       newNote: 'New note', newNoteD: 'Write, then add photos', photo: 'Photo', audio: 'Audio', doc: 'Document',
       search: 'Search the notebook', today: 'Today', yesterday: 'Yesterday', allFolders: 'All',
-      empty: 'Your notebook is empty. Start with a note: an observation, an idea, a photo.',
+      empty: 'Your notebook is empty. Tap “New note”. It will look like this:',
+      exTag: 'Example', exTitle: 'Observation at the market', exMeta: '10:12 · Street market', exText: 'Regulars greet the greengrocer by first name. Two stalls chalk up their prices.',
       noResult: 'Nothing matches this search.', notArchived: 'not in an archive yet', backupHint: 'These notes exist only on this phone. Make an archive regularly: a browser may erase the data of a site left closed for a long time.', backupGo: 'Make an archive',
       nPhotos: ['photo', 'photos'], nFiles: ['file', 'files'], nNotes: ['note', 'notes'],
       tabHome: 'Notebook', tabArchive: 'Archive', tabWhy: 'Why', settings: 'Settings', back: 'Notebook', backTo: 'Back',
-      title: 'Title', titlePh: 'Title, for example: Observation at the market', text: 'Text', textPh: 'What you see, hear, understand…',
+      title: 'Title', titlePh: 'Title of the note', text: 'Text', textPh: 'What you see, hear, understand…',
       when: 'Date and time', place: 'Place', placePh: 'Street market, central aisle', placeHint: 'In words. The app never asks for your location.',
       folder: 'Study', folderPh: 'For example: Neighbourhood markets', folderHint: 'Optional. To sort your notes by study.',
-      addPhoto: 'Add photos', addFile: 'Attach a file', fileHint: 'Voice recording, PDF… 120 MB at most per file.',
+      addCamera: 'Take a photo', addPhoto: 'Add photos', addFile: 'Attach a file', fileHint: 'Voice recording, PDF… 120 MB at most per file.',
       gps: 'Photos keep their quality. GPS coordinates and other hidden data are removed.',
       attached: 'Photos and files', remove: 'Remove', removeQ: 'Remove this file from the note?',
       more: 'For the Corpus platform (optional)', moreHint: 'Only useful if you later transfer your notes to the platform.',
@@ -172,27 +190,44 @@
       persistOff: 'The browser may erase this data if space runs low. On iPhone, Safari also erases it after seven days without use unless the app is installed. Install the app and export often.',
       advanced: 'Transfer to the Corpus platform', studyCode: 'Study code', studyCodePh: 'MIGR-26-FR', device: 'Name of this device', devicePh: 'S.’s phone',
       wipe: 'Erase everything on this phone', wipeQ: 'Erase ALL notes, photos and files of the notebook on this phone? This cannot be undone.', wiped: 'Everything has been erased',
-      install: 'Install on the home screen', installBtn: 'Install', installed: 'The app is installed.',
-      iosSteps: ['Open this page in Safari.', 'Tap the Share button.', 'Choose “Add to Home Screen”.'],
+      install: 'Install on the home screen', installApp: 'Install the app', installSub: 'Free, in two taps', installPhone: 'Install on my phone', installed: 'The app is installed.',
+      later: 'Later', close: 'Close', insT: 'Install Corpus terrain', insLead: 'Free, no sign-up. Two taps are enough.',
+      iosShare: 'Tap Share', iosShareSub: 'The square with an arrow, at the bottom of the screen.', iosShareSubPad: 'The square with an arrow, top right.',
+      iosDots: 'Tap “…”, then “Share”', iosDotsSub: 'The three dots, next to the address bar.',
+      iosAltOld: 'No Share button? Tap “…” first, then “Share”.', iosAltNew: 'Already see the Share button, a square with an arrow? Tap it directly.',
+      iosAdd: 'Choose “Add to Home Screen”', iosAddSub: 'Scroll the menu if needed, then tap “Add”.',
+      iosOpen: 'Open “Terrain”', iosOpenSub: 'From its new icon, the first time while online.',
+      here: 'The button is here', hereBar: 'The button is in the Safari bar',
       iosNote: 'On iPhone, the installed app keeps its data separate from Safari: install it first, then start writing.',
-      androidSteps: ['Open the browser menu (the three dots).', 'Choose “Install app” or “Add to Home screen”.'],
+      iosHas: 'You have already written here. These notes will not follow into the installed app: make an archive first.',
+      iosNoMenu: 'No “Add to Home Screen” in the menu? Open this page in Safari first.',
+      safariT: 'Open this page in Safari', safariLead: 'The app cannot be installed from here. Copy the link, open Safari and paste it into the address bar.',
+      chromeT: 'Open this page in Chrome', chromeLead: 'The app cannot be installed from here. Copy the link, open Chrome and paste it into the address bar.',
+      copy: 'Copy the link', copied: 'Link copied', copyFail: 'Could not copy. Select the link and copy it.',
+      andLead: 'Tap the button, then confirm “Install”.', andMenu: 'Open the browser menu', andMenuSub: 'The three dots, top right.',
+      andAdd: 'Choose “Install app”', andAddSub: 'Or “Add to Home screen”, then confirm.',
+      pcLead: 'Point your phone camera at this code: the install screen opens.', pcBtn: 'Install on this computer', pcOr: 'Or open this address on the phone:',
+      installedToast: 'Installed. Open “Terrain” from the home screen.', updated: 'App updated',
+      nextT: 'What next?', nextIos: 'Tap “Share the archive”, then “Mail” to send it to yourself, or “AirDrop” to a Mac.', nextAndroid: 'Tap “Share the archive”, then Gmail, Drive or Quick Share.',
+      nextDl: 'Tap “Download the archive”: it lands in your downloads.', nextPc: 'On the computer, open the ZIP file: one Word document per note.',
       closeTabs: 'Close the other Corpus terrain tabs to finish the update.', closeTabsSafe: 'Your notes are safe. The app will carry on by itself.', offline: 'Works without a network', guide: 'How to use it', about: 'Version', free: 'Free, no sign-up',
       pkgT: 'Package for Corpus', pkgLead: 'For those who use the Corpus platform: a ZIP file that the platform imports into your study. To read your notes on the computer, prefer the Word archive.',
       pkgWhat: 'Contents', pkgNew: 'What is new since the last package', pkgAll: 'The whole notebook', pkgBuild: 'Create the package', pkgShare: 'Share the package', pkgDownload: 'Download the package',
       pkgReady: 'Package ready', pkgSkipped: 'Files that are neither images nor audio stay out of the package: they are in the Word archive.'
     },
     ru: {
-      keep: 'Хранится на этом телефоне', keepSub: 'Ничего не отправляется. Без аккаунта и облака.',
+      keep: 'Всё остаётся на этом телефоне.', keepSub: 'Без аккаунта и облака.',
       newNote: 'Новая заметка', newNoteD: 'Записать, потом добавить фото', photo: 'Фото', audio: 'Аудио', doc: 'Документ',
       search: 'Поиск по блокноту', today: 'Сегодня', yesterday: 'Вчера', allFolders: 'Все',
-      empty: 'Блокнот пуст. Начните с заметки: наблюдение, мысль, фото.',
+      empty: 'Блокнот пуст. Нажмите «Новая заметка». Она будет выглядеть так:',
+      exTag: 'Пример', exTitle: 'Наблюдение на рынке', exMeta: '10:12 · Рынок, центральный ряд', exText: 'Постоянные покупатели здороваются с продавцом по имени. На двух прилавках цены написаны мелом.',
       noResult: 'Ничего не найдено.', notArchived: 'ещё не в архиве', backupHint: 'Эти заметки есть только на этом телефоне. Регулярно делайте архив: браузер может стереть данные сайта, который давно не открывали.', backupGo: 'Сделать архив',
       nPhotos: ['фото', 'фото'], nFiles: ['файл', 'файлов'], nNotes: ['заметка', 'заметок'],
       tabHome: 'Блокнот', tabArchive: 'Архив', tabWhy: 'Зачем', settings: 'Настройки', back: 'Блокнот', backTo: 'Назад',
-      title: 'Название', titlePh: 'Название, например: Наблюдение на рынке', text: 'Текст', textPh: 'Что вы видите, слышите, понимаете…',
+      title: 'Название', titlePh: 'Название заметки', text: 'Текст', textPh: 'Что вы видите, слышите, понимаете…',
       when: 'Дата и время', place: 'Место', placePh: 'Рынок, центральный ряд', placeHint: 'Словами. Приложение никогда не запрашивает геопозицию.',
       folder: 'Исследование', folderPh: 'Например: Районные рынки', folderHint: 'По желанию. Чтобы разложить заметки по исследованиям.',
-      addPhoto: 'Добавить фото', addFile: 'Прикрепить файл', fileHint: 'Запись с диктофона, PDF… Не больше 120 МБ на файл.',
+      addCamera: 'Снять фото', addPhoto: 'Добавить фото', addFile: 'Прикрепить файл', fileHint: 'Запись с диктофона, PDF… Не больше 120 МБ на файл.',
       gps: 'Фото сохраняют качество. Координаты GPS и другие скрытые данные удаляются.',
       attached: 'Фото и файлы', remove: 'Убрать', removeQ: 'Убрать этот файл из заметки?',
       more: 'Для платформы Corpus (необязательно)', moreHint: 'Нужно, только если потом переносите заметки в платформу.',
@@ -257,10 +292,26 @@
       persistOff: 'Браузер может стереть данные, если не хватит места. На iPhone Safari стирает их и после семи дней без использования, если приложение не установлено. Установите приложение и чаще выгружайте архив.',
       advanced: 'Перенос в платформу Corpus', studyCode: 'Шифр исследования', studyCodePh: 'MIGR-26-FR', device: 'Имя этого устройства', devicePh: 'Телефон С.',
       wipe: 'Стереть всё на этом телефоне', wipeQ: 'Стереть ВСЕ заметки, фото и файлы блокнота на телефоне? Это необратимо.', wiped: 'Всё стёрто',
-      install: 'Установить на домашний экран', installBtn: 'Установить', installed: 'Приложение установлено.',
-      iosSteps: ['Откройте эту страницу в Safari.', 'Нажмите кнопку «Поделиться».', 'Выберите «На экран “Домой”».'],
+      install: 'Установить на домашний экран', installApp: 'Установить приложение', installSub: 'Бесплатно, в два касания', installPhone: 'Установить на мой телефон', installed: 'Приложение установлено.',
+      later: 'Позже', close: 'Закрыть', insT: 'Установить Corpus terrain', insLead: 'Бесплатно, без регистрации. Два касания.',
+      iosShare: 'Нажмите «Поделиться»', iosShareSub: 'Квадрат со стрелкой, внизу экрана.', iosShareSubPad: 'Квадрат со стрелкой, вверху справа.',
+      iosDots: 'Нажмите «…», затем «Поделиться»', iosDotsSub: 'Три точки рядом с адресной строкой.',
+      iosAltOld: 'Нет кнопки «Поделиться»? Сначала нажмите «…», затем «Поделиться».', iosAltNew: 'Уже видите кнопку «Поделиться», квадрат со стрелкой? Нажмите её сразу.',
+      iosAdd: 'Выберите «На экран “Домой”»', iosAddSub: 'Если нужно, прокрутите меню, затем нажмите «Добавить».',
+      iosOpen: 'Откройте «Terrain»', iosOpenSub: 'С нового значка, в первый раз с интернетом.',
+      here: 'Кнопка здесь', hereBar: 'Кнопка в панели Safari',
       iosNote: 'На iPhone у установленного приложения своё хранилище, отдельное от Safari: сначала установите его, потом пишите.',
-      androidSteps: ['Откройте меню браузера (три точки).', 'Выберите «Установить приложение» или «Добавить на главный экран».'],
+      iosHas: 'Вы уже писали здесь. В установленное приложение эти заметки не перейдут: сначала сделайте архив.',
+      iosNoMenu: 'В меню нет пункта «На экран “Домой”»? Сначала откройте эту страницу в Safari.',
+      safariT: 'Откройте эту страницу в Safari', safariLead: 'Отсюда установить приложение нельзя. Скопируйте ссылку, откройте Safari и вставьте её в адресную строку.',
+      chromeT: 'Откройте эту страницу в Chrome', chromeLead: 'Отсюда установить приложение нельзя. Скопируйте ссылку, откройте Chrome и вставьте её в адресную строку.',
+      copy: 'Скопировать ссылку', copied: 'Ссылка скопирована', copyFail: 'Не удалось скопировать. Выделите ссылку и скопируйте её.',
+      andLead: 'Нажмите кнопку и подтвердите «Установить».', andMenu: 'Откройте меню браузера', andMenuSub: 'Три точки, вверху справа.',
+      andAdd: 'Выберите «Установить приложение»', andAddSub: 'Или «Добавить на главный экран», затем подтвердите.',
+      pcLead: 'Наведите камеру телефона на этот код: откроется установка.', pcBtn: 'Установить на этот компьютер', pcOr: 'Или откройте этот адрес на телефоне:',
+      installedToast: 'Установлено. Откройте «Terrain» с домашнего экрана.', updated: 'Приложение обновлено',
+      nextT: 'Что дальше?', nextIos: 'Нажмите «Поделиться архивом», затем «Почта», чтобы отправить себе, или «AirDrop» на Mac.', nextAndroid: 'Нажмите «Поделиться архивом», затем Gmail, Диск или Quick Share.',
+      nextDl: 'Нажмите «Скачать архив»: он окажется в загрузках.', nextPc: 'На компьютере откройте ZIP-файл: документ Word на каждую заметку.',
       closeTabs: 'Закройте другие вкладки Corpus terrain, чтобы завершить обновление.', closeTabsSafe: 'Заметки в сохранности. Приложение продолжит работу само.', offline: 'Работает без сети', guide: 'Как пользоваться', about: 'Версия', free: 'Бесплатно, без регистрации',
       pkgT: 'Пакет для Corpus', pkgLead: 'Для тех, кто работает в платформе Corpus: ZIP-файл, который платформа импортирует в ваше исследование. Чтобы читать заметки на компьютере, удобнее архив в Word.',
       pkgWhat: 'Состав', pkgNew: 'Новое с прошлого пакета', pkgAll: 'Весь блокнот', pkgBuild: 'Создать пакет', pkgShare: 'Поделиться пакетом', pkgDownload: 'Скачать пакет',
@@ -312,6 +363,7 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   function icon(name) {
     var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    if (name === 'dots' || name === 'vdots') s.setAttribute('class', 'thick');
     ICONS[name].forEach(function (d) { var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d); s.appendChild(p); });
     return s;
   }
@@ -323,7 +375,12 @@
     archive: ['M4 5h16v4H4z', 'M6 9v10h12V9', 'M10 13h4'],
     why: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.5-1.2 1-1.2 1.9', 'M12 16.8v.2'],
     plus: ['M12 5v14', 'M5 12h14'], close: ['M6 6l12 12', 'M18 6L6 18'], lock: ['M7 11V8a5 5 0 0 1 10 0v3', 'M5 11h14v9H5z'],
-    search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', 'M16 16l4 4']
+    search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', 'M16 16l4 4'],
+    share: ['M12 15V3', 'M8 7l4-4 4 4', 'M8 11H6v10h12V11h-2'], addhome: ['M5 5h14v14H5z', 'M12 9v6', 'M9 12h6'],
+    dots: ['M5.5 12h.01', 'M12 12h.01', 'M18.5 12h.01'], vdots: ['M12 5.5h.01', 'M12 12h.01', 'M12 18.5h.01'],
+    install: ['M12 4v11', 'M8 11l4 4 4-4', 'M5 20h14'], down: ['M12 4v15', 'M6 13l6 6 6-6'],
+    gallery: ['M4 5h16v14H4z', 'M4 16l5-5 4 4 3-3 4 4', 'M15.5 9.5h.01'], clip: ['M20.5 11.5l-8.6 8.6a5.6 5.6 0 0 1-7.9-7.9l8.6-8.6a3.7 3.7 0 0 1 5.3 5.3l-8.6 8.6a1.9 1.9 0 0 1-2.6-2.6l7.9-7.9'],
+    copy: ['M9 9h11v11H9z', 'M5 15H4V4h11v1'], check: ['M5 12.5l4.5 4.5L19 7']
   };
   function uuid() {
     if (crypto.randomUUID) return crypto.randomUUID();
@@ -360,7 +417,7 @@
   function toast(msg) {
     var old = document.querySelector('.toast'); if (old) old.remove();
     var el = h('div', {class: 'toast', role: 'status', text: msg}); document.body.appendChild(el);
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.remove(); }, 2200);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.remove(); }, Math.max(2400, 60 * String(msg).length));
   }
   function fail(e) { toast(t('error')); if (window.console) console.error(e); }
 
@@ -878,6 +935,121 @@
     }
     window.scrollTo(0, 0);
   }
+
+  /* -------- installation : un bouton, puis ce que le téléphone permet
+     Android, Chrome, Edge : la fenêtre du système. iPhone, iPad : Safari n'offre pas d'installation par bouton,
+     on montre donc les deux gestes. Ailleurs (Instagram, LinkedIn, Chrome sur iPhone…) : ouvrir dans Safari. */
+  function platform() {
+    var ua = navigator.userAgent || '', ios = isIOS(), android = /Android/i.test(ua);
+    var inapp = /Instagram|FBAN|FBAV|FB_IAB|LinkedInApp|Line\/|MicroMessenger|Twitter|TikTok|musical_ly|Snapchat|Pinterest|Telegram|WhatsApp|GSA\//i.test(ua);
+    var kind = 'desktop';
+    if (standalone()) kind = 'installed';
+    else if (ios) kind = (inapp || /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|YaBrowser|Brave/i.test(ua) || !/Version\/[\d.]+.*Safari\//.test(ua)) ? 'ios-other' : 'ios';
+    else if (android) kind = ((inapp || /; wv\)/.test(ua)) && !deferredInstall) ? 'android-other' : 'android';
+    var m = /Version\/(\d+)/.exec(ua);
+    return {kind: kind, pad: ios && !/iPhone|iPod/.test(ua), version: m ? Number(m[1]) : 0};
+  }
+  function installLink() { return location.origin + location.pathname.replace(/index\.html$/, '') + '?installer=1'; }
+  function copyLink(btn) {
+    var url = installLink();
+    function ok() { btn.textContent = ''; append(btn, [icon('check'), t('copied')]); toast(t('copied')); }
+    function old() {
+      var ta = h('textarea', {readonly: true, 'aria-hidden': 'true', class: 'linkbox'}); ta.value = url; btn.parentNode.appendChild(ta);
+      var done = false; try { ta.focus(); ta.setSelectionRange(0, url.length); done = document.execCommand('copy'); } catch (e) { done = false; }
+      ta.remove(); if (done) ok(); else toast(t('copyFail'));
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, old); else old();
+  }
+  var sheet = null, sheetFrom = null;
+  function closeSheet() {
+    if (!sheet) return;
+    sheet.remove(); sheet = null; document.documentElement.classList.remove('sheet-open');
+    if (sheetFrom && document.contains(sheetFrom)) { try { sheetFrom.focus({preventScroll: true}); } catch (e) { /* sans importance */ } }
+    sheetFrom = null;
+  }
+  function openSheet(title, parts, outside) {
+    var from = sheet ? sheetFrom : document.activeElement;
+    if (sheet) { sheet.remove(); sheet = null; }
+    sheetFrom = from;
+    var x = h('button', {type: 'button', class: 'sheet-x', 'aria-label': t('close'), onclick: closeSheet}, icon('close'));
+    var box = h('section', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sheet-title', tabindex: '-1'},
+      h('div', {class: 'sheet-head'}, h('h2', {id: 'sheet-title', text: title}), x), parts);
+    sheet = h('div', {class: 'sheet-back', onclick: function (ev) { if (ev.target === sheet) closeSheet(); }}, box, outside);
+    document.body.appendChild(sheet); document.documentElement.classList.add('sheet-open');
+    try { box.focus({preventScroll: true}); } catch (e) { /* sans importance */ }
+  }
+  function istep(n, ic, title, sub) {
+    return h('li', {class: 'istep'}, h('span', {class: 'ic'}, ic, h('span', {class: 'n', 'aria-hidden': 'true', text: String(n)})),
+      h('span', {class: 'tx'}, h('b', {text: title}), sub ? h('span', {text: sub}) : null));
+  }
+  function appIcon() { return h('img', {src: 'icon-192.png', alt: '', width: '40', height: '40'}); }
+  function promptInstall() {
+    var p = deferredInstall; if (!p) return;
+    deferredInstall = null;
+    try {
+      p.prompt();
+      p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') closeSheet(); else if (sheet) installSheet(); refreshHome(); }).catch(function () {});
+    } catch (e) { installSheet(); }
+  }
+  /* Le bouton « Installer » : fenêtre du système si elle est disponible, sinon la feuille d'explication. */
+  function askInstall() {
+    var pf = platform();
+    if (pf.kind === 'installed') return;
+    if (deferredInstall && pf.kind === 'android') promptInstall(); else installSheet();
+  }
+  function installSheet() {
+    var pf = platform();
+    if (pf.kind === 'installed') { closeSheet(); return; }
+    var copyBtn = h('button', {type: 'button', class: 'btn wide', onclick: function () { copyLink(copyBtn); }}, icon('copy'), t('copy'));
+    var link = h('p', {class: 'linkbox', text: installLink().replace(/^https?:\/\//, '')});
+    if (pf.kind === 'ios-other' || pf.kind === 'android-other') {
+      var ios = pf.kind === 'ios-other';
+      openSheet(t(ios ? 'safariT' : 'chromeT'), [h('p', {class: 'lead', text: t(ios ? 'safariLead' : 'chromeLead')}), link, copyBtn,
+        ios ? h('p', {class: 'callout', text: t('iosNote')}) : null]);
+      return;
+    }
+    if (pf.kind === 'ios') {
+      allItems().catch(function () { return []; }).then(function (items) {
+        var modern = pf.version >= 26 && !pf.pad;
+        var first = modern ? istep(1, icon('dots'), t('iosDots'), t('iosDotsSub')) : istep(1, icon('share'), t('iosShare'), t(pf.pad ? 'iosShareSubPad' : 'iosShareSub'));
+        var has = items.length ? h('div', {class: 'callout warn', role: 'note'}, h('span', {text: t('iosHas')}),
+          h('a', {class: 'btn sec', href: '#/archive', onclick: closeSheet, text: t('backupGo')})) : h('p', {class: 'callout', text: t('iosNote')});
+        /* La flèche montre où est le bouton dans Safari : en bas sur iPhone, en haut à droite sur iPad. */
+        var pointer = h('p', {class: 'pointer' + (pf.pad ? ' up' : (modern ? ' right' : '')), 'aria-hidden': 'true'}, h('span', {text: t(pf.pad ? 'here' : 'hereBar')}), icon('down'));
+        openSheet(t('insT'), [
+          h('p', {class: 'lead', text: t('insLead')}),
+          h('ol', {class: 'isteps'}, first, istep(2, icon('addhome'), t('iosAdd'), t('iosAddSub')), istep(3, appIcon(), t('iosOpen'), t('iosOpenSub'))),
+          h('p', {class: 'alt', text: t(modern ? 'iosAltNew' : 'iosAltOld') + ' ' + t('iosNoMenu')}),
+          has,
+          pf.pad ? null : pointer], pf.pad ? pointer : null);
+      });
+      return;
+    }
+    if (pf.kind === 'android') {
+      openSheet(t('insT'), deferredInstall ? [
+        h('p', {class: 'lead', text: t('andLead')}),
+        h('button', {type: 'button', class: 'btn wide install-now', onclick: promptInstall}, icon('install'), t('installApp'))
+      ] : [
+        h('p', {class: 'lead', text: t('insLead')}),
+        h('ol', {class: 'isteps'}, istep(1, icon('vdots'), t('andMenu'), t('andMenuSub')), istep(2, icon('install'), t('andAdd'), t('andAddSub')), istep(3, appIcon(), t('iosOpen'), t('iosOpenSub')))]);
+      return;
+    }
+    openSheet(t('installPhone'), [
+      h('p', {class: 'lead', text: t('pcLead')}),
+      h('div', {class: 'qr'}, h('img', {src: '../img/terrain/qr.svg', alt: 'QR : ' + installLink().replace(/^https?:\/\//, ''), width: '156', height: '156'})),
+      h('p', {class: 'alt', text: t('pcOr')}), link, copyBtn,
+      deferredInstall ? h('button', {type: 'button', class: 'btn sec wide install-now', onclick: promptInstall}, icon('install'), t('pcBtn')) : null]);
+  }
+  function refreshHome() { if (!leave && (location.hash || '#/') === '#/') route(); }
+  function installBar() {
+    var pf = platform();
+    if (pf.kind === 'installed' || getLS('ct-installed', '') || getLS('ct-install-later', '')) return null;
+    var bar = h('div', {class: 'installbar'},
+      h('button', {type: 'button', class: 'go', onclick: askInstall}, icon('install'),
+        h('span', null, h('span', {class: 't', text: t(pf.kind === 'desktop' ? 'installPhone' : 'installApp')}), h('span', {class: 'd', text: t('installSub')}))),
+      h('button', {type: 'button', class: 'x', 'aria-label': t('later'), title: t('later'), onclick: function () { setLS('ct-install-later', '1'); bar.remove(); }}, icon('close')));
+    return bar;
+  }
   function seg(name, options, value, label) {
     return h('div', {class: 'seg', role: 'radiogroup', 'aria-label': label}, options.map(function (o) {
       return h('label', null, h('input', {type: 'radio', name: name, value: o[0], checked: o[0] === value}), h('span', null, o[1]));
@@ -919,7 +1091,15 @@
           return !q || fold([e.title, e.text, e.place, e.folder, e.link].join(' ')).indexOf(q) >= 0;
         });
         listBox.textContent = '';
-        if (!shown.length) { listBox.appendChild(h('p', {class: 'empty', text: items.length ? t('noResult') : t('empty')})); return; }
+        if (!shown.length) {
+          if (items.length) { listBox.appendChild(h('p', {class: 'empty', text: t('noResult')})); return; }
+          /* Premier lancement : une phrase et un exemple de note, qui n'est pas enregistré. */
+          listBox.appendChild(h('div', {class: 'first'}, h('p', {class: 'empty', text: t('empty')}),
+            h('div', {class: 'example', 'aria-label': t('exTag')}, h('span', {class: 'extag', text: t('exTag')}), h('span', {class: 'ext', text: t('exTitle')}),
+              h('span', {class: 'exm', text: t('exMeta')}), h('span', {class: 'exb', text: t('exText')}),
+              h('span', {class: 'exph', 'aria-hidden': 'true'}, h('span', null, icon('photo')), h('span', null, icon('photo'))))));
+          return;
+        }
         var day = null, ul = null;
         shown.forEach(function (e) {
           var d = localDay(e.created_at);
@@ -942,18 +1122,20 @@
       var pending = items.filter(function (e) { return !e.archived_at; }).length;
       var content = [
         h('section', {class: 'hero'},
-          h('p', {class: 'keep'}, icon('lock'), h('span', null, h('strong', {text: t('keep')}), h('span', {text: t('keepSub')}))),
+          installBar(),
           h('a', {class: 'newnote', href: '#/new/note'}, icon('plus'), h('span', null, h('span', {class: 't', text: t('newNote')}), h('span', {class: 'd', text: t('newNoteD')}))),
           h('div', {class: 'tiles'},
             tile('photo', t('photo'), {accept: 'image/*', multiple: true}),
             tile('audio', t('audio'), {accept: ACCEPT_AUDIO}),
-            tile('document', t('doc'), {accept: 'image/*,application/pdf', multiple: true}))),
+            tile('document', t('doc'), {accept: 'image/*,application/pdf', multiple: true})),
+          h('p', {class: 'keep'}, icon('lock'), h('span', null, h('strong', {text: t('keep')}), ' ' + t('keepSub')))),
         items.length ? h('div', {class: 'searchbox'}, icon('search'), searchInput) : null,
         chips,
         listBox,
-        items.length && pending ? h('p', {class: 'legend'}, h('span', {class: 'dot'}), ' ' + pending + ' ' + t('notArchived')) : null,
-        items.length && pending ? h('p', {class: 'note backup'}, t('backupHint') + ' ', h('a', {class: 'link', href: '#/archive', text: t('backupGo') + ' ›'})) : null,
-        standalone() ? null : installCard(),
+        items.length && pending ? h('div', {class: 'backup'},
+          h('p', {class: 'legend'}, h('span', {class: 'dot'}), ' ' + pending + ' ' + t('notArchived')),
+          h('p', {class: 'note', text: t('backupHint')}),
+          h('a', {class: 'link', href: '#/archive', text: t('backupGo') + ' ›'})) : null,
         h('p', {class: 'foot'}, t('free') + ' · ' + t('offline') + ' · ', h('a', {href: GUIDE[lang] || GUIDE.fr, text: t('guide')}), ' · ' + t('about') + ' ' + VERSION)
       ];
       shell({tab: 'home', cls: 'is-home'}, content);
@@ -961,12 +1143,8 @@
     }).catch(fail);
   }
   function installCard() {
-    var btn = deferredInstall ? h('button', {class: 'btn sec', type: 'button', onclick: function () {
-      deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; route(); });
-    }}, t('installBtn')) : null;
-    var steps = isIOS() ? t('iosSteps') : t('androidSteps');
-    return h('section', {class: 'card'}, h('h2', null, t('install')), btn,
-      btn ? null : h('ol', {class: 'steps'}, steps.map(function (s) { return h('li', null, s); })),
+    return h('section', {class: 'card'}, h('h2', null, t('install')),
+      h('button', {class: 'btn', type: 'button', onclick: askInstall}, icon('install'), t(platform().kind === 'desktop' ? 'installPhone' : 'installApp')),
       isIOS() ? h('p', {class: 'note', text: t('iosNote')}) : null);
   }
 
@@ -1004,10 +1182,10 @@
       if (id && !found) { location.replace('#/'); return; }
       var e = found || blank(type), persisted = !!found, changed = false, gone = false, busy = 0;
       var chain = Promise.resolve(), queue = Promise.resolve(), timer = null;
-      var status = h('span', {class: 'savestate', role: 'status', text: persisted ? t('saved') : ''});
+      var status = h('span', {class: 'savestate' + (persisted ? ' is-ok' : ''), role: 'status', text: persisted ? t('saved') : ''});
       function touch() {
         changed = true; e.updated_at = new Date().toISOString(); e.archived_at = null; e.exported_at = null;
-        status.textContent = t('saving'); clearTimeout(timer); timer = setTimeout(flush, 400);
+        status.textContent = t('saving'); status.classList.remove('is-ok'); clearTimeout(timer); timer = setTimeout(flush, 400);
       }
       function flush() {
         clearTimeout(timer);
@@ -1019,7 +1197,7 @@
         chain = chain.then(function () { snap = JSON.parse(JSON.stringify(e)); return putItem(snap); }).then(function () {
           persisted = true; setLS('ct-folder', snap.folder || ''); askPersist();
           if (!gone && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(null, '', '#/e/' + e.id);
-          if (!changed) status.textContent = t('saved') + ' · ' + fmtTime(new Date().toISOString());
+          if (!changed) { status.textContent = t('saved') + ' · ' + fmtTime(new Date().toISOString()); status.classList.add('is-ok'); }
         }).catch(function (err) { changed = true; status.textContent = t('error'); fail(err); });
         return chain;
       }
@@ -1033,7 +1211,7 @@
         chain = p.then(function () {
           persisted = true; e.att.push(a); e.updated_at = now; e.archived_at = null; e.exported_at = null; askPersist();
           if (!gone && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(null, '', '#/e/' + e.id);
-          if (!changed) status.textContent = t('saved') + ' · ' + fmtTime(now);
+          if (!changed) { status.textContent = t('saved') + ' · ' + fmtTime(now); status.classList.add('is-ok'); }
         }, function () {
           status.textContent = t('error');
           if (wasChanged || changed) { changed = true; timer = setTimeout(flush, 400); }
@@ -1090,9 +1268,11 @@
         }))) : null));
       var form = h('form', {novalidate: true, class: 'entry'},
         titleIn, field(t('when'), whenIn), ta, grid, busyLine,
+        /* Trois gestes distincts : l'appareil photo, la galerie, un fichier. Aucun n'est imposé. */
         h('div', {class: 'adders'},
-          h('label', {class: 'filebtn'}, icon('photo'), h('span', {text: t('addPhoto')}), fileInput({accept: 'image/*', multiple: true, 'aria-label': t('addPhoto')}, addFiles)),
-          h('label', {class: 'filebtn sec'}, icon('document'), h('span', {text: t('addFile')}), fileInput({multiple: true, 'aria-label': t('addFile')}, addFiles))),
+          h('label', {class: 'filebtn camera'}, icon('photo'), h('span', {text: t('addCamera')}), fileInput({accept: 'image/*', capture: 'environment', 'aria-label': t('addCamera')}, addFiles)),
+          h('label', {class: 'filebtn gallery'}, icon('gallery'), h('span', {text: t('addPhoto')}), fileInput({accept: 'image/*', multiple: true, 'aria-label': t('addPhoto')}, addFiles)),
+          h('label', {class: 'filebtn sec'}, icon('clip'), h('span', {text: t('addFile')}), fileInput({multiple: true, 'aria-label': t('addFile')}, addFiles))),
         h('p', {class: 'note', text: t('gps') + ' ' + t('fileHint')}),
         field(t('place'), placeIn, t('placeHint')),
         field(t('folder'), folderIn, t('folderHint')), folderList,
@@ -1104,14 +1284,19 @@
           gone = true; clearTimeout(timer);
           chain.then(function () { return queue; }).then(function () { return delEntry(e); }).then(function () { toast(t('deleted')); location.hash = '#/'; }).catch(fail);
         }}, t('del')));
-      form.addEventListener('input', function () {
+      form.addEventListener('input', function (ev) {
         e.title = titleIn.value; e.text = ta.value; e.place = placeIn.value.trim(); e.folder = folderIn.value.trim();
         if (whenIn.value) { var d = new Date(whenIn.value); if (!isNaN(d.getTime()) && d.getFullYear() >= 2000 && d.getFullYear() <= 2100) e.created_at = d.toISOString(); }
         e.kind = val(form, 'kind') || e.kind; e.link = val(form, 'link'); e.people = val(form, 'people') || e.people;
         if (form.elements.doc_type) e.doc_type = val(form, 'doc_type') || e.doc_type;
         grow(); touch();
+        if (ev.target === ta && ta.selectionEnd >= ta.value.length - 1) reveal(ta, true);
       });
-      form.addEventListener('submit', function (ev) { ev.preventDefault(); location.hash = '#/'; });
+      form.addEventListener('focusin', function (ev) {
+        var el = ev.target; if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.type === 'file' || el.type === 'radio') return;
+        setTimeout(function () { if (document.activeElement === el && el !== ta) reveal(el); }, 350);
+      });
+      form.addEventListener('submit', function (ev) { ev.preventDefault(); if (!isEmpty(e)) toast(t('saved')); location.hash = '#/'; });
       titleIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ta.focus(); } });
       shell({back: '#/', right: status, cls: 'is-entry'}, form);
       paintAtt(); grow();
@@ -1134,6 +1319,8 @@
       }}, labels.share));
     }
     out.appendChild(h('a', {class: 'btn' + (canShare ? ' sec' : ''), href: url, download: res.name, onclick: done}, labels.download));
+    if (labels.next) out.appendChild(h('section', {class: 'card next'}, h('h2', null, t('nextT')),
+      h('ol', {class: 'steps'}, h('li', null, canShare ? t(isIOS() ? 'nextIos' : 'nextAndroid') : t('nextDl')), h('li', null, t('nextPc')))));
     return url;
   }
   function archiveView() {
@@ -1168,11 +1355,10 @@
           buildBtn.disabled = false; buildBtn.textContent = t('build');
           if (!res) { out.appendChild(h('p', {class: 'note', text: t('nothing')})); return; }
           if (lastUrl) URL.revokeObjectURL(lastUrl);
-          lastUrl = outcome(out, res, {ready: t('ready'), share: t('share'), download: t('download')}, 'archived_at', function () {
+          lastUrl = outcome(out, res, {ready: t('ready'), share: t('share'), download: t('download'), next: true}, 'archived_at', function () {
             return allItems().then(function (xs) { items = xs; purge.hidden = !xs.some(function (e) { return e.archived_at; }); });
           });
           if (res.blob.size > MAIL_LIMIT) out.appendChild(h('p', {class: 'note warn', text: t('heavy')}));
-          out.appendChild(h('a', {class: 'link', href: '#/recuperer', text: t('howGet') + ' ›'}));
         }).catch(function (e) { buildBtn.disabled = false; buildBtn.textContent = t('build'); out.appendChild(h('p', {class: 'note warn', role: 'alert', text: t('archFail')})); if (window.console) console.error(e); });
       });
       var purge = h('button', {class: 'btn danger', type: 'button', hidden: !hasOld, onclick: function () {
@@ -1300,11 +1486,42 @@
   window.addEventListener('hashchange', route);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && flushNow) flushNow(); });
   window.addEventListener('pagehide', function () { if (flushNow) flushNow(); });
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; if ((location.hash || '#/') === '#/') route(); });
-  window.addEventListener('appinstalled', function () { deferredInstall = null; if ((location.hash || '#/') === '#/') route(); });
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredInstall = e; delLS('ct-installed');
+    if (sheet && sheet.querySelector('.isteps, .qr')) installSheet();
+    refreshHome();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstall = null; setLS('ct-installed', '1'); closeSheet(); toast(t('installedToast')); refreshHome();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && sheet) closeSheet(); });
+  /* Clavier : on mesure ce qu'il cache, pour que les messages restent visibles et que le champ en cours ne passe pas dessous. */
+  function keyboard() {
+    var vv = window.visualViewport; if (!vv) return;
+    var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); if (kb < 80) kb = 0;
+    document.body.style.setProperty('--kb', kb + 'px');
+    document.documentElement.classList.toggle('kb-open', kb > 0);
+  }
+  /* end : on écrit à la fin d'un long texte, c'est le bas du champ qui doit rester au-dessus du clavier. */
+  function reveal(el, end) {
+    var vv = window.visualViewport; if (!vv || !el.getBoundingClientRect) return;
+    var r = el.getBoundingClientRect(), limit = vv.offsetTop + vv.height - 20, by = r.bottom - limit;
+    if (by > 0) window.scrollBy(0, end ? by : Math.min(by, r.top - vv.offsetTop - 70));
+  }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', keyboard); window.visualViewport.addEventListener('scroll', keyboard); }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    /* Une nouvelle version prend la main : on recharge une fois, sauf pendant l'écriture d'une note. */
+    var hadWorker = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadWorker || reloaded) return;
+      reloaded = true;
+      if (flushNow || sheet) toast(t('updated')); else location.reload();
+    });
     navigator.serviceWorker.register('sw.js').catch(function () { /* hors ligne indisponible : l'application marche quand même */ });
   }
+  /* moncorpus.fr/terrain/?installer=1 : le bouton « Installer » du site ouvre tout de suite la feuille d'installation. */
+  var wantInstall = /[?&]installer=1(&|$)/.test(location.search);
+  if (wantInstall) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* adresse inchangée */ } }
   /* Brouillon de la version 0.1.x : il devient une note, pour que rien ne se perde à la mise à jour. */
   function adoptDraft() {
     var d = null; try { d = JSON.parse(getLS('ct-draft', 'null')); } catch (e) { d = null; }
@@ -1315,5 +1532,5 @@
     return putItem(e).catch(function () {});
   }
   if (!getLS('ct-folder', '') && getLS('ct-study-title', '')) setLS('ct-folder', getLS('ct-study-title', ''));
-  adoptDraft().then(sweep).then(route);
+  adoptDraft().then(sweep).then(route).then(function () { if (wantInstall) installSheet(); });
 })();
