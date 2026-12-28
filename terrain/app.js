@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.2.3';
+  var VERSION = '0.2.4';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -19,7 +19,7 @@
       exTag: 'Exemple', exTitle: 'Observation au marché', exMeta: '10:12 · Marché d’Aligre', exText: 'Les habitués saluent le primeur par son prénom. Deux étals affichent leurs prix à la craie.',
       noResult: 'Rien ne correspond à cette recherche.', notArchived: 'pas encore dans une archive', backupHint: 'Ces notes n’existent que sur ce téléphone. Faites une archive régulièrement : un navigateur peut effacer les données d’un site resté longtemps fermé.', backupGo: 'Faire une archive',
       nPhotos: ['photo', 'photos'], nFiles: ['fichier', 'fichiers'], nNotes: ['note', 'notes'],
-      tabHome: 'Carnet', tabArchive: 'Archive', tabWhy: 'Pourquoi', settings: 'Réglages', back: 'Carnet', backTo: 'Retour',
+      tabHome: 'Carnet', tabArchive: 'Archive', tabWhy: 'À propos', settings: 'Réglages', back: 'Carnet', backTo: 'Retour',
       title: 'Titre', titlePh: 'Titre de la note', text: 'Texte', textPh: 'Ce que vous voyez, entendez, comprenez…',
       when: 'Date et heure', place: 'Lieu', placePh: 'Marché d’Aligre, allée centrale', placeHint: 'En mots. L’application ne demande jamais votre position.',
       folder: 'Enquête', folderPh: 'Par exemple : Marchés de quartier', folderHint: 'Facultatif. Pour ranger vos notes par enquête.',
@@ -37,7 +37,7 @@
       tooBig: 'Fichier trop lourd : 120 Mo au plus.', error: 'Enregistrement impossible. Le stockage du téléphone est peut-être plein.',
       types: {note: 'Note', photo: 'Photo', audio: 'Audio', document: 'Document'},
       archT: 'Archive Word', archLead: 'Un fichier ZIP à ouvrir sur l’ordinateur. Dedans : un document Word par note, avec sa date, son titre, son texte et ses photos. Les photos, les fichiers audio et les documents sont aussi rangés à côté.',
-      scope: 'Que mettre dans l’archive', scAll: 'Tout le carnet', scNew: 'Le nouveau depuis la dernière archive', scPeriod: 'Une période',
+      scope: 'Que mettre dans l’archive', scAll: 'Tout le carnet', scNew: 'Depuis la dernière archive', scPeriod: 'Une période',
       from: 'Du', to: 'Au', whichFolder: 'Enquête', anyFolder: 'Toutes les enquêtes',
       build: 'Créer l’archive', building: 'Préparation', ready: 'Archive prête', share: 'Partager l’archive', download: 'Télécharger l’archive',
       nothing: 'Rien à exporter avec ce choix.', archFail: 'L’archive n’a pas pu être créée : la mémoire du téléphone n’a pas suffi. Vos notes sont intactes. Exportez par période ou par enquête, en plusieurs fois.', archEmpty: 'Le carnet est vide : il n’y a rien à exporter pour l’instant.',
@@ -88,8 +88,8 @@
       persistOff: 'Le navigateur peut effacer ces données s’il manque de place. Sur iPhone, Safari les efface aussi après sept jours sans utilisation si l’application n’est pas installée. Installez l’application et exportez souvent.',
       advanced: 'Transfert vers la plateforme Corpus', studyCode: 'Code de l’étude', studyCodePh: 'MIGR-26-FR', device: 'Nom de cet appareil', devicePh: 'Téléphone de S.',
       wipe: 'Tout effacer sur ce téléphone', wipeQ: 'Effacer TOUTES les notes, photos et fichiers du carnet sur ce téléphone ? C’est définitif.', wiped: 'Tout a été effacé',
-      install: 'Installer sur l’écran d’accueil', installApp: 'Installer l’application', installSub: 'Gratuit, en deux gestes', installPhone: 'Installer sur mon téléphone', installed: 'L’application est installée.',
-      later: 'Plus tard', close: 'Fermer', insT: 'Installer Corpus terrain', insLead: 'Gratuit, sans inscription. Deux gestes suffisent.',
+      install: 'Installer sur l’écran d’accueil', installApp: 'Installer l’application', installSub: 'Gratuit, en une minute', installPhone: 'Installer sur mon téléphone', installed: 'L’application est installée.',
+      later: 'Plus tard', close: 'Fermer', insT: 'Installer Corpus terrain', insLead: 'Gratuit, sans inscription. Une minute suffit.',
       iosShare: 'Touchez Partager', iosShareSub: 'Le carré avec une flèche, en bas de l’écran.', iosShareSubPad: 'Le carré avec une flèche, en haut à droite.',
       iosDots: 'Touchez « … », puis « Partager »', iosDotsSub: 'Les trois points, à côté de la barre d’adresse.',
       iosAltOld: 'Pas de bouton Partager ? Touchez d’abord « … », puis « Partager ».', iosAltNew: 'Vous voyez déjà le bouton Partager, un carré avec une flèche ? Touchez-le directement.',
@@ -110,110 +110,110 @@
       nextDl: 'Touchez « Télécharger l’archive » : elle arrive dans vos téléchargements.', nextPc: 'Sur l’ordinateur, ouvrez le fichier ZIP : un document Word par note.',
       closeTabs: 'Fermez les autres onglets de Corpus terrain pour terminer la mise à jour.', closeTabsSafe: 'Vos notes sont intactes. L’application reprendra toute seule.', offline: 'Fonctionne sans réseau', guide: 'Mode d’emploi', about: 'Version', free: 'Gratuit, sans inscription',
       pkgT: 'Paquet pour Corpus', pkgLead: 'Pour celles et ceux qui utilisent la plateforme Corpus : un fichier ZIP que la plateforme importe dans votre enquête. Pour lire vos notes sur l’ordinateur, préférez l’archive Word.',
-      pkgWhat: 'Contenu', pkgNew: 'Le nouveau depuis le dernier paquet', pkgAll: 'Tout le carnet', pkgBuild: 'Créer le paquet', pkgShare: 'Partager le paquet', pkgDownload: 'Télécharger le paquet',
+      pkgWhat: 'Contenu', pkgNew: 'Depuis le dernier paquet', pkgAll: 'Tout le carnet', pkgBuild: 'Créer le paquet', pkgShare: 'Partager le paquet', pkgDownload: 'Télécharger le paquet',
       pkgReady: 'Paquet prêt', pkgSkipped: 'Les fichiers qui ne sont ni des images ni de l’audio restent hors du paquet : ils sont dans l’archive Word.'
     },
     en: {
-      keep: 'Everything stays on this phone.', keepSub: 'No account, no cloud.',
+      keep: 'Your notes stay on this phone.', keepSub: 'No account, no cloud.',
       newNote: 'New note', newNoteD: 'Write, then add photos', photo: 'Photo', audio: 'Audio', doc: 'Document',
-      search: 'Search the notebook', today: 'Today', yesterday: 'Yesterday', allFolders: 'All',
-      empty: 'Your notebook is empty. Tap “New note”. It will look like this:',
-      exTag: 'Example', exTitle: 'Observation at the market', exMeta: '10:12 · Street market', exText: 'Regulars greet the greengrocer by first name. Two stalls chalk up their prices.',
-      noResult: 'Nothing matches this search.', notArchived: 'not in an archive yet', backupHint: 'These notes exist only on this phone. Make an archive regularly: a browser may erase the data of a site left closed for a long time.', backupGo: 'Make an archive',
+      search: 'Search notes', today: 'Today', yesterday: 'Yesterday', allFolders: 'All',
+      empty: 'No notes yet. Tap “New note” to start. Here’s what one looks like:',
+      exTag: 'Example', exTitle: 'Saturday farmers market', exMeta: '10:12 AM · Main aisle', exText: 'Regulars greet the produce vendor by name. Two stalls post their prices on chalkboards.',
+      noResult: 'No notes match your search.', notArchived: 'not exported yet', backupHint: 'These notes exist only on this phone. Export them regularly: a browser can clear a site’s data if you haven’t opened it in a while.', backupGo: 'Export now',
       nPhotos: ['photo', 'photos'], nFiles: ['file', 'files'], nNotes: ['note', 'notes'],
-      tabHome: 'Notebook', tabArchive: 'Archive', tabWhy: 'Why', settings: 'Settings', back: 'Notebook', backTo: 'Back',
-      title: 'Title', titlePh: 'Title of the note', text: 'Text', textPh: 'What you see, hear, understand…',
-      when: 'Date and time', place: 'Place', placePh: 'Street market, central aisle', placeHint: 'In words. The app never asks for your location.',
-      folder: 'Study', folderPh: 'For example: Neighbourhood markets', folderHint: 'Optional. To sort your notes by study.',
-      addCamera: 'Take a photo', addPhoto: 'Add photos', addFile: 'Attach a file', fileHint: 'Voice recording, PDF… 120 MB at most per file.',
-      gps: 'JPEG photos keep their size and quality. Other images (PNG, WebP) become JPEGs, reduced to 4096 px on the longest side if they are larger. GPS coordinates and other hidden data are removed.',
+      tabHome: 'Notes', tabArchive: 'Export', tabWhy: 'About', settings: 'Settings', back: 'Notes', backTo: 'Back',
+      title: 'Title', titlePh: 'Title', text: 'Note', textPh: 'What you see, hear, and notice…',
+      when: 'Date and time', place: 'Place', placePh: 'Farmers market, main aisle', placeHint: 'Type it in. The app never asks for your location.',
+      folder: 'Study', folderPh: 'For example: Neighborhood markets', folderHint: 'Optional. Groups your notes by study.',
+      addCamera: 'Take photo', addPhoto: 'Add photos', addFile: 'Attach file', fileHint: 'Voice memos, PDFs, and other files: up to 120 MB each.',
+      gps: 'GPS location and other hidden data are removed from every photo. JPEG photos keep their original size and quality. Other images (PNG, WebP) are converted to JPEG and scaled down to 4096 px on the long side if they are larger.',
       attached: 'Photos and files', remove: 'Remove', removeQ: 'Remove this file from the note?',
-      more: 'For the Corpus platform (optional)', moreHint: 'Only useful if you later transfer your notes to the platform.',
-      kind: 'Kind of note', observation: 'Observation', interpretation: 'Interpretation', reflexivite: 'Reflexivity',
-      link: 'Interview or participant code', linkPh: 'INT-005, P-006…', linkHint: 'A code, never a name.',
-      people: 'Are people recognisable in the photos?', yes: 'Yes', no: 'No', unknown: 'To check',
-      docType: 'Type of document', dConsent: 'Signed consent', dNotice: 'Information notice', dOther: 'Other document',
-      done: 'Done', saved: 'Saved on this phone', saving: 'Saving…', autosave: 'Everything is saved as you write.',
-      del: 'Delete this note', delQ: 'Delete this note and its files from this phone?', deleted: 'Note deleted',
-      untitled: 'Untitled', wait: 'Preparing…', badImage: 'This image cannot be read. Try another file.',
-      tooBig: 'File too large: 120 MB at most.', error: 'Could not save. The phone’s storage may be full.',
+      more: 'For the Corpus platform (optional)', moreHint: 'Only needed if you plan to import your notes into the Corpus platform later.',
+      kind: 'Note type', observation: 'Observation', interpretation: 'Interpretation', reflexivite: 'Reflexivity',
+      link: 'Interview or participant code', linkPh: 'INT-005, P-006…', linkHint: 'Use a code, never a name.',
+      people: 'Can anyone be identified in the photos?', yes: 'Yes', no: 'No', unknown: 'Not sure',
+      docType: 'Document type', dConsent: 'Signed consent form', dNotice: 'Information sheet', dOther: 'Other document',
+      done: 'Done', saved: 'Saved on this phone', saving: 'Saving…', autosave: 'Your note saves automatically as you type.',
+      del: 'Delete note', delQ: 'Delete this note and its files from this phone?', deleted: 'Note deleted',
+      untitled: 'Untitled', wait: 'Adding…', badImage: 'Couldn’t read this image. Try another file.',
+      tooBig: 'This file is too large. The limit is 120 MB.', error: 'Couldn’t save. Your phone’s storage may be full.',
       types: {note: 'Note', photo: 'Photo', audio: 'Audio', document: 'Document'},
-      archT: 'Word archive', archLead: 'A ZIP file to open on your computer. Inside: one Word document per note, with its date, title, text and photos. Photos, audio files and documents are also filed next to them.',
-      scope: 'What goes into the archive', scAll: 'The whole notebook', scNew: 'What is new since the last archive', scPeriod: 'A period',
+      archT: 'Export to Word', archLead: 'Creates a ZIP file to open on your computer. Inside: a Word document for each note, with its date, title, text, and photos. The original photos, audio, and documents come along in their own folders.',
+      scope: 'What to export', scAll: 'All notes', scNew: 'New since last export', scPeriod: 'Date range',
       from: 'From', to: 'To', whichFolder: 'Study', anyFolder: 'All studies',
-      build: 'Create the archive', building: 'Preparing', ready: 'Archive ready', share: 'Share the archive', download: 'Download the archive',
-      nothing: 'Nothing to export with this choice.', archFail: 'The archive could not be created: the phone ran out of memory. Your notes are safe. Export by period or by study, in several goes.', archEmpty: 'The notebook is empty: there is nothing to export yet.',
-      heavy: 'Over 20 MB: too large for an email. Use AirDrop, a file space or the cable, or export by period.',
-      howGet: 'How to get it onto your computer', estimate: 'Estimated size',
-      purge: 'Delete from the phone what is already archived', purgeQ: 'Delete already archived notes from this phone? Check first that the archive opens on your computer.', purged: 'Archived notes deleted',
-      toPlatform: 'Transfer to the Corpus platform',
+      build: 'Create ZIP file', building: 'Exporting', ready: 'Export ready', share: 'Share ZIP file', download: 'Download ZIP file',
+      nothing: 'No notes match this selection.', archFail: 'Couldn’t create the export: your phone ran out of memory. Your notes are safe. Try a smaller export, by date range or by study.', archEmpty: 'No notes to export yet.',
+      heavy: 'Over 20 MB: too large for email. Use AirDrop, cloud storage, or a cable, or export a shorter date range.',
+      howGet: 'How to get the file onto your computer', estimate: 'About',
+      purge: 'Delete exported notes from this phone', purgeQ: 'Delete the notes you’ve already exported from this phone? First make sure the ZIP file opens on your computer.', purged: 'Exported notes deleted',
+      toPlatform: 'Send to the Corpus platform',
       aSummary: 'Contents.txt', aPhotos: 'Photos', aAudio: 'Audio', aDocs: 'Documents',
-      aIntro: 'Archive created with Corpus terrain (moncorpus.fr/en/mobile/).', aIntro2: 'One Word document per note. Photos, audio files and documents are in the folders next to them.',
-      aCreated: 'Created', aDate: 'Date', aPlace: 'Place', aFolder: 'Study', aType: 'Type', aFiles: 'Attached files', aPhoto: 'Photo', aOrig: 'original name', aWord: 'Document',
-      getT: 'Getting the archive', getLead: 'The archive is an ordinary ZIP file. Here is how to bring it from the phone to your computer.',
+      aIntro: 'Exported from Corpus terrain (moncorpus.fr/en/mobile/).', aIntro2: 'One Word document per note. Photos, audio, and documents are in the folders alongside.',
+      aCreated: 'Created', aDate: 'Date', aPlace: 'Place', aFolder: 'Study', aType: 'Type', aFiles: 'Attachments', aPhoto: 'Photo', aOrig: 'original name', aWord: 'Document',
+      getT: 'Get the file onto your computer', getLead: 'The export is a regular ZIP file. Here’s how to move it from your phone to your computer.',
       getIos: 'iPhone, iPad', getIosSteps: [
-        'Create the archive, then tap “Share the archive”.',
-        'Simplest: “Mail”, writing to yourself. To a Mac nearby: “AirDrop”.',
-        'Or “Save to Files”, in iCloud Drive or your university file space: the archive appears on your computer.',
-        'A messaging app works too: send the archive to a chat with yourself.'],
+        'Create the ZIP file, then tap “Share ZIP file”.',
+        'Easiest: choose Mail and send it to yourself. Sending to a nearby Mac? Use AirDrop.',
+        'Or choose “Save to Files” and pick iCloud Drive or your university’s cloud storage. The file will show up on your computer.',
+        'A messaging app works too: send the file to yourself.'],
       getAndroid: 'Android', getAndroidSteps: [
-        'Create the archive. If the “Share the archive” button appears, tap it and choose Gmail, Drive or Quick Share.',
-        'Otherwise tap “Download the archive”: it lands in the Downloads folder.',
-        'Open the Files app, press and hold the archive, then “Share”: email to yourself, Drive, Quick Share, messaging.',
-        'By USB cable: plug the phone in, choose “File transfer”, then copy the archive from Downloads.'],
-      getPc: 'On the computer', getPcSteps: [
-        'Double-click the ZIP file (on Windows: right-click, “Extract All”).',
-        'Open the documents in Word, LibreOffice, Pages or Google Docs.',
-        'Once everything has arrived, you can delete from the phone what is archived.'],
+        'Create the ZIP file. If you see “Share ZIP file”, tap it and choose Gmail, Drive, or Quick Share.',
+        'Otherwise, tap “Download ZIP file”. It goes to your Downloads folder.',
+        'Open the Files app, touch and hold the ZIP file, then tap “Share”: email it to yourself, or use Drive, Quick Share, or a messaging app.',
+        'With a USB cable: connect your phone, choose “File transfer”, and copy the file from Downloads.'],
+      getPc: 'On your computer', getPcSteps: [
+        'Double-click the ZIP file (on Windows: right-click, then “Extract All”).',
+        'Open the documents in Word, LibreOffice, Pages, or Google Docs.',
+        'Once everything has arrived safely, you can delete the exported notes from your phone.'],
       getLimits: 'Good to know', getLimitsList: [
-        'An email rarely carries more than 20 to 25 MB. With audio or many photos, prefer AirDrop, Quick Share, a file space or the cable, or export by period.',
-        'An audio file cannot exceed 120 MB in the app.',
-        'On iPhone, going through the cable is awkward: prefer AirDrop or iCloud Drive.',
-        'Once the archive goes by email, messaging or cloud, it leaves the phone. For sensitive material, choose AirDrop, the cable (Android) or your institution’s file space.'],
-      whyT: 'Why a separate notebook', whyLead: 'You can take pictures with the phone camera, write in Google Docs and send it all to yourself later. Here is what this notebook does better.',
+        'Most email services limit attachments to 20 to 25 MB. For audio or lots of photos, use AirDrop, Quick Share, cloud storage, or a cable, or export a shorter date range.',
+        'Each attached file can be up to 120 MB.',
+        'On iPhone, transferring by cable is a hassle. AirDrop or iCloud Drive is easier.',
+        'Once you send the export by email, messaging app, or cloud storage, it is no longer only on your phone. For sensitive material, use AirDrop, a cable (Android), or your institution’s storage.'],
+      whyT: 'Why a separate notebook?', whyLead: 'You could take photos with your camera app, write in Google Docs, and email everything to yourself later. Here’s what this notebook does better.',
       why: [
-        ['A note and its photos stay together', 'With their date, their place and your title. No more guessing, three weeks later, which photo goes with which observation.'],
-        ['Fieldwork stays out of your private life', 'Your field notes and their photos are filed here, not among your personal photos. Depending on the phone, the camera may still keep a copy in the gallery: check once.'],
-        ['Nothing goes into someone else’s cloud', 'No account, no syncing. Your notes only leave the phone when you export the archive.'],
-        ['Photos do not say where you were', 'GPS coordinates and the phone model are removed from every photo. The place is what you write, in words.'],
-        ['One archive instead of ten messages', 'One Word document per note, dated and titled, photos filed next to it. Ready to open on your computer.'],
-        ['It works without a network', 'In the metro, in a basement, abroad. And what you write is saved as you go, with no button to press.']],
-      whyCorpusT: 'And then, Corpus', whyCorpus: 'This notebook is a small free tool from Corpus, the platform for running a sociological study from fieldwork to analysis. On the platform, these notes and photos become a corpus: interviews, coding, quotes, statistics.',
-      whyCorpusLink: 'Discover Corpus at moncorpus.fr',
+        ['Notes and photos stay together', 'Each note keeps its photos, date, place, and title. Three weeks later, you won’t have to guess which photo goes with which observation.'],
+        ['Fieldwork stays separate from your personal life', 'Field notes and their photos live here, not mixed in with your personal photos. Some phones still save a copy of camera shots to the gallery: check yours once.'],
+        ['Nothing goes to someone else’s cloud', 'No account, no syncing. Your notes leave the phone only when you export them.'],
+        ['Photos don’t reveal where you were', 'GPS coordinates and the phone model are removed from every photo. The place is whatever you type.'],
+        ['One export instead of ten emails', 'A dated, titled Word document for each note, with its photos alongside. Ready to open on your computer.'],
+        ['Works offline', 'On the subway, in a basement, abroad. And everything saves as you type, with no Save button.']],
+      whyCorpusT: 'Next step: Corpus', whyCorpus: 'This notebook is a small free tool from Corpus, a platform for running a sociological study from fieldwork through analysis. On the platform, these notes and photos become part of a corpus: interviews, coding, quotes, statistics.',
+      whyCorpusLink: 'Learn more at moncorpus.fr',
       careT: 'Your notes, your responsibility', care: [
-        'The data does not leave this phone: so you are the one responsible for it.',
-        'Do not write participants’ names: a code or a pseudonym is enough.',
-        'Keep the phone locked with a passcode. The app does not encrypt what it keeps: the phone lock is what protects it.',
-        'Export an archive regularly: if the phone is lost or the browser data is cleared, what was not exported is gone.'],
+        'Your data never leaves this phone, which means you are responsible for it.',
+        'Don’t write participants’ names. Use a code or a pseudonym.',
+        'Keep your phone locked with a passcode. The app doesn’t encrypt what it stores: your phone’s lock is the protection.',
+        'Export regularly. If you lose the phone or clear your browser data, anything you haven’t exported is gone.'],
       setT: 'Settings', lang: 'Language', theme: 'Appearance', thAuto: 'Automatic', thLight: 'Light', thDark: 'Dark',
-      storage: 'Storage', used: 'used on this phone', persistOn: 'Storage is protected from automatic clean-up.',
-      persistOff: 'The browser may erase this data if space runs low. On iPhone, Safari also erases it after seven days without use unless the app is installed. Install the app and export often.',
-      advanced: 'Transfer to the Corpus platform', studyCode: 'Study code', studyCodePh: 'MIGR-26-FR', device: 'Name of this device', devicePh: 'S.’s phone',
-      wipe: 'Erase everything on this phone', wipeQ: 'Erase ALL notes, photos and files of the notebook on this phone? This cannot be undone.', wiped: 'Everything has been erased',
-      install: 'Install on the home screen', installApp: 'Install the app', installSub: 'Free, in two taps', installPhone: 'Install on my phone', installed: 'The app is installed.',
-      later: 'Later', close: 'Close', insT: 'Install Corpus terrain', insLead: 'Free, no sign-up. Two taps are enough.',
-      iosShare: 'Tap Share', iosShareSub: 'The square with an arrow, at the bottom of the screen.', iosShareSubPad: 'The square with an arrow, top right.',
-      iosDots: 'Tap “…”, then “Share”', iosDotsSub: 'The three dots, next to the address bar.',
-      iosAltOld: 'No Share button? Tap “…” first, then “Share”.', iosAltNew: 'Already see the Share button, a square with an arrow? Tap it directly.',
-      iosAdd: 'Choose “Add to Home Screen”', iosAddSub: 'Scroll the menu if needed, then tap “Add”.',
-      iosOpen: 'Open “Terrain”', iosOpenSub: 'From its new icon, the first time while online.',
-      here: 'The button is here', hereBar: 'The button is in the Safari bar',
-      iosNote: 'On iPhone, the installed app keeps its data separate from Safari: install it first, then start writing.',
-      iosHas: 'You have already written here. These notes will not follow into the installed app: make an archive first.',
+      storage: 'Storage', used: 'used on this phone', persistOn: 'Protected from automatic cleanup.',
+      persistOff: 'The browser may clear this data if your phone runs low on space. On iPhone, Safari also clears it after seven days without use unless the app is installed. Install the app and export often.',
+      advanced: 'For the Corpus platform', studyCode: 'Study code', studyCodePh: 'MIGR-26-FR', device: 'Device name', devicePh: 'Field phone 1',
+      wipe: 'Erase everything on this phone', wipeQ: 'Erase ALL notes, photos, and files in this notebook from this phone? This can’t be undone.', wiped: 'Everything erased',
+      install: 'Add to your Home Screen', installApp: 'Install the app', installSub: 'Free. Takes a minute.', installPhone: 'Install on my phone', installed: 'The app is installed.',
+      later: 'Not now', close: 'Close', insT: 'Install Corpus terrain', insLead: 'Free, no sign-up. It takes a minute.',
+      iosShare: 'Tap Share', iosShareSub: 'The square with an arrow, at the bottom of the screen.', iosShareSubPad: 'The square with an arrow, at the top right.',
+      iosDots: 'Tap “…”, then “Share”', iosDotsSub: 'The three dots next to the address bar.',
+      iosAltOld: 'Don’t see the Share button? Tap “…” first, then “Share”.', iosAltNew: 'Already see the Share button (a square with an arrow)? Just tap it.',
+      iosAdd: 'Tap “Add to Home Screen”', iosAddSub: 'Scroll down if you don’t see it, then tap “Add”.',
+      iosOpen: 'Open “Terrain”', iosOpenSub: 'Tap its new icon. You need to be online the first time.',
+      here: 'The button is here', hereBar: 'The button is in Safari’s toolbar',
+      iosNote: 'On iPhone, the installed app keeps its notes separate from Safari. Install first, then start writing.',
+      iosHas: 'You’ve already written notes here. They won’t carry over to the installed app, so export them first.',
       iosNoMenu: 'No “Add to Home Screen” in the menu? Open this page in Safari first.',
-      safariT: 'Open this page in Safari', safariLead: 'The app cannot be installed from here. Copy the link, open Safari and paste it into the address bar.',
-      chromeT: 'Open this page in Chrome', chromeLead: 'The app cannot be installed from here. Copy the link, open Chrome and paste it into the address bar.',
-      copy: 'Copy the link', copied: 'Link copied', copyFail: 'Could not copy. Select the link and copy it.',
-      andLead: 'Tap the button, then confirm “Install”.', andMenu: 'Open the browser menu', andMenuSub: 'The three dots, top right.',
-      andAdd: 'Choose “Install app”', andAddSub: 'Or “Add to Home screen”, then confirm.',
-      pcLead: 'Point your phone camera at this code: the install screen opens.', pcBtn: 'Install on this computer', pcOr: 'Or open this address on the phone:',
-      installedToast: 'Installed. Open “Terrain” from the home screen.', updated: 'App updated',
-      nextT: 'What next?', nextIos: 'Tap “Share the archive”, then “Mail” to send it to yourself, or “AirDrop” to a Mac.', nextAndroid: 'Tap “Share the archive”, then Gmail, Drive or Quick Share.',
-      nextDl: 'Tap “Download the archive”: it lands in your downloads.', nextPc: 'On the computer, open the ZIP file: one Word document per note.',
-      closeTabs: 'Close the other Corpus terrain tabs to finish the update.', closeTabsSafe: 'Your notes are safe. The app will carry on by itself.', offline: 'Works without a network', guide: 'How to use it', about: 'Version', free: 'Free, no sign-up',
-      pkgT: 'Package for Corpus', pkgLead: 'For those who use the Corpus platform: a ZIP file that the platform imports into your study. To read your notes on the computer, prefer the Word archive.',
-      pkgWhat: 'Contents', pkgNew: 'What is new since the last package', pkgAll: 'The whole notebook', pkgBuild: 'Create the package', pkgShare: 'Share the package', pkgDownload: 'Download the package',
-      pkgReady: 'Package ready', pkgSkipped: 'Files that are neither images nor audio stay out of the package: they are in the Word archive.'
+      safariT: 'Open this page in Safari', safariLead: 'You can’t install the app from this browser. Copy the link, open Safari, and paste it into the address bar.',
+      chromeT: 'Open this page in Chrome', chromeLead: 'You can’t install the app from this browser. Copy the link, open Chrome, and paste it into the address bar.',
+      copy: 'Copy link', copied: 'Link copied', copyFail: 'Couldn’t copy. Select the link and copy it yourself.',
+      andLead: 'Tap the button, then confirm with “Install”.', andMenu: 'Open the browser menu', andMenuSub: 'The three dots at the top right.',
+      andAdd: 'Tap “Install app”', andAddSub: 'Or “Add to Home screen”, then confirm.',
+      pcLead: 'Point your phone’s camera at this code to open the install screen.', pcBtn: 'Install on this computer', pcOr: 'Or open this address on your phone:',
+      installedToast: 'Installed. Open “Terrain” from your Home Screen.', updated: 'App updated',
+      nextT: 'Next steps', nextIos: 'Tap “Share ZIP file”, then choose Mail to send it to yourself, or AirDrop to send it to a Mac.', nextAndroid: 'Tap “Share ZIP file”, then choose Gmail, Drive, or Quick Share.',
+      nextDl: 'Tap “Download ZIP file”. It goes to your Downloads folder.', nextPc: 'On your computer, open the ZIP file. You’ll find one Word document per note.',
+      closeTabs: 'Close any other Corpus terrain tabs to finish updating.', closeTabsSafe: 'Your notes are safe. The app will pick up where it left off.', offline: 'Works offline', guide: 'User guide', about: 'Version', free: 'Free, no sign-up',
+      pkgT: 'Send to Corpus', pkgLead: 'For Corpus platform users: a ZIP file that the platform imports into your study. To read your notes on a computer, use Export to Word instead.',
+      pkgWhat: 'Include', pkgNew: 'New since last package', pkgAll: 'All notes', pkgBuild: 'Create package', pkgShare: 'Share package', pkgDownload: 'Download package',
+      pkgReady: 'Package ready', pkgSkipped: 'Only images and audio go into the package. Other files are in the Word export.'
     },
     ru: {
       keep: 'Всё остаётся на этом телефоне.', keepSub: 'Без аккаунта и облака.',
@@ -222,37 +222,37 @@
       empty: 'Блокнот пуст. Нажмите «Новая заметка». Она будет выглядеть так:',
       exTag: 'Пример', exTitle: 'Наблюдение на рынке', exMeta: '10:12 · Рынок, центральный ряд', exText: 'Постоянные покупатели здороваются с продавцом по имени. На двух прилавках цены написаны мелом.',
       noResult: 'Ничего не найдено.', notArchived: 'ещё не в архиве', backupHint: 'Эти заметки есть только на этом телефоне. Регулярно делайте архив: браузер может стереть данные сайта, который давно не открывали.', backupGo: 'Сделать архив',
-      nPhotos: ['фото', 'фото'], nFiles: ['файл', 'файлов'], nNotes: ['заметка', 'заметок'],
-      tabHome: 'Блокнот', tabArchive: 'Архив', tabWhy: 'Зачем', settings: 'Настройки', back: 'Блокнот', backTo: 'Назад',
+      nPhotos: ['фото', 'фото'], nFiles: ['файл', 'файла', 'файлов'], nNotes: ['заметка', 'заметки', 'заметок'],
+      tabHome: 'Блокнот', tabArchive: 'Архив', tabWhy: 'О блокноте', settings: 'Настройки', back: 'Блокнот', backTo: 'Назад',
       title: 'Название', titlePh: 'Название заметки', text: 'Текст', textPh: 'Что вы видите, слышите, понимаете…',
       when: 'Дата и время', place: 'Место', placePh: 'Рынок, центральный ряд', placeHint: 'Словами. Приложение никогда не запрашивает геопозицию.',
-      folder: 'Исследование', folderPh: 'Например: Районные рынки', folderHint: 'По желанию. Чтобы разложить заметки по исследованиям.',
+      folder: 'Исследование', folderPh: 'Например: Районные рынки', folderHint: 'Необязательно. Помогает разложить заметки по исследованиям.',
       addCamera: 'Снять фото', addPhoto: 'Добавить фото', addFile: 'Прикрепить файл', fileHint: 'Запись с диктофона, PDF… Не больше 120 МБ на файл.',
       gps: 'Фото JPEG сохраняют размер и качество. Другие изображения (PNG, WebP) становятся JPEG и уменьшаются до 4096 px по длинной стороне, если они больше. Координаты GPS и другие скрытые данные удаляются.',
       attached: 'Фото и файлы', remove: 'Убрать', removeQ: 'Убрать этот файл из заметки?',
-      more: 'Для платформы Corpus (необязательно)', moreHint: 'Нужно, только если потом переносите заметки в платформу.',
+      more: 'Для платформы Corpus (необязательно)', moreHint: 'Нужно, только если вы потом перенесёте заметки на платформу.',
       kind: 'Вид заметки', observation: 'Наблюдение', interpretation: 'Интерпретация', reflexivite: 'Рефлексия',
       link: 'Шифр интервью или участника', linkPh: 'INT-005, P-006…', linkHint: 'Шифр, не имя.',
-      people: 'Есть ли на фото узнаваемые люди?', yes: 'Да', no: 'Нет', unknown: 'Проверить',
+      people: 'Есть ли на фото узнаваемые люди?', yes: 'Да', no: 'Нет', unknown: 'Не знаю',
       docType: 'Тип документа', dConsent: 'Подписанное согласие', dNotice: 'Информационный лист', dOther: 'Другой документ',
-      done: 'Готово', saved: 'Сохранено на телефоне', saving: 'Сохраняю…', autosave: 'Всё сохраняется, пока вы пишете.',
+      done: 'Готово', saved: 'Сохранено на телефоне', saving: 'Сохранение…', autosave: 'Всё сохраняется, пока вы пишете.',
       del: 'Удалить заметку', delQ: 'Удалить эту заметку и её файлы с телефона?', deleted: 'Заметка удалена',
-      untitled: 'Без названия', wait: 'Готовлю…', badImage: 'Не удалось прочитать изображение. Попробуйте другой файл.',
+      untitled: 'Без названия', wait: 'Добавление…', badImage: 'Не удалось прочитать изображение. Попробуйте другой файл.',
       tooBig: 'Файл слишком большой: не больше 120 МБ.', error: 'Не удалось сохранить. Возможно, на телефоне не осталось места.',
       types: {note: 'Заметка', photo: 'Фото', audio: 'Аудио', document: 'Документ'},
       archT: 'Архив в Word', archLead: 'ZIP-файл, который открывается на компьютере. Внутри: документ Word на каждую заметку, с датой, названием, текстом и фото. Фото, аудио и документы лежат рядом в папках.',
       scope: 'Что положить в архив', scAll: 'Весь блокнот', scNew: 'Новое с прошлого архива', scPeriod: 'За период',
       from: 'С', to: 'По', whichFolder: 'Исследование', anyFolder: 'Все исследования',
-      build: 'Создать архив', building: 'Готовлю', ready: 'Архив готов', share: 'Поделиться архивом', download: 'Скачать архив',
-      nothing: 'С таким выбором выгружать нечего.', archFail: 'Архив не удалось создать: телефону не хватило памяти. Заметки в сохранности. Выгрузите по периодам или по исследованиям, в несколько приёмов.', archEmpty: 'Блокнот пуст: выгружать пока нечего.',
-      heavy: 'Больше 20 МБ: для письма слишком много. Передайте через AirDrop, файловое хранилище или кабель либо выгрузите за период.',
+      build: 'Создать архив', building: 'Подготовка', ready: 'Архив готов', share: 'Поделиться архивом', download: 'Скачать архив',
+      nothing: 'Под этот выбор не подходит ни одна заметка.', archFail: 'Архив не удалось создать: телефону не хватило памяти. Заметки в сохранности. Выгрузите по периодам или по исследованиям, в несколько приёмов.', archEmpty: 'Блокнот пуст: выгружать пока нечего.',
+      heavy: 'Больше 20 МБ: для письма это слишком много. Передайте через AirDrop, файловое хранилище или кабель либо выгрузите за период.',
       howGet: 'Как забрать архив на компьютер', estimate: 'Примерный размер',
       purge: 'Удалить с телефона то, что уже в архиве', purgeQ: 'Удалить с телефона заметки, которые уже в архиве? Сначала убедитесь, что архив открывается на компьютере.', purged: 'Заметки из архива удалены',
-      toPlatform: 'Перенести в платформу Corpus',
+      toPlatform: 'Перенести на платформу Corpus',
       aSummary: 'Содержание.txt', aPhotos: 'Фото', aAudio: 'Аудио', aDocs: 'Документы',
       aIntro: 'Архив создан в Corpus terrain (moncorpus.fr/ru/mobile/).', aIntro2: 'На каждую заметку один документ Word. Фото, аудио и документы лежат в соседних папках.',
       aCreated: 'Создан', aDate: 'Дата', aPlace: 'Место', aFolder: 'Исследование', aType: 'Тип', aFiles: 'Прикреплённые файлы', aPhoto: 'Фото', aOrig: 'исходное имя', aWord: 'Документ',
-      getT: 'Как забрать архив', getLead: 'Архив это обычный ZIP-файл. Вот как перенести его с телефона на компьютер.',
+      getT: 'Как забрать архив', getLead: 'Архив сохраняется как обычный ZIP-файл. Вот как перенести его с телефона на компьютер.',
       getIos: 'iPhone, iPad', getIosSteps: [
         'Создайте архив и нажмите «Поделиться архивом».',
         'Проще всего: «Почта», письмо самому себе. На Mac рядом: «AirDrop».',
@@ -272,7 +272,7 @@
         'Один аудиофайл в приложении не может быть больше 120 МБ.',
         'На iPhone переносить по кабелю неудобно: лучше AirDrop или iCloud Drive.',
         'Как только архив уходит по почте, в мессенджер или в облако, он покидает телефон. Для чувствительных материалов выбирайте AirDrop, кабель (Android) или хранилище вашего университета.'],
-      whyT: 'Зачем отдельный блокнот', whyLead: 'Можно снимать на камеру телефона, писать в Google Docs, а потом пересылать всё себе. Вот что этот блокнот делает лучше.',
+      whyT: 'Почему отдельный блокнот', whyLead: 'Можно снимать на камеру телефона, писать в Google Docs, а потом пересылать всё себе. Вот что этот блокнот делает лучше.',
       why: [
         ['Заметка и её фото остаются вместе', 'С датой, местом и вашим названием. Через три недели не придётся гадать, какое фото к какому наблюдению.'],
         ['Поле не смешивается с личной жизнью', 'Полевые заметки и фото к ним лежат здесь, а не среди личных снимков. На некоторых телефонах камера всё же оставляет копию в галерее: проверьте один раз.'],
@@ -280,25 +280,25 @@
         ['Фото не выдают, где вы были', 'Координаты GPS и модель телефона удаляются из каждого фото. Место вы пишете сами, словами.'],
         ['Один архив вместо десяти пересылок', 'Документ Word на каждую заметку, с датой и названием, фото лежат рядом. Остаётся открыть на компьютере.'],
         ['Работает без сети', 'В метро, в подвале, за границей. А написанное сохраняется само, по ходу, без кнопки.']],
-      whyCorpusT: 'А дальше Corpus', whyCorpus: 'Этот блокнот: маленький бесплатный инструмент Corpus, платформы для социологического исследования от поля до анализа. В платформе эти заметки и фото становятся корпусом: интервью, кодирование, цитаты, статистика.',
+      whyCorpusT: 'А дальше Corpus', whyCorpus: 'Этот маленький бесплатный блокнот создан в Corpus, платформе для социологических исследований от поля до анализа. На платформе эти заметки и фото становятся корпусом: интервью, кодирование, цитаты, статистика.',
       whyCorpusLink: 'Узнать о Corpus на moncorpus.fr',
       careT: 'Ваши заметки, ваша ответственность', care: [
         'Данные не покидают этот телефон: значит, отвечаете за них вы.',
         'Не пишите имён участников: достаточно шифра или псевдонима.',
-        'Держите телефон под паролем. Приложение само не шифрует то, что хранит: защищает блокировка телефона.',
+        'Держите телефон под паролем: включите блокировку экрана. Приложение само не шифрует то, что хранит: защищает блокировка телефона.',
         'Регулярно выгружайте архив: если телефон потерян или данные браузера стёрты, всё, что не выгружено, пропадёт.'],
       setT: 'Настройки', lang: 'Язык', theme: 'Оформление', thAuto: 'Как в системе', thLight: 'Светлое', thDark: 'Тёмное',
       storage: 'Хранилище', used: 'занято на этом телефоне', persistOn: 'Хранилище защищено от автоочистки.',
       persistOff: 'Браузер может стереть данные, если не хватит места. На iPhone Safari стирает их и после семи дней без использования, если приложение не установлено. Установите приложение и чаще выгружайте архив.',
-      advanced: 'Перенос в платформу Corpus', studyCode: 'Шифр исследования', studyCodePh: 'MIGR-26-FR', device: 'Имя этого устройства', devicePh: 'Телефон С.',
+      advanced: 'Перенос на платформу Corpus', studyCode: 'Шифр исследования', studyCodePh: 'MIGR-26-FR', device: 'Имя этого устройства', devicePh: 'Телефон С.',
       wipe: 'Стереть всё на этом телефоне', wipeQ: 'Стереть ВСЕ заметки, фото и файлы блокнота на телефоне? Это необратимо.', wiped: 'Всё стёрто',
-      install: 'Установить на домашний экран', installApp: 'Установить приложение', installSub: 'Бесплатно, в два касания', installPhone: 'Установить на мой телефон', installed: 'Приложение установлено.',
-      later: 'Позже', close: 'Закрыть', insT: 'Установить Corpus terrain', insLead: 'Бесплатно, без регистрации. Два касания.',
+      install: 'Установить на домашний экран', installApp: 'Установить приложение', installSub: 'Бесплатно. Займёт минуту.', installPhone: 'Установить на мой телефон', installed: 'Приложение установлено.',
+      later: 'Позже', close: 'Закрыть', insT: 'Установить Corpus terrain', insLead: 'Бесплатно, без регистрации. Займёт минуту.',
       iosShare: 'Нажмите «Поделиться»', iosShareSub: 'Квадрат со стрелкой, внизу экрана.', iosShareSubPad: 'Квадрат со стрелкой, вверху справа.',
       iosDots: 'Нажмите «…», затем «Поделиться»', iosDotsSub: 'Три точки рядом с адресной строкой.',
       iosAltOld: 'Нет кнопки «Поделиться»? Сначала нажмите «…», затем «Поделиться».', iosAltNew: 'Уже видите кнопку «Поделиться», квадрат со стрелкой? Нажмите её сразу.',
       iosAdd: 'Выберите «На экран “Домой”»', iosAddSub: 'Если нужно, прокрутите меню, затем нажмите «Добавить».',
-      iosOpen: 'Откройте «Terrain»', iosOpenSub: 'С нового значка, в первый раз с интернетом.',
+      iosOpen: 'Откройте «Terrain»', iosOpenSub: 'С нового значка. В первый раз нужен интернет.',
       here: 'Кнопка здесь', hereBar: 'Кнопка в панели Safari',
       iosNote: 'На iPhone у установленного приложения своё хранилище, отдельное от Safari: сначала установите его, потом пишите.',
       iosHas: 'Вы уже писали здесь. В установленное приложение эти заметки не перейдут: сначала сделайте архив.',
@@ -313,7 +313,7 @@
       nextT: 'Что дальше?', nextIos: 'Нажмите «Поделиться архивом», затем «Почта», чтобы отправить себе, или «AirDrop» на Mac.', nextAndroid: 'Нажмите «Поделиться архивом», затем Gmail, Диск или Quick Share.',
       nextDl: 'Нажмите «Скачать архив»: он окажется в загрузках.', nextPc: 'На компьютере откройте ZIP-файл: документ Word на каждую заметку.',
       closeTabs: 'Закройте другие вкладки Corpus terrain, чтобы завершить обновление.', closeTabsSafe: 'Заметки в сохранности. Приложение продолжит работу само.', offline: 'Работает без сети', guide: 'Как пользоваться', about: 'Версия', free: 'Бесплатно, без регистрации',
-      pkgT: 'Пакет для Corpus', pkgLead: 'Для тех, кто работает в платформе Corpus: ZIP-файл, который платформа импортирует в ваше исследование. Чтобы читать заметки на компьютере, удобнее архив в Word.',
+      pkgT: 'Пакет для Corpus', pkgLead: 'Для тех, кто работает на платформе Corpus: ZIP-файл, который платформа импортирует в ваше исследование. Чтобы читать заметки на компьютере, удобнее архив в Word.',
       pkgWhat: 'Состав', pkgNew: 'Новое с прошлого пакета', pkgAll: 'Весь блокнот', pkgBuild: 'Создать пакет', pkgShare: 'Поделиться пакетом', pkgDownload: 'Скачать пакет',
       pkgReady: 'Пакет готов', pkgSkipped: 'Файлы, которые не являются ни изображением, ни аудио, в пакет не входят: они есть в архиве Word.'
     }
@@ -334,7 +334,13 @@
   var lang = getLS('ct-lang', '') || (navigator.languages || [navigator.language || 'fr']).map(function (x) { return String(x).slice(0, 2); }).filter(function (x) { return x === 'fr' || x === 'en' || x === 'ru'; })[0] || 'fr';
   if (!T[lang]) lang = 'fr';
   function t(k) { return T[lang][k] !== undefined ? T[lang][k] : T.fr[k]; }
-  function plural(n, pair) { return n + '\u00a0' + pair[n === 1 ? 0 : 1]; }
+  /* Russe : 1 заметка, 2 заметки, 5 заметок (trois formes). Français : 0 et 1 au singulier. */
+  function plural(n, forms) {
+    var i = n === 1 ? 0 : 1;
+    if (forms.length === 3) { var a = n % 10, b = n % 100; i = (a === 1 && b !== 11) ? 0 : ((a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 1 : 2); }
+    else if (lang === 'fr' && n === 0) i = 0;
+    return n + '\u00a0' + forms[i];
+  }
   function applyTheme() {
     var th = getLS('ct-theme', 'auto');
     if (th === 'dark' || th === 'light') document.documentElement.setAttribute('data-theme', th);
@@ -397,9 +403,9 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function localDay(iso) { var d = new Date(iso); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function localInput(iso) { var d = new Date(iso); return localDay(iso) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
-  function fmtTime(iso) { try { return new Date(iso).toLocaleTimeString(lang, {hour: '2-digit', minute: '2-digit'}); } catch (e) { return ''; } }
+  function fmtTime(iso) { try { return new Date(iso).toLocaleTimeString(lang, {hour: lang === 'en' ? 'numeric' : '2-digit', minute: '2-digit'}); } catch (e) { return ''; } }
   function fmtLong(iso) {
-    try { return new Date(iso).toLocaleString(lang, {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'}); }
+    try { return new Date(iso).toLocaleString(lang, {day: 'numeric', month: 'long', year: 'numeric', hour: lang === 'en' ? 'numeric' : '2-digit', minute: '2-digit'}); }
     catch (e) { return iso; }
   }
   function dayLabel(day) {
@@ -729,7 +735,7 @@
       '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
       '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
   }
-  var W_LANG = {fr: 'fr-FR', en: 'en-GB', ru: 'ru-RU'};
+  var W_LANG = {fr: 'fr-FR', en: 'en-US', ru: 'ru-RU'};
   var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
   function stylesXml() {
     function st(id, name, ppr, rpr, extra) {
@@ -802,7 +808,7 @@
       return true;
     });
   }
-  function sizeOf(items) { var n = 0; items.forEach(function (e) { e.att.forEach(function (a) { n += (a.size || 0) + (a.kind === 'photo' ? 300000 : 0); }); n += 6000; }); return n; }
+  function sizeOf(items) { var n = 0; items.forEach(function (e) { e.att.forEach(function (a) { n += (a.size || 0) + (a.kind === 'photo' ? Math.min(a.size || 0, 300000) : 0); }); n += 6000; }); return n; }
   function buildArchive(o, progress) {
     return allItems().then(function (items) {
       var chosen = pickForArchive(items, o).reverse();
@@ -946,7 +952,8 @@
       : h('a', {class: 'logo', href: '#/', 'aria-label': 'Corpus terrain'}, 'Corpus', h('b', null, '.'), h('small', null, 'terrain'));
     var right = opts.right || (opts.back ? null : h('a', {class: 'iconbtn', href: '#/reglages'}, t('settings')));
     root.appendChild(h('header', {class: 'top'}, left, right));
-    root.appendChild(h('main', null, content));
+    /* Titre pour les lecteurs d'écran, là où l'écran n'en montre pas (carnet, note). */
+    root.appendChild(h('main', null, opts.h1 ? h('h1', {class: 'vh', text: opts.h1}) : null, content));
     if (opts.tab) {
       root.className += ' has-tabs';
       root.appendChild(h('nav', {class: 'tabs', 'aria-label': 'Corpus terrain'}, [['home', '#/', 'note', t('tabHome')], ['archive', '#/archive', 'archive', t('tabArchive')], ['why', '#/pourquoi', 'why', t('tabWhy')]].map(function (x) {
@@ -981,8 +988,12 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, old); else old();
   }
   var sheet = null, sheetFrom = null;
-  function closeSheet() {
+  /* La feuille occupe un pas d'historique : le bouton ou le geste « retour » la ferme au lieu de quitter le carnet.
+     fromBack : c'est justement ce retour qui ferme, le pas est déjà défait. */
+  function sheetStep() { try { return !!(history.state && history.state.sheet); } catch (e) { return false; } }
+  function closeSheet(fromBack) {
     if (!sheet) return;
+    if (fromBack !== true && sheetStep()) { try { history.back(); } catch (e) { /* sans importance */ } }
     sheet.remove(); sheet = null; document.documentElement.classList.remove('sheet-open'); behindSheet(false);
     if (sheetFrom && document.contains(sheetFrom)) { try { sheetFrom.focus({preventScroll: true}); } catch (e) { /* sans importance */ } }
     sheetFrom = null;
@@ -1017,6 +1028,7 @@
       h('div', {class: 'sheet-head'}, h('h2', {id: 'sheet-title', text: title}), x), parts);
     sheet = h('div', {class: 'sheet-back', onclick: function (ev) { if (ev.target === sheet) closeSheet(); }}, box, outside);
     document.body.appendChild(sheet); document.documentElement.classList.add('sheet-open'); behindSheet(true);
+    if (!sheetStep()) { try { history.pushState({sheet: 1}, ''); } catch (e) { /* sans importance */ } }
     try { box.focus({preventScroll: true}); } catch (e) { /* sans importance */ }
   }
   function istep(n, ic, title, sub) {
@@ -1054,7 +1066,12 @@
         var modern = pf.version >= 26 && !pf.pad;
         var first = modern ? istep(1, icon('dots'), t('iosDots'), t('iosDotsSub')) : istep(1, icon('share'), t('iosShare'), t(pf.pad ? 'iosShareSubPad' : 'iosShareSub'));
         var has = items.length ? h('div', {class: 'callout warn', role: 'note'}, h('span', {text: t('iosHas')}),
-          h('a', {class: 'btn sec', href: '#/archive', onclick: closeSheet, text: t('backupGo')})) : h('p', {class: 'callout', text: t('iosNote')});
+          h('a', {class: 'btn sec', href: '#/archive', text: t('backupGo'), onclick: function (ev) {
+            /* Le pas d'historique de la feuille devient celui de l'archive : « retour » ramène au carnet. */
+            ev.preventDefault(); var step = sheetStep(); closeSheet(true);
+            if (step) { try { history.replaceState(null, '', '#/archive'); route(); return; } catch (e) { /* on passe par l'adresse */ } }
+            location.hash = '#/archive';
+          }})) : h('p', {class: 'callout', text: t('iosNote')});
         /* La flèche montre où est le bouton dans Safari : en bas sur iPhone, en haut à droite sur iPad. */
         var pointer = h('p', {class: 'pointer' + (pf.pad ? ' up' : (modern ? ' right' : '')), 'aria-hidden': 'true'}, h('span', {text: t(pf.pad ? 'here' : 'hereBar')}), icon('down'));
         openSheet(t('insT'), [
@@ -1177,9 +1194,11 @@
           h('p', {class: 'legend'}, h('span', {class: 'dot'}), ' ' + pending + ' ' + t('notArchived')),
           h('p', {class: 'note', text: t('backupHint')}),
           h('a', {class: 'link', href: '#/archive', text: t('backupGo') + ' ›'})) : null,
-        h('p', {class: 'foot'}, t('free') + ' · ' + t('offline') + ' · ', h('a', {href: GUIDE[lang] || GUIDE.fr, text: t('guide')}), ' · ' + t('about') + ' ' + VERSION)
+        /* Chaque morceau tient sur une ligne avec son séparateur : aucune ligne ne commence par un point médian. */
+        h('p', {class: 'foot'}, h('span', null, t('free') + ' ·'), ' ', h('span', null, t('offline') + ' ·'), ' ',
+          h('span', null, h('a', {href: GUIDE[lang] || GUIDE.fr, text: t('guide')}), ' ·'), ' ', h('span', null, t('about') + ' ' + VERSION))
       ];
-      shell({tab: 'home', cls: 'is-home'}, content);
+      shell({tab: 'home', cls: 'is-home', h1: t('tabHome')}, content);
       paint();
     }).catch(fail);
   }
@@ -1327,7 +1346,8 @@
         }}, t('del')));
       form.addEventListener('input', function (ev) {
         e.title = titleIn.value; e.text = ta.value; e.place = placeIn.value.trim(); e.folder = folderIn.value.trim();
-        if (whenIn.value) { var d = new Date(whenIn.value); if (!isNaN(d.getTime()) && d.getFullYear() >= 2000 && d.getFullYear() <= 2100) e.created_at = d.toISOString(); }
+        /* Seul le champ de date change la date : sinon l'heure exacte (secondes) est gardée, et l'ordre des notes avec elle. */
+        if (ev.target === whenIn && whenIn.value) { var d = new Date(whenIn.value); if (!isNaN(d.getTime()) && d.getFullYear() >= 2000 && d.getFullYear() <= 2100) e.created_at = d.toISOString(); }
         e.kind = val(form, 'kind') || e.kind; e.link = val(form, 'link'); e.people = val(form, 'people') || e.people;
         if (form.elements.doc_type) e.doc_type = val(form, 'doc_type') || e.doc_type;
         grow(); touch();
@@ -1339,7 +1359,7 @@
       });
       form.addEventListener('submit', function (ev) { ev.preventDefault(); if (!isEmpty(e)) toast(t('saved')); location.hash = '#/'; });
       titleIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ta.focus(); } });
-      shell({back: '#/', right: status, cls: 'is-entry'}, form);
+      shell({back: '#/', right: status, cls: 'is-entry', h1: found ? titleOf(e) : t('newNote')}, form);
       paintAtt(); grow();
       if (incoming) { var files = incoming; incoming = null; addFiles(files); }
       else if (!found && e.type === 'note') titleIn.focus();
@@ -1351,7 +1371,7 @@
     var file = null; try { file = new File([res.blob], res.name, {type: 'application/zip'}); } catch (e) { file = null; }
     var url = URL.createObjectURL(res.blob);
     function done() { mark(res.ids, res.at, key).then(after).catch(fail); }
-    out.appendChild(h('p', {class: 'ok', text: labels.ready + ' · ' + res.count + ' · ' + fmtSize(res.blob.size)}));
+    out.appendChild(h('p', {class: 'ok', text: labels.ready + ' · ' + (labels.next ? plural(res.count, t('nNotes')) : res.count) + ' · ' + fmtSize(res.blob.size)}));
     out.appendChild(h('p', {class: 'fileline', text: res.name}));
     var canShare = false; try { canShare = !!(file && navigator.canShare && navigator.canShare({files: [file]})); } catch (e) { canShare = false; }
     if (canShare) {
@@ -1528,6 +1548,7 @@
     (before ? before().catch(function (e) { if (window.console) console.error(e); }) : Promise.resolve()).then(render);
   }
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', function () { if (sheet && !sheetStep()) closeSheet(true); });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'hidden') return;
     if (flushNow) flushNow();
@@ -1574,6 +1595,8 @@
     navigator.serviceWorker.register('sw.js').catch(function () { /* hors ligne indisponible : l'application marche quand même */ });
   }
   /* moncorpus.fr/terrain/?installer=1 : le bouton « Installer » du site ouvre tout de suite la feuille d'installation. */
+  /* Page rechargée feuille ouverte : le pas d'historique de la feuille n'a plus de feuille. */
+  if (sheetStep()) { try { history.replaceState(null, '', location.href); } catch (e) { /* sans importance */ } }
   var wantInstall = /[?&]installer=1(&|$)/.test(location.search);
   if (wantInstall) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* adresse inchangée */ } }
   /* Brouillon de la version 0.1.x : il devient une note, pour que rien ne se perde à la mise à jour. */
