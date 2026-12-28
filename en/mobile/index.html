@@ -14,8 +14,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=9914b328">
-  <link rel="stylesheet" href="/css/site.css?v=9914b328">
+  <link rel="stylesheet" href="/css/fonts.css?v=d4550a21">
+  <link rel="stylesheet" href="/css/site.css?v=d4550a21">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Corpus terrain, the free field notebook for your phone · Corpus">
@@ -28,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=9914b328"></script>
-  <script src="/js/gallery.js?v=9914b328" defer></script>
+  <script src="/js/site.js?v=d4550a21"></script>
+  <script src="/js/gallery.js?v=d4550a21" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -67,10 +67,12 @@
   <h1 class="entry-title">Corpus terrain <span class="sticker">free</span></h1>
   <p class="page-lead">A field notebook in your phone. You write and take photos, even offline. Nothing leaves the phone until you export. In the end, a single archive: one Word document per note, with its photos.</p>
   <p class="actions">
-    <a class="btn btn-primary" href="/terrain/?installer=1">Install on my phone <span aria-hidden="true">→</span></a>
-    <a class="btn" href="#installer">How to install it</a>
-    <a class="link-quiet" href="/terrain/">open without installing</a>
+    <a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=en">Install on the phone <span aria-hidden="true">→</span></a>
+    <a class="link-quiet" href="/terrain/?lang=en">view in the browser, without installing</a>
   </p>
+  <p class="device-note" data-for="ios" hidden><b>iPhone or iPad.</b> Open this page in Safari and tap the button above. Then “Share” and “Add to Home Screen”. <a href="#installer">Step by step</a></p>
+  <p class="device-note" data-for="android" hidden><b>Android.</b> Open this page in Chrome and tap the button above. Then “Install”. <a href="#installer">Step by step</a></p>
+  <p class="device-note" data-for="desktop" hidden><b>You are on a computer.</b> The notebook installs on a phone: point your phone camera at the QR code below. <a href="#installer">Step by step</a></p>
   <ul class="app-facts">
     <li><b>Free</b><span>no subscription, no ads</span></li>
     <li><b>No sign-up</b><span>no account, no email address</span></li>
@@ -135,35 +137,36 @@
       <p class="sec-no">03 · install</p>
       <h2 id="install-title">Install it on your phone.</h2>
       <p class="sec-lead">Nothing to download from an app store. Tap the button on your phone: the app shows you the two taps, then goes onto the home screen.</p>
-      <p class="actions"><a class="btn btn-primary" href="/terrain/?installer=1">Install on my phone <span aria-hidden="true">→</span></a></p>
+      <p class="actions"><a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=en">Install on the phone <span aria-hidden="true">→</span></a></p>
     </header>
-    <ul class="install-grid">
-      <li class="card">
+    <ul class="install-grid" data-yours="your device">
+      <li data-for="ios" class="card">
         <h3>iPhone, iPad <span class="status">Safari</span></h3>
         <ol>
-          <li>Open this page in Safari and tap “Install on my phone”.</li>
+          <li>Open this page in Safari and tap “Install on the phone”.</li>
           <li>Tap the Share button (a square with an arrow pointing up). If you cannot see it, tap “…” first.</li>
           <li>Choose “Add to Home Screen”, then tap “Add”.</li>
           <li>Open the app from its new icon, “Terrain”, the first time while online.</li>
         </ol>
         <p class="card-note">Install the app before writing anything in it: once installed, it does not find what was entered in Safari. In Instagram, LinkedIn or another browser, open the page in Safari first.</p>
       </li>
-      <li class="card">
+      <li data-for="android" class="card">
         <h3>Android <span class="status">Chrome</span></h3>
         <ol>
-          <li>Tap “Install on my phone”, then “Install the app”.</li>
+          <li>Tap “Install on the phone”, then “Install the app”.</li>
           <li>Confirm in the Chrome window.</li>
           <li>Open the app from its new icon, “Terrain”, the first time while online.</li>
         </ol>
         <p class="card-note">If the window does not appear, open the Chrome menu (three dots, top right) and choose “Install app” or “Add to Home screen”.</p>
       </li>
-      <li class="card qr-card">
+      <li data-for="desktop" class="card qr-card">
         <h3>From a computer</h3>
         <img src="/img/terrain/qr.svg?v=60a193be" alt="QR code to moncorpus.fr/terrain/" width="148" height="148" loading="lazy" decoding="async">
         <p>Point your phone camera at this code: the install screen opens.</p>
         <p><span class="mono-addr">moncorpus.fr/terrain/</span></p>
       </li>
     </ul>
+    <p class="install-others" hidden><button type="button" class="link-quiet" data-show-all-devices>Show instructions for other devices</button></p>
   </div>
 </section>
 
@@ -244,7 +247,7 @@
   </header>
   <p class="platform-note">Corpus, the platform, supports a sociological study from fieldwork to analysis: interviews, coding, quotes, surveys, networks, statistics. It is not open yet; access will be by invitation, as part of a pilot. The notebook can already prepare a package that the platform will import.</p>
   <p class="actions">
-    <a class="btn btn-primary" href="/terrain/?installer=1">Install on my phone <span aria-hidden="true">→</span></a>
+    <a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=en">Install on the phone <span aria-hidden="true">→</span></a>
     <a class="btn" href="/en/">Discover Corpus</a>
     <a class="link-quiet" href="mailto:contact@moncorpus.fr?subject=Corpus%20demo%20request">request a demo</a>
   </p>

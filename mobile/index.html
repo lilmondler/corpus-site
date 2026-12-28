@@ -14,8 +14,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=9914b328">
-  <link rel="stylesheet" href="/css/site.css?v=9914b328">
+  <link rel="stylesheet" href="/css/fonts.css?v=d4550a21">
+  <link rel="stylesheet" href="/css/site.css?v=d4550a21">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Corpus terrain, le carnet de terrain gratuit pour téléphone · Corpus">
@@ -28,8 +28,8 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=9914b328"></script>
-  <script src="/js/gallery.js?v=9914b328" defer></script>
+  <script src="/js/site.js?v=d4550a21"></script>
+  <script src="/js/gallery.js?v=d4550a21" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">aller au contenu</a>
@@ -67,10 +67,12 @@
   <h1 class="entry-title">Corpus terrain <span class="sticker">gratuit</span></h1>
   <p class="page-lead">Un carnet de terrain dans votre téléphone. Vous notez, vous photographiez, même sans réseau. Rien ne quitte le téléphone tant que vous n’exportez pas. À la fin, une seule archive : un document Word par note, avec ses photos.</p>
   <p class="actions">
-    <a class="btn btn-primary" href="/terrain/?installer=1">Installer sur mon téléphone <span aria-hidden="true">→</span></a>
-    <a class="btn" href="#installer">Comment l’installer</a>
-    <a class="link-quiet" href="/terrain/">ouvrir sans installer</a>
+    <a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=fr">Installer sur le téléphone <span aria-hidden="true">→</span></a>
+    <a class="link-quiet" href="/terrain/?lang=fr">voir dans le navigateur, sans installer</a>
   </p>
+  <p class="device-note" data-for="ios" hidden><b>iPhone ou iPad.</b> Ouvrez cette page dans Safari et touchez le bouton ci-dessus. Puis « Partager » et « Sur l’écran d’accueil ». <a href="#installer">Pas à pas</a></p>
+  <p class="device-note" data-for="android" hidden><b>Android.</b> Ouvrez cette page dans Chrome et touchez le bouton ci-dessus. Puis « Installer ». <a href="#installer">Pas à pas</a></p>
+  <p class="device-note" data-for="desktop" hidden><b>Vous êtes sur un ordinateur.</b> Le carnet s’installe sur le téléphone : visez le QR code ci-dessous avec l’appareil photo du téléphone. <a href="#installer">Pas à pas</a></p>
   <ul class="app-facts">
     <li><b>Gratuit</b><span>pas d’abonnement, pas de publicité</span></li>
     <li><b>Sans inscription</b><span>ni compte ni adresse e-mail</span></li>
@@ -135,35 +137,36 @@
       <p class="sec-no">03 · installer</p>
       <h2 id="install-title">Installer sur le téléphone.</h2>
       <p class="sec-lead">Rien à télécharger dans un magasin d’applications. Touchez le bouton sur votre téléphone : l’application vous montre les deux gestes, puis s’ajoute à l’écran d’accueil.</p>
-      <p class="actions"><a class="btn btn-primary" href="/terrain/?installer=1">Installer sur mon téléphone <span aria-hidden="true">→</span></a></p>
+      <p class="actions"><a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=fr">Installer sur le téléphone <span aria-hidden="true">→</span></a></p>
     </header>
-    <ul class="install-grid">
-      <li class="card">
+    <ul class="install-grid" data-yours="votre appareil">
+      <li data-for="ios" class="card">
         <h3>iPhone, iPad <span class="status">Safari</span></h3>
         <ol>
-          <li>Ouvrez cette page dans Safari et touchez « Installer sur mon téléphone ».</li>
+          <li>Ouvrez cette page dans Safari et touchez « Installer sur le téléphone ».</li>
           <li>Touchez le bouton Partager (un carré avec une flèche vers le haut). S’il n’est pas visible, touchez d’abord « … ».</li>
           <li>Choisissez « Sur l’écran d’accueil », puis touchez « Ajouter ».</li>
           <li>Ouvrez l’application depuis sa nouvelle icône, « Terrain », une première fois avec une connexion.</li>
         </ol>
         <p class="card-note">Installez l’application avant d’y écrire quoi que ce soit : une fois installée, elle ne retrouve pas ce qui a été saisi dans Safari. Dans Instagram, LinkedIn ou un autre navigateur, ouvrez d’abord la page dans Safari.</p>
       </li>
-      <li class="card">
+      <li data-for="android" class="card">
         <h3>Android <span class="status">Chrome</span></h3>
         <ol>
-          <li>Touchez « Installer sur mon téléphone », puis « Installer l’application ».</li>
+          <li>Touchez « Installer sur le téléphone », puis « Installer l’application ».</li>
           <li>Confirmez dans la fenêtre de Chrome.</li>
           <li>Ouvrez l’application depuis sa nouvelle icône, « Terrain », une première fois avec une connexion.</li>
         </ol>
         <p class="card-note">Si la fenêtre n’apparaît pas, ouvrez le menu de Chrome (trois points, en haut à droite) et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p>
       </li>
-      <li class="card qr-card">
+      <li data-for="desktop" class="card qr-card">
         <h3>Depuis un ordinateur</h3>
         <img src="/img/terrain/qr.svg?v=60a193be" alt="Code QR vers moncorpus.fr/terrain/" width="148" height="148" loading="lazy" decoding="async">
         <p>Visez ce code avec l’appareil photo du téléphone : l’installation s’ouvre.</p>
         <p><span class="mono-addr">moncorpus.fr/terrain/</span></p>
       </li>
     </ul>
+    <p class="install-others" hidden><button type="button" class="link-quiet" data-show-all-devices>Afficher les instructions pour les autres appareils</button></p>
   </div>
 </section>
 
@@ -244,7 +247,7 @@
   </header>
   <p class="platform-note">Corpus, la plateforme, accompagne une enquête sociologique du terrain à l’analyse : entretiens, codage, citations, questionnaires, réseaux, statistiques. Elle n’est pas encore ouverte ; l’accès se fera sur invitation, dans le cadre d’un pilote. Le carnet sait déjà préparer un paquet que la plateforme importera.</p>
   <p class="actions">
-    <a class="btn btn-primary" href="/terrain/?installer=1">Installer sur mon téléphone <span aria-hidden="true">→</span></a>
+    <a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=fr">Installer sur le téléphone <span aria-hidden="true">→</span></a>
     <a class="btn" href="/">Découvrir Corpus</a>
     <a class="link-quiet" href="mailto:contact@moncorpus.fr?subject=Demande%20de%20d%C3%A9monstration%20de%20Corpus">demander une démo</a>
   </p>

@@ -733,3 +733,11 @@ img[data-gallery] { cursor: zoom-in; }
 }
 .sec-head-wide { max-width: 58rem; }
 .sec-head-wide .sec-lead { max-width: 46rem; }
+.device-note { max-width: 40rem; margin: 1rem 0 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper, #fff); color: var(--ink-2); font-size: .9375rem; }
+.install-grid.is-one { grid-template-columns: minmax(0, 36rem); }
+.install-grid.is-one > li:not(.is-mine) { display: none; }
+.install-grid .is-mine h3 .sticker { margin-left: auto; }
+.install-others { margin-top: 1.25rem; }
+.install-others button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }
+@media (max-width: 860px) { .install-grid.is-one .qr-card.is-mine { display: block; } }
+html[data-device="desktop"] #installer .sec-head .actions { display: none; }

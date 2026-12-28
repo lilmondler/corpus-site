@@ -14,8 +14,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=9914b328">
-  <link rel="stylesheet" href="/css/site.css?v=9914b328">
+  <link rel="stylesheet" href="/css/fonts.css?v=d4550a21">
+  <link rel="stylesheet" href="/css/site.css?v=d4550a21">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Corpus terrain: бесплатный блокнот для полевых заметок на телефоне · Corpus">
@@ -28,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=9914b328"></script>
-  <script src="/js/gallery.js?v=9914b328" defer></script>
+  <script src="/js/site.js?v=d4550a21"></script>
+  <script src="/js/gallery.js?v=d4550a21" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">к содержанию</a>
@@ -68,10 +68,12 @@
   <h1 class="entry-title">Блокнот для полевых заметок <span class="sticker">бесплатно</span></h1>
   <p class="page-lead">Записывайте наблюдения и прикрепляйте к ним фото и аудио: всё лежит в одной заметке, с датой и местом. Блокнот работает без интернета и хранит записи только на телефоне. После поля выгрузите один архив: в нём документ Word на каждую заметку.</p>
   <p class="actions">
-    <a class="btn btn-primary" href="/terrain/?installer=1">Установить на мой телефон <span aria-hidden="true">→</span></a>
-    <a class="btn" href="#installer">Как установить</a>
-    <a class="link-quiet" href="/terrain/">открыть без установки</a>
+    <a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=ru">Установить на телефон <span aria-hidden="true">→</span></a>
+    <a class="link-quiet" href="/terrain/?lang=ru">посмотреть в браузере, без установки</a>
   </p>
+  <p class="device-note" data-for="ios" hidden><b>iPhone или iPad.</b> Откройте эту страницу в Safari и нажмите кнопку выше. Потом «Поделиться» и «На экран „Домой“». <a href="#installer">Пошагово, с подсказками</a></p>
+  <p class="device-note" data-for="android" hidden><b>Android.</b> Откройте эту страницу в Chrome и нажмите кнопку выше. Потом «Установить». <a href="#installer">Пошагово, с подсказками</a></p>
+  <p class="device-note" data-for="desktop" hidden><b>Вы на компьютере.</b> Блокнот ставится на телефон: наведите камеру телефона на QR-код ниже. <a href="#installer">Пошагово, с подсказками</a></p>
   <ul class="app-facts">
     <li><b>Бесплатно</b><span>без подписки и рекламы</span></li>
     <li><b>Без регистрации</b><span>ни аккаунта, ни почты</span></li>
@@ -136,35 +138,36 @@
       <p class="sec-no">03 · установка</p>
       <h2 id="install-title">Как поставить блокнот на экран телефона.</h2>
       <p class="sec-lead">Магазин приложений не нужен. Откройте эту страницу на телефоне и нажмите кнопку: блокнот сам покажет, куда нажать дальше. Два касания, и значок появится на домашнем экране.</p>
-      <p class="actions"><a class="btn btn-primary" href="/terrain/?installer=1">Установить на мой телефон <span aria-hidden="true">→</span></a></p>
+      <p class="actions"><a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=ru">Установить на телефон <span aria-hidden="true">→</span></a></p>
     </header>
-    <ul class="install-grid">
-      <li class="card">
+    <ul class="install-grid" data-yours="ваше устройство">
+      <li data-for="ios" class="card">
         <h3>iPhone, iPad <span class="status">Safari</span></h3>
         <ol>
-          <li>Откройте эту страницу в Safari и нажмите «Установить на мой телефон».</li>
+          <li>Откройте эту страницу в Safari и нажмите «Установить на телефон».</li>
           <li>Нажмите «Поделиться» (квадрат со стрелкой вверх). Не видите кнопку? Сначала нажмите «…».</li>
           <li>Выберите «На экран “Домой”», затем «Добавить».</li>
           <li>Откройте блокнот с нового значка «Terrain». В первый раз откройте его с интернетом.</li>
         </ol>
         <p class="card-note">Сначала установите, потом пишите: установленный блокнот не видит заметок, сделанных в Safari. Ссылка открылась внутри LinkedIn, Instagram или в другом браузере? Откройте страницу в Safari: иначе установить не получится.</p>
       </li>
-      <li class="card">
+      <li data-for="android" class="card">
         <h3>Android <span class="status">Chrome</span></h3>
         <ol>
-          <li>Откройте эту страницу в Chrome и нажмите «Установить на мой телефон», затем «Установить приложение».</li>
+          <li>Откройте эту страницу в Chrome и нажмите «Установить на телефон», затем «Установить приложение».</li>
           <li>Подтвердите установку в окне Chrome.</li>
           <li>Откройте блокнот с нового значка «Terrain». В первый раз откройте его с интернетом.</li>
         </ol>
         <p class="card-note">Окно не появилось? Откройте меню Chrome (три точки вверху справа) и выберите «Установить приложение» или «Добавить на главный экран».</p>
       </li>
-      <li class="card qr-card">
+      <li data-for="desktop" class="card qr-card">
         <h3>Читаете с компьютера?</h3>
         <img src="/img/terrain/qr.svg?v=60a193be" alt="QR-код на moncorpus.fr/terrain/" width="148" height="148" loading="lazy" decoding="async">
         <p>Наведите камеру телефона на код: откроется установка.</p>
         <p><span class="mono-addr">moncorpus.fr/terrain/</span></p>
       </li>
     </ul>
+    <p class="install-others" hidden><button type="button" class="link-quiet" data-show-all-devices>Показать инструкции для других устройств</button></p>
   </div>
 </section>
 
@@ -245,7 +248,7 @@
   </header>
   <p class="platform-note">Corpus: веб-платформа, в которой социологическое исследование ведут от поля до анализа. В ней интервью и расшифровки, кодирование, цитаты, анкеты, сети, статистика. Платформа ещё не открыта: сначала пройдёт закрытый пилот, доступ по приглашению. Блокнот уже умеет собирать пакет заметок, который платформа потом загрузит.</p>
   <p class="actions">
-    <a class="btn btn-primary" href="/terrain/?installer=1">Установить на мой телефон <span aria-hidden="true">→</span></a>
+    <a class="btn btn-primary" href="/terrain/?installer=1&amp;lang=ru">Установить на телефон <span aria-hidden="true">→</span></a>
     <a class="btn" href="/ru/">Что такое Corpus</a>
     <a class="link-quiet" href="mailto:contact@moncorpus.fr?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20Corpus">запросить демо</a>
   </p>

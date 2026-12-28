@@ -168,4 +168,37 @@ function init() {
     Array.prototype.forEach.call(blocks, function (block) { block.classList.add("is-in"); });
   }
 }
+  /* Страница блокнота: показать инструкцию для устройства посетителя, остальные по кнопке. */
+  function installGuide() {
+    var grid = document.querySelector(".install-grid");
+    if (!grid) return;
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var device = ios ? "ios" : /Android/i.test(ua) ? "android" : "desktop";
+    document.documentElement.setAttribute("data-device", device);
+    Array.prototype.forEach.call(document.querySelectorAll(".device-note"), function (note) {
+      note.hidden = note.getAttribute("data-for") !== device;
+    });
+    var mine = grid.querySelector('[data-for="' + device + '"]');
+    if (!mine) return;
+    grid.classList.add("is-one");
+    mine.classList.add("is-mine");
+    var title = mine.querySelector("h3");
+    if (title && grid.getAttribute("data-yours")) {
+      var mark = document.createElement("span");
+      mark.className = "sticker";
+      mark.textContent = grid.getAttribute("data-yours");
+      title.appendChild(mark);
+    }
+    var more = document.querySelector(".install-others");
+    if (more) {
+      more.hidden = false;
+      more.querySelector("button").addEventListener("click", function () {
+        grid.classList.remove("is-one");
+        more.hidden = true;
+      });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installGuide); else installGuide();
+
 })();

@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.2.2';
+  var VERSION = '0.2.3';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -327,7 +327,11 @@
   function getLS(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function setLS(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* stockage refusé : l'application continue */ } }
   function delLS(k) { try { localStorage.removeItem(k); } catch (e) { /* idem */ } }
-  var lang = getLS('ct-lang', '') || ((navigator.language || 'fr').slice(0, 2));
+  /* La langue : celle choisie dans les réglages ; sinon celle de la page du site d'où l'on vient (?lang=ru) ;
+     sinon la première langue du téléphone que le carnet connaît. */
+  var asked = (/[?&]lang=(fr|en|ru)\b/.exec(location.search) || [])[1];
+  if (asked && !getLS('ct-lang', '')) setLS('ct-lang', asked);
+  var lang = getLS('ct-lang', '') || (navigator.languages || [navigator.language || 'fr']).map(function (x) { return String(x).slice(0, 2); }).filter(function (x) { return x === 'fr' || x === 'en' || x === 'ru'; })[0] || 'fr';
   if (!T[lang]) lang = 'fr';
   function t(k) { return T[lang][k] !== undefined ? T[lang][k] : T.fr[k]; }
   function plural(n, pair) { return n + '\u00a0' + pair[n === 1 ? 0 : 1]; }
@@ -944,6 +948,7 @@
     root.appendChild(h('header', {class: 'top'}, left, right));
     root.appendChild(h('main', null, content));
     if (opts.tab) {
+      root.className += ' has-tabs';
       root.appendChild(h('nav', {class: 'tabs', 'aria-label': 'Corpus terrain'}, [['home', '#/', 'note', t('tabHome')], ['archive', '#/archive', 'archive', t('tabArchive')], ['why', '#/pourquoi', 'why', t('tabWhy')]].map(function (x) {
         return h('a', {href: x[1], class: opts.tab === x[0] ? 'on' : null, 'aria-current': opts.tab === x[0] ? 'page' : null}, icon(x[2]), h('span', null, x[3]));
       })));
