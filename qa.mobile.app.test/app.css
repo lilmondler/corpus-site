@@ -437,3 +437,31 @@ svg.thick { stroke-width: 3.4; }
 .splash { min-height: 100vh; display: grid; place-items: center; background: var(--dark); }
 .splash .logo { font-size: 34px; min-height: 0; padding: 0; }
 .splash .logo small { font-size: 20px; margin-left: 9px; }
+/* ---- 0.3.0, après relecture ---- */
+.nw { white-space: nowrap; }
+.blocks:focus { outline: 0; }
+/* Un texte vide entre deux blocs : une place où écrire, et qui se voit. */
+.blocks:not(.solo) textarea.bt:placeholder-shown { margin: 3px 8px; width: calc(100% - 16px); border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.blocks:not(.solo) textarea.bt::placeholder { color: var(--ink-2); opacity: 1; }
+/* Le bouton « ⋯ » : le même dans tous les blocs, sur une photo comme dans une citation. */
+.blk-more, .blk-pic .blk-more { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong), 0 1px 3px rgba(0, 0, 0, .18); }
+.blk-more[aria-expanded="true"], .blk-pic .blk-more[aria-expanded="true"] { background: var(--blue-soft); color: var(--blue-text); box-shadow: inset 0 0 0 2px var(--blue-text); }
+.blk-pic .blk-more { top: 6px; right: 10px; }
+/* Dessin et schéma dans la note : un cadre fin et une légende. */
+.is-draw .blk-pic { border: 1px solid var(--line-strong); box-shadow: none; background: #fff; }
+.blk-cap { padding: 0 4px 4px; font-size: 12.5px; line-height: 1.35; color: var(--ink-2); }
+.blk-wait { display: grid; place-items: center; min-height: 96px; font-size: 13px; color: var(--ink-2); }
+.foot-off { margin-top: 4px; font-size: 12.5px; color: var(--ink-2); }
+.net g { outline: none; cursor: pointer; }
+.net g .ring { stroke: none; }
+.net g.node:focus-visible .ring { stroke: #c97a00; stroke-width: 3px; }
+.net g.link:focus-visible line:first-child { stroke: #c97a00; stroke-width: 5px; }
+/* La feuille de dessin (ou de schéma) prend la hauteur de son contenu : la zone de dessin en occupe toute la place libre,
+   sans vide au-dessus ni au-dessous. Elle se tient en bas de l'écran, et en haut quand le clavier est ouvert. */
+@media not all and (orientation: landscape) and (max-height: 520px) {
+  .draw-back { align-items: flex-end; }
+  .kb-open .draw-back { align-items: flex-start; }
+  .draw-back .sheet { height: auto; max-height: 100vh; max-height: calc(100dvh - var(--kb)); border-radius: 20px 20px 0 0; }
+  .kb-open .draw-back .sheet { border-radius: 0 0 20px 20px; }
+  .draw-stage { flex: 0 1 auto; width: 100%; aspect-ratio: 4 / 3; }
+}

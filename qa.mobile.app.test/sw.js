@@ -4,10 +4,10 @@
    autre nom, et chaque version ne nettoie que ses propres anciens caches. Le préfixe « qa- » est devant : la version 0.2.4
    du carnet principal efface tout ce qui commence par « corpus-terrain- ». */
 const QA = new URL(self.location.href).searchParams.get('channel') === 'qa';
-const CACHE = (QA ? 'qa-' : '') + 'corpus-terrain-0.3.0';
+const CACHE = (QA ? 'qa-' : '') + 'corpus-terrain-0.3.1';
 const mine = (k) => (QA ? k.startsWith('qa-corpus-terrain-') : k.startsWith('corpus-terrain-') && !k.startsWith('corpus-terrain-qa-'));
 const ASSETS = [
-  './', 'index.html', 'app.css?v=0.3.0', 'app.js?v=0.3.0', 'manifest.json',
+  './', 'index.html', 'app.css?v=0.3.1', 'app.js?v=0.3.1', 'manifest.json',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', '../img/terrain/qr.svg',
   '../fonts/onest-latin-wght-normal.woff2', '../fonts/onest-cyrillic-wght-normal.woff2',
   '../fonts/ibm-plex-mono-latin-500-normal.woff2', '../fonts/ibm-plex-mono-cyrillic-500-normal.woff2'

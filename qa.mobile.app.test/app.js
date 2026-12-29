@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.3.0';
+  var VERSION = '0.3.1';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -23,12 +23,13 @@
       newNote: 'Nouvelle note', newNoteD: 'Écrire, puis ajouter des photos', photo: 'Photo', audio: 'Audio', doc: 'Document',
       search: 'Rechercher dans le carnet', today: 'Aujourd’hui', yesterday: 'Hier', allFolders: 'Tout',
       empty: 'Votre carnet est vide. Touchez « Nouvelle note ». Elle ressemblera à ceci :',
+      emptyM: 'Votre carnet est vide. Cliquez sur « Nouvelle note ». Elle ressemblera à ceci :',
       exTag: 'Exemple', exTitle: 'Observation au marché', exMeta: '10:12 · Marché d’Aligre', exText: 'Les habitués saluent le primeur par son prénom. Deux étals affichent leurs prix à la craie.',
       noResult: 'Rien ne correspond à cette recherche.', notArchived: 'pas encore dans une archive', backupHint: 'Ces notes n’existent que sur ce téléphone. Faites une archive régulièrement : un navigateur peut effacer les données d’un site resté longtemps fermé.', backupGo: 'Faire une archive',
       nPhotos: ['photo', 'photos'], nFiles: ['fichier', 'fichiers'], nNotes: ['note', 'notes'], nWords: ['mot', 'mots'], nAudio: ['audio', 'audios'],
       remind: ['note hors archive depuis le {d}.', 'notes hors archive depuis le {d}.'], remindGo: 'Faire une archive', remindLater: 'Masquer pendant une semaine',
       tabHome: 'Carnet', tabArchive: 'Archive', tabWhy: 'À propos', settings: 'Réglages', back: 'Carnet', backTo: 'Retour',
-      insBar: 'Insérer dans le texte', insS: {stamp: 'Heure', photo: 'Photo', quote: 'Citation', place: 'Lieu', foot: 'Note', draw: 'Dessin', table: 'Tableau', net: 'Schéma'}, insPhoto: 'Insérer une photo', insQuote: 'Insérer une citation', insPlace: 'Insérer un lieu', insFoot: 'Insérer une note de bas de page',
+      insBar: 'Insérer dans le texte', insS: {stamp: 'Heure', photo: 'Photo', quote: 'Citation', place: 'Lieu', foot: 'Renvoi', draw: 'Dessin', table: 'Tableau', net: 'Schéma'}, insPhoto: 'Insérer une photo', insQuote: 'Insérer une citation', insPlace: 'Insérer un lieu', insFoot: 'Insérer une note de bas de page',
       quote: 'Citation', quotePh: 'Les mots, tels qu’ils ont été dits', who: 'Qui parle', whoPh: 'Un code ou un rôle, jamais un nom',
       foots: 'Notes de bas de page', footPh: 'Texte de la note', footN: 'Note {n}', footDel: 'Supprimer la note {n}', aNotes: 'Notes',
       blkMore: 'Déplacer ou supprimer', up: 'Monter', down: 'Descendre', delB: 'Supprimer', fromText: 'Retirer du texte', undo: 'Annuler',
@@ -40,6 +41,9 @@
       headRow: 'La première ligne est un en-tête', cellL: 'Ligne {r}, colonne {c}', goneRow: 'Ligne supprimée', goneCol: 'Colonne supprimée',
       insNet: 'Insérer un schéma', netT: 'Schéma', netEdit: 'Modifier le schéma', netArea: 'Schéma : {n} points, {l} liens', netLabel: 'Nom du point ou du lien',
       netHint: 'Touchez un endroit vide pour ajouter un point.', netHintLink: 'Touchez un point, puis un autre.', netLink: 'Relier', nNet: ['schéma', 'schémas'], aNet: 'Schéma', aNetCsv: 'réseau', aCsv: 'Liens',
+      gapPh: 'Continuer le texte…', footOff: 'Sans place dans le texte', footOffN: 'Note sans place dans le texte', footPut: 'Placer à l’endroit du curseur', footOffDel: 'Supprimer la note sans place',
+      drawGoneQ: 'Le dessin est vide. Le retirer de la note ?', netGoneQ: 'Le schéma n’a plus de point. Le retirer de la note ?', netAdd: 'Point', netAddL: 'Ajouter un point',
+      nPts: ['point', 'points'], nLinks: ['lien', 'liens'], netHintM: 'Cliquez sur un endroit vide pour ajouter un point.', netHintLinkM: 'Cliquez sur un point, puis sur un autre.', aDraws: 'Dessins', aNets: 'Schémas',
       stamp: 'Insérer l’heure', pin: 'Épingler', unpin: 'Désépingler', pinned: 'Épinglées',
       shareNote: 'Partager la note', noteReady: 'Note prête', shareGo: 'Partager', wordGet: 'Télécharger le document Word', wordSaved: 'Document Word téléchargé',
       title: 'Titre', titlePh: 'Titre de la note', text: 'Texte', textPh: 'Ce que vous voyez, entendez, comprenez…',
@@ -150,6 +154,7 @@
       newNote: 'New note', newNoteD: 'Write, then add photos', photo: 'Photo', audio: 'Audio', doc: 'Document',
       search: 'Search notes', today: 'Today', yesterday: 'Yesterday', allFolders: 'All',
       empty: 'No notes yet. Tap “New note” to start. Here’s what one looks like:',
+      emptyM: 'No notes yet. Click “New note” to start. Here’s what one looks like:',
       exTag: 'Example', exTitle: 'Saturday farmers market', exMeta: '10:12 AM · Main aisle', exText: 'Regulars greet the produce vendor by name. Two stalls post their prices on chalkboards.',
       noResult: 'No notes match your search.', notArchived: 'not exported yet', backupHint: 'These notes exist only on this phone. Export them regularly: a browser can clear a site’s data if you haven’t opened it in a while.', backupGo: 'Export now',
       nPhotos: ['photo', 'photos'], nFiles: ['file', 'files'], nNotes: ['note', 'notes'], nWords: ['word', 'words'], nAudio: ['recording', 'recordings'],
@@ -167,6 +172,9 @@
       headRow: 'First row is a header', cellL: 'Row {r}, column {c}', goneRow: 'Row deleted', goneCol: 'Column deleted',
       insNet: 'Insert diagram', netT: 'Diagram', netEdit: 'Edit diagram', netArea: 'Diagram: {n} points, {l} links', netLabel: 'Label for the point or link',
       netHint: 'Tap an empty spot to add a point.', netHintLink: 'Tap one point, then another.', netLink: 'Connect', nNet: ['diagram', 'diagrams'], aNet: 'Diagram', aNetCsv: 'network', aCsv: 'Links',
+      gapPh: 'Keep writing…', footOff: 'Not placed in the text', footOffN: 'Footnote without a place in the text', footPut: 'Place at the cursor', footOffDel: 'Delete the unplaced footnote',
+      drawGoneQ: 'The sketch is empty. Remove it from the note?', netGoneQ: 'The diagram has no points left. Remove it from the note?', netAdd: 'Point', netAddL: 'Add point',
+      nPts: ['point', 'points'], nLinks: ['link', 'links'], netHintM: 'Click an empty spot to add a point.', netHintLinkM: 'Click one point, then another.', aDraws: 'Sketches', aNets: 'Diagrams',
       stamp: 'Insert time', pin: 'Pin', unpin: 'Unpin', pinned: 'Pinned',
       shareNote: 'Share note', noteReady: 'Note ready', shareGo: 'Share', wordGet: 'Download Word document', wordSaved: 'Word document downloaded',
       title: 'Title', titlePh: 'Title', text: 'Note', textPh: 'What you see, hear, and notice…',
@@ -277,10 +285,11 @@
       newNote: 'Новая заметка', newNoteD: 'Записать, потом добавить фото', photo: 'Фото', audio: 'Аудио', doc: 'Документ',
       search: 'Поиск по блокноту', today: 'Сегодня', yesterday: 'Вчера', allFolders: 'Все',
       empty: 'Блокнот пуст. Нажмите «Новая заметка». Она будет выглядеть так:',
+      emptyM: 'Блокнот пуст. Нажмите «Новая заметка». Она будет выглядеть так:',
       exTag: 'Пример', exTitle: 'Наблюдение на рынке', exMeta: '10:12 · Рынок, центральный ряд', exText: 'Постоянные покупатели здороваются с продавцом по имени. На двух прилавках цены написаны мелом.',
       noResult: 'Ничего не найдено.', notArchived: 'ещё не в архиве', backupHint: 'Эти заметки есть только на этом телефоне. Регулярно делайте архив: браузер может стереть данные сайта, который давно не открывали.', backupGo: 'Сделать архив',
       nPhotos: ['фото', 'фото'], nFiles: ['файл', 'файла', 'файлов'], nNotes: ['заметка', 'заметки', 'заметок'], nWords: ['слово', 'слова', 'слов'], nAudio: ['аудио', 'аудио'],
-      remind: ['заметка не выгружена с {d}.', 'заметки не выгружены с {d}.', 'заметок не выгружены с {d}.'], remindGo: 'Выгрузить', remindLater: 'Скрыть на неделю',
+      remind: ['заметка не выгружена с {d}.', 'заметки не выгружены с {d}.', 'заметок не выгружено с {d}.'], remindGo: 'Выгрузить', remindLater: 'Скрыть на неделю',
       tabHome: 'Блокнот', tabArchive: 'Архив', tabWhy: 'О блокноте', settings: 'Настройки', back: 'Блокнот', backTo: 'Назад',
       insBar: 'Вставить в текст', insS: {stamp: 'Время', photo: 'Фото', quote: 'Цитата', place: 'Место', foot: 'Сноска', draw: 'Рисунок', table: 'Таблица', net: 'Схема'}, insPhoto: 'Вставить фото', insQuote: 'Вставить цитату', insPlace: 'Вставить место', insFoot: 'Вставить сноску',
       quote: 'Цитата', quotePh: 'Слова, как они прозвучали', who: 'Кто сказал', whoPh: 'Шифр или роль, не имя',
@@ -294,6 +303,9 @@
       headRow: 'Первая строка как шапка', cellL: 'Строка {r}, столбец {c}', goneRow: 'Строка удалена', goneCol: 'Столбец удалён',
       insNet: 'Вставить схему', netT: 'Схема', netEdit: 'Изменить схему', netArea: 'Схема: точек {n}, связей {l}', netLabel: 'Подпись точки или связи',
       netHint: 'Нажмите на пустое место, чтобы добавить точку.', netHintLink: 'Нажмите одну точку, затем другую.', netLink: 'Связать', nNet: ['схема', 'схемы', 'схем'], aNet: 'Схема', aNetCsv: 'сеть', aCsv: 'Связи',
+      gapPh: 'Продолжить текст…', footOff: 'Без места в тексте', footOffN: 'Сноска без места в тексте', footPut: 'Поставить туда, где курсор', footOffDel: 'Удалить сноску без места',
+      drawGoneQ: 'Рисунок пуст. Убрать его из заметки?', netGoneQ: 'На схеме не осталось точек. Убрать её из заметки?', netAdd: 'Точка', netAddL: 'Добавить точку',
+      nPts: ['точка', 'точки', 'точек'], nLinks: ['связь', 'связи', 'связей'], netHintM: 'Щёлкните по пустому месту, чтобы добавить точку.', netHintLinkM: 'Щёлкните одну точку, затем другую.', aDraws: 'Рисунки', aNets: 'Схемы',
       stamp: 'Вставить время', pin: 'Закрепить', unpin: 'Открепить', pinned: 'Закреплённые',
       shareNote: 'Поделиться заметкой', noteReady: 'Заметка готова', shareGo: 'Поделиться', wordGet: 'Скачать документ Word', wordSaved: 'Документ Word скачан',
       title: 'Название', titlePh: 'Название заметки', text: 'Текст', textPh: 'Что вы видите, слышите, понимаете…',
@@ -359,7 +371,7 @@
         'В документе Word всё идёт в том же порядке. Схема выгружается ещё и в CSV.'],
       handyT: 'Удобно в поле', handy: [
         'Значок часов под текстом вставляет текущее время туда, где стоит курсор.',
-        'Закреплённая заметка, например гайд интервью, стоит в блокноте первой.',
+        'Закреплённая заметка, например план интервью, стоит в блокноте первой.',
         'Кнопка «Поделиться заметкой» отправляет одну заметку документом Word.'],
       whyCorpusT: 'А дальше Corpus', whyCorpus: 'Этот маленький бесплатный блокнот создан в Corpus, платформе для социологических исследований от поля до анализа. На платформе эти заметки и фото становятся корпусом: интервью, кодирование, цитаты, статистика.',
       whyCorpusLink: 'Узнать о Corpus на moncorpus.fr',
@@ -405,6 +417,13 @@
     var o = {}, k; for (k in v) o[k] = nb(v[k]); return o;
   }
   T.fr = nb(T.fr);
+  /* Anglais américain : le point et la virgule passent avant le guillemet fermant (tap “Share ZIP file.”). */
+  function us(v) {
+    if (typeof v === 'string') return v.replace(/([^…])”([.,])/g, '$1$2”');
+    if (Array.isArray(v)) return v.map(us);
+    var o = {}, k; for (k in v) o[k] = us(v[k]); return o;
+  }
+  T.en = us(T.en);
   function getLS(k, d) { try { var v = localStorage.getItem(lsKey(k)); return v === null ? d : v; } catch (e) { return d; } }
   function setLS(k, v) { try { localStorage.setItem(lsKey(k), v); } catch (e) { /* stockage refusé : l'application continue */ } }
   function delLS(k) { try { localStorage.removeItem(lsKey(k)); } catch (e) { /* idem */ } }
@@ -546,16 +565,35 @@
     if (sp >= 0 && sp < at) start = sp + 1;
     return marked((start ? '…' : '') + flat.slice(start, start + 120), q);
   }
-  var toastTimer = null;
-  /* label, fn : un bouton dans le message (« Annuler »), qui reste alors quelques secondes de plus. */
+  var toastTimer = null, undos = [];
+  /* label, fn : un bouton dans le message (« Annuler »), qui reste alors quelques secondes de plus. Les « Annuler » s'empilent :
+     une seconde suppression ne fait pas perdre la première, et un message ordinaire ne fait que passer devant. */
   function toast(msg, label, fn) {
+    if (label) { undos.push({msg: msg, label: label, fn: fn, until: Date.now() + 8000}); return undoToast(); }
     var old = document.querySelector('.toast'); if (old) old.remove();
-    var el = h('div', {class: 'toast' + (label ? ' has-act' : ''), role: 'status'}, h('span', {text: msg}),
-      label ? h('button', {type: 'button', class: 'toast-act', onclick: function () { el.remove(); fn(); }}, label) : null);
+    var el = h('div', {class: 'toast', role: 'status'}, h('span', {text: msg}));
     document.body.appendChild(el);
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.remove(); }, label ? 8000 : Math.max(2400, 60 * String(msg).length));
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.remove(); undoToast(); }, Math.max(2400, 60 * String(msg).length));
     return el;
   }
+  function undoToast() {
+    var now = Date.now(), old = document.querySelector('.toast'); if (old) old.remove();
+    clearTimeout(toastTimer);
+    undos = undos.filter(function (x) { return x.until > now; });
+    var u = undos[undos.length - 1]; if (!u) return null;
+    var el = h('div', {class: 'toast has-act', role: 'status'}, h('span', {text: u.msg}),
+      h('button', {type: 'button', class: 'toast-act', onclick: function () {
+        undos = undos.filter(function (x) { return x !== u; });
+        /* Les suppressions plus anciennes restent offertes encore quelques secondes. */
+        undos.forEach(function (x) { x.until = Math.max(x.until, Date.now() + 6000); });
+        el.remove(); u.fn();
+        if (!document.querySelector('.toast')) undoToast();
+      }}, u.label));
+    document.body.appendChild(el);
+    toastTimer = setTimeout(undoToast, u.until - now + 30);
+    return el;
+  }
+  function dropUndos() { undos = []; var act = document.querySelector('.toast.has-act'); if (act) act.remove(); }
   function fail(e) { toast(t('error')); if (window.console) console.error(e); }
 
   /* ------------------------------------------------------------------ base locale
@@ -578,7 +616,7 @@
     }
     return o;
   }
-  var dbPromise = null;
+  var dbPromise = null, dbNow = null;
   function db() {
     if (!dbPromise) dbPromise = new Promise(function (res, rej) {
       var r = indexedDB.open(DB_NAME, 2);
@@ -594,6 +632,7 @@
         }
       };
       r.onsuccess = function () {
+        dbNow = r.result;
         var held = document.querySelector('.blocked'); if (held) held.remove();
         r.result.onversionchange = function () { r.result.close(); }; res(r.result);
       };
@@ -627,6 +666,123 @@
   function putEntry(item, files) {
     return run(['items', 'files'], 'readwrite', function (tx) { tx.objectStore('items').put(item); files.forEach(function (f) { tx.objectStore('files').put(f); }); });
   }
+  /* Deux fenêtres sur la même note : avant d'écrire, on relit la note dans la même transaction et on ne remplace que ce que
+     cette fenêtre a changé depuis sa dernière lecture (base). Le reste, et les pièces jointes ajoutées ailleurs, est gardé. */
+  var FIELDS = ['type', 'title', 'place', 'folder', 'created_at', 'kind', 'link', 'people', 'doc_type', 'pinned', 'note_id'], BODY = ['text', 'blocks', 'foot', 'foot_off'];
+  function same(a, b) { return JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b); }
+  function bodyOf(x) { return BODY.map(function (k) { return x[k] === undefined ? null : x[k]; }); }
+  function attIndex(list) { var o = {}; (list || []).forEach(function (a) { o[a.id] = a; }); return o; }
+  function attSame(a, b) { return !!a && !!b && a.sha256 === b.sha256 && a.size === b.size && a.name === b.name; }
+  /* Rend {item : la note à écrire, write : faut-il écrire}. */
+  function merge3(cur, base, mine) {
+    if (!cur) return {item: mine, write: true};
+    cur = upgrade1(cur, '');
+    var out = {}, k, touched = false, moved = false, b = base || {att: []};
+    for (k in cur) out[k] = cur[k];
+    function take(f) { if (mine[f] === undefined) delete out[f]; else out[f] = mine[f]; moved = true; }
+    FIELDS.forEach(function (f) { if (!same(mine[f], b[f]) && !same(mine[f], cur[f])) { take(f); if (f !== 'pinned') touched = true; } });
+    if (!same(bodyOf(mine), bodyOf(b)) && !same(bodyOf(mine), bodyOf(cur))) { BODY.forEach(take); touched = true; }
+    var inBase = attIndex(b.att), inMine = attIndex(mine.att), inCur = attIndex(cur.att);
+    out.att = (cur.att || []).filter(function (a) { if (inBase[a.id] && !inMine[a.id]) { touched = moved = true; return false; } return true; })
+      .map(function (a) { var m = inMine[a.id]; if (m && !attSame(m, inBase[a.id]) && !attSame(m, a)) { touched = moved = true; return m; } return a; });
+    (mine.att || []).forEach(function (a) { if (!inCur[a.id] && !inBase[a.id]) { out.att.push(a); touched = moved = true; } });
+    if (touched) { out.updated_at = (mine.updated_at || '') > (cur.updated_at || '') ? mine.updated_at : cur.updated_at; out.archived_at = null; out.exported_at = null; }
+    if (moved) out.rev = (Number(cur.rev) || 0) + 1;
+    return {item: out, write: moved};
+  }
+  /* Un fichier choisi est confié à la base à l'instant même, tel quel (clé « in:… » du magasin des fichiers), avant d'être lu,
+     nettoyé et réduit : si la page se ferme dans la seconde, adoptUnsaved le reprend au lancement suivant. */
+  var INTAKE = 'in:', picSeq = 0, picLatest = {};
+  function intakePut(rec) {
+    if (!dbNow) return false;
+    try {
+      var tx = dbNow.transaction(['files'], 'readwrite'), r = tx.objectStore('files').put(rec);
+      r.onerror = function (ev) { ev.preventDefault(); }; tx.onabort = tx.onerror = function () { /* pas de place : le fichier suit le chemin ordinaire */ };
+      if (tx.commit) tx.commit();
+      return true;
+    } catch (e) { return false; }
+  }
+  function intakeDrop(key) { return run(['files'], 'readwrite', function (tx) { tx.objectStore('files').delete(key); }).catch(function () {}); }
+  function saveItem(mine, base, files, drop) {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        var tx = d.transaction(['items', 'files'], 'readwrite'), st = tx.objectStore('items'), got = null, bad = null;
+        tx.oncomplete = function () { res(got); };
+        tx.onerror = tx.onabort = function () { rej(bad || tx.error || new Error('abort')); };
+        try {
+          var r = st.get(mine.id);
+          r.onsuccess = function () {
+            try {
+              var m = merge3(r.result, base, mine); got = m.item;
+              if (m.write || (files && files.length)) st.put(got);
+              (files || []).forEach(function (f) { tx.objectStore('files').put(f); });
+              (drop || []).forEach(function (k) { tx.objectStore('files').delete(k); });
+            } catch (err) { bad = err; try { tx.abort(); } catch (e2) { rej(err); } }
+          };
+        } catch (err) { bad = err; try { tx.abort(); } catch (e2) { /* déjà annulée */ } rej(err); }
+      });
+    });
+  }
+  /* Filet de sécurité : ce qui n'a pas eu le temps d'atteindre la base (page rechargée ou fermée dans la demi-seconde, stockage
+     plein) est gardé dans localStorage, puis repris au lancement suivant, avant tout affichage. */
+  var UNSAVED = 'ct-unsaved:', UNSAVED_PIC = 'ct-unsavedpic:';
+  function lsKeys(prefix) {
+    var out = [], p = lsKey(prefix), i;
+    try { for (i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(p) === 0) out.push(prefix + k.slice(p.length)); } } catch (e) { /* stockage refusé */ }
+    return out;
+  }
+  function adoptUnsaved() {
+    var chain = Promise.resolve();
+    lsKeys(UNSAVED).forEach(function (key) {
+      var d = null; try { d = JSON.parse(getLS(key, 'null')); } catch (e) { d = null; }
+      if (!d || !d.mine || !d.mine.id) { delLS(key); return; }
+      chain = chain.then(function () { return getItem(d.mine.id); }).then(function (cur) {
+        /* La note a été modifiée après ce brouillon (autre fenêtre, version précédente) : la note fait foi. */
+        if (cur && (cur.updated_at || '') > (d.mine.updated_at || '')) return null;
+        if (!cur && (d.base || isEmpty(d.mine))) return null;      /* note supprimée entre-temps, ou brouillon vide */
+        d.mine.att = []; if (d.base) d.base.att = [];
+        return saveItem(d.mine, d.base || null, []);
+      }).then(function () { delLS(key); }, function () { /* pas de place : le brouillon attend le prochain lancement */ });
+    });
+    chain = chain.then(function () {
+      return run(['files'], 'readonly', function (tx) { return tx.objectStore('files').getAll(IDBKeyRange.bound(INTAKE, INTAKE + '\uffff')); });
+    }).then(function (recs) {
+      var inner = Promise.resolve();
+      (recs || []).forEach(function (rec) {
+        inner = inner.then(function () {
+          if (!rec.file || !rec.note || !rec.att) return intakeDrop(rec.id);
+          return ingest(rec.file, rec.att).then(function (got) {
+            return getItem(rec.note).then(function (cur) {
+              var mine = {}, k;
+              if (cur && cur.att.some(function (a) { return a.id === rec.att; })) return intakeDrop(rec.id);
+              if (cur) { for (k in cur) mine[k] = cur[k]; } else { mine = blank(rec.type || 'note'); mine.id = rec.note; }
+              mine.att = mine.att.concat([got.att]); mine.updated_at = new Date().toISOString();
+              return saveItem(mine, cur || null, got.files, [rec.id]);
+            });
+          }, function () { return intakeDrop(rec.id); });
+        }).catch(function () { /* pas de place : le fichier attend le prochain lancement */ });
+      });
+      return inner;
+    }).catch(function () {});
+    lsKeys(UNSAVED_PIC).forEach(function (key) {
+      var d = null; try { d = JSON.parse(getLS(key, 'null')); } catch (e) { d = null; }
+      var okNet = !!d && d.more && hasNet(d.more) && d.more.net.nodes.length, okDraw = !!d && d.more && Array.isArray(d.more.strokes) && d.more.strokes.length;
+      if (!d || !d.note || !d.id || !(okNet || okDraw)) { delLS(key); return; }
+      chain = chain.then(function () { return getItem(d.note); }).then(function (cur) {
+        var prev = cur ? cur.att.filter(function (a) { return a.id === d.id; })[0] : null;
+        return makePicture(d.id, prev, function (c) { if (okNet) netPaint(c, d.more.net); else paintPaper(c, d.more.strokes); }, d.more, d.name).then(function (got) {
+          var base = cur, mine;
+          if (!cur) { mine = blank('note'); mine.id = d.note; base = null; } else mine = clone(cur);
+          mine.att = mine.att.filter(function (a) { return a.id !== d.id; }).concat([got.att]);
+          mine.updated_at = new Date().toISOString();
+          var bl = Array.isArray(mine.blocks) ? mine.blocks : (mine.text ? [{id: bid(), type: 'text', text: mine.text}] : []);
+          if (!bl.some(function (b) { return b.att === d.id; })) { mine.blocks = bl.concat([{id: bid(), type: 'photo', att: d.id}]); mine.text = flat(mine.blocks, mine.foot, mine.foot_off); }
+          return saveItem(mine, base, got.files);
+        });
+      }).then(function () { delLS(key); }, function () { /* idem */ });
+    });
+    return chain.catch(function () {});
+  }
   function delFiles(ids) { return run(['files'], 'readwrite', function (tx) { ids.forEach(function (id) { tx.objectStore('files').delete(id); tx.objectStore('files').delete(id + '/m'); }); }); }
   function delEntry(e) {
     return run(['items', 'files'], 'readwrite', function (tx) {
@@ -646,8 +802,10 @@
         var used = {};
         (items.result || []).forEach(function (e) {
           if (e.v === 2) (e.att || []).forEach(function (a) { used[a.id] = 1; }); else used[e.id] = 1;
+          /* Un bloc de la note cite le fichier : il est gardé, même si la liste des pièces jointes ne le cite plus. */
+          if (Array.isArray(e.blocks)) e.blocks.forEach(function (b) { if (b && b.att) used[b.att] = 1; });
         });
-        keys.result.forEach(function (k) { if (!used[String(k).replace(/\/m$/, '')]) files.delete(k); });
+        keys.result.forEach(function (k) { if (String(k).indexOf(INTAKE) !== 0 && !used[String(k).replace(/\/m$/, '')]) files.delete(k); });
       };
     }).catch(function () { /* le ménage peut attendre */ });
   }
@@ -847,7 +1005,7 @@
   var bseq = 0;
   function bid() { bseq++; return 'b' + Date.now().toString(36) + bseq.toString(36) + Math.floor(Math.random() * 1296).toString(36); }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
-  function flat(blocks, foot) {
+  function flat(blocks, foot, loose) {
     var out = [];
     (blocks || []).forEach(function (b) {
       if (b.type === 'text') out.push(b.text || '');
@@ -856,6 +1014,8 @@
       else if (b.type === 'table') { if (tableRows(b).some(function (r) { return r.join('').trim(); })) tableRows(b).forEach(function (r) { out.push(r.join('\t')); }); }
     });
     (foot || []).forEach(function (f, i) { out.push('[' + (i + 1) + '] ' + (f.text || '')); });
+    /* Notes qui ont perdu leur appel dans le texte : gardées, sans numéro. */
+    (loose || []).forEach(function (f) { out.push('[*] ' + (f.text || '')); });
     return out.join('\n');
   }
   var IN_TEXT = {text: 1, quote: 1, place: 1}, MAX_COLS = 8, MAX_ROWS = 40;
@@ -870,14 +1030,55 @@
     var bl = Array.isArray(e.blocks) ? e.blocks : null, has = {}, out;
     (e.att || []).forEach(function (a) { has[a.id] = 1; });
     function ok(b) { return !!b && typeof b === 'object' && typeof b.type === 'string' && (!b.att || has[b.att]); }
-    if (bl && flat(bl, e.foot) === String(e.text || '')) out = {blocks: clone(bl.filter(ok)), foot: clone(Array.isArray(e.foot) ? e.foot : [])};
+    var feet = Array.isArray(e.foot) ? e.foot : [], off = Array.isArray(e.foot_off) ? e.foot_off : [];
+    if (bl && flat(bl, feet, off) === String(e.text || '')) out = {blocks: clone(bl.filter(ok)), foot: clone(feet), loose: clone(off)};
     else {
-      out = {blocks: [{type: 'text', text: String(e.text || '')}], foot: []};
-      if (bl) bl.forEach(function (b) { if (ok(b) && !IN_TEXT[b.type]) out.blocks.push(clone(b)); });
+      /* Le texte a été modifié par une version précédente. Un tableau y figure déjà, ligne par ligne : on le remet à cette
+         place au lieu de le montrer deux fois. Les autres blocs sans texte (photos) suivent à la fin. */
+      var rest = String(e.text || ''), tail = [];
+      out = {blocks: [], foot: [], loose: []};
+      if (bl) bl.forEach(function (b) {
+        if (!ok(b) || IN_TEXT[b.type]) return;
+        var c = clone(b), at = -1, needle = '';
+        delete c.mid;
+        if (b.type === 'table') { needle = tableRows(b).map(function (r) { return r.join('\t'); }).join('\n'); if (needle.trim()) at = lineFind(rest, needle); }
+        if (at < 0) { tail.push(c); return; }
+        out.blocks.push({type: 'text', text: rest.slice(0, Math.max(0, at - 1))}, c);
+        rest = rest.slice(at + needle.length + 1);
+      });
+      out.blocks.push({type: 'text', text: rest}); out.blocks = out.blocks.concat(tail);
     }
     out.blocks.forEach(function (b) { if (!b.id) b.id = bid(); if (b.type === 'text') b.text = String(b.text || ''); });
-    out.foot = out.foot.filter(function (f) { return !!f && typeof f === 'object'; });
-    out.foot.forEach(function (f) { if (!f.id) f.id = bid(); f.text = String(f.text || ''); });
+    function feetOf(list) { list = list.filter(function (f) { return !!f && typeof f === 'object'; }); list.forEach(function (f) { if (!f.id) f.id = bid(); f.text = String(f.text || ''); }); return list; }
+    out.foot = feetOf(out.foot); out.loose = feetOf(out.loose);
+    out.bind = binds(out.blocks, out.foot.length);
+    return out;
+  }
+  /* Où se trouve needle dans hay, en lignes entières ; -1 sinon. */
+  function lineFind(hay, needle) {
+    var k = hay.indexOf(needle);
+    while (k >= 0) {
+      if ((k === 0 || hay.charAt(k - 1) === '\n') && (k + needle.length === hay.length || hay.charAt(k + needle.length) === '\n')) return k;
+      k = hay.indexOf(needle, k + 1);
+    }
+    return -1;
+  }
+  /* Les appels de note : [{b : bloc de texte, at, len, n : numéro de la note}]. La note enregistre la position de chaque appel
+     (« marks » du bloc) : un « [1] » tapé à la main n'est donc jamais pris pour un appel. Une note enregistrée sans positions
+     (ou dont les positions ne tombent plus sur les bons numéros) est lue comme avant : la première fois que « [n] » paraît. */
+  function binds(blocks, count) {
+    var out = [], n = 0, good = true, seen = {};
+    if (!count) return out;
+    blocks.forEach(function (b) {
+      if (b.type !== 'text' || !good) return;
+      (Array.isArray(b.marks) ? b.marks : []).forEach(function (at) {
+        var lab = '[' + (n + 1) + ']';
+        if (typeof at === 'number' && b.text.substr(at, lab.length) === lab) { n++; out.push({b: b, at: at, len: lab.length, n: n}); } else good = false;
+      });
+    });
+    if (good && n === count) return out;
+    out = [];
+    blocks.forEach(function (b) { if (b.type === 'text') footMarks(b.text, count, seen, function (at, len, k) { out.push({b: b, at: at, len: len, n: k}); }); });
     return out;
   }
   /* Les appels de note dans un texte : « [n] », n de 1 au nombre de notes, la première fois que n paraît. */
@@ -913,9 +1114,9 @@
     var ctx = c.getContext('2d'), k = c.width / NET.w;
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
     ctx.save(); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-    function label(text, x, y, size) {
+    function label(text, x, y, size, ink) {
       if (!text) return;
-      ctx.font = '500 ' + size + 'px Onest, "Segoe UI", Roboto, Arial, sans-serif'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.strokeText(text, x, y); ctx.fillStyle = NET_INK; ctx.fillText(text, x, y);
+      ctx.font = '500 ' + size + 'px Onest, "Segoe UI", Roboto, Arial, sans-serif'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.strokeText(text, x, y); ctx.fillStyle = ink || NET_INK; ctx.fillText(text, x, y);
     }
     net.links.forEach(function (l) {
       var a = netNode(net, l.a), b = netNode(net, l.b); if (!a || !b) return;
@@ -923,19 +1124,55 @@
     });
     net.links.forEach(function (l) { var a = netNode(net, l.a), b = netNode(net, l.b); if (a && b) label(String(l.label || ''), (a.x + b.x) / 2, (a.y + b.y) / 2 - 7, 18); });
     net.nodes.forEach(function (n) { ctx.fillStyle = NET_DOT; ctx.beginPath(); ctx.arc(n.x, n.y, 13, 0, 2 * Math.PI); ctx.fill(); });
-    net.nodes.forEach(function (n) { label(String(n.label || ''), n.x, n.y + 36, 21); });
+    /* Un point sans nom porte le même « P3 » que dans le fichier CSV, en plus pâle. */
+    net.nodes.forEach(function (n) { label(netName(net, n), n.x, n.y + 36, 21, String(n.label || '').trim() ? NET_INK : NET_LINE); });
     ctx.restore();
   }
   /* « Qui avec qui » : une ligne par lien, lisible par un tableur et par la plateforme Corpus (source, target, label). */
   function netCsv(net) {
-    function cell(v) { v = String(v === undefined || v === null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-    var rows = ['source,target,label'];
-    net.links.forEach(function (l) { var a = netNode(net, l.a), b = netNode(net, l.b); if (a && b) rows.push([cell(netName(net, a)), cell(netName(net, b)), cell(l.label)].join(',')); });
-    return rows.length > 1 ? rows.join('\r\n') + '\r\n' : '';
+    function cell(v) {
+      v = String(v === undefined || v === null ? '' : v);
+      /* Un texte qui commence par = + - @ serait pris pour une formule par un tableur : une apostrophe le désarme. */
+      if (/^[=+\-@\t\r]/.test(v)) v = '\'' + v;
+      return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    }
+    var rows = ['source,target,label'], tied = {};
+    net.links.forEach(function (l) {
+      var a = netNode(net, l.a), b = netNode(net, l.b);
+      if (a && b) { tied[a.id] = tied[b.id] = 1; rows.push([cell(netName(net, a)), cell(netName(net, b)), cell(l.label)].join(',')); }
+    });
+    /* Un point sans lien : une ligne dont la cible est vide, pour qu'il ne disparaisse pas du tableau. */
+    net.nodes.forEach(function (n) { if (!tied[n.id]) rows.push(cell(netName(net, n)) + ',,'); });
+    /* La marque UTF-8 en tête : sans elle, Excel affiche les accents et le cyrillique en caractères illisibles. */
+    return net.nodes.length ? '\ufeff' + rows.join('\r\n') + '\r\n' : '';
   }
   function hasNet(a) { return !!a && !!a.net && Array.isArray(a.net.nodes) && Array.isArray(a.net.links); }
+  /* « 2 points, 1 lien » ; et la description du schéma pour qui ne le voit pas : « Schéma : 2 points, 1 lien : A, B ». */
+  function netCount(net) { return plural(net.nodes.length, t('nPts')) + ', ' + plural(net.links.length, t('nLinks')); }
+  function netAlt(net) {
+    var s = t('aNet') + colon() + netCount(net), names = net.nodes.map(function (n) { return netName(net, n); }).join(', ');
+    if (names) s += colon() + names;
+    return s.length > 120 ? s.slice(0, 119).replace(/[,\s]+$/, '') + '…' : s;
+  }
   function pngBuf(c) {
     return new Promise(function (res, rej) { c.toBlob(function (b) { if (!b) { rej(new Error('png')); return; } readAs(b).then(res, rej); }, 'image/png'); });
+  }
+  /* Un dessin (ou un schéma) devient une pièce jointe : le PNG sur fond blanc, une copie JPEG pour Word, une vignette, et dans
+     « more » ce qu'il faut pour le rouvrir (les traits, ou les points et les liens). prev : la pièce jointe qu'il remplace. */
+  function makePicture(id, prev, paint, more, name) {
+    var c = document.createElement('canvas'); c.width = PAPER.w; c.height = PAPER.h; paint(c);
+    return pngBuf(c).then(function (buf) {
+      var small = draw(c, 720), thumb = small.toDataURL('image/jpeg', 0.82); free(small);
+      return canvasBuf(c, 0.9).then(function (med) {
+        free(c);
+        return sha256(buf).then(function (digest) {
+          var att = {id: id, kind: 'photo', name: (prev && prev.name) || name + '.png', mime: 'image/png', size: buf.byteLength, sha256: digest,
+                     captured_at: (prev && prev.captured_at) || new Date().toISOString(), width: PAPER.w, height: PAPER.h, thumb: thumb}, k;
+          for (k in more) att[k] = more[k];
+          return {att: att, files: [{id: id, mime: 'image/png', buf: buf}, {id: id + '/m', mime: 'image/jpeg', buf: med, width: PAPER.w, height: PAPER.h}]};
+        });
+      });
+    });
   }
 
   /* ------------------------------------------------------------------ document Word (.docx) */
@@ -951,9 +1188,9 @@
   function wPara(style, runs) { return '<w:p>' + (style ? '<w:pPr><w:pStyle w:val="' + style + '"/></w:pPr>' : '') + runs + '</w:p>'; }
   function colon() { return lang === 'fr' ? '\u00a0: ' : ': '; }
   function wMeta(label, value) { return wPara('Meta', wRun(label + colon(), '<w:b/>') + wRun(value)); }
-  function wImage(n, cx, cy, alt) {
+  function wImage(n, cx, cy, alt, name) {
     return '<w:p><w:pPr><w:pStyle w:val="Picture"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">' +
-      '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + n + '" name="Photo ' + n + '" descr="' + xml(alt) + '"/>' +
+      '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + n + '" name="' + xml(name) + '" descr="' + xml(alt) + '"/>' +
       '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
       '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
       '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + n + '" name="image' + n + '.jpeg"/><pic:cNvPicPr/></pic:nvPicPr>' +
@@ -1007,39 +1244,54 @@
     var rels = '', maxW = 5760000, maxH = 7560000, view = blocksOf(e), byAtt = {}, placed = {}, seen = {};
     photos.forEach(function (p) { if (p.id) byAtt[p.id] = p; });
     function lines(s) { return String(s || '').replace(/\r\n?/g, '\n').split('\n'); }
+    /* Chaque sorte d'image a son compte (« Photo 1 », « Dessin 1 », « Schéma 1 ») et sa description pour qui ne la voit pas. */
+    var counts = {aPhoto: 0, aDraw: 0, aNet: 0};
     function picture(p) {
       var w = p.w || 1600, hh = p.h || 1200, k = Math.min(maxW / w, maxH / hh), cx = Math.round(w * k), cy = Math.round(hh * k);
-      body += wImage(p.n, cx, cy, titleOf(e)) + wPara('Caption', wRun(t(p.net ? 'aNet' : (p.draw ? 'aDraw' : 'aPhoto')) + ' ' + p.n + colon() + p.path));
+      var kind = p.net ? 'aNet' : (p.draw ? 'aDraw' : 'aPhoto'), cap = t(kind) + ' ' + (++counts[kind]);
+      var alt = p.net && p.data ? netAlt(p.data) : cap + (!p.draw && p.name ? colon() + p.name : '');
+      body += wImage(p.n, cx, cy, alt, cap) + wPara('Caption', wRun(cap + colon() + p.path));
       rels += '<Relationship Id="rImg' + p.n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image' + p.n + '.jpeg"/>';
     }
-    /* Une ligne de texte ; les appels de note « [n] » deviennent des chiffres en exposant. */
-    function textRuns(line) {
+    /* Une ligne de texte, qui commence à la position pos de son bloc ; les appels de note deviennent des chiffres en exposant. */
+    function textRuns(line, pos, calls) {
       var out = '', from = 0;
-      footMarks(line, view.foot.length, seen, function (at, len, n) {
+      calls.forEach(function (x) {
+        var at = x.at - pos;
+        if (at < from || at + x.len > line.length) return;
         if (at > from) out += wRun(line.slice(from, at));
-        out += wRun(String(n), '<w:vertAlign w:val="superscript"/>'); from = at + len;
+        out += wRun(String(x.n), '<w:vertAlign w:val="superscript"/>'); from = at + x.len;
       });
       if (from < line.length) out += wRun(line.slice(from));
       return out;
     }
     /* Dans l'ordre de la note : le texte, et à leur place les photos, les citations et les lieux. */
     view.blocks.forEach(function (b) {
-      if (b.type === 'text') lines(b.text).forEach(function (line) { body += wPara('', textRuns(line)); });
+      if (b.type === 'text') {
+        var pos = 0, calls = view.bind.filter(function (x) { return x.b === b; });
+        b.text.split('\n').forEach(function (line) { body += wPara('', textRuns(line.replace(/\r$/, ''), pos, calls)); pos += line.length + 1; });
+      }
       else if (b.type === 'photo') { if (byAtt[b.att] && !placed[b.att]) { placed[b.att] = 1; picture(byAtt[b.att]); } }
       else if (b.type === 'quote') {
         if ((b.text || '').trim()) lines(b.text).forEach(function (line) { body += wPara('Quote', line ? wRun(line) : ''); });
         if ((b.who || '').trim()) body += wPara('QuoteBy', wRun(b.who.trim()));
       }
       else if (b.type === 'place') { if ((b.text || '').trim()) body += wPara('Place', wRun(t('aPlace') + colon(), '<w:b/>') + wRun(b.text.trim())); }
-      else if (b.type === 'table') body += wTable(tableRows(b), !!b.head) + wPara('', '');
+      else if (b.type === 'table') {
+        /* Les lignes vides du bas (le tableau naît avec trois lignes) ne vont pas dans le document. */
+        var rows = tableRows(b);
+        while (rows.length > 1 && !rows[rows.length - 1].join('').trim()) rows.pop();
+        if (rows.length > 1 || rows[0].join('').trim()) body += wTable(rows, !!b.head) + wPara('', '');
+      }
     });
     var rest = photos.filter(function (p) { return !placed[p.id]; });
     if (rest.length) body += wPara('Heading2', wRun(t('aPhotos')));
     rest.forEach(picture);
-    if (view.foot.length) {
-      body += wPara('Heading2', wRun(t('aNotes')));
+    if (view.foot.length || view.loose.some(function (f) { return (f.text || '').trim(); })) {
+      body += wPara('Heading2', wRun(t('foots')));
       view.foot.forEach(function (f, i) { body += wPara('Note', wRun((i + 1) + '. ' + (f.text || ''))); });
     }
+    view.loose.forEach(function (f) { if ((f.text || '').trim()) body += wPara('Note', wRun('* ' + f.text)); });
     if (files.length) {
       body += wPara('Heading2', wRun(t('aFiles')));
       files.forEach(function (f) { body += wPara('', wRun(f.path + (f.name ? ' (' + t('aOrig') + colon() + f.name + ')' : ''))); });
@@ -1092,7 +1344,10 @@
           var base = localDay(e.created_at) + ' ' + (safeName(titleOf(e), 70) || t('untitled'));
           var docPath = names.take(dir, base, 'docx'), stem = docPath.slice(dir.length, -5);
           var photos = [], files = [], csvs = [], inner = Promise.resolve();
-          var shots = e.att.filter(function (a) { return a.kind === 'photo'; });
+          /* Photos, dessins et schémas vont chacun dans leur dossier, numérotés à part. */
+          var total = {aPhotos: 0, aDraws: 0, aNets: 0}, seen = {aPhotos: 0, aDraws: 0, aNets: 0};
+          function shelf(a) { return a.draw ? 'aDraws' : (hasNet(a) ? 'aNets' : 'aPhotos'); }
+          e.att.forEach(function (a) { if (a.kind === 'photo') total[shelf(a)]++; });
           e.att.forEach(function (a) {
             inner = inner.then(function () { return getFile(a.id); }).then(function (f) {
               if (!f) return null;
@@ -1102,12 +1357,12 @@
                 z.add(path, u8); files.push({path: path.slice(dir.length), name: a.name});
                 return null;
               }
-              var n = photos.length + 1;
-              var p = names.take(dir + (e.type === 'document' ? t('aDocs') : t('aPhotos')) + '/', stem + (shots.length > 1 ? ' ' + n : ''), extOf(a));
+              var n = photos.length + 1, sh = shelf(a), k = ++seen[sh];
+              var p = names.take(dir + (e.type === 'document' && sh === 'aPhotos' ? t('aDocs') : t(sh)) + '/', stem + (total[sh] > 1 ? ' ' + k : ''), extOf(a));
               z.add(p, u8);
               return getFile(a.id + '/m').then(function (m) {
-                if (hasNet(a) && netCsv(a.net)) { var cp = names.take(dir, stem + ' ' + t('aNetCsv'), 'csv'); z.add(cp, utf8(netCsv(a.net))); csvs.push(cp); }
-                photos.push({id: a.id, draw: !!a.draw, net: hasNet(a), n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p.slice(dir.length)});
+                if (hasNet(a) && netCsv(a.net)) { var cp = names.take(dir, stem + ' ' + t('aNet'), 'csv'); z.add(cp, utf8(netCsv(a.net))); csvs.push(cp); }
+                photos.push({id: a.id, draw: !!a.draw, net: hasNet(a), data: hasNet(a) ? a.net : null, name: a.name, n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p.slice(dir.length)});
               });
             });
           });
@@ -1150,8 +1405,8 @@
         var n = photos.length + 1, u8 = new Uint8Array(f.buf), p = names.take('', base + (shots.length > 1 ? ' ' + n : ''), extOf(a));
         out.push({name: p, data: u8, type: a.mime === 'image/png' ? 'image/png' : 'image/jpeg'});
         return getFile(a.id + '/m').then(function (m) {
-          if (hasNet(a) && netCsv(a.net)) out.push({name: names.take('', base + ' ' + t('aNetCsv'), 'csv'), data: utf8(netCsv(a.net)), type: 'text/csv'});
-          photos.push({id: a.id, draw: !!a.draw, net: hasNet(a), n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p});
+          if (hasNet(a) && netCsv(a.net)) out.push({name: names.take('', base + ' ' + t('aNet'), 'csv'), data: utf8(netCsv(a.net)), type: 'text/csv'});
+          photos.push({id: a.id, draw: !!a.draw, net: hasNet(a), data: hasNet(a) ? a.net : null, name: a.name, n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p});
         });
       });
     });
@@ -1238,7 +1493,9 @@
 
   /* ------------------------------------------------------------------ écrans */
   var root = document.getElementById('app');
-  var deferredInstall = null, leave = null, incoming = null, flushNow = null;
+  var deferredInstall = null, leave = null, incoming = null, flushNow = null, sheetSave = null;
+  /* Souris ou pavé tactile : on « clique », et le curseur peut entrer dans un champ sans ouvrir de clavier. */
+  var FINE = !!(window.matchMedia && matchMedia('(pointer: fine)').matches);
   /* Mise à jour en attente. working : une archive ou un paquet se prépare, ou attend d'être partagé ; picking : l'appareil
      photo ou la galerie est ouvert (la page est alors cachée, et la recharger perdrait la photo). */
   var updateState = '', working = false, picking = false;
@@ -1480,7 +1737,7 @@
         if (!shown.length) {
           if (items.length) { listBox.appendChild(h('p', {class: 'empty', text: t('noResult')})); return; }
           /* Premier lancement : une phrase et un exemple de note, qui n'est pas enregistré. */
-          listBox.appendChild(h('div', {class: 'first'}, h('p', {class: 'empty', text: t('empty')}),
+          listBox.appendChild(h('div', {class: 'first'}, h('p', {class: 'empty', text: t(FINE ? 'emptyM' : 'empty')}),
             h('div', {class: 'example', 'aria-label': t('exTag')}, h('span', {class: 'extag', text: t('exTag')}), h('span', {class: 'ext', text: t('exTitle')}),
               h('span', {class: 'exm', text: t('exMeta')}), h('span', {class: 'exb', text: t('exText')}),
               h('span', {class: 'exph', 'aria-hidden': 'true'}, h('span', null, icon('photo')), h('span', null, icon('photo'))))));
@@ -1519,7 +1776,8 @@
             tile('photo', t('photo'), {accept: 'image/*', multiple: true}),
             tile('audio', t('audio'), {accept: ACCEPT_AUDIO}),
             tile('document', t('doc'), {accept: 'image/*,application/pdf', multiple: true})),
-          h('p', {class: 'keep'}, icon('lock'), h('span', null, h('strong', {text: t('keep')}), ' ' + t('keepSub')))),
+          /* La seconde phrase ne se coupe pas : pas de mot seul sur sa ligne. */
+          h('p', {class: 'keep'}, icon('lock'), h('span', null, h('strong', {text: t('keep')}), ' ', h('span', {class: 'nw', text: t('keepSub')})))),
         reminder(items),
         items.length ? h('div', {class: 'searchbox'}, icon('search'), searchInput) : null,
         chips,
@@ -1565,10 +1823,11 @@
             folder: getLS('ct-folder', ''), att: [], kind: 'observation', link: '', people: 'unknown', doc_type: 'other', exported_at: null, archived_at: null};
   }
   function isEmpty(e) { return !(e.title || '').trim() && !(e.text || '').trim() && !e.att.length; }
-  function ingest(f) {
+  function looksImage(f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name || ''); }
+  function ingest(f, preset) {
     if (f.size > MAX_FILE) return Promise.reject(new Error('tooBig'));
-    var id = uuid(), taken = f.lastModified ? new Date(f.lastModified).toISOString() : null;
-    var isImage = /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name || '');
+    var id = preset || uuid(), taken = f.lastModified ? new Date(f.lastModified).toISOString() : null;
+    var isImage = looksImage(f);
     if (isImage) {
       return processImage(f).then(function (p) {
         return sha256(p.buf).then(function (digest) {
@@ -1592,56 +1851,112 @@
     (id ? getItem(id) : Promise.resolve(null)).then(function (found) {
       if (id && !found) { location.replace('#/'); return; }
       var e = found || blank(type), persisted = !!found, changed = false, gone = false, busy = 0;
+      /* base : la note telle que cette fenêtre l'a lue ou écrite en dernier (voir merge3). writing : écritures en cours. */
+      var base = found ? clone(found) : null, failed = false, told = false, writing = 0, alive = true;
       var chain = Promise.resolve(), queue = Promise.resolve(), timer = null;
       var status = h('span', {class: 'savestate' + (persisted ? ' is-ok' : ''), role: 'status', text: persisted ? t('saved') : ''});
       function touch() {
         changed = true; e.updated_at = new Date().toISOString(); e.archived_at = null; e.exported_at = null;
         status.textContent = t('saving'); status.classList.remove('is-ok'); clearTimeout(timer); timer = setTimeout(flush, 400);
       }
+      function attKey(list) { return (list || []).map(function (a) { return a.id + ':' + a.sha256; }).join(','); }
+      /* Ce qu'une autre fenêtre a changé entre-temps entre dans celle-ci, sauf là où l'on vient d'écrire ici. */
+      function absorb(out, snap) {
+        var fields = false, body = false, files = false;
+        FIELDS.forEach(function (f) {
+          if (same(out[f], snap[f]) || !same(e[f], snap[f])) return;
+          if (out[f] === undefined) delete e[f]; else e[f] = out[f];
+          fields = true;
+        });
+        if (attKey(out.att) !== attKey(snap.att) && attKey(e.att) === attKey(snap.att)) { e.att = out.att.slice(); files = true; }
+        if (!same(bodyOf(out), bodyOf(snap)) && same(bodyOf(e), bodyOf(snap))) {
+          BODY.forEach(function (f) { if (out[f] === undefined) delete e[f]; else e[f] = clone(out[f]); });
+          body = true;
+        }
+        if (!changed) { e.updated_at = out.updated_at; e.archived_at = out.archived_at; e.exported_at = out.exported_at; }
+        if (!alive) return;
+        if (fields) showFields();
+        if (body) { load(); paintBlocks(); paintFoot(); }
+        if (body || files) paintAtt();
+      }
+      function wrote(out, snap, at) {
+        persisted = true; failed = false; told = false; base = out; absorb(out, snap); askPersist();
+        if (alive && !gone && !sheet && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(stateNow(), '', '#/e/' + e.id);
+        if (!changed && !writing) { delLS(UNSAVED + e.id); status.textContent = t('saved') + ' · ' + fmtTime(at); status.classList.add('is-ok'); }
+      }
+      /* L'écriture a échoué (plus de place) : on le dit une fois, on garde une copie de secours et on réessaie tout seul. */
+      function broke(err) {
+        failed = true; changed = true; status.textContent = t('error'); status.classList.remove('is-ok');
+        if (!told) { told = true; fail(err); }
+        writeDraft();
+        clearTimeout(timer); if (!gone) timer = setTimeout(flush, 2500);
+      }
+      function writeDraft() {
+        if (gone || (!changed && !writing) || (isEmpty(e) && !persisted)) return;
+        var mine = {}, b = null, k;
+        for (k in e) if (k !== 'att') mine[k] = e[k];
+        mine.att = [];
+        if (base) { b = {att: []}; FIELDS.concat(BODY).forEach(function (f) { if (base[f] !== undefined) b[f] = base[f]; }); }
+        setLS(UNSAVED + e.id, JSON.stringify({mine: mine, base: b}));
+      }
       function flush() {
         clearTimeout(timer);
         if (gone || !changed) return chain;
         if (isEmpty(e) && !persisted) return chain;
-        changed = false;
+        changed = false; writing++;
         /* La copie se prend au moment d'écrire, après un éventuel ajout de fichier en cours : aucune pièce jointe ne s'efface. */
         var snap = null;
-        chain = chain.then(function () { snap = JSON.parse(JSON.stringify(e)); return putItem(snap); }).then(function () {
-          persisted = true; setLS('ct-folder', snap.folder || ''); askPersist();
-          if (!gone && !sheet && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(stateNow(), '', '#/e/' + e.id);
-          if (!changed) { status.textContent = t('saved') + ' · ' + fmtTime(new Date().toISOString()); status.classList.add('is-ok'); }
-        }).catch(function (err) { changed = true; status.textContent = t('error'); fail(err); });
+        chain = chain.then(function () { snap = clone(e); return saveItem(snap, base, []); }).then(function (out) {
+          writing--; setLS('ct-folder', snap.folder || ''); wrote(out, snap, new Date().toISOString());
+        }, function (err) { writing--; broke(err); });
         return chain;
       }
       /* Un fichier n'apparaît dans la note qu'une fois écrit avec elle, d'un seul geste. S'il n'y a plus de place, il n'apparaît pas. */
-      function attach(a, files) {
+      function attach(a, files, drop) {
         clearTimeout(timer);
-        var snap = JSON.parse(JSON.stringify(e)), now = new Date().toISOString();
         function put(list) { var at = -1; list.forEach(function (x, i) { if (x.id === a.id) at = i; }); if (at >= 0) list[at] = a; else list.push(a); }
-        put(snap.att); snap.updated_at = now; snap.archived_at = null; snap.exported_at = null;
-        var wasChanged = changed; changed = false; status.textContent = t('saving');
-        var p = chain.then(function () { return putEntry(snap, files); });
-        chain = p.then(function () {
-          persisted = true; put(e.att); e.updated_at = now; e.archived_at = null; e.exported_at = null; askPersist();
-          if (!gone && !sheet && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(stateNow(), '', '#/e/' + e.id);
-          if (!changed) { status.textContent = t('saved') + ' · ' + fmtTime(now); status.classList.add('is-ok'); }
+        status.textContent = t('saving');
+        var snap = null, now = null, was = false;
+        var p = chain.then(function () {
+          was = changed; changed = false; writing++;
+          snap = clone(e); now = new Date().toISOString();
+          put(snap.att); snap.updated_at = now; snap.archived_at = null; snap.exported_at = null;
+          return saveItem(snap, base, files, drop);
+        });
+        chain = p.then(function (out) {
+          writing--; put(e.att); e.updated_at = now; e.archived_at = null; e.exported_at = null;
+          wrote(out, snap, now);
         }, function () {
-          status.textContent = t('error');
-          if (wasChanged || changed) { changed = true; timer = setTimeout(flush, 400); }
+          writing--; status.textContent = t('error');
+          if (was || changed) { changed = true; clearTimeout(timer); timer = setTimeout(flush, 400); }
         });
         return p.then(function () { return chain; });
       }
-      flushNow = flush;
+      /* hard : la page s'en va (rechargement, fermeture, arrière-plan) ; la copie de secours part tout de suite, sans attendre la base. */
+      flushNow = function (hard) { if (hard) { flush(); writeDraft(); } return queue.then(flush); };
       leave = function () {
         flushNow = null;
-        return queue.then(flush).then(function () { if (!gone && isEmpty(e)) return delEntry(e); });
+        return queue.then(flush).then(function () {
+          alive = false;
+          if (failed) writeDraft();
+          if (!gone && isEmpty(e)) { delLS(UNSAVED + e.id); return delEntry(e); }
+        });
       };
 
       var titleIn = h('input', {type: 'text', name: 'title', class: 'title-in', value: e.title, placeholder: t('titlePh'), 'aria-label': t('title'), autocomplete: 'off', enterkeyhint: 'next', maxlength: '160'});
       /* La note : une suite de blocs. À l'écran il y a toujours du texte au début, à la fin et entre deux blocs qui ne sont
          pas du texte, pour pouvoir écrire partout ; ces textes vides ne s'enregistrent pas (voir sync). */
-      var view = blocksOf(e), blocks = [], foot = view.foot, els = {}, mem = null;
-      var box = h('div', {class: 'blocks'}), footBox = h('div', {class: 'foots', hidden: true});
-      function tb(text) { return {id: bid(), type: 'text', text: text || ''}; }
+      /* Dans un bloc de texte, fm : les appels de note [{at, len, f : la note}] ; ils suivent le texte à chaque frappe (retrack).
+         loose : les notes dont l'appel a disparu du texte ; elles restent dans la liste, sans numéro, jusqu'à ce qu'on les supprime. */
+      var view = null, blocks = [], foot = [], loose = [], els = {}, mem = null, owed = false;
+      var box = h('div', {class: 'blocks', tabindex: '-1'}), footBox = h('div', {class: 'foots', hidden: true});
+      function tb(text) { return {id: bid(), type: 'text', text: text || '', fm: []}; }
+      function load() {
+        view = blocksOf(e); foot = view.foot; loose = view.loose;
+        view.blocks.forEach(function (b) { if (b.type === 'text') { b.fm = []; delete b.marks; } });
+        view.bind.forEach(function (x) { x.b.fm.push({at: x.at, len: x.len, f: foot[x.n - 1]}); });
+        blocks = norm(view.blocks); tidy();
+      }
       function find(id) { return blocks.filter(function (b) { return b.id === id; })[0] || null; }
       function norm(list) {
         var out = [];
@@ -1655,21 +1970,48 @@
         if (!out.length || out[out.length - 1].type !== 'text') out.push(tb(''));
         return out;
       }
-      blocks = norm(view.blocks);
       /* Ce qui compte : tout sauf les textes vides. Deux textes qui se suivent n'en font qu'un. */
       function units() { return blocks.filter(function (b) { return b.type !== 'text' || b.text !== ''; }); }
       function joined(list) {
         var out = [];
-        list.forEach(function (b) { var last = out[out.length - 1]; if (b.type === 'text' && last && last.type === 'text') last.text += '\n' + b.text; else out.push(b); });
+        list.forEach(function (b) {
+          var last = out[out.length - 1];
+          if (b.type === 'text' && last && last.type === 'text') {
+            var off = last.text.length + 1;
+            (b.fm || []).forEach(function (m) { last.fm.push({at: m.at + off, len: m.len, f: m.f}); });
+            last.text += '\n' + b.text;
+          } else out.push(b);
+        });
         return out;
       }
+      /* Le bloc tel qu'il s'enregistre : sans « fm », avec « marks » (les positions des appels de note). */
+      function bare(b) {
+        var fm = b.fm, c; delete b.fm; c = clone(b); if (fm) b.fm = fm;
+        delete c.marks; if (fm && fm.length) c.marks = fm.map(function (m) { return m.at; });
+        return c;
+      }
+      function unmarked(b) { var s = b.text, out = '', from = 0; (b.fm || []).forEach(function (m) { out += s.slice(from, m.at); from = m.at + m.len; }); return out + s.slice(from); }
       /* Vers la note enregistrée. Un seul texte et rien d'autre : la note garde exactement la forme d'avant (sans « blocks »). */
       function sync() {
-        var u = joined(units().map(clone));
-        if (!u.length || (u.length === 1 && u[0].type === 'text' && !foot.length)) { delete e.blocks; delete e.foot; e.text = u.length ? u[0].text : ''; return; }
+        var u = [];
+        units().forEach(function (b) {
+          var c = bare(b), last = u[u.length - 1];
+          if (c.type === 'text' && last && last.type === 'text') {
+            var off = last.text.length + 1; last.text += '\n' + c.text;
+            if (c.marks) last.marks = (last.marks || []).concat(c.marks.map(function (at) { return at + off; }));
+          } else u.push(c);
+        });
+        /* Un appel de note posé par mégarde, sans un mot ni dans le texte ni dans la note : la note reste vide. */
+        var hollow = foot.length > 0 && !loose.length && foot.every(function (f) { return !f.text.trim(); }) &&
+          blocks.every(function (b) { return b.type === 'text' ? !unmarked(b).trim() : (b.type !== 'photo' && !flat([b])); });
+        if (!u.length || hollow || (u.length === 1 && u[0].type === 'text' && !foot.length && !loose.length)) {
+          delete e.blocks; delete e.foot; delete e.foot_off; e.text = u.length && !hollow ? u[0].text : ''; return;
+        }
+        function feet(list) { return list.map(function (f) { return {id: f.id, text: f.text}; }); }
         e.blocks = u;
-        if (foot.length) e.foot = clone(foot); else delete e.foot;
-        e.text = flat(u, foot);
+        if (foot.length) e.foot = feet(foot); else delete e.foot;
+        if (loose.length) e.foot_off = feet(loose); else delete e.foot_off;
+        e.text = flat(u, foot, loose);
       }
       function grow(el) { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
       function growAll() { Array.prototype.forEach.call(box.querySelectorAll('textarea'), grow); }
@@ -1729,23 +2071,27 @@
           body = [h('div', {class: 'blk-head'}, icon('pinmap'),
             h('input', {type: 'text', value: b.text || '', placeholder: t('placePh'), 'aria-label': t('place'), 'data-b': b.id, 'data-k': 'text', autocomplete: 'off', maxlength: '200', enterkeyhint: 'done'}), more), menu];
         } else {
-          var a = attOf(b), made = !!a && (!!a.draw || hasNet(a)), img = a && a.thumb ? h('img', {src: a.thumb, alt: made ? '' : (a.name || t('photo'))}) : null;
+          /* Sans pièce jointe encore : la photo vient d'être choisie, elle est en cours de préparation. */
+          var a = attOf(b), made = !!a && (!!a.draw || hasNet(a)), img = a && a.thumb ? h('img', {src: a.thumb, alt: made ? '' : (a.name || t('photo'))}) : (a ? null : h('span', {class: 'blk-wait', text: t('wait')}));
+          if (made && img) img.setAttribute('alt', a.draw ? t('drawT') : netAlt(a.net));
           /* Un dessin ou un schéma se rouvre d'un toucher, pour le continuer. */
           if (made) img = h('button', {type: 'button', class: 'blk-edit', 'aria-label': t(a.draw ? 'drawEdit' : 'netEdit'), title: t(a.draw ? 'drawEdit' : 'netEdit'),
             onclick: function () { if (attOf(b).draw) drawSheet(attOf(b), null); else netSheet(attOf(b), null); }}, img);
-          body = [h('div', {class: 'blk-pic'}, img, more), menu];
+          /* Sous un dessin ou un schéma : ce que c'est, en toutes lettres (« Schéma : 5 points, 4 liens »). */
+          body = [h('div', {class: 'blk-pic'}, img, more), menu, made ? h('p', {class: 'blk-cap', text: a.draw ? t('drawT') : t('aNet') + colon() + netCount(a.net)}) : null];
         }
         return h('div', {class: 'blk blk-' + b.type + (isDraw(b) ? ' is-draw' : '') + (isNet(b) ? ' is-draw is-net' : ''), role: 'group', 'aria-label': name, 'data-id': b.id}, body);
       }
       var KNOWN = {quote: 1, place: 1, photo: 1, table: 1};
+      var painting = false;
       function paintBlocks() {
         var solo = blocks.length === 1, first = true;
-        box.textContent = ''; els = {};
+        painting = true; box.textContent = ''; painting = false; els = {};
         box.className = 'blocks' + (solo ? ' solo' : '');
         blocks.forEach(function (b) {
           var el;
           if (b.type === 'text') {
-            el = h('textarea', {class: 'bt', name: first ? 'text' : null, placeholder: solo ? t('textPh') : '…', 'aria-label': t('text'), rows: '1', 'data-b': b.id, 'data-k': 'text'});
+            el = h('textarea', {class: 'bt', name: first ? 'text' : null, placeholder: solo ? t('textPh') : t('gapPh'), 'aria-label': t('text'), rows: '1', 'data-b': b.id, 'data-k': 'text'});
             el.value = b.text; first = false;
           } else if (KNOWN[b.type]) el = blockEl(b);
           else return;                  /* bloc d'une version plus récente : gardé tel quel, pas montré */
@@ -1754,17 +2100,27 @@
         growAll();
       }
       function paintFoot() {
-        footBox.textContent = ''; footBox.hidden = !foot.length;
-        if (!foot.length) return;
+        footBox.textContent = ''; footBox.hidden = !foot.length && !loose.length;
+        if (footBox.hidden) return;
         footBox.appendChild(h('p', {class: 'foots-t', text: t('foots')}));
         foot.forEach(function (f, i) {
           footBox.appendChild(h('div', {class: 'foot-row'}, h('span', {class: 'foot-n', 'aria-hidden': 'true', text: String(i + 1)}),
             h('input', {type: 'text', value: f.text, placeholder: t('footPh'), 'aria-label': t('footN').replace('{n}', i + 1), 'data-f': f.id, autocomplete: 'off', maxlength: '1000', enterkeyhint: 'done'}),
             h('button', {type: 'button', class: 'rm', 'aria-label': t('footDel').replace('{n}', i + 1), onclick: function () { dropFoot(f); }}, icon('close'))));
         });
+        /* Les notes sans appel dans le texte : elles ne disparaissent pas, on peut les replacer ou les supprimer. */
+        if (loose.length) {
+          footBox.appendChild(h('p', {class: 'foot-off', text: t('footOff')}));
+          loose.forEach(function (f) {
+            footBox.appendChild(h('div', {class: 'foot-row off'}, h('span', {class: 'foot-n', 'aria-hidden': 'true', text: '*'}),
+              h('input', {type: 'text', value: f.text, placeholder: t('footPh'), 'aria-label': t('footOffN'), 'data-f': f.id, autocomplete: 'off', maxlength: '1000', enterkeyhint: 'done'}),
+              h('button', {type: 'button', class: 'put', 'aria-label': t('footPut'), title: t('footPut'), onmousedown: keep, onclick: function () { putFoot(f, caret()); footChanged(); }}, icon('intext')),
+              h('button', {type: 'button', class: 'rm', 'aria-label': t('footOffDel'), onclick: function () { dropFoot(f); }}, icon('close'))));
+          });
+        }
       }
       /* Après un changement de structure : l'écran, la note, l'enregistrement. */
-      function redraw() { paintBlocks(); paintFoot(); sync(); touch(); paintAtt(); }
+      function redraw() { tidy(); paintBlocks(); paintFoot(); sync(); touch(); paintAtt(); }
       function focusOn(el, at) {
         if (!el) return;
         try { el.focus({preventScroll: true}); } catch (err) { el.focus(); }
@@ -1779,81 +2135,154 @@
         return {id: b.id, a: b.text.length, b: b.text.length};
       }
       box.addEventListener('focusout', function (ev) {
-        var el = ev.target; if (el && el.classList && el.classList.contains('bt')) mem = {id: el.getAttribute('data-b'), a: el.selectionStart, b: el.selectionEnd};
+        var el = ev.target; if (!painting && el && el.classList && el.classList.contains('bt')) mem = {id: el.getAttribute('data-b'), a: el.selectionStart, b: el.selectionEnd};
       });
-      /* Un bloc au point d'insertion : le texte en cours est coupé en deux. Rend le texte qui suit le bloc. */
+      /* Un bloc au point d'insertion : le texte en cours est coupé en deux. Rend le texte qui suit le bloc.
+         « mid » : le bloc coupe une ligne en deux ; si on le supprime, les deux moitiés se recollent sans saut de ligne. */
       function place(c, nb) {
         var b = find(c.id), i;
         if (!b || b.type !== 'text') { b = blocks[blocks.length - 1]; c = {b: b.text.length}; }
         i = blocks.indexOf(b);
-        var at = Math.min(c.b, b.text.length), before = b.text.slice(0, at), after = b.text.slice(at);
-        if (before.slice(-1) === '\n') before = before.slice(0, -1);
-        if (after.charAt(0) === '\n') after = after.slice(1);
+        var at = Math.min(c.b, b.text.length);
+        (b.fm || []).forEach(function (m) { if (m.at < at && at < m.at + m.len) at = m.at + m.len; });
+        var before = b.text.slice(0, at), after = b.text.slice(at), cut = at, mid = !!before && !!after;
+        if (before.slice(-1) === '\n') { before = before.slice(0, -1); mid = false; }
+        if (after.charAt(0) === '\n') { after = after.slice(1); cut++; mid = false; }
+        var next = tb(after);
+        next.fm = (b.fm || []).filter(function (m) { return m.at >= at; }).map(function (m) { return {at: m.at - cut, len: m.len, f: m.f}; });
+        b.fm = (b.fm || []).filter(function (m) { return m.at < at; });
         b.text = before;
-        blocks.splice(i + 1, 0, nb, tb(after)); blocks = norm(blocks);
+        if (mid) nb.mid = 1; else delete nb.mid;
+        blocks.splice(i + 1, 0, nb, next); blocks = norm(blocks);
         return blocks[blocks.indexOf(nb) + 1];
       }
       function insert(type) {
         var nb = {id: bid(), type: type, text: ''}; if (type === 'quote') nb.who = '';
         if (type === 'table') nb = {id: nb.id, type: type, head: true, rows: [['', '', ''], ['', '', ''], ['', '', '']]};
         var next = place(caret(), nb); mem = {id: next.id, a: 0, b: 0};
-        renumber(marks()); redraw();
+        redraw();
         focusOn(els[nb.id].querySelector('textarea, input'));
       }
       function moveBlock(b, dir) {
         var u = units(), i = u.indexOf(b), j = i + dir;
         if (i < 0 || j < 0 || j >= u.length) return;
+        u.forEach(function (x) { delete x.mid; });
         u[i] = u[j]; u[j] = b; blocks = norm(joined(u));
-        renumber(marks()); redraw();
+        redraw();
         focusOn(els[b.id].querySelector('.blk-more'));
       }
       /* Supprimer, avec « Annuler » pendant quelques secondes. Une photo n'est pas effacée : elle retourne sous le texte. */
       function removeBlock(b, byKeyboard) {
-        var i = blocks.indexOf(b), after = null, j; if (i < 0) return;
+        var i = blocks.indexOf(b), after = null, j, glue = null; if (i < 0) return;
         for (j = i - 1; j >= 0; j--) if (blocks[j].type !== 'text' || blocks[j].text !== '') { after = blocks[j].id; break; }
-        blocks.splice(i, 1); blocks = norm(blocks); redraw();
+        var prev = blocks[i - 1], next = blocks[i + 1];
+        blocks.splice(i, 1);
+        if (b.mid && prev && next && prev.type === 'text' && next.type === 'text' && prev.text && next.text) {
+          glue = {a: prev, b: next, at: prev.text.length, head: prev.text, tail: next.text};
+          next.fm.forEach(function (m) { prev.fm.push({at: m.at + glue.at, len: m.len, f: m.f}); });
+          prev.text += next.text; blocks.splice(blocks.indexOf(next), 1);
+        }
+        blocks = norm(blocks); redraw();
         var el = toast(t('gone')[isDraw(b) ? 'draw' : (isNet(b) ? 'net' : b.type)], t('undo'), function () {
           if (gone || find(b.id)) return;
-          blocks.splice(after && find(after) ? blocks.indexOf(find(after)) + 1 : 0, 0, b); blocks = norm(blocks); redraw();
+          var A = glue ? find(glue.a.id) : null, cut = -1;
+          if (A) cut = A.text.indexOf(glue.head) === 0 ? glue.at : (A.text.slice(-glue.tail.length) === glue.tail ? A.text.length - glue.tail.length : -1);
+          if (A && cut >= 0) {
+            var B = glue.b;
+            B.text = A.text.slice(cut); B.fm = A.fm.filter(function (m) { return m.at >= cut; }).map(function (m) { return {at: m.at - cut, len: m.len, f: m.f}; });
+            A.fm = A.fm.filter(function (m) { return m.at + m.len <= cut; }); A.text = A.text.slice(0, cut);
+            blocks.splice(blocks.indexOf(A) + 1, 0, b, B);
+          } else { delete b.mid; blocks.splice(after && find(after) ? blocks.indexOf(find(after)) + 1 : 0, 0, b); }
+          blocks = norm(blocks); redraw();
           focusOn(els[b.id].querySelector('.blk-more'));
         });
-        if (byKeyboard) focusOn(el.querySelector('button'));
+        if (byKeyboard) { focusOn(el.querySelector('button')); return; }
+        /* Le curseur reste dans la note, là où était le bloc. Au doigt, sans ouvrir le clavier : c'est la note qui prend le focus. */
+        var near = prev && prev.type === 'text' && find(prev.id) ? prev : (next && find(next.id) ? next : blocks[blocks.length - 1]);
+        if (FINE && near && near.type === 'text' && els[near.id]) focusOn(els[near.id], near === prev ? (glue ? glue.at : near.text.length) : 0);
+        else focusOn(box);
       }
       /* Notes de bas de page : l'appel « [n] » est dans le texte, la note dans la liste sous le texte. marks() rend les appels
          dans l'ordre de la note ; renumber() réécrit les numéros et range la liste dans le même ordre. */
       function marks() {
-        var seen = {}, out = [];
-        blocks.forEach(function (b) {
-          if (b.type === 'text') footMarks(b.text, foot.length, seen, function (at, len, n) { out.push({b: b, at: at, len: len, f: foot[n - 1]}); });
-        });
+        var out = [];
+        blocks.forEach(function (b) { if (b.type === 'text') (b.fm || []).forEach(function (m) { out.push({b: b, at: m.at, len: m.len, f: m.f}); }); });
         return out;
       }
       function renumber(list) {
-        var kept = list.filter(function (x) { return !x.drop; }), lost = foot.filter(function (f) { return !kept.some(function (x) { return x.f === f; }); });
+        var kept = list.filter(function (x) { return !x.drop; });
         kept.forEach(function (x, i) { x.to = '[' + (i + 1) + ']'; });
         blocks.forEach(function (b) {
-          var mine = list.filter(function (x) { return x.b === b; }); if (!mine.length) return;
-          var el = els[b.id], live = !!el && document.activeElement === el, s = b.text, out = '', from = 0;
+          if (b.type !== 'text') return;
+          var mine = list.filter(function (x) { return x.b === b; }); if (!mine.length) { b.fm = []; return; }
+          var el = els[b.id], live = !!el && document.activeElement === el, s = b.text, out = '', from = 0, fm = [];
           var sel = live ? {a: el.selectionStart, b: el.selectionEnd} : (mem && mem.id === b.id ? mem : null), da = 0, db = 0;
           mine.forEach(function (x) {
             var to = x.drop ? '' : x.to, d = to.length - x.len;
-            out += s.slice(from, x.at) + to; from = x.at + x.len;
+            out += s.slice(from, x.at); if (!x.drop) fm.push({at: out.length, len: to.length, f: x.f});
+            out += to; from = x.at + x.len;
             if (sel && x.at + x.len <= sel.a) da += d;
             if (sel && x.at + x.len <= sel.b) db += d;
           });
-          out += s.slice(from);
+          out += s.slice(from); b.fm = fm;
           if (sel && !live) mem = {id: b.id, a: sel.a + da, b: sel.b + db};
           if (out === s) return;
           b.text = out;
           if (el && el.value !== out) { el.value = out; if (live) el.setSelectionRange(sel.a + da, sel.b + db); grow(el); }
         });
         foot = kept.map(function (x) { return x.f; });
-        return lost;
+      }
+      /* Après un changement de structure : une note qui n'a plus d'appel passe dans « loose », les numéros se suivent. */
+      function tidy() {
+        var list = marks();
+        foot.forEach(function (f) { if (f.text.trim() && loose.indexOf(f) < 0 && !list.some(function (x) { return x.f === f; })) loose.push(f); });
+        renumber(list);
+      }
+      /* Après une frappe dans le texte b : les appels suivent le texte. Un appel emporté par une coupe ou une sélection effacée
+         ne supprime pas sa note : elle attend dans « loose », et retrouve sa place si son appel revient (« Coller »). */
+      function retrack(b, now, composing) {
+        var old = b.text, fm = b.fm || [];
+        b.text = now;
+        if (old === now || (!fm.length && !loose.some(function (o) { return !!o.was; }))) return;
+        var p = 0, s = 0, max = Math.min(old.length, now.length);
+        while (p < max && old.charCodeAt(p) === now.charCodeAt(p)) p++;
+        while (s < max - p && old.charCodeAt(old.length - 1 - s) === now.charCodeAt(now.length - 1 - s)) s++;
+        var oldEnd = old.length - s, newEnd = now.length - s, d = now.length - old.length, taken = [], keep = [], lost = [], shaken = false;
+        function free(at, len) { return at >= 0 && at + len <= now.length && !taken.some(function (r) { return at < r[1] && at + len > r[0]; }); }
+        function seek(lab) {
+          var k = now.indexOf(lab, p);
+          while (k >= 0 && k + lab.length <= newEnd) { if (free(k, lab.length)) return k; k = now.indexOf(lab, k + 1); }
+          return -1;
+        }
+        function hold(at, len, f) { taken.push([at, at + len]); keep.push({at: at, len: len, f: f}); }
+        var hit = fm.filter(function (m) {
+          if (m.at + m.len <= p) { hold(m.at, m.len, m.f); return false; }
+          if (m.at >= oldEnd) { hold(m.at + d, m.len, m.f); return false; }
+          return true;
+        });
+        hit.forEach(function (m) {
+          var lab = old.substr(m.at, m.len), at = -1;
+          shaken = true;
+          if (now.substr(m.at + d, m.len) === lab && free(m.at + d, m.len)) at = m.at + d;
+          else if (now.substr(m.at, m.len) === lab && free(m.at, m.len)) at = m.at;
+          else at = seek(lab);
+          if (at >= 0) hold(at, m.len, m.f); else { m.f.was = lab; lost.push(m.f); }
+        });
+        loose.slice().forEach(function (o) {
+          var k = o.was ? seek(o.was) : -1; if (k < 0) return;
+          hold(k, o.was.length, o); loose = loose.filter(function (y) { return y !== o; }); delete o.was; shaken = true;
+        });
+        keep.sort(function (x, y) { return x.at - y.at; }); b.fm = keep;
+        lost.forEach(function (f) { if (f.text.trim()) loose.push(f); });
+        if (!shaken) return;
+        if (composing) { owed = true; return; }
+        renumber(marks()); paintFoot();
       }
       /* Une note (nouvelle ou rendue par « Annuler ») au point c : son appel prend le numéro de sa place. */
       function putFoot(f, c) {
         var b = find(c.id); if (!b || b.type !== 'text') { c = caret(); b = find(c.id); }
         var list = marks(), bi = blocks.indexOf(b), at = Math.min(c.b, b.text.length), k = 0;
+        loose = loose.filter(function (y) { return y !== f; }); delete f.was;
         list.forEach(function (x) { if (x.b === b && x.at < at && at < x.at + x.len) at = x.at + x.len; });
         while (k < list.length && (blocks.indexOf(list[k].b) < bi || (list[k].b === b && list[k].at + list[k].len <= at))) k++;
         list.splice(k, 0, {b: b, at: at, len: 0, f: f});
@@ -1871,38 +2300,29 @@
         focusOn(footBox.querySelectorAll('input')[k]);
       }
       function dropFoot(f) {
-        var list = marks(), x = list.filter(function (m) { return m.f === f; })[0];
+        var wasLoose = loose.indexOf(f) >= 0, list = marks(), x = list.filter(function (m) { return m.f === f; })[0];
         var where = x ? {id: x.b.id, a: x.at, b: x.at} : null;
         if (x) x.drop = true;
-        renumber(list); foot = foot.filter(function (y) { return y !== f; }); footChanged();
+        renumber(list); loose = loose.filter(function (y) { return y !== f; }); footChanged();
         toast(t('gone').foot, t('undo'), function () {
-          if (gone || foot.indexOf(f) >= 0) return;
-          putFoot(f, where || caret()); footChanged();
-        });
-      }
-      /* Après une frappe : un appel effacé emporte sa note (« Annuler » la rend), un appel déplacé change les numéros. */
-      function reconcile() {
-        var list = marks();
-        if (list.length === foot.length && list.every(function (x, i) { return x.f === foot[i]; })) return;
-        var lost = renumber(list).filter(function (f) { return f.text.trim(); });
-        paintFoot();
-        if (lost.length) toast(t('gone').foot, t('undo'), function () {
-          if (gone) return;
-          lost.forEach(function (f) { if (foot.indexOf(f) < 0) putFoot(f, caret()); });
+          if (gone || foot.indexOf(f) >= 0 || loose.indexOf(f) >= 0) return;
+          if (wasLoose) loose.push(f); else putFoot(f, where || caret());
           footChanged();
         });
       }
-      /* Effacer d'un coup l'appel « [n] » que le curseur touche, au lieu d'en laisser un morceau. */
+      /* Effacer d'un coup l'appel « [n] » que le curseur touche, au lieu d'en laisser un morceau : c'est supprimer la note
+         (« Annuler » la rend). */
       box.addEventListener('beforeinput', function (ev) {
         var el = ev.target, back = ev.inputType === 'deleteContentBackward', fwd = ev.inputType === 'deleteContentForward';
         if (!foot.length || !(back || fwd) || !el.classList || !el.classList.contains('bt') || el.selectionStart !== el.selectionEnd) return;
         var b = find(el.getAttribute('data-b')), c = el.selectionStart;
         var x = marks().filter(function (m) { return m.b === b && (back ? m.at + m.len === c : m.at === c); })[0];
-        if (!x || !el.setRangeText) return;
-        ev.preventDefault(); el.setRangeText('', x.at, x.at + x.len, 'end');
-        el.dispatchEvent(new Event('input', {bubbles: true}));
+        if (!x) return;
+        ev.preventDefault(); dropFoot(x.f);
       });
-      box.addEventListener('compositionend', function (ev) { if (ev.target && ev.target.classList.contains('bt')) setTimeout(function () { if (!gone) { reconcile(); sync(); } }, 0); });
+      box.addEventListener('compositionend', function (ev) {
+        if (ev.target && ev.target.classList.contains('bt')) setTimeout(function () { if (gone) return; if (owed) { owed = false; renumber(marks()); paintFoot(); } sync(); }, 0);
+      });
       /* Entrée dans un champ d'une ligne (qui parle, lieu, note) : on revient au texte au lieu de fermer la note. */
       function lineEnter(ev) {
         var el = ev.target; if (ev.key !== 'Enter' || !el || el.tagName !== 'INPUT') return;
@@ -1921,6 +2341,8 @@
       function stamp() {
         var c = caret(), ta = els[c.id], v = ta.value, a = c.a, b = c.b;
         if (typeof a !== 'number' || typeof b !== 'number' || a > b) a = b = v.length;
+        /* Le curseur est au milieu d'un appel de note : l'heure se pose après lui, sans le couper. */
+        ((find(c.id) || {}).fm || []).forEach(function (m) { if (m.at < a && a < m.at + m.len) a = m.at + m.len; if (m.at < b && b < m.at + m.len) b = m.at + m.len; });
         /* Une espace suit déjà le curseur : on la garde comme séparateur au lieu d'en ajouter une seconde. */
         var spaced = v.charAt(b) === ' ';
         var s = (a > 0 && v.charAt(a - 1) !== '\n' ? '\n' : '') + fmtTime(new Date().toISOString()).replace(/[\u00a0\u202f]/g, ' ') + (spaced ? '' : ' ');
@@ -1949,6 +2371,23 @@
          Fermer la feuille, de quelque façon que ce soit, garde le dessin. */
       function drawSheet(a, into) {
         var list = a && Array.isArray(a.strokes) ? clone(a.strokes) : [], redo = [], dirty = false, pen = 0, wide = 1, cur = null, pid = null, raf = 0;
+        /* Le dessin s'enregistre à mesure : un instant après chaque trait, et tout de suite si la page s'en va. */
+        var id = a ? a.id : uuid(), had = !!a, cleared = false, tmr = null;
+        function save() {
+          clearTimeout(tmr);
+          var strokes = live();
+          if (!dirty || gone || !strokes.length) return;
+          dirty = false;
+          savePicture(id, into, function (c) { paintPaper(c, strokes); }, {draw: true, strokes: strokes}, t('aDraw'));
+        }
+        function moved() { dirty = true; clearTimeout(tmr); tmr = setTimeout(save, 700); }
+        function stash() { var strokes = live(); if (dirty && strokes.length && !gone) picDraft(id, {draw: true, strokes: strokes}, t('aDraw')); }
+        function keys(ev) {
+          if (!(ev.ctrlKey || ev.metaKey) || ev.altKey) return;
+          var k = String(ev.key).toLowerCase();
+          if (k === 'z' && !ev.shiftKey) { ev.preventDefault(); undoB.click(); }
+          else if ((k === 'z' && ev.shiftKey) || k === 'y') { ev.preventDefault(); redoB.click(); }
+        }
         var canvas = h('canvas', {class: 'draw', width: PAPER.w, height: PAPER.h, role: 'img', 'aria-label': t('drawArea')});
         var under = document.createElement('canvas'); under.width = PAPER.w; under.height = PAPER.h;
         var stage = h('div', {class: 'draw-stage'}, canvas);
@@ -1964,7 +2403,7 @@
         function end(ev) {
           if (ev.pointerId !== pid) return;
           pid = null;
-          if (cur) { list.push(cur); cur = null; redo = []; dirty = true; settle(); }
+          if (cur) { list.push(cur); cur = null; redo = []; settle(); moved(); }
         }
         canvas.addEventListener('pointerdown', function (ev) {
           if (pid !== null || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
@@ -1987,11 +2426,11 @@
         }
         var pens = radios('draw-pens', 'pen', t('pen'), t('pens').map(function (n, i) { return [n, 'sw sw-' + i]; }).concat([[t('eraser'), 'sw sw-e', icon('eraser')]]), pen, function (i) { pen = i; });
         var widths = radios('draw-widths', 'wide', t('widthL'), t('widths').map(function (n, i) { return [n, 'wd wd-' + i]; }), wide, function (i) { wide = i; });
-        var undoB = h('button', {type: 'button', class: 'undo', onclick: function () { if (list.length) { redo.push(list.pop()); dirty = true; settle(); } }}, icon('undo'), t('undo'));
-        var redoB = h('button', {type: 'button', class: 'redo', onclick: function () { if (redo.length) { list.push(redo.pop()); dirty = true; settle(); } }}, icon('redo'), t('redo'));
+        var undoB = h('button', {type: 'button', class: 'undo', onclick: function () { if (list.length) { redo.push(list.pop()); settle(); moved(); } }}, icon('undo'), t('undo'));
+        var redoB = h('button', {type: 'button', class: 'redo', onclick: function () { if (redo.length) { list.push(redo.pop()); settle(); moved(); } }}, icon('redo'), t('redo'));
         var clearB = h('button', {type: 'button', class: 'clear', onclick: function () {
           if (!live().length || !window.confirm(t('clearQ'))) return;
-          list.push({x: 1}); redo = []; dirty = true; settle();
+          list.push({x: 1}); redo = []; cleared = true; settle(); moved();
         }}, icon('trash'), t('clear'));
         function fit() {
           var r = stage.getBoundingClientRect(), k = Math.min(r.width / PAPER.w, r.height / PAPER.h);
@@ -2003,48 +2442,126 @@
         var watch = window.ResizeObserver ? new ResizeObserver(fit) : null;
         if (watch) watch.observe(stage);
         window.addEventListener('resize', fit);
+        document.addEventListener('keydown', keys);
+        sheetSave = stash;
         sheetBye = function () {
+          sheetSave = null; document.removeEventListener('keydown', keys);
           window.removeEventListener('resize', fit); if (watch) watch.disconnect();
           if (raf) cancelAnimationFrame(raf);
-          var strokes = live();
-          if (dirty && strokes.length && !gone) savePicture(a, into, function (c) { paintPaper(c, strokes); }, {draw: true, strokes: strokes}, t('aDraw'));
+          clearTimeout(tmr);
+          if (gone) return;
+          /* Feuille vidée (« Tout effacer », ou tous les traits annulés) : le dessin quitte la note. */
+          if (live().length) save(); else dropPicture(id, had && !cleared, 'drawGoneQ');
+          backTo(id);
         };
         fit(); settle();
       }
       /* Schéma de liens : toucher un endroit vide pose un point et demande son nom ; glisser le déplace ; « Relier » : un point,
          puis un autre ; toucher un point ou un lien permet de le renommer ou de le supprimer. */
       function netSheet(a, into) {
-        var net = hasNet(a) ? clone(a.net) : {nodes: [], links: []}, past = [], dirty = false, sel = null, linking = false, from = null, down = null, pid = null, typed = false;
-        var svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'net'); svg.setAttribute('viewBox', '0 0 ' + NET.w + ' ' + NET.h); svg.setAttribute('role', 'img');
+        var net = hasNet(a) ? clone(a.net) : {nodes: [], links: []}, past = [], future = [], dirty = false, sel = null, linking = false, from = null, down = null, pid = null, typed = false;
+        var id = a ? a.id : uuid(), had = !!a, tmr = null, nudged = {id: null, at: 0};
+        var svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'net'); svg.setAttribute('viewBox', '0 0 ' + NET.w + ' ' + NET.h); svg.setAttribute('role', 'group');
         var stage = h('div', {class: 'draw-stage'}, svg);
         function el(tag, attrs, text) { var x = document.createElementNS(SVGNS, tag), k; for (k in attrs) x.setAttribute(k, attrs[k]); if (text !== undefined) x.textContent = text; return x; }
-        function snap() { past.push(clone(net)); if (past.length > 80) past.shift(); dirty = true; }
+        /* Le schéma s'enregistre à mesure, comme le dessin. */
+        function shot() { var n = clone(net); n.links.forEach(function (l) { if (!l.label) delete l.label; }); return n; }
+        function save() {
+          clearTimeout(tmr);
+          if (!dirty || gone || !net.nodes.length) return;
+          var n = shot(), now = attById(id);
+          dirty = false;
+          if (now && hasNet(now) && same(now.net, n)) return;
+          savePicture(id, into, function (c) { netPaint(c, n); }, {net: n}, t('aNet'));
+        }
+        function moved() { dirty = true; clearTimeout(tmr); tmr = setTimeout(save, 700); }
+        function stash() { if (dirty && net.nodes.length && !gone) picDraft(id, {net: shot()}, t('aNet')); }
+        function snap() { past.push(clone(net)); if (past.length > 80) past.shift(); future = []; moved(); }
+        function back(redo) {
+          var a0 = redo ? future : past, b0 = redo ? past : future;
+          if (!a0.length) return;
+          b0.push(clone(net)); net = a0.pop(); from = null; moved(); pick(null, false);
+        }
+        function keys(ev) {
+          if (!(ev.ctrlKey || ev.metaKey) || ev.altKey || ev.target === labelIn) return;
+          var k = String(ev.key).toLowerCase();
+          if (k === 'z' && !ev.shiftKey) { ev.preventDefault(); back(false); }
+          else if ((k === 'z' && ev.shiftKey) || k === 'y') { ev.preventDefault(); back(true); }
+        }
+        /* Deux points choisis l'un après l'autre (au doigt, à la souris ou au clavier) : un lien. */
+        function linkTap(nid) {
+          if (!from || from === nid) from = from ? null : nid;
+          else {
+            var a0 = from, b0 = nid; from = null;
+            if (!net.links.some(function (l) { return (l.a === a0 && l.b === b0) || (l.a === b0 && l.b === a0); })) { snap(); net.links.push({a: a0, b: b0}); }
+          }
+          render();
+        }
+        function removeChosen() {
+          var c = chosen(); if (!c) return;
+          snap();
+          if (sel.node) { net.nodes = net.nodes.filter(function (n) { return n !== c; }); net.links = net.links.filter(function (l) { return l.a !== c.id && l.b !== c.id; }); }
+          else net.links.splice(sel.link, 1);
+          pick(null, false);
+        }
+        /* Un point de plus sans viser : au clavier, ou quand le doigt ne trouve pas d'endroit vide. */
+        function addPoint() {
+          if (net.nodes.length >= NET.max) return;
+          var spots = [], r, c, best = null;
+          for (r = 0; r < 4; r++) for (c = 0; c < 5; c++) spots.push({x: Math.round(NET.w * (c + 0.5) / 5), y: Math.round(30 + (NET.h - 100) * (r + 0.5) / 4)});
+          spots.sort(function (p, q) { return (Math.abs(p.x - NET.w / 2) + Math.abs(p.y - NET.h / 2)) - (Math.abs(q.x - NET.w / 2) + Math.abs(q.y - NET.h / 2)); });
+          spots.some(function (s) { if (net.nodes.every(function (n) { return Math.abs(n.x - s.x) + Math.abs(n.y - s.y) > 70; })) { best = s; return true; } return false; });
+          best = best || {x: NET.w / 2, y: NET.h / 2 - 20};
+          snap(); var n = {id: bid(), label: '', x: best.x, y: best.y}; net.nodes.push(n); pick({node: n.id}, true);
+        }
         function chosen() { return sel && sel.node ? netNode(net, sel.node) : (sel && typeof sel.link === 'number' ? net.links[sel.link] || null : null); }
         function render() {
+          /* Le point (ou le lien) qui avait le focus le retrouve une fois le schéma redessiné. */
+          var act = document.activeElement, again = act && act !== svg && svg.contains(act) ? (act.getAttribute('data-id') ? '[data-id="' + act.getAttribute('data-id') + '"]' : '[data-link="' + act.getAttribute('data-link') + '"]') : null;
           while (svg.firstChild) svg.removeChild(svg.firstChild);
           svg.appendChild(el('rect', {x: 0, y: 0, width: NET.w, height: NET.h, fill: '#ffffff', stroke: 'none'}));
           net.links.forEach(function (l, i) {
             var p = netNode(net, l.a), q = netNode(net, l.b); if (!p || !q) return;
-            var g = el('g', {class: 'link', 'data-link': String(i)}), on = !!sel && sel.link === i;
+            var g = el('g', {class: 'link', 'data-link': String(i), tabindex: 0, role: 'button', 'aria-label': netName(net, p) + ', ' + netName(net, q) + (l.label ? colon() + l.label : '')}), on = !!sel && sel.link === i;
             g.appendChild(el('line', {x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: on ? NET_DOT : NET_LINE, 'stroke-width': on ? 4 : 2}));
             g.appendChild(el('line', {x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: '#000000', 'stroke-opacity': 0, 'stroke-width': 30}));
             g.appendChild(el('text', {x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 - 7, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 500, fill: NET_INK, stroke: '#ffffff', 'stroke-width': 5, 'paint-order': 'stroke', 'pointer-events': 'none'}, String(l.label || '')));
             svg.appendChild(g);
           });
           net.nodes.forEach(function (n) {
-            var g = el('g', {class: 'node', 'data-id': n.id}), on = (!!sel && sel.node === n.id) || from === n.id;
+            var g = el('g', {class: 'node', 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': netName(net, n), 'aria-pressed': linking ? (from === n.id ? 'true' : 'false') : null}), on = (!!sel && sel.node === n.id) || from === n.id;
+            if (!linking) g.removeAttribute('aria-pressed');
             g.appendChild(el('circle', {cx: n.x, cy: n.y, r: 34, fill: '#000000', 'fill-opacity': 0, stroke: 'none'}));
+            g.appendChild(el('circle', {class: 'ring', cx: n.x, cy: n.y, r: 24, fill: 'none'}));
             if (on) g.appendChild(el('circle', {cx: n.x, cy: n.y, r: 20, fill: 'none', stroke: NET_DOT, 'stroke-width': 2.5}));
             g.appendChild(el('circle', {cx: n.x, cy: n.y, r: 13, fill: NET_DOT, stroke: 'none'}));
-            g.appendChild(el('text', {x: n.x, y: n.y + 36, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 500, fill: NET_INK, stroke: '#ffffff', 'stroke-width': 5, 'paint-order': 'stroke', 'pointer-events': 'none'}, String(n.label || '')));
+            g.appendChild(el('text', {x: n.x, y: n.y + 36, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 500, fill: String(n.label || '').trim() ? NET_INK : NET_LINE, stroke: '#ffffff', 'stroke-width': 5, 'paint-order': 'stroke', 'pointer-events': 'none', 'aria-hidden': 'true'}, netName(net, n)));
             svg.appendChild(g);
           });
           svg.setAttribute('data-nodes', String(net.nodes.length)); svg.setAttribute('data-links', String(net.links.length));
-          svg.setAttribute('aria-label', t('netArea').replace('{n}', net.nodes.length).replace('{l}', net.links.length));
+          svg.setAttribute('aria-label', t('aNet') + colon() + netCount(net));
           var c = chosen();
-          labelIn.disabled = !c; delB.disabled = !c; undoB.disabled = !past.length;
-          hint.textContent = t(linking ? 'netHintLink' : 'netHint'); linkB.setAttribute('aria-pressed', linking ? 'true' : 'false');
+          labelIn.disabled = !c; delB.disabled = !c; undoB.disabled = !past.length; addB.disabled = net.nodes.length >= NET.max;
+          hint.textContent = t((linking ? 'netHintLink' : 'netHint') + (FINE ? 'M' : '')); linkB.setAttribute('aria-pressed', linking ? 'true' : 'false');
+          if (again) { var g2 = svg.querySelector(again); if (g2) { try { g2.focus({preventScroll: true}); } catch (err) { g2.focus(); } } }
         }
+        /* Clavier : Tab va de point en point ; Entrée renomme (ou choisit, en mode « Relier ») ; les flèches déplacent ; Suppr supprime. */
+        svg.addEventListener('keydown', function (ev) {
+          var at = hit(ev), n = at && at.node ? netNode(net, at.node) : null, step = ev.shiftKey ? 40 : 10, dx = 0, dy = 0;
+          if (!at || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            if (n && linking) linkTap(n.id); else { from = null; pick(at, true); }
+            return;
+          }
+          if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); sel = at; removeChosen(); focusOn(addB); return; }
+          if (ev.key === 'ArrowLeft') dx = -step; else if (ev.key === 'ArrowRight') dx = step; else if (ev.key === 'ArrowUp') dy = -step; else if (ev.key === 'ArrowDown') dy = step;
+          if (!n || (!dx && !dy)) return;
+          ev.preventDefault();
+          if (nudged.id !== n.id || Date.now() - nudged.at > 1500) snap(); else moved();
+          nudged = {id: n.id, at: Date.now()};
+          n.x = Math.max(18, Math.min(NET.w - 18, n.x + dx)); n.y = Math.max(18, Math.min(NET.h - 46, n.y + dy)); render();
+        });
         /* Changer de point ou de lien choisi : le champ du nom le suit. */
         function pick(next, focus) {
           sel = next; typed = false; var c = chosen();
@@ -2080,12 +2597,7 @@
           if (d.moved) { render(); return; }
           if (d.hit && d.hit.node) {
             if (!linking) { pick({node: d.hit.node}, false); return; }
-            if (!from || from === d.hit.node) from = from ? null : d.hit.node;
-            else {
-              var a0 = from, b0 = d.hit.node; from = null;
-              if (!net.links.some(function (l) { return (l.a === a0 && l.b === b0) || (l.a === b0 && l.b === a0); })) { snap(); net.links.push({a: a0, b: b0}); }
-            }
-            render(); return;
+            linkTap(d.hit.node); return;
           }
           if (d.hit) { from = null; pick({link: d.hit.link}, false); return; }
           if (linking) { from = null; render(); return; }
@@ -2095,61 +2607,83 @@
         svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
         var hint = h('p', {class: 'net-hint', role: 'status'});
         var labelIn = h('input', {type: 'text', class: 'net-label', placeholder: t('whoPh'), 'aria-label': t('netLabel'), autocomplete: 'off', maxlength: '40', enterkeyhint: 'done', disabled: true,
-          oninput: function () { var c = chosen(); if (!c) return; if (!typed) { snap(); typed = true; } if (labelIn.value || c.x !== undefined) c.label = labelIn.value; else delete c.label; render(); },
-          onkeydown: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); pick(null, false); } }});
+          oninput: function () { var c = chosen(); if (!c) return; if (!typed) { snap(); typed = true; } else moved(); if (labelIn.value || c.x !== undefined) c.label = labelIn.value; else delete c.label; render(); },
+          onkeydown: function (ev) {
+            if (ev.key !== 'Enter') return;
+            /* Le nom est donné : le focus retourne au point (ou au lien), le clavier du téléphone se referme. */
+            var was = sel ? (sel.node ? '[data-id="' + sel.node + '"]' : '[data-link="' + sel.link + '"]') : null;
+            ev.preventDefault(); ev.stopPropagation(); pick(null, false);
+            var g = was ? svg.querySelector(was) : null; if (g) { try { g.focus({preventScroll: true}); } catch (err) { g.focus(); } }
+          }});
+        var addB = h('button', {type: 'button', class: 'add', 'aria-label': t('netAddL'), title: t('netAddL'), onclick: addPoint}, icon('plus'), t('netAdd'));
         var linkB = h('button', {type: 'button', class: 'link', 'aria-pressed': 'false', onclick: function () { linking = !linking; from = null; pick(null, false); }}, icon('linkto'), t('netLink'));
-        var delB = h('button', {type: 'button', class: 'del', disabled: true, onclick: function () {
-          var c = chosen(); if (!c) return;
-          snap();
-          if (sel.node) { net.nodes = net.nodes.filter(function (n) { return n !== c; }); net.links = net.links.filter(function (l) { return l.a !== c.id && l.b !== c.id; }); }
-          else net.links.splice(sel.link, 1);
-          pick(null, false);
-        }}, icon('trash'), t('delB'));
-        var undoB = h('button', {type: 'button', class: 'undo', disabled: true, onclick: function () { if (!past.length) return; net = past.pop(); from = null; dirty = true; pick(null, false); }}, icon('undo'), t('undo'));
+        var delB = h('button', {type: 'button', class: 'del', disabled: true, onclick: removeChosen}, icon('trash'), t('delB'));
+        var undoB = h('button', {type: 'button', class: 'undo', disabled: true, onclick: function () { back(false); }}, icon('undo'), t('undo'));
         function fit() {
           var r = stage.getBoundingClientRect(), k = Math.min(r.width / NET.w, r.height / NET.h);
           if (k > 0) { svg.style.width = Math.floor(NET.w * k) + 'px'; svg.style.height = Math.floor(NET.h * k) + 'px'; }
         }
-        openSheet(t('netT'), [h('div', {class: 'net-top'}, labelIn, hint), stage, h('div', {class: 'draw-tools'}, h('div', {class: 'draw-acts net-acts'}, linkB, delB, undoB),
+        openSheet(t('netT'), [h('div', {class: 'net-top'}, labelIn, hint), stage, h('div', {class: 'draw-tools'}, h('div', {class: 'draw-acts net-acts'}, addB, linkB, delB, undoB),
           h('button', {type: 'button', class: 'btn draw-done', onclick: closeSheet}, t('done')))]);
         sheet.classList.add('draw-back');
         var watch = window.ResizeObserver ? new ResizeObserver(fit) : null;
         if (watch) watch.observe(stage);
         window.addEventListener('resize', fit);
+        document.addEventListener('keydown', keys);
+        sheetSave = stash;
         sheetBye = function () {
+          sheetSave = null; document.removeEventListener('keydown', keys);
           window.removeEventListener('resize', fit); if (watch) watch.disconnect();
-          if (!dirty || !net.nodes.length || gone || (hasNet(a) && JSON.stringify(a.net) === JSON.stringify(net))) return;
-          net.links.forEach(function (l) { if (!l.label) delete l.label; });
-          savePicture(a, into, function (c) { netPaint(c, net); }, {net: net}, t('aNet'));
+          clearTimeout(tmr);
+          if (gone) return;
+          /* Plus un seul point : le schéma quitte la note. */
+          if (net.nodes.length) save(); else dropPicture(id, had, 'netGoneQ');
+          backTo(id);
         };
         fit(); render();
       }
-      /* Le dessin (ou le schéma) devient une pièce jointe : le PNG sur fond blanc, une copie JPEG pour Word, une vignette,
-         et dans « more » ce qu'il faut pour le rouvrir (les traits, ou les points et les liens). */
-      function savePicture(a, into, paint, more, name) {
-        var c = document.createElement('canvas'); c.width = PAPER.w; c.height = PAPER.h; paint(c);
+      function attById(id) { return e.att.filter(function (x) { return x.id === id; })[0] || null; }
+      function blockOf(id) { return blocks.filter(function (b) { return b.att === id; })[0] || null; }
+      /* La feuille est fermée et le bouton qui l'avait ouverte n'existe plus (le bloc a été redessiné) : le focus va au bloc. */
+      function backTo(id) {
+        var act = document.activeElement, b = blockOf(id);
+        if (act && act !== document.body && document.contains(act)) return;
+        if (b && els[b.id]) focusOn(els[b.id].querySelector('.blk-edit'));
+      }
+      /* Le dessin (ou le schéma) s'écrit dans la note sous l'identifiant id : la première fois il prend sa place dans le texte
+         (into), ensuite il se remplace lui-même. */
+      function picKey(id) { return UNSAVED_PIC + e.id + ':' + id; }
+      /* La copie de secours part avant tout calcul ; elle n'est retirée que par l'enregistrement qui la vaut. */
+      function picDraft(id, more, name) { var seq = ++picSeq; picLatest[id] = seq; setLS(picKey(id), JSON.stringify({note: e.id, id: id, name: name, more: more})); return seq; }
+      function savePicture(id, into, paint, more, name) {
+        var seq = picDraft(id, more, name);
         busy++; uploads++; busyLine.hidden = false;
-        queue = queue.then(function () { return pngBuf(c); }).then(function (buf) {
-          var small = draw(c, 720), thumb = small.toDataURL('image/jpeg', 0.82); free(small);
-          return canvasBuf(c, 0.9).then(function (med) {
-            free(c);
-            return sha256(buf).then(function (digest) {
-              var id = a ? a.id : uuid();
-              var att = {id: id, kind: 'photo', name: (a && a.name) || name + '.png', mime: 'image/png', size: buf.byteLength, sha256: digest,
-                         captured_at: (a && a.captured_at) || new Date().toISOString(), width: PAPER.w, height: PAPER.h, thumb: thumb}, k;
-              for (k in more) att[k] = more[k];
-              return {att: att,
-                      files: [{id: id, mime: 'image/png', buf: buf}, {id: id + '/m', mime: 'image/jpeg', buf: med, width: PAPER.w, height: PAPER.h}]};
-            });
-          });
-        }).then(function (got) {
+        queue = queue.then(function () { return makePicture(id, attById(id), paint, more, name); }).then(function (got) {
           if (gone) return;
           return attach(got.att, got.files).then(function () {
+            if (picLatest[id] === seq) delLS(picKey(id));
             if (gone) return;
-            if (!a && into) { var next = place(into, {id: bid(), type: 'photo', att: got.att.id}); mem = {id: next.id, a: 0, b: 0}; renumber(marks()); }
-            redraw();
+            var b = blockOf(id);
+            if (b && els[b.id]) { var el = blockEl(b); box.replaceChild(el, els[b.id]); els[b.id] = el; paintAtt(); }
+            else if (!b && into && !inGrid(id)) { var next = place(into, {id: bid(), type: 'photo', att: id}); mem = {id: next.id, a: 0, b: 0}; redraw(); }
+            else paintAtt();
+            if (!sheet) backTo(id);
           });
         }).catch(fail).then(function () { busy--; uploads--; busyLine.hidden = busy <= 0; });
+      }
+      function inGrid(id) { return !!grid.querySelector('[data-att="' + id + '"]'); }
+      /* Un dessin vidé ou un schéma sans point quitte la note, avec son fichier. ask : on demande d'abord (il existait avant). */
+      function dropPicture(id, ask, question) {
+        if (document.visibilityState === 'hidden') return;
+        picLatest[id] = 0; delLS(picKey(id));
+        queue = queue.then(function () {
+          if (gone || !attById(id)) return null;
+          if (ask && !window.confirm(t(question))) return null;
+          blocks = norm(blocks.filter(function (b) { return b.att !== id; }));
+          e.att = e.att.filter(function (x) { return x.id !== id; });
+          redraw();
+          return flush().then(function () { if (!failed) return delFiles([id]); });
+        }).catch(fail);
       }
       /* La barre d'insertion, sous le texte. mousedown annulé : un bouton ne prend pas le curseur au texte. */
       function keep(ev) { ev.preventDefault(); }
@@ -2215,9 +2749,9 @@
             e.att = e.att.filter(function (x) { return x.id !== a.id; }); sync(); paintAtt(); touch();
             flush().then(function () { return delFiles([a.id]); }).catch(fail);
           }}, icon('close'));
-          if (a.kind === 'photo') grid.appendChild(h('div', {class: 'ph'}, a.thumb ? h('img', {src: a.thumb, alt: a.name || t('photo')}) : null, rm,
+          if (a.kind === 'photo') grid.appendChild(h('div', {class: 'ph', 'data-att': a.id}, a.thumb ? h('img', {src: a.thumb, alt: a.name || t('photo')}) : null, rm,
             h('button', {type: 'button', class: 'totext', 'aria-label': t('toText') + colon() + (a.name || t('photo')), onclick: function () {
-              var next = place(caret(), {id: bid(), type: 'photo', att: a.id}); mem = {id: next.id, a: 0, b: 0}; renumber(marks()); redraw();
+              var next = place(caret(), {id: bid(), type: 'photo', att: a.id}); mem = {id: next.id, a: 0, b: 0}; redraw();
             }}, icon('intext'), h('span', {text: t('toTextS')}))));
           else grid.appendChild(h('div', {class: 'fl-row'}, h('span', {class: 'tag'}, icon(a.kind === 'audio' ? 'audio' : 'document')),
             h('span', {class: 'body'}, h('span', {class: 'l1', text: a.name || T[lang].types[a.kind === 'audio' ? 'audio' : 'document']}), h('span', {class: 'l2', text: fmtSize(a.size)})), rm));
@@ -2227,19 +2761,32 @@
       }
       /* into : le point d'insertion dans le texte (barre d'insertion) ; sans lui, la photo se range sous le texte. */
       function addFiles(files, into) {
+        var act = document.activeElement, inNote = !sheet && (!act || act === document.body || box.contains(act)), last = null;
         files.forEach(function (f) {
+          var id = uuid(), key = null, pend = null;
+          if (f.size <= MAX_FILE && intakePut({id: INTAKE + id, note: e.id, type: e.type, att: id, file: f, at: Date.now()})) key = INTAKE + id;
+          /* Une photo insérée dans le texte y prend sa place tout de suite ; son image arrive quand elle est prête. */
+          if (into && looksImage(f) && f.size <= MAX_FILE) {
+            pend = {id: bid(), type: 'photo', att: id};
+            last = place(into, pend); into = {id: last.id, a: 0, b: 0}; mem = into;
+          }
           busy++; uploads++; busyLine.hidden = false;
-          queue = queue.then(function () { return ingest(f); }).then(function (got) {
+          queue = queue.then(function () { return ingest(f, id); }).then(function (got) {
             if (gone) return;
-            return attach(got.att, got.files).then(function () {
-              if (gone || !into || got.att.kind !== 'photo') { paintAtt(); return; }
-              var next = place(into, {id: bid(), type: 'photo', att: got.att.id}); into = {id: next.id, a: 0, b: 0}; mem = into;
-              renumber(marks()); redraw();
+            return attach(got.att, got.files, key ? [key] : []).then(function () {
+              key = null;
+              if (gone) return;
+              var b = pend && find(pend.id) ? pend : null;
+              if (b && els[b.id]) { var el = blockEl(b); box.replaceChild(el, els[b.id]); els[b.id] = el; }
+              paintAtt();
             });
           }).catch(function (err) {
+            if (pend && find(pend.id)) { blocks = norm(blocks.filter(function (x) { return x !== pend; })); redraw(); }
             if (err && (err.message === 'tooBig' || err.message === 'badImage')) toast(t(err.message)); else fail(err);
-          }).then(function () { busy--; uploads--; busyLine.hidden = busy <= 0; });
+          }).then(function () { if (key) intakeDrop(key); busy--; uploads--; busyLine.hidden = busy <= 0; });
         });
+        /* Le curseur revient dans le texte, juste sous la photo : le bloc suivant ira là. */
+        if (last) { redraw(); if (inNote && els[last.id]) focusOn(els[last.id], 0); }
       }
       var more = h('details', {class: 'more'}, h('summary', null, t('more')), h('div', {class: 'more-body'},
         h('p', {class: 'hint', text: t('moreHint')}),
@@ -2272,11 +2819,11 @@
         var el = ev.target, blk = el && el.getAttribute ? find(el.getAttribute('data-b')) : null, fid = el && el.getAttribute ? el.getAttribute('data-f') : null;
         if (blk) {
           if (el.hasAttribute('data-r')) blk.rows[Number(el.getAttribute('data-r'))][Number(el.getAttribute('data-c'))] = el.value;
+          else if (blk.type === 'text') retrack(blk, el.value, ev.isComposing);
           else blk[el.getAttribute('data-k')] = el.value;
           if (el.tagName === 'TEXTAREA') grow(el);
-          if (blk.type === 'text' && !ev.isComposing) reconcile();
         }
-        if (fid) foot.forEach(function (f) { if (f.id === fid) f.text = el.value; });
+        if (fid) foot.concat(loose).forEach(function (f) { if (f.id === fid) f.text = el.value; });
         sync();
         e.title = titleIn.value; e.place = placeIn.value.trim(); e.folder = folderIn.value.trim();
         /* Seul le champ de date change la date : sinon l'heure exacte (secondes) est gardée, et l'ordre des notes avec elle. */
@@ -2290,10 +2837,24 @@
         var el = ev.target; if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.type === 'file' || el.type === 'radio') return;
         setTimeout(function () { if (document.activeElement === el && !el.classList.contains('bt')) reveal(el); }, 350);
       });
-      form.addEventListener('submit', function (ev) { ev.preventDefault(); if (!isEmpty(e)) toast(t('saved')); toList(); });
+      /* « Terminé » : la note ne se ferme, et « Enregistré » ne se dit, qu'une fois l'écriture réussie. */
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        queue.then(flush).then(function () {
+          if (gone || !alive) return;
+          if (failed) { toast(t('error')); return; }
+          if (!isEmpty(e)) toast(t('saved'));
+          toList();
+        });
+      });
+      function showFields() {
+        titleIn.value = e.title || ''; placeIn.value = e.place || ''; folderIn.value = e.folder || ''; whenIn.value = localInput(e.created_at);
+        ['kind', 'people', 'link', 'doc_type'].forEach(function (k) { if (form.elements[k]) form.elements[k].value = e[k] || ''; });
+        paintPin();
+      }
       titleIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); focusOn(els[blocks[0].id]); } });
       shell({back: '#/', onback: function (ev) { ev.preventDefault(); toList(); }, right: status, cls: 'is-entry', h1: found ? titleOf(e) : t('newNote')}, form);
-      paintBlocks(); paintFoot(); paintAtt();
+      load(); paintBlocks(); paintFoot(); paintAtt();
       if (incoming) { var files = incoming; incoming = null; addFiles(files); }
       else if (!found && e.type === 'note') titleIn.focus();
     }).catch(fail);
@@ -2455,7 +3016,7 @@
       standalone() ? h('p', {class: 'note ok', text: t('installed')}) : installCard(),
       h('button', {class: 'btn danger', type: 'button', onclick: function () {
         if (!window.confirm(t('wipeQ'))) return;
-        wipeAll().then(function () { delLS('ct-draft'); delLS('ct-links'); delLS('ct-last-link'); delLS('ct-folder'); delLS('ct-view'); delLS('ct-remind-later'); toast(t('wiped')); location.hash = '#/'; }).catch(fail);
+        wipeAll().then(function () { lsKeys(UNSAVED).concat(lsKeys(UNSAVED_PIC)).forEach(delLS); delLS('ct-draft'); delLS('ct-links'); delLS('ct-last-link'); delLS('ct-folder'); delLS('ct-view'); delLS('ct-remind-later'); toast(t('wiped')); location.hash = '#/'; }).catch(fail);
       }}, t('wipe')),
       h('a', {class: 'link', href: GUIDE[lang] || GUIDE.fr, text: t('guide')}),
       h('p', {class: 'foot', text: 'Corpus terrain · ' + VERSION})]);
@@ -2493,7 +3054,9 @@
     /* picking aussi : un vieux Safari ne dit pas que la galerie a été refermée sans choix (pas d'évènement cancel),
        et la mise à jour attendrait pour toujours. Changer d'écran prouve que la galerie n'est plus ouverte. */
     working = false; picking = false; setTimeout(applyUpdate, 0);
-    var act = document.querySelector('.toast.has-act'); if (act) act.remove();      /* « Annuler » ne vaut que sur l'écran où il est né */
+    /* Un dessin ou un schéma ouvert au moment de changer d'écran : la feuille se ferme, donc il s'enregistre. */
+    if (sheet && sheetBye) closeSheet(true);
+    dropUndos();      /* « Annuler » ne vaut que sur l'écran où il est né */
     var before = leave; leave = null;
     (before ? before().catch(function (e) { if (window.console) console.error(e); }) : Promise.resolve()).then(function () {
       var p = location.hash || '#/'; if (p === '#') p = '#/';
@@ -2509,17 +3072,24 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'hidden') return;
     /* Dessin ou schéma en cours : la feuille se ferme, donc il s'enregistre, au cas où le téléphone fermerait l'application. */
+    hideNow();
     if (sheet && sheetBye) closeSheet();
-    if (flushNow) flushNow();
     applyUpdate();
   });
+  /* La page s'en va (arrière-plan, rechargement, fermeture) : l'écriture part tout de suite, et une copie de secours du texte,
+     du dessin ou du schéma en cours va dans localStorage (reprise au lancement suivant : adoptUnsaved). */
+  function hideNow() {
+    if (sheetSave) { try { sheetSave(); } catch (e) { /* la copie de secours est facultative */ } }
+    if (flushNow) flushNow(true);
+  }
+  window.addEventListener('beforeunload', hideNow);
   /* Le curseur quitte un champ : s'il n'entre pas dans un autre, la mise à jour en attente peut passer. */
   document.addEventListener('focusout', function () { if (updateState === 'waiting') setTimeout(applyUpdate, 120); });
   document.addEventListener('click', function (ev) { if (ev.target && ev.target.type === 'file') picking = true; }, true);
   ['change', 'cancel'].forEach(function (name) {
     document.addEventListener(name, function (ev) { if (ev.target && ev.target.type === 'file') { picking = false; setTimeout(applyUpdate, 120); } }, true);
   });
-  window.addEventListener('pagehide', function () { if (flushNow) flushNow(); });
+  window.addEventListener('pagehide', hideNow);
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferredInstall = e; delLS('ct-installed');
     if (sheet && sheet.querySelector('.isteps, .qr')) installSheet();
@@ -2568,5 +3138,5 @@
     return putItem(e).catch(function () {});
   }
   if (!getLS('ct-folder', '') && getLS('ct-study-title', '')) setLS('ct-folder', getLS('ct-study-title', ''));
-  adoptDraft().then(sweep).then(route).then(function () { if (wantInstall) installSheet(); });
+  adoptDraft().then(adoptUnsaved).then(sweep).then(route).then(function () { if (wantInstall) installSheet(); });
 })();
