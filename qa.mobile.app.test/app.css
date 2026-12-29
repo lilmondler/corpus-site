@@ -479,3 +479,14 @@ svg.thick { stroke-width: 3.4; }
   padding-top: max(6px, calc(6px + env(safe-area-inset-top) - var(--vv-top, 0px))); }
 .kb-open .draw-back .draw-tools, .kb-open .draw-back .net-hint { display: none; }
 .kb-open .draw-back .draw-stage { flex: 1 1 0; aspect-ratio: auto; min-height: 0; }
+
+/* Schéma, saisie du libellé au clavier (remarque de la propriétaire, iPhone, 29.12 : « je ne vois presque pas ce que je tape »).
+   Le champ se tient juste au-dessus du clavier, sous le dessin : en haut, il passait sous l'heure et le flou de la barre
+   d'état. Le haut de la feuille garde toujours la marge de l'encoche. Le fond est opaque : la note ne transparaît plus
+   entre la feuille et le clavier. Le texte tapé est grand et de la couleur d'encre, jamais grisé. */
+.kb-open .draw-back { box-shadow: 0 0 0 100vmax var(--card); background: var(--card); }
+.kb-open .draw-back .sheet { padding-top: calc(10px + env(safe-area-inset-top)); box-shadow: none; }
+.kb-open .draw-back .net-top { order: 3; padding-bottom: 4px; }
+.net-label, .net-label:disabled { color: var(--ink); -webkit-text-fill-color: var(--ink); opacity: 1; }
+.net-label:disabled { color: var(--grey); -webkit-text-fill-color: var(--grey); }
+.kb-open .net-label { font-size: 19px; font-weight: 500; min-height: 52px; box-shadow: inset 0 0 0 2px var(--blue-text, #2743a8); }
