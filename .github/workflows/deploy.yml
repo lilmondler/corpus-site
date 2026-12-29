@@ -10,6 +10,10 @@ on:
         description: "Только показать, что изменится"
         type: boolean
         default: true
+      only:
+        description: "Залить только эту папку (пусто: весь сайт)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -32,4 +36,5 @@ jobs:
           OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
           OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
           OVH_FTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+          ONLY_DIR: ${{ inputs.only }}
         run: bash deploy.sh ${{ inputs.dry_run && '--dry-run' || '' }}

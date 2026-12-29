@@ -20,6 +20,16 @@ done
 [[ "$REMOTE_DIR" =~ ^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$ ]] || { echo "Недопустимый OVH_FTP_DIR: $REMOTE_DIR" >&2; exit 2; }
 command -v lftp >/dev/null || { echo "Нужен lftp" >&2; exit 2; }
 
+# ONLY_DIR=<папка>: залить только одну папку сборки (например тестовую версию блокнота), не трогая
+# остальной сайт. Имя папки простое, без «/» и «..»; зеркало с --delete работает только внутри неё.
+ONLY="${ONLY_DIR:-}"
+SRC="$HERE/"; DST="$REMOTE_DIR/"
+if [[ -n "$ONLY" ]]; then
+  [[ "$ONLY" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && "$ONLY" != *..* ]] || { echo "Недопустимый ONLY_DIR: $ONLY" >&2; exit 2; }
+  [[ -d "$HERE/$ONLY" ]] || { echo "Нет папки $ONLY в сборке" >&2; exit 2; }
+  SRC="$HERE/$ONLY/"; DST="$REMOTE_DIR/$ONLY/"
+fi
+
 export LFTP_PASSWORD="$OVH_FTP_PASSWORD"
 lftp --env-password -u "$OVH_FTP_USER" "sftp://$OVH_FTP_HOST" <<EOF
 set cmd:fail-exit yes
@@ -29,7 +39,7 @@ set net:timeout 30
 mirror --reverse --delete --verbose --parallel=4 \
   --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .well-known/ --exclude-glob .ovhconfig \
   --exclude README.md --exclude deploy.sh --exclude .nojekyll \
-  $DRY "$HERE/" "$REMOTE_DIR/"
+  $DRY "$SRC" "$DST"
 bye
 EOF
-echo "Готово: https://moncorpus.fr/"
+echo "Готово: https://moncorpus.fr/${ONLY:+$ONLY/}"

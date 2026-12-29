@@ -1,0 +1,1817 @@
+/* Corpus terrain : carnet de terrain sur le téléphone. Tout reste sur l'appareil (IndexedDB), aucun envoi réseau.
+   Deux sorties : l'archive (ZIP : un document Word par note, photos et fichiers à côté) et, en second plan,
+   le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
+'use strict';
+(function () {
+  var VERSION = '0.2.5';
+  /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
+  var MAX_FILE = 120 * 1024 * 1024;
+  var MAIL_LIMIT = 20 * 1024 * 1024;
+  /* Canal « qa » : la copie d'essai, servie à une autre adresse du même domaine (<html data-channel="qa">, posé par
+     scripts/terrain_qa.py). Le domaine étant le même, la base, les réglages et le cache portent un autre nom : les notes
+     du carnet principal ne sont jamais touchées. Sans cet attribut, tous les noms sont ceux de toujours. */
+  var QA = document.documentElement.getAttribute('data-channel') === 'qa';
+  var DB_NAME = QA ? 'corpus-terrain-qa' : 'corpus-terrain';
+  function lsKey(k) { return QA ? k.replace(/^ct-/, 'ctqa-') : k; }
+
+  /* ------------------------------------------------------------------ langues */
+  /* Le français s'écrit ici avec des espaces ordinaires : nb() pose les insécables avant : ; ? ! et dans « ». */
+  var T = {
+    fr: {
+      qaNote: 'Version de test : les notes d’ici sont séparées du carnet principal.',
+      keep: 'Tout reste sur ce téléphone.', keepSub: 'Ni compte ni nuage.',
+      newNote: 'Nouvelle note', newNoteD: 'Écrire, puis ajouter des photos', photo: 'Photo', audio: 'Audio', doc: 'Document',
+      search: 'Rechercher dans le carnet', today: 'Aujourd’hui', yesterday: 'Hier', allFolders: 'Tout',
+      empty: 'Votre carnet est vide. Touchez « Nouvelle note ». Elle ressemblera à ceci :',
+      exTag: 'Exemple', exTitle: 'Observation au marché', exMeta: '10:12 · Marché d’Aligre', exText: 'Les habitués saluent le primeur par son prénom. Deux étals affichent leurs prix à la craie.',
+      noResult: 'Rien ne correspond à cette recherche.', notArchived: 'pas encore dans une archive', backupHint: 'Ces notes n’existent que sur ce téléphone. Faites une archive régulièrement : un navigateur peut effacer les données d’un site resté longtemps fermé.', backupGo: 'Faire une archive',
+      nPhotos: ['photo', 'photos'], nFiles: ['fichier', 'fichiers'], nNotes: ['note', 'notes'], nWords: ['mot', 'mots'], nAudio: ['audio', 'audios'],
+      remind: ['note hors archive depuis le {d}.', 'notes hors archive depuis le {d}.'], remindGo: 'Faire une archive', remindLater: 'Masquer pendant une semaine',
+      tabHome: 'Carnet', tabArchive: 'Archive', tabWhy: 'À propos', settings: 'Réglages', back: 'Carnet', backTo: 'Retour',
+      stamp: 'Insérer l’heure', pin: 'Épingler', unpin: 'Désépingler', pinned: 'Épinglées',
+      shareNote: 'Partager la note', noteReady: 'Note prête', shareGo: 'Partager', wordGet: 'Télécharger le document Word', wordSaved: 'Document Word téléchargé',
+      title: 'Titre', titlePh: 'Titre de la note', text: 'Texte', textPh: 'Ce que vous voyez, entendez, comprenez…',
+      when: 'Date et heure', place: 'Lieu', placePh: 'Marché d’Aligre, allée centrale', placeHint: 'En mots. L’application ne demande jamais votre position.',
+      folder: 'Enquête', folderPh: 'Par exemple : Marchés de quartier', folderHint: 'Facultatif. Pour ranger vos notes par enquête.',
+      addCamera: 'Prendre une photo', addPhoto: 'Ajouter des photos', addFile: 'Joindre un fichier', fileHint: 'Audio du dictaphone, PDF… 120 Mo au plus par fichier.',
+      gps: 'Les photos JPEG gardent leur taille et leur qualité. Les autres images (PNG, WebP) deviennent des JPEG, ramenés à 4096 px de côté s’ils sont plus grands. Les coordonnées GPS et les autres données cachées sont retirées.',
+      attached: 'Photos et fichiers', remove: 'Retirer', removeQ: 'Retirer ce fichier de la note ?',
+      more: 'Pour la plateforme Corpus (facultatif)', moreHint: 'Utile seulement si vous transférez ensuite vos notes vers la plateforme.',
+      kind: 'Nature de la note', observation: 'Observation', interpretation: 'Interprétation', reflexivite: 'Réflexivité',
+      link: 'Code de l’entretien ou de la personne', linkPh: 'INT-005, P-006…', linkHint: 'Un code, jamais un nom.',
+      people: 'Des personnes sont-elles reconnaissables sur les photos ?', yes: 'Oui', no: 'Non', unknown: 'À vérifier',
+      docType: 'Type de document', dConsent: 'Consentement signé', dNotice: 'Notice d’information', dOther: 'Autre document',
+      done: 'Terminé', saved: 'Enregistré sur ce téléphone', saving: 'Enregistrement…', autosave: 'Tout s’enregistre à mesure que vous écrivez.',
+      del: 'Supprimer cette note', delQ: 'Supprimer cette note et ses fichiers de ce téléphone ?', deleted: 'Note supprimée',
+      untitled: 'Sans titre', wait: 'Préparation…', badImage: 'Image illisible. Essayez un autre fichier.',
+      tooBig: 'Fichier trop lourd : 120 Mo au plus.', error: 'Enregistrement impossible. Le stockage du téléphone est peut-être plein.',
+      types: {note: 'Note', photo: 'Photo', audio: 'Audio', document: 'Document'},
+      archT: 'Archive Word', archLead: 'Un fichier ZIP à ouvrir sur l’ordinateur. Dedans : un document Word par note, avec sa date, son titre, son texte et ses photos. Les photos, les fichiers audio et les documents sont aussi rangés à côté.',
+      scope: 'Que mettre dans l’archive', scAll: 'Tout le carnet', scNew: 'Depuis la dernière archive', scPeriod: 'Une période',
+      from: 'Du', to: 'Au', whichFolder: 'Enquête', anyFolder: 'Toutes les enquêtes',
+      build: 'Créer l’archive', building: 'Préparation', ready: 'Archive prête', share: 'Partager l’archive', download: 'Télécharger l’archive',
+      nothing: 'Rien à exporter avec ce choix.', archFail: 'L’archive n’a pas pu être créée : la mémoire du téléphone n’a pas suffi. Vos notes sont intactes. Exportez par période ou par enquête, en plusieurs fois.', archEmpty: 'Le carnet est vide : il n’y a rien à exporter pour l’instant.',
+      heavy: 'Plus de 20 Mo : trop lourd pour un courriel. Passez par AirDrop, un espace de fichiers ou le câble, ou exportez par période.',
+      howGet: 'Comment la récupérer sur l’ordinateur', estimate: 'Taille estimée',
+      purge: 'Supprimer du téléphone ce qui est déjà archivé', purgeQ: 'Supprimer de ce téléphone les notes déjà archivées ? Vérifiez d’abord que l’archive s’ouvre bien sur l’ordinateur.', purged: 'Notes archivées supprimées',
+      toPlatform: 'Transférer vers la plateforme Corpus',
+      aSummary: 'Sommaire.txt', aPhotos: 'Photos', aAudio: 'Audio', aDocs: 'Documents',
+      aIntro: 'Archive créée avec Corpus terrain (moncorpus.fr/mobile/).', aIntro2: 'Un document Word par note. Les photos, les fichiers audio et les documents sont rangés dans les dossiers voisins.',
+      aCreated: 'Créée le', aDate: 'Date', aPlace: 'Lieu', aFolder: 'Enquête', aType: 'Type', aFiles: 'Fichiers joints', aPhoto: 'Photo', aOrig: 'nom d’origine', aWord: 'Document',
+      getT: 'Récupérer l’archive', getLead: 'L’archive est un fichier ZIP ordinaire. Voici comment l’amener du téléphone à l’ordinateur.',
+      getIos: 'iPhone, iPad', getIosSteps: [
+        'Créez l’archive, puis touchez « Partager l’archive ».',
+        'Le plus simple : « Mail », en vous écrivant à vous-même. Vers un Mac tout proche : « AirDrop ».',
+        'Ou « Enregistrer dans Fichiers », dans iCloud Drive ou l’espace de fichiers de votre université : l’archive apparaît sur l’ordinateur.',
+        'Une messagerie convient aussi : envoyez l’archive dans une conversation avec vous-même.'],
+      getAndroid: 'Android', getAndroidSteps: [
+        'Créez l’archive. Si le bouton « Partager l’archive » apparaît, touchez-le et choisissez Gmail, Drive ou Quick Share.',
+        'Sinon, touchez « Télécharger l’archive » : elle arrive dans le dossier Téléchargements.',
+        'Ouvrez l’application Fichiers, appuyez longuement sur l’archive, puis « Partager » : courriel à vous-même, Drive, Quick Share, messagerie.',
+        'Par câble USB : branchez le téléphone, choisissez « Transfert de fichiers », puis copiez l’archive depuis Téléchargements.'],
+      getPc: 'Sur l’ordinateur', getPcSteps: [
+        'Double-cliquez sur le fichier ZIP (sous Windows : clic droit, « Extraire tout »).',
+        'Ouvrez les documents dans Word, LibreOffice, Pages ou Google Docs.',
+        'Quand tout est bien arrivé, vous pouvez supprimer du téléphone ce qui est archivé.'],
+      getLimits: 'À savoir', getLimitsList: [
+        'Un courriel porte rarement plus de 20 à 25 Mo. Avec de l’audio ou beaucoup de photos, préférez AirDrop, Quick Share, un espace de fichiers ou le câble, ou exportez par période.',
+        'Un fichier audio ne peut pas dépasser 120 Mo dans l’application.',
+        'Sur iPhone, passer par le câble est peu commode : préférez AirDrop ou iCloud Drive.',
+        'Dès que l’archive part par courriel, messagerie ou nuage, elle quitte le téléphone. Pour des matériaux sensibles, choisissez AirDrop, le câble (Android) ou l’espace de fichiers de votre établissement.'],
+      whyT: 'Pourquoi un carnet à part', whyLead: 'On peut photographier avec l’appareil du téléphone, écrire dans Google Docs et tout se renvoyer ensuite. Voici ce que ce carnet fait mieux.',
+      why: [
+        ['La note et ses photos restent ensemble', 'Avec leur date, leur lieu et votre titre. Plus besoin de deviner, trois semaines après, quelle photo va avec quelle observation.'],
+        ['Le terrain ne se mêle pas à votre vie', 'Vos notes de terrain et leurs photos sont rangées ici, pas au milieu de vos photos personnelles. Selon le téléphone, l’appareil photo peut tout de même garder une copie dans la galerie : vérifiez-le une fois.'],
+        ['Rien ne part dans le nuage de quelqu’un d’autre', 'Pas de compte, pas de synchronisation. Vos notes ne quittent le téléphone que lorsque vous exportez l’archive.'],
+        ['Les photos ne disent pas où vous étiez', 'Les coordonnées GPS et le modèle du téléphone sont retirés de chaque photo. Le lieu, c’est vous qui l’écrivez, en mots.'],
+        ['Une seule archive au lieu de dix envois', 'Un document Word par note, daté et titré, les photos rangées à côté. Prêt à ouvrir sur l’ordinateur.'],
+        ['Ça marche sans réseau', 'Dans le métro, dans une cave, à l’étranger. Et ce que vous écrivez s’enregistre à mesure, sans bouton.']],
+      handyT: 'Pratique sur le terrain', handy: [
+        'L’icône d’horloge, sous le texte, insère l’heure à l’endroit du curseur.',
+        '« Épingler » garde une note en tête du carnet : une grille d’entretien, par exemple.',
+        '« Partager la note » envoie une seule note, en document Word.'],
+      whyCorpusT: 'Et ensuite, Corpus', whyCorpus: 'Ce carnet est un petit outil gratuit de Corpus, la plateforme pour mener une enquête sociologique du terrain à l’analyse. Sur la plateforme, ces notes et ces photos deviennent un corpus : entretiens, codage, citations, statistiques.',
+      whyCorpusLink: 'Découvrir Corpus sur moncorpus.fr',
+      careT: 'Vos notes, votre responsabilité', care: [
+        'Les données ne quittent pas ce téléphone : c’est donc vous qui en répondez.',
+        'N’écrivez pas le nom des personnes enquêtées : un code ou un pseudonyme suffit.',
+        'Gardez le téléphone verrouillé par un code. L’application ne chiffre pas elle-même ce qu’elle garde : c’est le verrouillage du téléphone qui protège.',
+        'Exportez une archive régulièrement : si le téléphone est perdu ou si les données du navigateur sont effacées, ce qui n’a pas été exporté est perdu.'],
+      setT: 'Réglages', lang: 'Langue', theme: 'Apparence', thAuto: 'Automatique', thLight: 'Claire', thDark: 'Sombre',
+      storage: 'Stockage', used: 'utilisés sur ce téléphone', persistOn: 'Stockage protégé contre le nettoyage automatique.',
+      persistOff: 'Le navigateur peut effacer ces données s’il manque de place. Sur iPhone, Safari les efface aussi après sept jours sans utilisation si l’application n’est pas installée. Installez l’application et exportez souvent.',
+      advanced: 'Transfert vers la plateforme Corpus', studyCode: 'Code de l’étude', studyCodePh: 'MIGR-26-FR', device: 'Nom de cet appareil', devicePh: 'Téléphone de S.',
+      wipe: 'Tout effacer sur ce téléphone', wipeQ: 'Effacer TOUTES les notes, photos et fichiers du carnet sur ce téléphone ? C’est définitif.', wiped: 'Tout a été effacé',
+      install: 'Installer sur l’écran d’accueil', installApp: 'Installer l’application', installSub: 'Gratuit, en une minute', installPhone: 'Installer sur mon téléphone', installed: 'L’application est installée.',
+      later: 'Plus tard', close: 'Fermer', insT: 'Installer Corpus terrain', insLead: 'Gratuit, sans inscription. Une minute suffit.',
+      iosShare: 'Touchez Partager', iosShareSub: 'Le carré avec une flèche, en bas de l’écran.', iosShareSubPad: 'Le carré avec une flèche, en haut à droite.',
+      iosDots: 'Touchez « … », puis « Partager »', iosDotsSub: 'Les trois points, à côté de la barre d’adresse.',
+      iosAltOld: 'Pas de bouton Partager ? Touchez d’abord « … », puis « Partager ».', iosAltNew: 'Vous voyez déjà le bouton Partager, un carré avec une flèche ? Touchez-le directement.',
+      iosAdd: 'Choisissez « Sur l’écran d’accueil »', iosAddSub: 'Faites défiler le menu si besoin, puis touchez « Ajouter ».',
+      iosOpen: 'Ouvrez « Terrain »', iosOpenSub: 'Depuis sa nouvelle icône, une première fois avec une connexion.',
+      here: 'Le bouton est ici', hereBar: 'Le bouton est dans la barre de Safari',
+      iosNote: 'Sur iPhone, l’application installée garde ses données à part de Safari : installez-la d’abord, écrivez ensuite.',
+      iosHas: 'Vous avez déjà écrit ici. Ces notes ne suivront pas dans l’application installée : faites d’abord une archive.',
+      iosNoMenu: 'Pas de « Sur l’écran d’accueil » dans le menu ? Ouvrez d’abord cette page dans Safari.',
+      safariT: 'Ouvrez cette page dans Safari', safariLead: 'Ici, l’installation est impossible. Copiez le lien, ouvrez Safari et collez-le dans la barre d’adresse.',
+      chromeT: 'Ouvrez cette page dans Chrome', chromeLead: 'Ici, l’installation est impossible. Copiez le lien, ouvrez Chrome et collez-le dans la barre d’adresse.',
+      copy: 'Copier le lien', copied: 'Lien copié', copyFail: 'Copie impossible. Sélectionnez le lien et copiez-le.',
+      andLead: 'Touchez le bouton, puis confirmez « Installer ».', andMenu: 'Ouvrez le menu du navigateur', andMenuSub: 'Les trois points, en haut à droite.',
+      andAdd: 'Choisissez « Installer l’application »', andAddSub: 'Ou « Ajouter à l’écran d’accueil », puis confirmez.',
+      pcLead: 'Visez ce code avec l’appareil photo du téléphone : l’installation s’ouvre.', pcBtn: 'Installer sur cet ordinateur', pcOr: 'Ou ouvrez cette adresse sur le téléphone :',
+      installedToast: 'Installée. Ouvrez « Terrain » depuis l’écran d’accueil.', updated: 'Application mise à jour',
+      nextT: 'Et maintenant ?', nextIos: 'Touchez « Partager l’archive », puis « Mail » pour vous l’envoyer, ou « AirDrop » vers un Mac.', nextAndroid: 'Touchez « Partager l’archive », puis Gmail, Drive ou Quick Share.',
+      nextDl: 'Touchez « Télécharger l’archive » : elle arrive dans vos téléchargements.', nextPc: 'Sur l’ordinateur, ouvrez le fichier ZIP : un document Word par note.',
+      closeTabs: 'Fermez les autres onglets de Corpus terrain pour terminer la mise à jour.', closeTabsSafe: 'Vos notes sont intactes. L’application reprendra toute seule.', offline: 'Fonctionne sans réseau', guide: 'Mode d’emploi', about: 'Version', free: 'Gratuit, sans inscription',
+      pkgT: 'Paquet pour Corpus', pkgLead: 'Pour celles et ceux qui utilisent la plateforme Corpus : un fichier ZIP que la plateforme importe dans votre enquête. Pour lire vos notes sur l’ordinateur, préférez l’archive Word.',
+      pkgWhat: 'Contenu', pkgNew: 'Depuis le dernier paquet', pkgAll: 'Tout le carnet', pkgBuild: 'Créer le paquet', pkgShare: 'Partager le paquet', pkgDownload: 'Télécharger le paquet',
+      pkgReady: 'Paquet prêt', pkgSkipped: 'Les fichiers qui ne sont ni des images ni de l’audio restent hors du paquet : ils sont dans l’archive Word.'
+    },
+    en: {
+      qaNote: 'Test version: notes here are separate from the main notebook.',
+      keep: 'Your notes stay on this phone.', keepSub: 'No account, no cloud.',
+      newNote: 'New note', newNoteD: 'Write, then add photos', photo: 'Photo', audio: 'Audio', doc: 'Document',
+      search: 'Search notes', today: 'Today', yesterday: 'Yesterday', allFolders: 'All',
+      empty: 'No notes yet. Tap “New note” to start. Here’s what one looks like:',
+      exTag: 'Example', exTitle: 'Saturday farmers market', exMeta: '10:12 AM · Main aisle', exText: 'Regulars greet the produce vendor by name. Two stalls post their prices on chalkboards.',
+      noResult: 'No notes match your search.', notArchived: 'not exported yet', backupHint: 'These notes exist only on this phone. Export them regularly: a browser can clear a site’s data if you haven’t opened it in a while.', backupGo: 'Export now',
+      nPhotos: ['photo', 'photos'], nFiles: ['file', 'files'], nNotes: ['note', 'notes'], nWords: ['word', 'words'], nAudio: ['recording', 'recordings'],
+      remind: ['note not exported since {d}.', 'notes not exported since {d}.'], remindGo: 'Export now', remindLater: 'Hide for a week',
+      tabHome: 'Notes', tabArchive: 'Export', tabWhy: 'About', settings: 'Settings', back: 'Notes', backTo: 'Back',
+      stamp: 'Insert time', pin: 'Pin', unpin: 'Unpin', pinned: 'Pinned',
+      shareNote: 'Share note', noteReady: 'Note ready', shareGo: 'Share', wordGet: 'Download Word document', wordSaved: 'Word document downloaded',
+      title: 'Title', titlePh: 'Title', text: 'Note', textPh: 'What you see, hear, and notice…',
+      when: 'Date and time', place: 'Place', placePh: 'Farmers market, main aisle', placeHint: 'Type it in. The app never asks for your location.',
+      folder: 'Study', folderPh: 'For example: Neighborhood markets', folderHint: 'Optional. Groups your notes by study.',
+      addCamera: 'Take photo', addPhoto: 'Add photos', addFile: 'Attach file', fileHint: 'Voice memos, PDFs, and other files: up to 120 MB each.',
+      gps: 'GPS location and other hidden data are removed from every photo. JPEG photos keep their original size and quality. Other images (PNG, WebP) are converted to JPEG and scaled down to 4096 px on the long side if they are larger.',
+      attached: 'Photos and files', remove: 'Remove', removeQ: 'Remove this file from the note?',
+      more: 'For the Corpus platform (optional)', moreHint: 'Only needed if you plan to import your notes into the Corpus platform later.',
+      kind: 'Note type', observation: 'Observation', interpretation: 'Interpretation', reflexivite: 'Reflexivity',
+      link: 'Interview or participant code', linkPh: 'INT-005, P-006…', linkHint: 'Use a code, never a name.',
+      people: 'Can anyone be identified in the photos?', yes: 'Yes', no: 'No', unknown: 'Not sure',
+      docType: 'Document type', dConsent: 'Signed consent form', dNotice: 'Information sheet', dOther: 'Other document',
+      done: 'Done', saved: 'Saved on this phone', saving: 'Saving…', autosave: 'Your note saves automatically as you type.',
+      del: 'Delete note', delQ: 'Delete this note and its files from this phone?', deleted: 'Note deleted',
+      untitled: 'Untitled', wait: 'Adding…', badImage: 'Couldn’t read this image. Try another file.',
+      tooBig: 'This file is too large. The limit is 120 MB.', error: 'Couldn’t save. Your phone’s storage may be full.',
+      types: {note: 'Note', photo: 'Photo', audio: 'Audio', document: 'Document'},
+      archT: 'Export to Word', archLead: 'Creates a ZIP file to open on your computer. Inside: a Word document for each note, with its date, title, text, and photos. The original photos, audio, and documents come along in their own folders.',
+      scope: 'What to export', scAll: 'All notes', scNew: 'New since last export', scPeriod: 'Date range',
+      from: 'From', to: 'To', whichFolder: 'Study', anyFolder: 'All studies',
+      build: 'Create ZIP file', building: 'Exporting', ready: 'Export ready', share: 'Share ZIP file', download: 'Download ZIP file',
+      nothing: 'No notes match this selection.', archFail: 'Couldn’t create the export: your phone ran out of memory. Your notes are safe. Try a smaller export, by date range or by study.', archEmpty: 'No notes to export yet.',
+      heavy: 'Over 20 MB: too large for email. Use AirDrop, cloud storage, or a cable, or export a shorter date range.',
+      howGet: 'How to get the file onto your computer', estimate: 'About',
+      purge: 'Delete exported notes from this phone', purgeQ: 'Delete the notes you’ve already exported from this phone? First make sure the ZIP file opens on your computer.', purged: 'Exported notes deleted',
+      toPlatform: 'Send to the Corpus platform',
+      aSummary: 'Contents.txt', aPhotos: 'Photos', aAudio: 'Audio', aDocs: 'Documents',
+      aIntro: 'Exported from Corpus terrain (moncorpus.fr/en/mobile/).', aIntro2: 'One Word document per note. Photos, audio, and documents are in the folders alongside.',
+      aCreated: 'Created', aDate: 'Date', aPlace: 'Place', aFolder: 'Study', aType: 'Type', aFiles: 'Attachments', aPhoto: 'Photo', aOrig: 'original name', aWord: 'Document',
+      getT: 'Get the file onto your computer', getLead: 'The export is a regular ZIP file. Here’s how to move it from your phone to your computer.',
+      getIos: 'iPhone, iPad', getIosSteps: [
+        'Create the ZIP file, then tap “Share ZIP file”.',
+        'Easiest: choose Mail and send it to yourself. Sending to a nearby Mac? Use AirDrop.',
+        'Or choose “Save to Files” and pick iCloud Drive or your university’s cloud storage. The file will show up on your computer.',
+        'A messaging app works too: send the file to yourself.'],
+      getAndroid: 'Android', getAndroidSteps: [
+        'Create the ZIP file. If you see “Share ZIP file”, tap it and choose Gmail, Drive, or Quick Share.',
+        'Otherwise, tap “Download ZIP file”. It goes to your Downloads folder.',
+        'Open the Files app, touch and hold the ZIP file, then tap “Share”: email it to yourself, or use Drive, Quick Share, or a messaging app.',
+        'With a USB cable: connect your phone, choose “File transfer”, and copy the file from Downloads.'],
+      getPc: 'On your computer', getPcSteps: [
+        'Double-click the ZIP file (on Windows: right-click, then “Extract All”).',
+        'Open the documents in Word, LibreOffice, Pages, or Google Docs.',
+        'Once everything has arrived safely, you can delete the exported notes from your phone.'],
+      getLimits: 'Good to know', getLimitsList: [
+        'Most email services limit attachments to 20 to 25 MB. For audio or lots of photos, use AirDrop, Quick Share, cloud storage, or a cable, or export a shorter date range.',
+        'Each attached file can be up to 120 MB.',
+        'On iPhone, transferring by cable is a hassle. AirDrop or iCloud Drive is easier.',
+        'Once you send the export by email, messaging app, or cloud storage, it is no longer only on your phone. For sensitive material, use AirDrop, a cable (Android), or your institution’s storage.'],
+      whyT: 'Why a separate notebook?', whyLead: 'You could take photos with your camera app, write in Google Docs, and email everything to yourself later. Here’s what this notebook does better.',
+      why: [
+        ['Notes and photos stay together', 'Each note keeps its photos, date, place, and title. Three weeks later, you won’t have to guess which photo goes with which observation.'],
+        ['Fieldwork stays separate from your personal life', 'Field notes and their photos live here, not mixed in with your personal photos. Some phones still save a copy of camera shots to the gallery: check yours once.'],
+        ['Nothing goes to someone else’s cloud', 'No account, no syncing. Your notes leave the phone only when you export them.'],
+        ['Photos don’t reveal where you were', 'GPS coordinates and the phone model are removed from every photo. The place is whatever you type.'],
+        ['One export instead of ten emails', 'A dated, titled Word document for each note, with its photos alongside. Ready to open on your computer.'],
+        ['Works offline', 'On the subway, in a basement, abroad. And everything saves as you type, with no Save button.']],
+      handyT: 'Handy in the field', handy: [
+        'The clock icon under the text inserts the current time at the cursor.',
+        'Pin a note, like an interview guide, to keep it at the top of your notes.',
+        '“Share note” sends a single note as a Word document.'],
+      whyCorpusT: 'Next step: Corpus', whyCorpus: 'This notebook is a small free tool from Corpus, a platform for running a sociological study from fieldwork through analysis. On the platform, these notes and photos become part of a corpus: interviews, coding, quotes, statistics.',
+      whyCorpusLink: 'Learn more at moncorpus.fr',
+      careT: 'Your notes, your responsibility', care: [
+        'Your data never leaves this phone, which means you are responsible for it.',
+        'Don’t write participants’ names. Use a code or a pseudonym.',
+        'Keep your phone locked with a passcode. The app doesn’t encrypt what it stores: your phone’s lock is the protection.',
+        'Export regularly. If you lose the phone or clear your browser data, anything you haven’t exported is gone.'],
+      setT: 'Settings', lang: 'Language', theme: 'Appearance', thAuto: 'Automatic', thLight: 'Light', thDark: 'Dark',
+      storage: 'Storage', used: 'used on this phone', persistOn: 'Protected from automatic cleanup.',
+      persistOff: 'The browser may clear this data if your phone runs low on space. On iPhone, Safari also clears it after seven days without use unless the app is installed. Install the app and export often.',
+      advanced: 'For the Corpus platform', studyCode: 'Study code', studyCodePh: 'MIGR-26-FR', device: 'Device name', devicePh: 'Field phone 1',
+      wipe: 'Erase everything on this phone', wipeQ: 'Erase ALL notes, photos, and files in this notebook from this phone? This can’t be undone.', wiped: 'Everything erased',
+      install: 'Add to your Home Screen', installApp: 'Install the app', installSub: 'Free. Takes a minute.', installPhone: 'Install on my phone', installed: 'The app is installed.',
+      later: 'Not now', close: 'Close', insT: 'Install Corpus terrain', insLead: 'Free, no sign-up. It takes a minute.',
+      iosShare: 'Tap Share', iosShareSub: 'The square with an arrow, at the bottom of the screen.', iosShareSubPad: 'The square with an arrow, at the top right.',
+      iosDots: 'Tap “…”, then “Share”', iosDotsSub: 'The three dots next to the address bar.',
+      iosAltOld: 'Don’t see the Share button? Tap “…” first, then “Share”.', iosAltNew: 'Already see the Share button (a square with an arrow)? Just tap it.',
+      iosAdd: 'Tap “Add to Home Screen”', iosAddSub: 'Scroll down if you don’t see it, then tap “Add”.',
+      iosOpen: 'Open “Terrain”', iosOpenSub: 'Tap its new icon. You need to be online the first time.',
+      here: 'The button is here', hereBar: 'The button is in Safari’s toolbar',
+      iosNote: 'On iPhone, the installed app keeps its notes separate from Safari. Install first, then start writing.',
+      iosHas: 'You’ve already written notes here. They won’t carry over to the installed app, so export them first.',
+      iosNoMenu: 'No “Add to Home Screen” in the menu? Open this page in Safari first.',
+      safariT: 'Open this page in Safari', safariLead: 'You can’t install the app from this browser. Copy the link, open Safari, and paste it into the address bar.',
+      chromeT: 'Open this page in Chrome', chromeLead: 'You can’t install the app from this browser. Copy the link, open Chrome, and paste it into the address bar.',
+      copy: 'Copy link', copied: 'Link copied', copyFail: 'Couldn’t copy. Select the link and copy it yourself.',
+      andLead: 'Tap the button, then confirm with “Install”.', andMenu: 'Open the browser menu', andMenuSub: 'The three dots at the top right.',
+      andAdd: 'Tap “Install app”', andAddSub: 'Or “Add to Home screen”, then confirm.',
+      pcLead: 'Point your phone’s camera at this code to open the install screen.', pcBtn: 'Install on this computer', pcOr: 'Or open this address on your phone:',
+      installedToast: 'Installed. Open “Terrain” from your Home Screen.', updated: 'App updated',
+      nextT: 'Next steps', nextIos: 'Tap “Share ZIP file”, then choose Mail to send it to yourself, or AirDrop to send it to a Mac.', nextAndroid: 'Tap “Share ZIP file”, then choose Gmail, Drive, or Quick Share.',
+      nextDl: 'Tap “Download ZIP file”. It goes to your Downloads folder.', nextPc: 'On your computer, open the ZIP file. You’ll find one Word document per note.',
+      closeTabs: 'Close any other Corpus terrain tabs to finish updating.', closeTabsSafe: 'Your notes are safe. The app will pick up where it left off.', offline: 'Works offline', guide: 'User guide', about: 'Version', free: 'Free, no sign-up',
+      pkgT: 'Send to Corpus', pkgLead: 'For Corpus platform users: a ZIP file that the platform imports into your study. To read your notes on a computer, use Export to Word instead.',
+      pkgWhat: 'Include', pkgNew: 'New since last package', pkgAll: 'All notes', pkgBuild: 'Create package', pkgShare: 'Share package', pkgDownload: 'Download package',
+      pkgReady: 'Package ready', pkgSkipped: 'Only images and audio go into the package. Other files are in the Word export.'
+    },
+    ru: {
+      qaNote: 'Тестовая версия: заметки здесь отдельные от основного блокнота.',
+      keep: 'Всё остаётся на этом телефоне.', keepSub: 'Без аккаунта и облака.',
+      newNote: 'Новая заметка', newNoteD: 'Записать, потом добавить фото', photo: 'Фото', audio: 'Аудио', doc: 'Документ',
+      search: 'Поиск по блокноту', today: 'Сегодня', yesterday: 'Вчера', allFolders: 'Все',
+      empty: 'Блокнот пуст. Нажмите «Новая заметка». Она будет выглядеть так:',
+      exTag: 'Пример', exTitle: 'Наблюдение на рынке', exMeta: '10:12 · Рынок, центральный ряд', exText: 'Постоянные покупатели здороваются с продавцом по имени. На двух прилавках цены написаны мелом.',
+      noResult: 'Ничего не найдено.', notArchived: 'ещё не в архиве', backupHint: 'Эти заметки есть только на этом телефоне. Регулярно делайте архив: браузер может стереть данные сайта, который давно не открывали.', backupGo: 'Сделать архив',
+      nPhotos: ['фото', 'фото'], nFiles: ['файл', 'файла', 'файлов'], nNotes: ['заметка', 'заметки', 'заметок'], nWords: ['слово', 'слова', 'слов'], nAudio: ['аудио', 'аудио'],
+      remind: ['заметка не выгружена с {d}.', 'заметки не выгружены с {d}.', 'заметок не выгружены с {d}.'], remindGo: 'Выгрузить', remindLater: 'Скрыть на неделю',
+      tabHome: 'Блокнот', tabArchive: 'Архив', tabWhy: 'О блокноте', settings: 'Настройки', back: 'Блокнот', backTo: 'Назад',
+      stamp: 'Вставить время', pin: 'Закрепить', unpin: 'Открепить', pinned: 'Закреплённые',
+      shareNote: 'Поделиться заметкой', noteReady: 'Заметка готова', shareGo: 'Поделиться', wordGet: 'Скачать документ Word', wordSaved: 'Документ Word скачан',
+      title: 'Название', titlePh: 'Название заметки', text: 'Текст', textPh: 'Что вы видите, слышите, понимаете…',
+      when: 'Дата и время', place: 'Место', placePh: 'Рынок, центральный ряд', placeHint: 'Словами. Приложение никогда не запрашивает геопозицию.',
+      folder: 'Исследование', folderPh: 'Например: Районные рынки', folderHint: 'Необязательно. Помогает разложить заметки по исследованиям.',
+      addCamera: 'Снять фото', addPhoto: 'Добавить фото', addFile: 'Прикрепить файл', fileHint: 'Запись с диктофона, PDF… Не больше 120 МБ на файл.',
+      gps: 'Фото JPEG сохраняют размер и качество. Другие изображения (PNG, WebP) становятся JPEG и уменьшаются до 4096 px по длинной стороне, если они больше. Координаты GPS и другие скрытые данные удаляются.',
+      attached: 'Фото и файлы', remove: 'Убрать', removeQ: 'Убрать этот файл из заметки?',
+      more: 'Для платформы Corpus (необязательно)', moreHint: 'Нужно, только если вы потом перенесёте заметки на платформу.',
+      kind: 'Вид заметки', observation: 'Наблюдение', interpretation: 'Интерпретация', reflexivite: 'Рефлексия',
+      link: 'Шифр интервью или участника', linkPh: 'INT-005, P-006…', linkHint: 'Шифр, не имя.',
+      people: 'Есть ли на фото узнаваемые люди?', yes: 'Да', no: 'Нет', unknown: 'Не знаю',
+      docType: 'Тип документа', dConsent: 'Подписанное согласие', dNotice: 'Информационный лист', dOther: 'Другой документ',
+      done: 'Готово', saved: 'Сохранено на телефоне', saving: 'Сохранение…', autosave: 'Всё сохраняется, пока вы пишете.',
+      del: 'Удалить заметку', delQ: 'Удалить эту заметку и её файлы с телефона?', deleted: 'Заметка удалена',
+      untitled: 'Без названия', wait: 'Добавление…', badImage: 'Не удалось прочитать изображение. Попробуйте другой файл.',
+      tooBig: 'Файл слишком большой: не больше 120 МБ.', error: 'Не удалось сохранить. Возможно, на телефоне не осталось места.',
+      types: {note: 'Заметка', photo: 'Фото', audio: 'Аудио', document: 'Документ'},
+      archT: 'Архив в Word', archLead: 'ZIP-файл, который открывается на компьютере. Внутри: документ Word на каждую заметку, с датой, названием, текстом и фото. Фото, аудио и документы лежат рядом в папках.',
+      scope: 'Что положить в архив', scAll: 'Весь блокнот', scNew: 'Новое с прошлого архива', scPeriod: 'За период',
+      from: 'С', to: 'По', whichFolder: 'Исследование', anyFolder: 'Все исследования',
+      build: 'Создать архив', building: 'Подготовка', ready: 'Архив готов', share: 'Поделиться архивом', download: 'Скачать архив',
+      nothing: 'Под этот выбор не подходит ни одна заметка.', archFail: 'Архив не удалось создать: телефону не хватило памяти. Заметки в сохранности. Выгрузите по периодам или по исследованиям, в несколько приёмов.', archEmpty: 'Блокнот пуст: выгружать пока нечего.',
+      heavy: 'Больше 20 МБ: для письма это слишком много. Передайте через AirDrop, файловое хранилище или кабель либо выгрузите за период.',
+      howGet: 'Как забрать архив на компьютер', estimate: 'Примерный размер',
+      purge: 'Удалить с телефона то, что уже в архиве', purgeQ: 'Удалить с телефона заметки, которые уже в архиве? Сначала убедитесь, что архив открывается на компьютере.', purged: 'Заметки из архива удалены',
+      toPlatform: 'Перенести на платформу Corpus',
+      aSummary: 'Содержание.txt', aPhotos: 'Фото', aAudio: 'Аудио', aDocs: 'Документы',
+      aIntro: 'Архив создан в Corpus terrain (moncorpus.fr/ru/mobile/).', aIntro2: 'На каждую заметку один документ Word. Фото, аудио и документы лежат в соседних папках.',
+      aCreated: 'Создан', aDate: 'Дата', aPlace: 'Место', aFolder: 'Исследование', aType: 'Тип', aFiles: 'Прикреплённые файлы', aPhoto: 'Фото', aOrig: 'исходное имя', aWord: 'Документ',
+      getT: 'Как забрать архив', getLead: 'Архив сохраняется как обычный ZIP-файл. Вот как перенести его с телефона на компьютер.',
+      getIos: 'iPhone, iPad', getIosSteps: [
+        'Создайте архив и нажмите «Поделиться архивом».',
+        'Проще всего: «Почта», письмо самому себе. На Mac рядом: «AirDrop».',
+        'Или «Сохранить в Файлы», в iCloud Drive или файловое хранилище университета: архив появится на компьютере.',
+        'Подойдёт и мессенджер: отправьте архив в чат с самим собой («Избранное» в Telegram).'],
+      getAndroid: 'Android', getAndroidSteps: [
+        'Создайте архив. Если появилась кнопка «Поделиться архивом», нажмите её и выберите Gmail, Диск или Quick Share.',
+        'Если нет, нажмите «Скачать архив»: он окажется в папке «Загрузки».',
+        'Откройте приложение «Файлы», нажмите на архив и удерживайте, затем «Поделиться»: письмо себе, Диск, Quick Share, мессенджер.',
+        'По кабелю USB: подключите телефон, выберите «Передача файлов» и скопируйте архив из «Загрузок».'],
+      getPc: 'На компьютере', getPcSteps: [
+        'Дважды щёлкните по ZIP-файлу (в Windows: правая кнопка, «Извлечь всё»).',
+        'Откройте документы в Word, LibreOffice, Pages или Google Docs.',
+        'Когда всё дошло, можно удалить с телефона то, что уже в архиве.'],
+      getLimits: 'Что стоит знать', getLimitsList: [
+        'В письмо редко помещается больше 20–25 МБ. Если есть аудио или много фото, лучше AirDrop, Quick Share, файловое хранилище или кабель либо выгрузка за период.',
+        'Один аудиофайл в приложении не может быть больше 120 МБ.',
+        'На iPhone переносить по кабелю неудобно: лучше AirDrop или iCloud Drive.',
+        'Как только архив уходит по почте, в мессенджер или в облако, он покидает телефон. Для чувствительных материалов выбирайте AirDrop, кабель (Android) или хранилище вашего университета.'],
+      whyT: 'Почему отдельный блокнот', whyLead: 'Можно снимать на камеру телефона, писать в Google Docs, а потом пересылать всё себе. Вот что этот блокнот делает лучше.',
+      why: [
+        ['Заметка и её фото остаются вместе', 'С датой, местом и вашим названием. Через три недели не придётся гадать, какое фото к какому наблюдению.'],
+        ['Поле не смешивается с личной жизнью', 'Полевые заметки и фото к ним лежат здесь, а не среди личных снимков. На некоторых телефонах камера всё же оставляет копию в галерее: проверьте один раз.'],
+        ['Ничего не уходит в чужое облако', 'Ни аккаунта, ни синхронизации. Заметки покидают телефон, только когда вы выгружаете архив.'],
+        ['Фото не выдают, где вы были', 'Координаты GPS и модель телефона удаляются из каждого фото. Место вы пишете сами, словами.'],
+        ['Один архив вместо десяти пересылок', 'Документ Word на каждую заметку, с датой и названием, фото лежат рядом. Остаётся открыть на компьютере.'],
+        ['Работает без сети', 'В метро, в подвале, за границей. А написанное сохраняется само, по ходу, без кнопки.']],
+      handyT: 'Удобно в поле', handy: [
+        'Значок часов под текстом вставляет текущее время туда, где стоит курсор.',
+        'Закреплённая заметка, например гайд интервью, стоит в блокноте первой.',
+        'Кнопка «Поделиться заметкой» отправляет одну заметку документом Word.'],
+      whyCorpusT: 'А дальше Corpus', whyCorpus: 'Этот маленький бесплатный блокнот создан в Corpus, платформе для социологических исследований от поля до анализа. На платформе эти заметки и фото становятся корпусом: интервью, кодирование, цитаты, статистика.',
+      whyCorpusLink: 'Узнать о Corpus на moncorpus.fr',
+      careT: 'Ваши заметки, ваша ответственность', care: [
+        'Данные не покидают этот телефон: значит, отвечаете за них вы.',
+        'Не пишите имён участников: достаточно шифра или псевдонима.',
+        'Держите телефон под паролем: включите блокировку экрана. Приложение само не шифрует то, что хранит: защищает блокировка телефона.',
+        'Регулярно выгружайте архив: если телефон потерян или данные браузера стёрты, всё, что не выгружено, пропадёт.'],
+      setT: 'Настройки', lang: 'Язык', theme: 'Оформление', thAuto: 'Как в системе', thLight: 'Светлое', thDark: 'Тёмное',
+      storage: 'Хранилище', used: 'занято на этом телефоне', persistOn: 'Хранилище защищено от автоочистки.',
+      persistOff: 'Браузер может стереть данные, если не хватит места. На iPhone Safari стирает их и после семи дней без использования, если приложение не установлено. Установите приложение и чаще выгружайте архив.',
+      advanced: 'Перенос на платформу Corpus', studyCode: 'Шифр исследования', studyCodePh: 'MIGR-26-FR', device: 'Имя этого устройства', devicePh: 'Телефон С.',
+      wipe: 'Стереть всё на этом телефоне', wipeQ: 'Стереть ВСЕ заметки, фото и файлы блокнота на телефоне? Это необратимо.', wiped: 'Всё стёрто',
+      install: 'Установить на домашний экран', installApp: 'Установить приложение', installSub: 'Бесплатно. Займёт минуту.', installPhone: 'Установить на мой телефон', installed: 'Приложение установлено.',
+      later: 'Позже', close: 'Закрыть', insT: 'Установить Corpus terrain', insLead: 'Бесплатно, без регистрации. Займёт минуту.',
+      iosShare: 'Нажмите «Поделиться»', iosShareSub: 'Квадрат со стрелкой, внизу экрана.', iosShareSubPad: 'Квадрат со стрелкой, вверху справа.',
+      iosDots: 'Нажмите «…», затем «Поделиться»', iosDotsSub: 'Три точки рядом с адресной строкой.',
+      iosAltOld: 'Нет кнопки «Поделиться»? Сначала нажмите «…», затем «Поделиться».', iosAltNew: 'Уже видите кнопку «Поделиться», квадрат со стрелкой? Нажмите её сразу.',
+      iosAdd: 'Выберите «На экран “Домой”»', iosAddSub: 'Если нужно, прокрутите меню, затем нажмите «Добавить».',
+      iosOpen: 'Откройте «Terrain»', iosOpenSub: 'С нового значка. В первый раз нужен интернет.',
+      here: 'Кнопка здесь', hereBar: 'Кнопка в панели Safari',
+      iosNote: 'На iPhone у установленного приложения своё хранилище, отдельное от Safari: сначала установите его, потом пишите.',
+      iosHas: 'Вы уже писали здесь. В установленное приложение эти заметки не перейдут: сначала сделайте архив.',
+      iosNoMenu: 'В меню нет пункта «На экран “Домой”»? Сначала откройте эту страницу в Safari.',
+      safariT: 'Откройте эту страницу в Safari', safariLead: 'Отсюда установить приложение нельзя. Скопируйте ссылку, откройте Safari и вставьте её в адресную строку.',
+      chromeT: 'Откройте эту страницу в Chrome', chromeLead: 'Отсюда установить приложение нельзя. Скопируйте ссылку, откройте Chrome и вставьте её в адресную строку.',
+      copy: 'Скопировать ссылку', copied: 'Ссылка скопирована', copyFail: 'Не удалось скопировать. Выделите ссылку и скопируйте её.',
+      andLead: 'Нажмите кнопку и подтвердите «Установить».', andMenu: 'Откройте меню браузера', andMenuSub: 'Три точки, вверху справа.',
+      andAdd: 'Выберите «Установить приложение»', andAddSub: 'Или «Добавить на главный экран», затем подтвердите.',
+      pcLead: 'Наведите камеру телефона на этот код: откроется установка.', pcBtn: 'Установить на этот компьютер', pcOr: 'Или откройте этот адрес на телефоне:',
+      installedToast: 'Установлено. Откройте «Terrain» с домашнего экрана.', updated: 'Приложение обновлено',
+      nextT: 'Что дальше?', nextIos: 'Нажмите «Поделиться архивом», затем «Почта», чтобы отправить себе, или «AirDrop» на Mac.', nextAndroid: 'Нажмите «Поделиться архивом», затем Gmail, Диск или Quick Share.',
+      nextDl: 'Нажмите «Скачать архив»: он окажется в загрузках.', nextPc: 'На компьютере откройте ZIP-файл: документ Word на каждую заметку.',
+      closeTabs: 'Закройте другие вкладки Corpus terrain, чтобы завершить обновление.', closeTabsSafe: 'Заметки в сохранности. Приложение продолжит работу само.', offline: 'Работает без сети', guide: 'Как пользоваться', about: 'Версия', free: 'Бесплатно, без регистрации',
+      pkgT: 'Пакет для Corpus', pkgLead: 'Для тех, кто работает на платформе Corpus: ZIP-файл, который платформа импортирует в ваше исследование. Чтобы читать заметки на компьютере, удобнее архив в Word.',
+      pkgWhat: 'Состав', pkgNew: 'Новое с прошлого пакета', pkgAll: 'Весь блокнот', pkgBuild: 'Создать пакет', pkgShare: 'Поделиться пакетом', pkgDownload: 'Скачать пакет',
+      pkgReady: 'Пакет готов', pkgSkipped: 'Файлы, которые не являются ни изображением, ни аудио, в пакет не входят: они есть в архиве Word.'
+    }
+  };
+  function nb(v) {
+    if (typeof v === 'string') return v.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (Mo|MB|МБ)/g, '$1\u00a0$2');
+    if (Array.isArray(v)) return v.map(nb);
+    var o = {}, k; for (k in v) o[k] = nb(v[k]); return o;
+  }
+  T.fr = nb(T.fr);
+  function getLS(k, d) { try { var v = localStorage.getItem(lsKey(k)); return v === null ? d : v; } catch (e) { return d; } }
+  function setLS(k, v) { try { localStorage.setItem(lsKey(k), v); } catch (e) { /* stockage refusé : l'application continue */ } }
+  function delLS(k) { try { localStorage.removeItem(lsKey(k)); } catch (e) { /* idem */ } }
+  /* La langue : celle choisie dans les réglages ; sinon celle de la page du site d'où l'on vient (?lang=ru) ;
+     sinon la première langue du téléphone que le carnet connaît. */
+  var asked = (/[?&]lang=(fr|en|ru)\b/.exec(location.search) || [])[1];
+  if (asked && !getLS('ct-lang', '')) setLS('ct-lang', asked);
+  var lang = getLS('ct-lang', '') || (navigator.languages || [navigator.language || 'fr']).map(function (x) { return String(x).slice(0, 2); }).filter(function (x) { return x === 'fr' || x === 'en' || x === 'ru'; })[0] || 'fr';
+  if (!T[lang]) lang = 'fr';
+  function t(k) { return T[lang][k] !== undefined ? T[lang][k] : T.fr[k]; }
+  /* Russe : 1 заметка, 2 заметки, 5 заметок (trois formes). Français : 0 et 1 au singulier. */
+  function plural(n, forms) {
+    var i = n === 1 ? 0 : 1;
+    if (forms.length === 3) { var a = n % 10, b = n % 100; i = (a === 1 && b !== 11) ? 0 : ((a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 1 : 2); }
+    else if (lang === 'fr' && n === 0) i = 0;
+    return n + '\u00a0' + forms[i];
+  }
+  function applyTheme() {
+    var th = getLS('ct-theme', 'auto');
+    if (th === 'dark' || th === 'light') document.documentElement.setAttribute('data-theme', th);
+    else document.documentElement.removeAttribute('data-theme');
+  }
+  applyTheme();
+
+  /* ------------------------------------------------------------------ outils */
+  function h(tag, attrs) {
+    var e = document.createElement(tag), k, i;
+    for (k in (attrs || {})) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, '');
+      else e.setAttribute(k, v);
+    }
+    for (i = 2; i < arguments.length; i++) append(e, arguments[i]);
+    return e;
+  }
+  function append(e, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { append(e, x); }); return; }
+    e.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  var GUIDE = {fr: '../mobile/', en: '../en/mobile/', ru: '../ru/mobile/'};
+  var SITE = {fr: 'https://moncorpus.fr/', en: 'https://moncorpus.fr/en/', ru: 'https://moncorpus.fr/ru/'};
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function icon(name) {
+    var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    if (name === 'dots' || name === 'vdots') s.setAttribute('class', 'thick');
+    ICONS[name].forEach(function (d) { var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d); s.appendChild(p); });
+    return s;
+  }
+  var ICONS = {
+    note: ['M5 4h10l4 4v12H5z', 'M9 10h6', 'M9 14h6'],
+    photo: ['M4 8h3l2-3h6l2 3h3v11H4z', 'M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'],
+    audio: ['M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3z', 'M6 12a6 6 0 0 0 12 0', 'M12 18v3'],
+    document: ['M7 3h7l4 4v14H7z', 'M14 3v4h4', 'M10 13l2 2 3-4'],
+    archive: ['M4 5h16v4H4z', 'M6 9v10h12V9', 'M10 13h4'],
+    why: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.5-1.2 1-1.2 1.9', 'M12 16.8v.2'],
+    plus: ['M12 5v14', 'M5 12h14'], close: ['M6 6l12 12', 'M18 6L6 18'], lock: ['M7 11V8a5 5 0 0 1 10 0v3', 'M5 11h14v9H5z'],
+    search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', 'M16 16l4 4'],
+    share: ['M12 15V3', 'M8 7l4-4 4 4', 'M8 11H6v10h12V11h-2'], addhome: ['M5 5h14v14H5z', 'M12 9v6', 'M9 12h6'],
+    dots: ['M5.5 12h.01', 'M12 12h.01', 'M18.5 12h.01'], vdots: ['M12 5.5h.01', 'M12 12h.01', 'M12 18.5h.01'],
+    install: ['M12 4v11', 'M8 11l4 4 4-4', 'M5 20h14'], down: ['M12 4v15', 'M6 13l6 6 6-6'],
+    gallery: ['M4 5h16v14H4z', 'M4 16l5-5 4 4 3-3 4 4', 'M15.5 9.5h.01'], clip: ['M20.5 11.5l-8.6 8.6a5.6 5.6 0 0 1-7.9-7.9l8.6-8.6a3.7 3.7 0 0 1 5.3 5.3l-8.6 8.6a1.9 1.9 0 0 1-2.6-2.6l7.9-7.9'],
+    pin: ['M9 4h6l-1 6 3 3H7l3-3z', 'M12 13v7'],
+    clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7.5V12l3 2'],
+    copy: ['M9 9h11v11H9z', 'M5 15H4V4h11v1'], check: ['M5 12.5l4.5 4.5L19 7']
+  };
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+    var x = Array.prototype.map.call(b, function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+    return x.slice(0, 8) + '-' + x.slice(8, 12) + '-' + x.slice(12, 16) + '-' + x.slice(16, 20) + '-' + x.slice(20);
+  }
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (n) { return ('0' + n.toString(16)).slice(-2); }).join(''); }
+  function sha256(buf) { return crypto.subtle.digest('SHA-256', buf).then(hex); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function localDay(iso) { var d = new Date(iso); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function localInput(iso) { var d = new Date(iso); return localDay(iso) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function fmtTime(iso) { try { return new Date(iso).toLocaleTimeString(lang, {hour: lang === 'en' ? 'numeric' : '2-digit', minute: '2-digit'}); } catch (e) { return ''; } }
+  function fmtLong(iso) {
+    try { return new Date(iso).toLocaleString(lang, {day: 'numeric', month: 'long', year: 'numeric', hour: lang === 'en' ? 'numeric' : '2-digit', minute: '2-digit'}); }
+    catch (e) { return iso; }
+  }
+  /* « 14 décembre », « December 14 », « 14 декабря » ; l'année seulement si ce n'est pas la nôtre. */
+  function fmtDay(ms) {
+    var d = new Date(ms), o = {day: 'numeric', month: 'long'};
+    if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+    try { var s = d.toLocaleDateString(lang, o); return lang === 'fr' ? s.replace(/^1 /, '1er ') : s; } catch (e) { return localDay(d.toISOString()); }
+  }
+  function dayLabel(day) {
+    var now = new Date(), today = localDay(now.toISOString()), y = new Date(now.getTime() - 86400000);
+    if (day === today) return t('today');
+    if (day === localDay(y.toISOString())) return t('yesterday');
+    var d = new Date(day + 'T12:00:00'), o = {weekday: 'long', day: 'numeric', month: 'long'};
+    if (d.getFullYear() !== now.getFullYear()) o.year = 'numeric';
+    var s = d.toLocaleDateString(lang, o); return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function fmtSize(n) {
+    var u = lang === 'ru' ? ['Б', 'КБ', 'МБ', 'ГБ'] : (lang === 'fr' ? ['o', 'ko', 'Mo', 'Go'] : ['B', 'KB', 'MB', 'GB']);
+    var i = 0; while (n >= 1024 && i < 3) { n /= 1024; i++; }
+    var s = (i === 0 ? String(n) : n.toFixed(n < 10 ? 1 : 0)); if (lang !== 'en') s = s.replace('.', ',');
+    return s + '\u00a0' + u[i];
+  }
+  function fold(s) { s = String(s || '').toLowerCase(); return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s; }
+  /* Surligner ce que la recherche a trouvé : la recherche ignore la casse et les accents, on retrouve donc l'endroit dans le
+     texte d'origine, lettre par lettre. Rend une liste de morceaux (texte et <mark>), ou null si q n'y est pas. */
+  function marked(s, q) {
+    s = String(s || ''); if (!q) return null;
+    var folded = '', map = [], i, j, f;
+    for (i = 0; i < s.length; i++) { f = fold(s.charAt(i)); for (j = 0; j < f.length; j++) { folded += f.charAt(j); map.push(i); } }
+    var out = [], from = 0, at = folded.indexOf(q);
+    while (at >= 0) {
+      var a = map[at], b = map[at + q.length - 1] + 1;
+      while (b < s.length && /[\u0300-\u036f]/.test(s.charAt(b))) b++;
+      if (a >= from) { if (a > from) out.push(s.slice(from, a)); out.push(h('mark', {text: s.slice(a, b)})); from = b; }
+      at = folded.indexOf(q, at + q.length);
+    }
+    if (!out.length) return null;
+    if (from < s.length) out.push(s.slice(from));
+    return out;
+  }
+  /* Le passage du texte où se trouve q : quelques mots avant, la suite après. */
+  function passage(text, q) {
+    var flat = String(text || '').replace(/\s+/g, ' ').trim(), at = fold(flat).indexOf(q);
+    if (at < 0) return null;
+    var start = at > 30 ? at - 24 : 0, sp = start ? flat.indexOf(' ', start) : -1;
+    if (sp >= 0 && sp < at) start = sp + 1;
+    return marked((start ? '…' : '') + flat.slice(start, start + 120), q);
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var old = document.querySelector('.toast'); if (old) old.remove();
+    var el = h('div', {class: 'toast', role: 'status', text: msg}); document.body.appendChild(el);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.remove(); }, Math.max(2400, 60 * String(msg).length));
+  }
+  function fail(e) { toast(t('error')); if (window.console) console.error(e); }
+
+  /* ------------------------------------------------------------------ base locale
+     Version 2 (application 0.2.0) : une entrée = une note avec titre, date choisie, texte, lieu, enquête et pièces
+     jointes (att). Les éléments de la version 1 (0.1.x : un élément par photo, audio ou document) sont convertis
+     sur place ; leurs fichiers gardent leur clé, donc rien n'est recopié. */
+  function upgrade1(it, folder) {
+    if (it.v === 2) return it;
+    var o = {v: 2, id: it.id, type: it.type || 'note', created_at: it.created_at, updated_at: it.updated_at || null,
+             title: '', text: '', place: it.place || '', folder: folder || '', att: [],
+             kind: it.kind || 'observation', link: it.link || '', people: it.people || 'unknown', doc_type: it.doc_type || 'other',
+             exported_at: it.exported_at || null, archived_at: null};
+    if (o.type === 'note') o.text = it.text || '';
+    else {
+      o.title = it.caption || '';
+      o.note_id = uuid();
+      if (it.file) o.att.push({id: it.id, kind: o.type === 'audio' ? 'audio' : 'photo', name: it.file.name || '', mime: it.file.mime || '',
+                               size: it.file.size || 0, sha256: it.file.sha256 || '', captured_at: it.file.captured_at || null,
+                               width: it.file.width || 0, height: it.file.height || 0, thumb: it.thumb || ''});
+    }
+    return o;
+  }
+  var dbPromise = null;
+  function db() {
+    if (!dbPromise) dbPromise = new Promise(function (res, rej) {
+      var r = indexedDB.open(DB_NAME, 2);
+      r.onupgradeneeded = function (ev) {
+        var d = r.result;
+        if (ev.oldVersion < 1) { d.createObjectStore('items', {keyPath: 'id'}); d.createObjectStore('files', {keyPath: 'id'}); }
+        if (ev.oldVersion === 1) {
+          var folder = getLS('ct-study-title', '') || '';
+          r.transaction.objectStore('items').openCursor().onsuccess = function (e) {
+            var c = e.target.result; if (!c) return;
+            c.update(upgrade1(c.value, folder)); c.continue();
+          };
+        }
+      };
+      r.onsuccess = function () {
+        var held = document.querySelector('.blocked'); if (held) held.remove();
+        r.result.onversionchange = function () { r.result.close(); }; res(r.result);
+      };
+      r.onerror = function () { rej(r.error); };
+      /* Un autre onglet garde l'ancienne base ouverte : on attend qu'il se ferme, puis on recharge. */
+      r.onblocked = function () {
+        if (document.querySelector('.blocked')) return;
+        document.getElementById('app').appendChild(h('section', {class: 'blocked card', role: 'alert'}, h('h2', null, 'Corpus terrain'), h('p', null, t('closeTabs')), h('p', {class: 'note', text: t('closeTabsSafe')})));
+      };
+    });
+    return dbPromise;
+  }
+  function run(stores, mode, fn) {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        var tx = d.transaction(stores, mode), out;
+        tx.oncomplete = function () { res(out ? out.result : undefined); };
+        tx.onerror = tx.onabort = function () { rej(tx.error); };
+        try { out = fn(tx); } catch (err) { try { tx.abort(); } catch (e2) { /* déjà annulée */ } rej(err); }
+      });
+    });
+  }
+  function allItems() {
+    return run(['items'], 'readonly', function (tx) { return tx.objectStore('items').getAll(); })
+      .then(function (xs) { return xs.map(function (x) { return upgrade1(x, ''); }).sort(function (a, b) { return a.created_at < b.created_at ? 1 : (a.created_at > b.created_at ? -1 : 0); }); });
+  }
+  function getItem(id) { return run(['items'], 'readonly', function (tx) { return tx.objectStore('items').get(id); }).then(function (x) { return x ? upgrade1(x, '') : x; }); }
+  function getFile(id) { return run(['files'], 'readonly', function (tx) { return tx.objectStore('files').get(id); }); }
+  function putItem(item) { return run(['items'], 'readwrite', function (tx) { tx.objectStore('items').put(item); }); }
+  /* La note et ses nouveaux fichiers s'écrivent ensemble : jamais de fichier sans note, ni de note qui cite un fichier absent. */
+  function putEntry(item, files) {
+    return run(['items', 'files'], 'readwrite', function (tx) { tx.objectStore('items').put(item); files.forEach(function (f) { tx.objectStore('files').put(f); }); });
+  }
+  function delFiles(ids) { return run(['files'], 'readwrite', function (tx) { ids.forEach(function (id) { tx.objectStore('files').delete(id); tx.objectStore('files').delete(id + '/m'); }); }); }
+  function delEntry(e) {
+    return run(['items', 'files'], 'readwrite', function (tx) {
+      tx.objectStore('items').delete(e.id);
+      (e.att || []).forEach(function (a) { tx.objectStore('files').delete(a.id); tx.objectStore('files').delete(a.id + '/m'); });
+    });
+  }
+  function wipeAll() {
+    return run(['items', 'files'], 'readwrite', function (tx) { tx.objectStore('items').clear(); tx.objectStore('files').clear(); });
+  }
+  /* Fichiers restés sans note (application fermée pendant un ajout) : on les retire au démarrage. */
+  function sweep() {
+    /* Une seule transaction sur les deux magasins : un autre onglet qui ajoute une photo au même moment n'est pas touché. */
+    return run(['items', 'files'], 'readwrite', function (tx) {
+      var items = tx.objectStore('items').getAll(), files = tx.objectStore('files'), keys = files.getAllKeys();
+      keys.onsuccess = function () {
+        var used = {};
+        (items.result || []).forEach(function (e) {
+          if (e.v === 2) (e.att || []).forEach(function (a) { used[a.id] = 1; }); else used[e.id] = 1;
+        });
+        keys.result.forEach(function (k) { if (!used[String(k).replace(/\/m$/, '')]) files.delete(k); });
+      };
+    }).catch(function () { /* le ménage peut attendre */ });
+  }
+  function askPersist() { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); }
+
+  /* ------------------------------------------------------------------ photos
+     Un JPEG garde ses pixels : on retire seulement les blocs de métadonnées (EXIF avec GPS et modèle, XMP, IPTC,
+     commentaires) et tout ce qui suit la fin de l'image. L'orientation est conservée dans un EXIF minimal.
+     Les autres formats sont réencodés en JPEG, ce qui retire aussi leurs métadonnées. */
+  function exifOrientation(u8, start, len) {
+    try {
+      if (len < 14 || u8[start] !== 0x45 || u8[start + 1] !== 0x78 || u8[start + 2] !== 0x69 || u8[start + 3] !== 0x66) return 0;
+      var dv = new DataView(u8.buffer, u8.byteOffset + start + 6, len - 6), le = dv.getUint16(0) === 0x4949;
+      var off = dv.getUint32(4, le), n = dv.getUint16(off, le), i;
+      for (i = 0; i < n; i++) { var p = off + 2 + i * 12; if (dv.getUint16(p, le) === 0x0112) return dv.getUint16(p + 8, le); }
+    } catch (e) { /* EXIF abîmé : pas d'orientation */ }
+    return 0;
+  }
+  function stripJpeg(u8) {
+    if (u8.length < 4 || u8[0] !== 0xFF || u8[1] !== 0xD8) return null;
+    var parts = [], pos = 2, n = u8.length, orientation = 0, ended = false;
+    while (pos + 1 < n) {
+      if (u8[pos] !== 0xFF) return null;
+      var m = u8[pos + 1];
+      if (m === 0xFF) { pos++; continue; }
+      if (m === 0xD9) { ended = true; break; }
+      if ((m >= 0xD0 && m <= 0xD7) || m === 0x01) { parts.push(u8.subarray(pos, pos + 2)); pos += 2; continue; }
+      if (pos + 3 >= n) return null;
+      var len = (u8[pos + 2] << 8) | u8[pos + 3], end = pos + 2 + len;
+      if (len < 2 || end > n) return null;
+      if (m === 0xDA) {
+        var i = end;
+        while (i + 1 < n) {
+          if (u8[i] === 0xFF) { var x = u8[i + 1]; if (x !== 0x00 && !(x >= 0xD0 && x <= 0xD7) && x !== 0xFF) break; }
+          i++;
+        }
+        if (i + 1 >= n) return null;
+        parts.push(u8.subarray(pos, i)); pos = i; continue;
+      }
+      var keep = true;
+      if (m === 0xE1) { keep = false; if (!orientation) orientation = exifOrientation(u8, pos + 4, len - 2); }
+      else if (m === 0xE2) keep = len > 14 && String.fromCharCode.apply(null, u8.subarray(pos + 4, pos + 15)) === 'ICC_PROFILE';
+      else if (m >= 0xE3 && m <= 0xEF && m !== 0xEE) keep = false;
+      else if (m === 0xFE) keep = false;
+      if (keep) parts.push(u8.subarray(pos, end));
+      pos = end;
+    }
+    if (!ended || !parts.length) return null;
+    var head = [new Uint8Array([0xFF, 0xD8])];
+    if (orientation >= 2 && orientation <= 8) {
+      head.push(new Uint8Array([0xFF, 0xE1, 0x00, 0x22, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0x4D, 0x4D, 0x00, 0x2A, 0x00, 0x00, 0x00, 0x08,
+                                0x00, 0x01, 0x01, 0x12, 0x00, 0x03, 0x00, 0x00, 0x00, 0x01, 0x00, orientation, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]));
+    }
+    var all = head.concat(parts, [new Uint8Array([0xFF, 0xD9])]), total = 0;
+    all.forEach(function (p) { total += p.length; });
+    var out = new Uint8Array(total), at = 0;
+    all.forEach(function (p) { out.set(p, at); at += p.length; });
+    return out;
+  }
+  function readAs(file, how) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
+      if (how === 'url') r.readAsDataURL(file); else r.readAsArrayBuffer(file);
+    });
+  }
+  function decode(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, {imageOrientation: 'from-image'}).catch(function () { return viaImg(file); });
+    }
+    return viaImg(file);
+  }
+  function viaImg(file) {
+    return readAs(file, 'url').then(function (url) {
+      return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error('image')); }; im.src = url; });
+    });
+  }
+  function draw(src, maxSide) {
+    var w = src.width, hh = src.height, k = Math.min(1, maxSide / Math.max(w, hh));
+    var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(hh * k));
+    var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(src, 0, 0, c.width, c.height);
+    return c;
+  }
+  function canvasBuf(c, q) {
+    return new Promise(function (res, rej) {
+      c.toBlob(function (b) { if (!b) { rej(new Error('jpeg')); return; } readAs(b).then(res, rej); }, 'image/jpeg', q);
+    });
+  }
+  function free(c) { c.width = c.height = 0; }
+  /* Rend {buf : l'original sans métadonnées, med : copie réduite pour Word, thumb : vignette, width, height}. */
+  function processImage(file) {
+    return readAs(file).then(function (raw) {
+      var clean = stripJpeg(new Uint8Array(raw));
+      var source = clean ? new Blob([clean], {type: 'image/jpeg'}) : file;
+      return decode(source).catch(function (e) { if (!clean) throw e; clean = null; return decode(file); }).then(function (src) {
+        var out = {width: src.width, height: src.height};
+        var small = draw(src, 360); out.thumb = small.toDataURL('image/jpeg', 0.7); free(small);
+        var mid = draw(src, 1600); out.mw = mid.width; out.mh = mid.height;
+        return canvasBuf(mid, 0.82).then(function (med) {
+          free(mid); out.med = med;
+          if (clean) { out.buf = clean.buffer; return out; }
+          /* Pas un JPEG lisible tel quel (PNG, WebP…) : réencodage, 4096 px au plus pour tenir dans la mémoire d'un téléphone. */
+          var big = draw(src, 4096); out.width = big.width; out.height = big.height;
+          return canvasBuf(big, 0.92).then(function (buf) { free(big); out.buf = buf; return out; });
+        }).then(function (o) { if (src.close) src.close(); return o; });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ ZIP (sans compression) */
+  var CRC = (function () {
+    var tb = new Uint32Array(256), n, c, k;
+    for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); tb[n] = c >>> 0; }
+    return tb;
+  })();
+  function crc32(u8) { var c = 0xFFFFFFFF, i; for (i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function dosTime(d) {
+    return {time: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1),
+            date: ((Math.max(1980, d.getFullYear()) - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()};
+  }
+  var ENC = new TextEncoder();
+  function utf8(s) { return ENC.encode(s); }
+  /* Les gros fichiers passent tout de suite dans un Blob : le navigateur peut alors les sortir de la mémoire. */
+  function Zip(inMemory) { this.inMemory = !!inMemory; this.parts = []; this.pending = 0; this.central = []; this.csize = 0; this.offset = 0; this.count = 0; this.now = dosTime(new Date()); }
+  Zip.prototype.add = function (path, data) {
+    var name = utf8(path), crc = crc32(data), now = this.now;
+    var lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, now.time, true); lh.setUint16(12, now.date, true); lh.setUint32(14, crc, true);
+    lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    this.parts.push(new Uint8Array(lh.buffer), name, data);
+    var ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+    ch.setUint16(12, now.time, true); ch.setUint16(14, now.date, true); ch.setUint32(16, crc, true);
+    ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+    ch.setUint32(42, this.offset, true);
+    this.central.push(new Uint8Array(ch.buffer), name); this.csize += 46 + name.length;
+    this.offset += 30 + name.length + data.length; this.count++;
+    this.pending += data.length;
+    if (!this.inMemory && this.pending > 8 * 1024 * 1024) { this.parts = [new Blob(this.parts)]; this.pending = 0; }
+  };
+  Zip.prototype.tail = function () {
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, this.count, true); end.setUint16(10, this.count, true);
+    end.setUint32(12, this.csize, true); end.setUint32(16, this.offset, true);
+    return this.parts.concat(this.central, [new Uint8Array(end.buffer)]);
+  };
+  Zip.prototype.blob = function (type) { return new Blob(this.tail(), {type: type || 'application/zip'}); };
+  Zip.prototype.bytes = function () {
+    var all = this.tail(), total = 0, at = 0;
+    all.forEach(function (p) { total += p.length; });
+    var out = new Uint8Array(total);
+    all.forEach(function (p) { out.set(p, at); at += p.length; });
+    return out;
+  };
+
+  /* ------------------------------------------------------------------ noms de fichiers sûrs (Windows, macOS) */
+  function safeName(s, max) {
+    s = String(s || ''); if (s.normalize) s = s.normalize('NFC');
+    s = s.replace(/[\u0000-\u001f\u007f-\u009f<>:"\/\\|?*]/g, ' ').replace(/[\u00a0\u202f\u2000-\u200f\u2028\u2029\ufeff]/g, ' ')
+      .replace(/\s+/g, ' ').trim().replace(/^\.+/, '');
+    var chars = Array.from ? Array.from(s) : s.split('');
+    if (chars.length > max) s = chars.slice(0, max).join('');
+    s = s.replace(/[. ]+$/, '').trim();
+    if (/^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i.test(s)) s = '_' + s;
+    return s;
+  }
+  function Names() { this.seen = {}; }
+  Names.prototype.take = function (dir, base, ext) {
+    var n = 1, path;
+    for (;;) {
+      path = dir + base + (n > 1 ? ' (' + n + ')' : '') + (ext ? '.' + ext : '');
+      if (!this.seen[path.toLowerCase()]) break;
+      n++;
+    }
+    this.seen[path.toLowerCase()] = 1;
+    return path;
+  };
+  var EXT = {'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac',
+             'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/webm': 'webm', 'audio/3gpp': '3gp', 'audio/amr': 'amr', 'video/mp4': 'mp4'};
+  function extOf(a) {
+    if (a.kind === 'photo') return 'jpg';
+    var m = /\.([A-Za-z0-9]{1,5})$/.exec(a.name || ''); if (m) return m[1].toLowerCase();
+    return EXT[a.mime] || 'bin';
+  }
+  function titleOf(e) {
+    if (e.title && e.title.trim()) return e.title.trim();
+    var line = (e.text || '').replace(/\s+/g, ' ').trim();
+    if (line) { var words = line.split(' ').slice(0, 8).join(' '); return words.length > 60 ? words.slice(0, 60) : words; }
+    return T[lang].types[e.type] || t('untitled');
+  }
+
+  /* ------------------------------------------------------------------ document Word (.docx) */
+  function xml(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\ud800-\udfff]/g, '')
+      .replace(/[\ud800-\udbff](?![\udc00-\udfff])/g, '').replace(/(^|[^\ud800-\udbff])[\udc00-\udfff]/g, '$1')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function wRun(text, props) {
+    var bits = String(text).split('\t').map(function (s) { return '<w:t xml:space="preserve">' + xml(s) + '</w:t>'; }).join('<w:tab/>');
+    return '<w:r>' + (props ? '<w:rPr>' + props + '</w:rPr>' : '') + bits + '</w:r>';
+  }
+  function wPara(style, runs) { return '<w:p>' + (style ? '<w:pPr><w:pStyle w:val="' + style + '"/></w:pPr>' : '') + runs + '</w:p>'; }
+  function colon() { return lang === 'fr' ? '\u00a0: ' : ': '; }
+  function wMeta(label, value) { return wPara('Meta', wRun(label + colon(), '<w:b/>') + wRun(value)); }
+  function wImage(n, cx, cy, alt) {
+    return '<w:p><w:pPr><w:pStyle w:val="Picture"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">' +
+      '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + n + '" name="Photo ' + n + '" descr="' + xml(alt) + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + n + '" name="image' + n + '.jpeg"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="rImg' + n + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+      '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+  }
+  var W_LANG = {fr: 'fr-FR', en: 'en-US', ru: 'ru-RU'};
+  var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  function stylesXml() {
+    function st(id, name, ppr, rpr, extra) {
+      return '<w:style w:type="paragraph" w:styleId="' + id + '"' + (extra || '') + '><w:name w:val="' + name + '"/>' + (id === 'Normal' ? '' : '<w:basedOn w:val="Normal"/>') +
+        '<w:qFormat/><w:pPr>' + ppr + '</w:pPr><w:rPr>' + rpr + '</w:rPr></w:style>';
+    }
+    return X + '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>' +
+      '<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="' + W_LANG[lang] + '"/>' +
+      '</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      st('Normal', 'Normal', '', '', ' w:default="1"') +
+      st('Title', 'Title', '<w:spacing w:after="200" w:line="240" w:lineRule="auto"/>', '<w:b/><w:sz w:val="40"/><w:szCs w:val="40"/>') +
+      st('Meta', 'Meta', '<w:spacing w:after="40"/>', '<w:color w:val="5C5852"/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      st('Heading2', 'heading 2', '<w:keepNext/><w:spacing w:before="320" w:after="120"/><w:outlineLvl w:val="1"/>', '<w:b/><w:sz w:val="26"/><w:szCs w:val="26"/>') +
+      st('Picture', 'Picture', '<w:keepNext/><w:spacing w:before="200" w:after="60"/>', '') +
+      st('Caption', 'caption', '<w:spacing w:after="200"/>', '<w:color w:val="5C5852"/><w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      '</w:styles>';
+  }
+  /* photos : [{n, bytes, w, h, path}], files : [{path, name}] */
+  function docx(e, photos, files) {
+    var body = wPara('Title', wRun(titleOf(e)));
+    body += wMeta(t('aDate'), fmtLong(e.created_at));
+    if (e.place) body += wMeta(t('aPlace'), e.place);
+    if (e.folder) body += wMeta(t('aFolder'), e.folder);
+    body += wPara('Meta', '');
+    String(e.text || '').replace(/\r\n?/g, '\n').split('\n').forEach(function (line) { body += wPara('', line ? wRun(line) : ''); });
+    var rels = '', maxW = 5760000, maxH = 7560000;
+    if (photos.length) body += wPara('Heading2', wRun(t('aPhotos')));
+    photos.forEach(function (p) {
+      var w = p.w || 1600, hh = p.h || 1200, k = Math.min(maxW / w, maxH / hh), cx = Math.round(w * k), cy = Math.round(hh * k);
+      body += wImage(p.n, cx, cy, titleOf(e)) + wPara('Caption', wRun(t('aPhoto') + ' ' + p.n + colon() + p.path));
+      rels += '<Relationship Id="rImg' + p.n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image' + p.n + '.jpeg"/>';
+    });
+    if (files.length) {
+      body += wPara('Heading2', wRun(t('aFiles')));
+      files.forEach(function (f) { body += wPara('', wRun(f.path + (f.name ? ' (' + t('aOrig') + colon() + f.name + ')' : ''))); });
+    }
+    var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+    var doc = X + '<w:document ' + NS + '><w:body>' + body +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    var stamp = new Date(e.created_at).toISOString().replace(/\.\d+Z$/, 'Z');
+    /* Un document Word se rend en octets : il reste en mémoire, même avec beaucoup de photos. */
+    var z = new Zip(true);
+    z.add('[Content_Types].xml', utf8(X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Default Extension="jpeg" ContentType="image/jpeg"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'));
+    z.add('_rels/.rels', utf8(X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'));
+    z.add('word/document.xml', utf8(doc));
+    z.add('word/_rels/document.xml.rels', utf8(X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + rels + '</Relationships>'));
+    z.add('word/styles.xml', utf8(stylesXml()));
+    z.add('docProps/core.xml', utf8(X + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" ' +
+      'xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>' + xml(titleOf(e)) + '</dc:title><dc:creator>Corpus terrain</dc:creator>' +
+      '<dcterms:created xsi:type="dcterms:W3CDTF">' + stamp + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + stamp + '</dcterms:modified></cp:coreProperties>'));
+    photos.forEach(function (p) { z.add('word/media/image' + p.n + '.jpeg', p.bytes); });
+    return z.bytes();
+  }
+
+  /* ------------------------------------------------------------------ archive */
+  function pickForArchive(items, o) {
+    return items.filter(function (e) {
+      if (o.folder !== undefined && o.folder !== '*' && (e.folder || '') !== o.folder) return false;
+      if (o.scope === 'new') return !e.archived_at;
+      if (o.scope === 'period') { var d = localDay(e.created_at); return (!o.from || d >= o.from) && (!o.to || d <= o.to); }
+      return true;
+    });
+  }
+  function sizeOf(items) { var n = 0; items.forEach(function (e) { e.att.forEach(function (a) { n += (a.size || 0) + (a.kind === 'photo' ? Math.min(a.size || 0, 300000) : 0); }); n += 6000; }); return n; }
+  function buildArchive(o, progress) {
+    return allItems().then(function (items) {
+      var chosen = pickForArchive(items, o).reverse();
+      if (!chosen.length) return null;
+      var z = new Zip(), names = new Names(), lines = [], chain = Promise.resolve(), done = 0, created = new Date();
+      chosen.forEach(function (e) {
+        chain = chain.then(function () {
+          var dir = e.folder ? safeName(e.folder, 60) : ''; dir = dir ? dir + '/' : '';
+          var base = localDay(e.created_at) + ' ' + (safeName(titleOf(e), 70) || t('untitled'));
+          var docPath = names.take(dir, base, 'docx'), stem = docPath.slice(dir.length, -5);
+          var photos = [], files = [], inner = Promise.resolve();
+          var shots = e.att.filter(function (a) { return a.kind === 'photo'; });
+          e.att.forEach(function (a) {
+            inner = inner.then(function () { return getFile(a.id); }).then(function (f) {
+              if (!f) return null;
+              var u8 = new Uint8Array(f.buf);
+              if (a.kind !== 'photo') {
+                var path = names.take(dir + (a.kind === 'audio' ? t('aAudio') : t('aDocs')) + '/', stem, extOf(a));
+                z.add(path, u8); files.push({path: path.slice(dir.length), name: a.name});
+                return null;
+              }
+              var n = photos.length + 1;
+              var p = names.take(dir + (e.type === 'document' ? t('aDocs') : t('aPhotos')) + '/', stem + (shots.length > 1 ? ' ' + n : ''), 'jpg');
+              z.add(p, u8);
+              return getFile(a.id + '/m').then(function (m) {
+                photos.push({n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p.slice(dir.length)});
+              });
+            });
+          });
+          return inner.then(function () {
+            z.add(docPath, docx(e, photos, files));
+            lines.push(localDay(e.created_at) + ' ' + fmtTime(e.created_at) + '  ' + titleOf(e));
+            if (e.place) lines.push('    ' + t('aPlace') + colon() + e.place);
+            if (e.folder) lines.push('    ' + t('aFolder') + colon() + e.folder);
+            lines.push('    ' + t('aWord') + colon() + docPath);
+            photos.forEach(function (p) { lines.push('    ' + t('aPhoto') + colon() + dir + p.path); });
+            files.forEach(function (f) { lines.push('    ' + dir + f.path + (f.name ? '  (' + t('aOrig') + colon() + f.name + ')' : '')); });
+            lines.push('');
+            done++; if (progress) progress(done, chosen.length);
+            /* Laisser respirer l'écran entre deux notes. */
+            return new Promise(function (r) { setTimeout(r, 0); });
+          });
+        });
+      });
+      return chain.then(function () {
+        var head = ['Corpus terrain', t('aIntro'), t('aIntro2'), '', t('aCreated') + colon() + fmtLong(created.toISOString()),
+                    plural(chosen.length, t('nNotes')), '', ''];
+        z.add(t('aSummary'), utf8('\ufeff' + head.concat(lines).join('\r\n').replace(/\u00a0/g, ' ')));
+        var stamp = localInput(created.toISOString()).replace('T', '-').replace(':', '');
+        return {blob: z.blob(), name: 'Corpus-terrain-' + stamp + '.zip', ids: chosen.map(function (e) { return e.id; }), count: chosen.length, at: created.toISOString()};
+      });
+    });
+  }
+  /* Une seule note : le même document Word que dans l'archive, et ses photos (sans métadonnées) comme fichiers à part.
+     Rend {name, bytes, photos : [{name, data}]}. */
+  var DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  function buildNote(e) {
+    var names = new Names(), base = localDay(e.created_at) + ' ' + (safeName(titleOf(e), 70) || t('untitled'));
+    var docName = names.take('', base, 'docx'), photos = [], files = [], out = [], inner = Promise.resolve();
+    var shots = e.att.filter(function (a) { return a.kind === 'photo'; });
+    e.att.forEach(function (a) {
+      inner = inner.then(function () { return getFile(a.id); }).then(function (f) {
+        if (!f) return null;
+        if (a.kind !== 'photo') { files.push({path: a.name || T[lang].types[a.kind === 'audio' ? 'audio' : 'document'], name: ''}); return null; }
+        var n = photos.length + 1, u8 = new Uint8Array(f.buf), p = names.take('', base + (shots.length > 1 ? ' ' + n : ''), 'jpg');
+        out.push({name: p, data: u8});
+        return getFile(a.id + '/m').then(function (m) {
+          photos.push({n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p});
+        });
+      });
+    });
+    return inner.then(function () { return {name: docName, bytes: docx(e, photos, files), photos: out}; });
+  }
+  function saveAs(blob, name) {
+    var url = URL.createObjectURL(blob), a = h('a', {href: url, download: name, hidden: true});
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  function mark(ids, at, key) {
+    return run(['items'], 'readwrite', function (tx) {
+      var st = tx.objectStore('items');
+      ids.forEach(function (id) { var r = st.get(id); r.onsuccess = function () { if (r.result) { var x = upgrade1(r.result, ''); x[key] = at; st.put(x); } }; });
+    });
+  }
+
+  /* ------------------------------------------------------------------ paquet corpus-terrain v1 (pour la plateforme)
+     Le format ne change pas : une note devient un élément « note » ; chacune de ses photos, un élément « photo »
+     (ou « document ») ; chaque fichier audio, un élément « audio ». */
+  function study() { return {code: getLS('ct-study-code', ''), title: getLS('ct-study-title', '')}; }
+  function buildPackage(onlyNew) {
+    return allItems().then(function (items) {
+      var chosen = items.filter(function (e) { return !onlyNew || !e.exported_at; }).reverse();
+      if (!chosen.length) return null;
+      var z = new Zip(), listed = [], md = [], files = [], skipped = 0, chain = Promise.resolve();
+      chosen.forEach(function (e) {
+        var text = e.type === 'note' ? [e.title, e.text].filter(function (s) { return s && s.trim(); }).join('\n\n') : (e.text || '').trim();
+        var caption = e.type === 'note' ? (e.title || '') : (e.title || '');
+        if (text) {
+          listed.push({id: e.note_id || e.id, type: 'note', created_at: e.created_at, link: e.link || '', place: e.place || '', kind: e.kind || 'observation', text: text});
+          md.push('## ' + T[lang].types.note + ' · ' + e.created_at + (e.link ? ' · ' + e.link : ''), e.place ? t('aPlace') + colon() + e.place : '', text, '');
+        }
+        e.att.forEach(function (a) {
+          if (a.kind === 'file') { skipped++; return; }
+          chain = chain.then(function () { return getFile(a.id); }).then(function (f) {
+            if (!f) return;
+            var type = a.kind === 'audio' ? 'audio' : (e.type === 'document' ? 'document' : 'photo');
+            var rec = {id: a.id, type: type, created_at: e.created_at, link: e.link || '', place: e.place || '', caption: caption};
+            if (type === 'photo') rec.people = e.people || 'unknown';
+            if (type === 'document') rec.doc_type = e.doc_type || 'other';
+            var path = 'fichiers/' + a.id + '.' + (a.kind === 'photo' ? 'jpg' : extOf(a));
+            rec.file = {path: path, name: a.name, mime: a.mime, size: a.size, sha256: a.sha256, captured_at: a.captured_at || null};
+            if (a.width) { rec.file.width = a.width; rec.file.height = a.height; }
+            files.push({path: path, buf: f.buf}); listed.push(rec);
+            md.push('## ' + T[lang].types[type] + ' · ' + e.created_at + (e.link ? ' · ' + e.link : ''), caption, path + ' · sha256 ' + a.sha256, '');
+          });
+        });
+      });
+      return chain.then(function () {
+        if (!listed.length) return null;
+        var created = new Date().toISOString(), s = study();
+        var doc = {format: 'corpus-terrain', version: 1, app: VERSION, created_at: created, lang: lang,
+                   device: getLS('ct-device', ''), study: s, count: listed.length, items: listed};
+        var readme = 'Corpus terrain : paquet de terrain\n\n' +
+          'paquet.json\u00a0: notes et description de chaque élément (format «\u00a0corpus-terrain\u00a0», version 1).\n' +
+          'fichiers/\u00a0: photos, documents et fichiers audio\u00a0; leur empreinte SHA-256 figure dans paquet.json.\n' +
+          'sommaire.md\u00a0: le même contenu, lisible sans logiciel.\n\n' +
+          'Les photos ne portent ni coordonnées GPS ni modèle d’appareil.\n';
+        z.add('paquet.json', utf8(JSON.stringify(doc, null, 2)));
+        z.add('sommaire.md', utf8('# Corpus terrain · ' + (s.code || s.title || '') + ' · ' + created + '\n\n' + md.filter(function (l) { return l !== undefined; }).join('\n') + '\n'));
+        z.add('LISEZMOI.txt', utf8(readme));
+        files.forEach(function (f) { z.add(f.path, new Uint8Array(f.buf)); });
+        var stamp = created.slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
+        var name = 'corpus-terrain-' + (s.code || 'paquet').replace(/[^A-Za-z0-9_-]+/g, '-') + '-' + stamp + '.zip';
+        return {blob: z.blob(), name: name, ids: chosen.map(function (e) { return e.id; }), count: listed.length, at: created, skipped: skipped};
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ écrans */
+  var root = document.getElementById('app');
+  var deferredInstall = null, leave = null, incoming = null, flushNow = null;
+  /* Mise à jour en attente. working : une archive ou un paquet se prépare, ou attend d'être partagé ; picking : l'appareil
+     photo ou la galerie est ouvert (la page est alors cachée, et la recharger perdrait la photo). */
+  var updateState = '', working = false, picking = false;
+  function inField() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); }
+  /* Recharge si rien n'est en cours. Page cachée : on recharge même si le curseur est resté dans un champ, le texte étant
+     d'abord enregistré. Rend true si le rechargement est parti. */
+  function applyUpdate() {
+    if (updateState !== 'waiting' || working || picking || uploads > 0) return false;
+    if (document.visibilityState !== 'hidden' && (inField() || sheet)) return false;
+    updateState = 'reloading';
+    var go = function () { location.reload(); };
+    try { Promise.resolve(flushNow ? flushNow() : null).then(go, go); } catch (e) { go(); }
+    return true;
+  }
+  var uploads = 0;
+  function standalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+
+  function shell(opts, content) {
+    document.documentElement.lang = lang;
+    root.textContent = '';
+    root.className = 'app' + (opts.cls ? ' ' + opts.cls : '');
+    var left = opts.back
+      ? h('a', {class: 'iconbtn back', href: opts.back, onclick: opts.onback || null}, h('span', {'aria-hidden': 'true'}, '←\u00a0'), opts.backLabel || t('back'))
+      : h('a', {class: 'logo', href: '#/', 'aria-label': 'Corpus terrain' + (QA ? ' QA' : '')}, 'Corpus', h('b', null, '.'), h('small', null, 'terrain'));
+    if (QA) left = h('span', {class: 'lefty'}, left, h('span', {class: 'qa', text: 'QA'}));
+    var right = opts.right || (opts.back ? null : h('a', {class: 'iconbtn', href: '#/reglages'}, t('settings')));
+    root.appendChild(h('header', {class: 'top'}, left, right));
+    /* Titre pour les lecteurs d'écran, là où l'écran n'en montre pas (carnet, note). */
+    root.appendChild(h('main', null, opts.h1 ? h('h1', {class: 'vh', text: opts.h1}) : null, content));
+    if (opts.tab) {
+      root.className += ' has-tabs';
+      root.appendChild(h('nav', {class: 'tabs', 'aria-label': 'Corpus terrain'}, [['home', '#/', 'note', t('tabHome')], ['archive', '#/archive', 'archive', t('tabArchive')], ['why', '#/pourquoi', 'why', t('tabWhy')]].map(function (x) {
+        return h('a', {href: x[1], class: opts.tab === x[0] ? 'on' : null, 'aria-current': opts.tab === x[0] ? 'page' : null}, icon(x[2]), h('span', null, x[3]));
+      })));
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* -------- installation : un bouton, puis ce que le téléphone permet
+     Android, Chrome, Edge : la fenêtre du système. iPhone, iPad : Safari n'offre pas d'installation par bouton,
+     on montre donc les deux gestes. Ailleurs (Instagram, LinkedIn, Chrome sur iPhone…) : ouvrir dans Safari. */
+  function platform() {
+    var ua = navigator.userAgent || '', ios = isIOS(), android = /Android/i.test(ua);
+    var inapp = /Instagram|FBAN|FBAV|FB_IAB|LinkedInApp|Line\/|MicroMessenger|Twitter|TikTok|musical_ly|Snapchat|Pinterest|Telegram|WhatsApp|GSA\//i.test(ua);
+    var kind = 'desktop';
+    if (standalone()) kind = 'installed';
+    else if (ios) kind = (inapp || /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|YaBrowser|Brave/i.test(ua) || !/Version\/[\d.]+.*Safari\//.test(ua)) ? 'ios-other' : 'ios';
+    else if (android) kind = ((inapp || /; wv\)/.test(ua)) && !deferredInstall) ? 'android-other' : 'android';
+    var m = /Version\/(\d+)/.exec(ua);
+    return {kind: kind, pad: ios && !/iPhone|iPod/.test(ua), version: m ? Number(m[1]) : 0};
+  }
+  function installLink() { return location.origin + location.pathname.replace(/index\.html$/, '') + '?installer=1'; }
+  function copyLink(btn) {
+    var url = installLink();
+    function ok() { btn.textContent = ''; append(btn, [icon('check'), t('copied')]); toast(t('copied')); }
+    function old() {
+      var ta = h('textarea', {readonly: true, 'aria-hidden': 'true', class: 'linkbox'}); ta.value = url; btn.parentNode.appendChild(ta);
+      var done = false; try { ta.focus(); ta.setSelectionRange(0, url.length); done = document.execCommand('copy'); } catch (e) { done = false; }
+      ta.remove(); if (done) ok(); else toast(t('copyFail'));
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, old); else old();
+  }
+  var sheet = null, sheetFrom = null;
+  /* La feuille occupe un pas d'historique : le bouton ou le geste « retour » la ferme au lieu de quitter le carnet.
+     fromBack : c'est justement ce retour qui ferme, le pas est déjà défait. */
+  function sheetStep() { try { return !!(history.state && history.state.sheet); } catch (e) { return false; } }
+  function closeSheet(fromBack) {
+    if (!sheet) return;
+    if (fromBack !== true && sheetStep()) { try { history.back(); } catch (e) { /* sans importance */ } }
+    sheet.remove(); sheet = null; document.documentElement.classList.remove('sheet-open'); behindSheet(false);
+    if (sheetFrom && document.contains(sheetFrom)) { try { sheetFrom.focus({preventScroll: true}); } catch (e) { /* sans importance */ } }
+    sheetFrom = null;
+    setTimeout(applyUpdate, 0);
+  }
+  /* Derrière la feuille, la page ne reçoit ni le toucher, ni le clavier, ni le lecteur d'écran. */
+  function behindSheet(on) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === sheet || el.tagName === 'SCRIPT') return;
+      if (on) { if (!el.inert) { el.inert = true; el.setAttribute('data-behind', ''); } }
+      else if (el.hasAttribute('data-behind')) { el.inert = false; el.removeAttribute('data-behind'); }
+    });
+  }
+  /* Tab tourne dans la feuille : du dernier bouton au premier, et retour. */
+  function sheetTab(ev) {
+    if (ev.key !== 'Tab' || !sheet) return;
+    var box = sheet.querySelector('.sheet');
+    var stops = Array.prototype.filter.call(box.querySelectorAll('a[href], button, input, select, textarea, [tabindex="0"]'), function (el) {
+      return !el.disabled && !el.hidden && el.getClientRects().length;
+    });
+    var at = stops.indexOf(document.activeElement);
+    if (!stops.length) { ev.preventDefault(); box.focus(); return; }
+    if (ev.shiftKey && at <= 0) { ev.preventDefault(); stops[stops.length - 1].focus(); }
+    else if (!ev.shiftKey && (at === -1 || at === stops.length - 1)) { ev.preventDefault(); stops[0].focus(); }
+  }
+  function openSheet(title, parts, outside) {
+    var from = sheet ? sheetFrom : document.activeElement;
+    if (sheet) { sheet.remove(); sheet = null; }
+    sheetFrom = from;
+    var x = h('button', {type: 'button', class: 'sheet-x', 'aria-label': t('close'), onclick: closeSheet}, icon('close'));
+    var box = h('section', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sheet-title', tabindex: '-1'},
+      h('div', {class: 'sheet-head'}, h('h2', {id: 'sheet-title', text: title}), x), parts);
+    sheet = h('div', {class: 'sheet-back', onclick: function (ev) { if (ev.target === sheet) closeSheet(); }}, box, outside);
+    document.body.appendChild(sheet); document.documentElement.classList.add('sheet-open'); behindSheet(true);
+    if (!sheetStep()) { try { history.pushState({sheet: 1}, ''); } catch (e) { /* sans importance */ } }
+    try { box.focus({preventScroll: true}); } catch (e) { /* sans importance */ }
+  }
+  function istep(n, ic, title, sub) {
+    return h('li', {class: 'istep'}, h('span', {class: 'ic'}, ic, h('span', {class: 'n', 'aria-hidden': 'true', text: String(n)})),
+      h('span', {class: 'tx'}, h('b', {text: title}), sub ? h('span', {text: sub}) : null));
+  }
+  function appIcon() { return h('img', {src: 'icon-192.png', alt: '', width: '40', height: '40'}); }
+  function promptInstall() {
+    var p = deferredInstall; if (!p) return;
+    deferredInstall = null;
+    try {
+      p.prompt();
+      p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') closeSheet(); else if (sheet) installSheet(); refreshHome(); }).catch(function () {});
+    } catch (e) { installSheet(); }
+  }
+  /* Le bouton « Installer » : fenêtre du système si elle est disponible, sinon la feuille d'explication. */
+  function askInstall() {
+    var pf = platform();
+    if (pf.kind === 'installed') return;
+    if (deferredInstall && pf.kind === 'android') promptInstall(); else installSheet();
+  }
+  function installSheet() {
+    var pf = platform();
+    if (pf.kind === 'installed') { closeSheet(); return; }
+    var copyBtn = h('button', {type: 'button', class: 'btn wide', onclick: function () { copyLink(copyBtn); }}, icon('copy'), t('copy'));
+    var link = h('p', {class: 'linkbox', text: installLink().replace(/^https?:\/\//, '')});
+    if (pf.kind === 'ios-other' || pf.kind === 'android-other') {
+      var ios = pf.kind === 'ios-other';
+      openSheet(t(ios ? 'safariT' : 'chromeT'), [h('p', {class: 'lead', text: t(ios ? 'safariLead' : 'chromeLead')}), link, copyBtn,
+        ios ? h('p', {class: 'callout', text: t('iosNote')}) : null]);
+      return;
+    }
+    if (pf.kind === 'ios') {
+      allItems().catch(function () { return []; }).then(function (items) {
+        var modern = pf.version >= 26 && !pf.pad;
+        var first = modern ? istep(1, icon('dots'), t('iosDots'), t('iosDotsSub')) : istep(1, icon('share'), t('iosShare'), t(pf.pad ? 'iosShareSubPad' : 'iosShareSub'));
+        var has = items.length ? h('div', {class: 'callout warn', role: 'note'}, h('span', {text: t('iosHas')}),
+          h('a', {class: 'btn sec', href: '#/archive', text: t('backupGo'), onclick: function (ev) {
+            /* Le pas d'historique de la feuille devient celui de l'archive : « retour » ramène au carnet. */
+            ev.preventDefault(); var step = sheetStep(); closeSheet(true);
+            if (step) { try { history.replaceState(null, '', '#/archive'); route(); return; } catch (e) { /* on passe par l'adresse */ } }
+            location.hash = '#/archive';
+          }})) : h('p', {class: 'callout', text: t('iosNote')});
+        /* La flèche montre où est le bouton dans Safari : en bas sur iPhone, en haut à droite sur iPad. */
+        var pointer = h('p', {class: 'pointer' + (pf.pad ? ' up' : (modern ? ' right' : '')), 'aria-hidden': 'true'}, h('span', {text: t(pf.pad ? 'here' : 'hereBar')}), icon('down'));
+        openSheet(t('insT'), [
+          h('p', {class: 'lead', text: t('insLead')}),
+          h('ol', {class: 'isteps'}, first, istep(2, icon('addhome'), t('iosAdd'), t('iosAddSub')), istep(3, appIcon(), t('iosOpen'), t('iosOpenSub'))),
+          h('p', {class: 'alt', text: t(modern ? 'iosAltNew' : 'iosAltOld') + ' ' + t('iosNoMenu')}),
+          has,
+          pf.pad ? null : pointer], pf.pad ? pointer : null);
+      });
+      return;
+    }
+    if (pf.kind === 'android') {
+      openSheet(t('insT'), deferredInstall ? [
+        h('p', {class: 'lead', text: t('andLead')}),
+        h('button', {type: 'button', class: 'btn wide install-now', onclick: promptInstall}, icon('install'), t('installApp'))
+      ] : [
+        h('p', {class: 'lead', text: t('insLead')}),
+        h('ol', {class: 'isteps'}, istep(1, icon('vdots'), t('andMenu'), t('andMenuSub')), istep(2, icon('install'), t('andAdd'), t('andAddSub')), istep(3, appIcon(), t('iosOpen'), t('iosOpenSub')))]);
+      return;
+    }
+    openSheet(t('installPhone'), [
+      h('p', {class: 'lead', text: t('pcLead')}),
+      h('div', {class: 'qr'}, h('img', {src: '../img/terrain/qr.svg', alt: 'QR : ' + installLink().replace(/^https?:\/\//, ''), width: '156', height: '156'})),
+      h('p', {class: 'alt', text: t('pcOr')}), link, copyBtn,
+      deferredInstall ? h('button', {type: 'button', class: 'btn sec wide install-now', onclick: promptInstall}, icon('install'), t('pcBtn')) : null]);
+  }
+  function refreshHome() { if (!leave && (location.hash || '#/') === '#/') route(); }
+  function installBar() {
+    var pf = platform();
+    if (pf.kind === 'installed' || getLS('ct-installed', '') || getLS('ct-install-later', '')) return null;
+    var bar = h('div', {class: 'installbar'},
+      h('button', {type: 'button', class: 'go', onclick: askInstall}, icon('install'),
+        h('span', null, h('span', {class: 't', text: t(pf.kind === 'desktop' ? 'installPhone' : 'installApp')}), h('span', {class: 'd', text: t('installSub')}))),
+      h('button', {type: 'button', class: 'x', 'aria-label': t('later'), title: t('later'), onclick: function () { setLS('ct-install-later', '1'); bar.remove(); }}, icon('close')));
+    return bar;
+  }
+  function seg(name, options, value, label) {
+    return h('div', {class: 'seg', role: 'radiogroup', 'aria-label': label}, options.map(function (o) {
+      return h('label', null, h('input', {type: 'radio', name: name, value: o[0], checked: o[0] === value}), h('span', null, o[1]));
+    }));
+  }
+  function field(label, input, hint) { return h('label', {class: 'f'}, h('span', {class: 'fl', text: label}), input, hint ? h('span', {class: 'hint', text: hint}) : null); }
+  function val(form, name) { var el = form.elements[name]; return el ? String(el.value || '').trim() : ''; }
+  function fileInput(attrs, onfiles) {
+    var input = h('input', Object.assign({type: 'file'}, attrs));
+    input.addEventListener('change', function () { var files = Array.prototype.slice.call(input.files || []); input.value = ''; if (files.length) onfiles(files); });
+    return input;
+  }
+  var ACCEPT_AUDIO = 'audio/*,.m4a,.mp3,.wav,.aac,.ogg,.amr,.3gp';
+
+  /* -------- accueil */
+  /* Seconde ligne d'un résultat : là où le mot a été trouvé (heure et lieu, sinon le passage du texte, l'enquête ou le code). */
+  function found(e, meta, q) {
+    var hit = marked(meta, q); if (hit) return hit;
+    if (marked(titleOf(e), q)) return null;
+    return passage(e.text, q) || marked(e.folder, q) || marked(e.link, q);
+  }
+  function row(e, dated, q) {
+    var first = e.att.filter(function (a) { return a.thumb; })[0];
+    var lead = first ? h('img', {class: 'thumb', src: first.thumb, alt: ''}) : h('span', {class: 'tag'}, icon(e.type === 'note' ? 'note' : e.type));
+    var photos = e.att.filter(function (a) { return a.kind === 'photo'; }).length, others = e.att.length - photos;
+    var bits = [fmtTime(e.created_at)];
+    /* Une note épinglée sort de son jour : sa ligne porte donc la date. */
+    if (dated) { try { bits.unshift(new Date(e.created_at).toLocaleDateString(lang, {day: 'numeric', month: 'short'})); } catch (err) { bits.unshift(localDay(e.created_at)); } }
+    if (e.place) bits.push(e.place);
+    if (photos) bits.push(plural(photos, t('nPhotos')));
+    if (others) bits.push(plural(others, t('nFiles')));
+    return h('li', null, h('a', {class: 'row', href: '#/e/' + e.id}, lead,
+      h('span', {class: 'body'}, h('span', {class: 'l1'}, (q && marked(titleOf(e), q)) || titleOf(e)), h('span', {class: 'l2'}, (q && found(e, bits.join(' · '), q)) || bits.join(' · '))),
+      e.archived_at ? null : h('span', {class: 'dot', role: 'img', 'aria-label': t('notArchived'), title: t('notArchived')})));
+  }
+  function home() {
+    allItems().then(function (items) {
+      var folders = [], seen = {};
+      items.forEach(function (e) { if (e.folder && !seen[e.folder]) { seen[e.folder] = 1; folders.push(e.folder); } });
+      var current = getLS('ct-view', '*'); if (current !== '*' && !seen[current]) current = '*';
+      var listBox = h('div', {class: 'days'});
+      var searchInput = h('input', {type: 'search', name: 'q', placeholder: t('search'), 'aria-label': t('search'), autocomplete: 'off', enterkeyhint: 'search'});
+      function paint() {
+        var q = fold(searchInput.value.trim());
+        var shown = items.filter(function (e) {
+          if (current !== '*' && e.folder !== current) return false;
+          return !q || fold([e.title, e.text, e.place, e.folder, e.link].join(' ')).indexOf(q) >= 0;
+        });
+        listBox.textContent = '';
+        if (!shown.length) {
+          if (items.length) { listBox.appendChild(h('p', {class: 'empty', text: t('noResult')})); return; }
+          /* Premier lancement : une phrase et un exemple de note, qui n'est pas enregistré. */
+          listBox.appendChild(h('div', {class: 'first'}, h('p', {class: 'empty', text: t('empty')}),
+            h('div', {class: 'example', 'aria-label': t('exTag')}, h('span', {class: 'extag', text: t('exTag')}), h('span', {class: 'ext', text: t('exTitle')}),
+              h('span', {class: 'exm', text: t('exMeta')}), h('span', {class: 'exb', text: t('exText')}),
+              h('span', {class: 'exph', 'aria-hidden': 'true'}, h('span', null, icon('photo')), h('span', null, icon('photo'))))));
+          return;
+        }
+        var day = null, ul = null;
+        if (q) listBox.appendChild(h('p', {class: 'found', role: 'status', text: plural(shown.length, t('nNotes'))}));
+        /* Les notes épinglées d'abord, dans leur groupe ; les autres par jour. L'archive, elle, garde l'ordre des dates. */
+        var pins = shown.filter(function (e) { return e.pinned; });
+        if (pins.length) listBox.appendChild(h('section', {class: 'day pinned'}, h('h2', {text: t('pinned')}), h('ul', {class: 'list'}, pins.map(function (e) { return row(e, true, q); }))));
+        shown.forEach(function (e) {
+          if (e.pinned) return;
+          var d = localDay(e.created_at);
+          if (d !== day) { day = d; ul = h('ul', {class: 'list'}); listBox.appendChild(h('section', {class: 'day'}, h('h2', {text: dayLabel(d)}), ul)); }
+          ul.appendChild(row(e, false, q));
+        });
+      }
+      searchInput.addEventListener('input', paint);
+      function tile(type, label, attrs) {
+        return h('label', {class: 'tile'}, icon(type), h('span', {text: label}),
+          fileInput(Object.assign({'aria-label': label}, attrs), function (files) { incoming = files; location.hash = '#/new/' + type; }));
+      }
+      var chips = folders.length ? h('div', {class: 'chips', role: 'group', 'aria-label': t('folder')}, [['*', t('allFolders')]].concat(folders.map(function (f) { return [f, f]; })).map(function (c) {
+        return h('button', {type: 'button', class: 'chip' + (c[0] === current ? ' on' : ''), 'aria-pressed': c[0] === current ? 'true' : 'false', onclick: function () {
+          current = c[0]; setLS('ct-view', current);
+          Array.prototype.forEach.call(chips.children, function (b) { var on = b === this; b.className = 'chip' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }, this);
+          paint();
+        }}, c[1]);
+      })) : null;
+      var pending = items.filter(function (e) { return !e.archived_at; }).length;
+      var content = [
+        h('section', {class: 'hero'},
+          installBar(),
+          h('a', {class: 'newnote', href: '#/new/note'}, icon('plus'), h('span', null, h('span', {class: 't', text: t('newNote')}), h('span', {class: 'd', text: t('newNoteD')}))),
+          h('div', {class: 'tiles'},
+            tile('photo', t('photo'), {accept: 'image/*', multiple: true}),
+            tile('audio', t('audio'), {accept: ACCEPT_AUDIO}),
+            tile('document', t('doc'), {accept: 'image/*,application/pdf', multiple: true})),
+          h('p', {class: 'keep'}, icon('lock'), h('span', null, h('strong', {text: t('keep')}), ' ' + t('keepSub')))),
+        reminder(items),
+        items.length ? h('div', {class: 'searchbox'}, icon('search'), searchInput) : null,
+        chips,
+        listBox,
+        items.length && pending ? h('div', {class: 'backup'},
+          h('p', {class: 'legend'}, h('span', {class: 'dot'}), ' ' + pending + ' ' + t('notArchived')),
+          h('p', {class: 'note', text: t('backupHint')}),
+          h('a', {class: 'link', href: '#/archive', text: t('backupGo') + ' ›'})) : null,
+        QA ? h('p', {class: 'qa-note', text: t('qaNote')}) : null,
+        /* Chaque morceau tient sur une ligne avec son séparateur : aucune ligne ne commence par un point médian. */
+        h('p', {class: 'foot'}, h('span', null, t('free') + ' ·'), ' ', h('span', null, t('offline') + ' ·'), ' ',
+          h('span', null, h('a', {href: GUIDE[lang] || GUIDE.fr, text: t('guide')}), ' ·'), ' ', h('span', null, t('about') + ' ' + VERSION))
+      ];
+      shell({tab: 'home', cls: 'is-home', h1: t('tabHome')}, content);
+      paint();
+    }).catch(fail);
+  }
+  /* « N notes hors archive depuis le … » : dès qu'une note attend depuis plus de sept jours, ou que dix notes attendent.
+     La date est celle de la plus ancienne écriture qui n'est dans aucune archive. La croix masque la ligne une semaine. */
+  var WEEK = 7 * 86400000;
+  function reminder(items) {
+    var open = items.filter(function (e) { return !e.archived_at; }), now = Date.now(), oldest = now;
+    if (!open.length) return null;
+    var later = Number(getLS('ct-remind-later', '0')) || 0;
+    if (later && later <= now && now - later < WEEK) return null;
+    open.forEach(function (e) { var at = Date.parse(e.updated_at || e.created_at); if (!isNaN(at) && at < oldest) oldest = at; });
+    if (open.length < 10 && now - oldest < WEEK) return null;
+    var box = h('div', {class: 'remind', role: 'note'},
+      h('div', {class: 'body'}, h('p', {text: plural(open.length, t('remind')).replace('{d}', fmtDay(oldest))}),
+        h('a', {class: 'link', href: '#/archive', text: t('remindGo') + ' ›'})),
+      h('button', {type: 'button', class: 'x', 'aria-label': t('remindLater'), title: t('remindLater'), onclick: function () { setLS('ct-remind-later', String(Date.now())); box.remove(); }}, icon('close')));
+    return box;
+  }
+  function installCard() {
+    return h('section', {class: 'card'}, h('h2', null, t('install')),
+      h('button', {class: 'btn', type: 'button', onclick: askInstall}, icon('install'), t(platform().kind === 'desktop' ? 'installPhone' : 'installApp')),
+      isIOS() ? h('p', {class: 'note', text: t('iosNote')}) : null);
+  }
+
+  /* -------- une note : tout s'enregistre à mesure */
+  function blank(type) {
+    return {v: 2, id: uuid(), type: T.fr.types[type] ? type : 'note', created_at: new Date().toISOString(), updated_at: null, title: '', text: '', place: '',
+            folder: getLS('ct-folder', ''), att: [], kind: 'observation', link: '', people: 'unknown', doc_type: 'other', exported_at: null, archived_at: null};
+  }
+  function isEmpty(e) { return !(e.title || '').trim() && !(e.text || '').trim() && !e.att.length; }
+  function ingest(f) {
+    if (f.size > MAX_FILE) return Promise.reject(new Error('tooBig'));
+    var id = uuid(), taken = f.lastModified ? new Date(f.lastModified).toISOString() : null;
+    var isImage = /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name || '');
+    if (isImage) {
+      return processImage(f).then(function (p) {
+        return sha256(p.buf).then(function (digest) {
+          var list = [{id: id, mime: 'image/jpeg', buf: p.buf}];
+          if (p.med) list.push({id: id + '/m', mime: 'image/jpeg', buf: p.med, width: p.mw, height: p.mh});
+          return {files: list, att: {id: id, kind: 'photo', name: (f.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', size: p.buf.byteLength, sha256: digest,
+                  captured_at: taken, width: p.width, height: p.height, thumb: p.thumb}};
+        });
+      }, function (e) { var err = new Error('badImage'); err.cause = e; throw err; });
+    }
+    return readAs(f).then(function (buf) {
+      return sha256(buf).then(function (digest) {
+        var mime = f.type || 'application/octet-stream';
+        var isAudio = /^audio\//.test(mime) || /\.(m4a|mp3|wav|aac|ogg|oga|amr|3gp|flac|caf|aiff?|weba)$/i.test(f.name || '');
+        return {files: [{id: id, mime: mime, buf: buf}],
+                att: {id: id, kind: isAudio ? 'audio' : 'file', name: f.name || '', mime: mime, size: buf.byteLength, sha256: digest, captured_at: taken, width: 0, height: 0, thumb: ''}};
+      });
+    });
+  }
+  function editor(id, type) {
+    (id ? getItem(id) : Promise.resolve(null)).then(function (found) {
+      if (id && !found) { location.replace('#/'); return; }
+      var e = found || blank(type), persisted = !!found, changed = false, gone = false, busy = 0;
+      var chain = Promise.resolve(), queue = Promise.resolve(), timer = null;
+      var status = h('span', {class: 'savestate' + (persisted ? ' is-ok' : ''), role: 'status', text: persisted ? t('saved') : ''});
+      function touch() {
+        changed = true; e.updated_at = new Date().toISOString(); e.archived_at = null; e.exported_at = null;
+        status.textContent = t('saving'); status.classList.remove('is-ok'); clearTimeout(timer); timer = setTimeout(flush, 400);
+      }
+      function flush() {
+        clearTimeout(timer);
+        if (gone || !changed) return chain;
+        if (isEmpty(e) && !persisted) return chain;
+        changed = false;
+        /* La copie se prend au moment d'écrire, après un éventuel ajout de fichier en cours : aucune pièce jointe ne s'efface. */
+        var snap = null;
+        chain = chain.then(function () { snap = JSON.parse(JSON.stringify(e)); return putItem(snap); }).then(function () {
+          persisted = true; setLS('ct-folder', snap.folder || ''); askPersist();
+          if (!gone && !sheet && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(stateNow(), '', '#/e/' + e.id);
+          if (!changed) { status.textContent = t('saved') + ' · ' + fmtTime(new Date().toISOString()); status.classList.add('is-ok'); }
+        }).catch(function (err) { changed = true; status.textContent = t('error'); fail(err); });
+        return chain;
+      }
+      /* Un fichier n'apparaît dans la note qu'une fois écrit avec elle, d'un seul geste. S'il n'y a plus de place, il n'apparaît pas. */
+      function attach(a, files) {
+        clearTimeout(timer);
+        var snap = JSON.parse(JSON.stringify(e)), now = new Date().toISOString();
+        snap.att.push(a); snap.updated_at = now; snap.archived_at = null; snap.exported_at = null;
+        var wasChanged = changed; changed = false; status.textContent = t('saving');
+        var p = chain.then(function () { return putEntry(snap, files); });
+        chain = p.then(function () {
+          persisted = true; e.att.push(a); e.updated_at = now; e.archived_at = null; e.exported_at = null; askPersist();
+          if (!gone && !sheet && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(stateNow(), '', '#/e/' + e.id);
+          if (!changed) { status.textContent = t('saved') + ' · ' + fmtTime(now); status.classList.add('is-ok'); }
+        }, function () {
+          status.textContent = t('error');
+          if (wasChanged || changed) { changed = true; timer = setTimeout(flush, 400); }
+        });
+        return p.then(function () { return chain; });
+      }
+      flushNow = flush;
+      leave = function () {
+        flushNow = null;
+        return queue.then(flush).then(function () { if (!gone && isEmpty(e)) return delEntry(e); });
+      };
+
+      var titleIn = h('input', {type: 'text', name: 'title', class: 'title-in', value: e.title, placeholder: t('titlePh'), 'aria-label': t('title'), autocomplete: 'off', enterkeyhint: 'next', maxlength: '160'});
+      var ta = h('textarea', {name: 'text', placeholder: t('textPh'), 'aria-label': t('text'), rows: '6'}); ta.value = e.text;
+      function grow() { ta.style.height = 'auto'; ta.style.height = Math.max(160, ta.scrollHeight + 2) + 'px'; }
+      /* L'heure du téléphone, à l'instant du toucher, là où se trouve le curseur ; à la ligne si le curseur n'est pas en début
+         de ligne. Le curseur reste dans le texte, juste après l'heure : le clavier ne se referme pas. */
+      function stamp() {
+        var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+        if (typeof a !== 'number' || typeof b !== 'number' || a > b) a = b = v.length;
+        /* Une espace suit déjà le curseur : on la garde comme séparateur au lieu d'en ajouter une seconde. */
+        var spaced = v.charAt(b) === ' ';
+        var s = (a > 0 && v.charAt(a - 1) !== '\n' ? '\n' : '') + fmtTime(new Date().toISOString()).replace(/[\u00a0\u202f]/g, ' ') + (spaced ? '' : ' ');
+        var to = a + s.length + (spaced ? 1 : 0);
+        try { ta.focus({preventScroll: true}); } catch (e) { ta.focus(); }
+        if (ta.setRangeText) ta.setRangeText(s, a, b, 'end'); else ta.value = v.slice(0, a) + s + v.slice(b);
+        ta.setSelectionRange(to, to);
+        ta.dispatchEvent(new Event('input', {bubbles: true}));
+      }
+      /* « 312 mots · 2 photos · 1 audio » : une seule ligne, de hauteur fixe. */
+      var count = h('p', {class: 'count'});
+      function paintCount() {
+        var n = {photo: 0, audio: 0, file: 0};
+        e.att.forEach(function (a) { n[a.kind === 'photo' ? 'photo' : (a.kind === 'audio' ? 'audio' : 'file')]++; });
+        var bits = [plural((ta.value.match(/\S+/g) || []).length, t('nWords'))];
+        if (n.photo) bits.push(plural(n.photo, t('nPhotos')));
+        if (n.audio) bits.push(plural(n.audio, t('nAudio')));
+        if (n.file) bits.push(plural(n.file, t('nFiles')));
+        count.textContent = bits.join(' · ');
+      }
+      var tools = h('div', {class: 'tools'}, count,
+        /* mousedown annulé : le bouton ne prend pas le curseur au texte. */
+        h('button', {type: 'button', class: 'stamp', 'aria-label': t('stamp'), title: t('stamp'), onmousedown: function (ev) { ev.preventDefault(); }, onclick: stamp}, icon('clock')));
+      /* Épingler ne change pas le contenu : la note reste « dans l'archive » si elle y était. */
+      var pinBtn = h('button', {type: 'button', class: 'btn sec pin', onclick: function () {
+        if (e.pinned) delete e.pinned; else e.pinned = true;
+        paintPin(); changed = true; status.textContent = t('saving'); status.classList.remove('is-ok'); flush();
+      }});
+      function paintPin() { pinBtn.textContent = ''; append(pinBtn, [icon('pin'), t(e.pinned ? 'unpin' : 'pin')]); }
+      paintPin();
+      /* Partager : la fenêtre du téléphone, avec le document Word et les photos si l'appareil sait partager des fichiers ;
+         sinon le document Word est téléchargé. Si le téléphone exige un nouveau toucher, une feuille propose les deux. */
+      var sharing = false;
+      var shareBtn = h('button', {type: 'button', class: 'btn sec share', disabled: isEmpty(e), onclick: function () {
+        if (sharing || isEmpty(e)) return;
+        sharing = true; working = true; shareBtn.disabled = true;
+        queue.then(flush).then(function () { return buildNote(JSON.parse(JSON.stringify(e))); }).then(function (res) {
+          var doc = null, set = null, blob = new Blob([res.bytes], {type: DOCX});
+          try {
+            doc = new File([res.bytes], res.name, {type: DOCX});
+            var all = [doc].concat(res.photos.map(function (p) { return new File([p.data], p.name, {type: 'image/jpeg'}); }));
+            if (navigator.share && navigator.canShare) set = navigator.canShare({files: all}) ? all : (navigator.canShare({files: [doc]}) ? [doc] : null);
+          } catch (err) { set = null; }
+          function get() { saveAs(blob, res.name); toast(t('wordSaved')); }
+          if (!set) { get(); return null; }
+          var data = {files: set, title: titleOf(e)};
+          return navigator.share(data).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            if (gone || !document.contains(shareBtn)) return;
+            openSheet(t('noteReady'), [h('p', {class: 'fileline', text: res.name + ' · ' + fmtSize(blob.size)}),
+              h('button', {type: 'button', class: 'btn wide', onclick: function () { navigator.share(data).then(closeSheet, function (e2) { if (!e2 || e2.name !== 'AbortError') get(); }); }}, icon('share'), t('shareGo')),
+              h('a', {class: 'btn sec wide', href: URL.createObjectURL(blob), download: res.name, onclick: function () { setTimeout(closeSheet, 0); }}, t('wordGet'))]);
+          });
+        }).catch(fail).then(function () { sharing = false; working = false; shareBtn.disabled = isEmpty(e); });
+      }}, icon('share'), t('shareNote'));
+      var whenIn = h('input', {type: 'datetime-local', name: 'when', value: localInput(e.created_at)});
+      var placeIn = h('input', {type: 'text', name: 'place', value: e.place, placeholder: t('placePh'), autocomplete: 'off', maxlength: '200'});
+      var folderIn = h('input', {type: 'text', name: 'folder', value: e.folder, placeholder: t('folderPh'), autocomplete: 'off', list: 'folders', maxlength: '80'});
+      var folderList = h('datalist', {id: 'folders'});
+      allItems().then(function (xs) { var s = {}; xs.forEach(function (x) { if (x.folder && !s[x.folder]) { s[x.folder] = 1; folderList.appendChild(h('option', {value: x.folder})); } }); });
+      var grid = h('div', {class: 'att'}), busyLine = h('p', {class: 'note busy', hidden: true, text: t('wait')});
+      function paintAtt() {
+        grid.textContent = '';
+        e.att.forEach(function (a) {
+          var rm = h('button', {type: 'button', class: 'rm', 'aria-label': t('remove') + ' : ' + (a.name || a.kind), onclick: function () {
+            if (!window.confirm(t('removeQ'))) return;
+            e.att = e.att.filter(function (x) { return x.id !== a.id; }); paintAtt(); touch();
+            flush().then(function () { return delFiles([a.id]); }).catch(fail);
+          }}, icon('close'));
+          if (a.kind === 'photo') grid.appendChild(h('div', {class: 'ph'}, a.thumb ? h('img', {src: a.thumb, alt: a.name || t('photo')}) : null, rm));
+          else grid.appendChild(h('div', {class: 'fl-row'}, h('span', {class: 'tag'}, icon(a.kind === 'audio' ? 'audio' : 'document')),
+            h('span', {class: 'body'}, h('span', {class: 'l1', text: a.name || T[lang].types[a.kind === 'audio' ? 'audio' : 'document']}), h('span', {class: 'l2', text: fmtSize(a.size)})), rm));
+        });
+        grid.hidden = !e.att.length;
+        shareBtn.disabled = sharing || isEmpty(e); paintCount();
+      }
+      function addFiles(files) {
+        files.forEach(function (f) {
+          busy++; uploads++; busyLine.hidden = false;
+          queue = queue.then(function () { return ingest(f); }).then(function (got) {
+            if (gone) return;
+            return attach(got.att, got.files).then(paintAtt);
+          }).catch(function (err) {
+            if (err && (err.message === 'tooBig' || err.message === 'badImage')) toast(t(err.message)); else fail(err);
+          }).then(function () { busy--; uploads--; busyLine.hidden = busy <= 0; });
+        });
+      }
+      var more = h('details', {class: 'more'}, h('summary', null, t('more')), h('div', {class: 'more-body'},
+        h('p', {class: 'hint', text: t('moreHint')}),
+        h('div', {class: 'lab'}, h('span', {class: 'fl', text: t('kind')}), seg('kind', [['observation', t('observation')], ['interpretation', t('interpretation')], ['reflexivite', t('reflexivite')]], e.kind, t('kind'))),
+        field(t('link'), h('input', {type: 'text', name: 'link', value: e.link, placeholder: t('linkPh'), autocapitalize: 'characters', autocomplete: 'off', maxlength: '80'}), t('linkHint')),
+        h('div', {class: 'lab'}, h('span', {class: 'fl', text: t('people')}), seg('people', [['yes', t('yes')], ['no', t('no')], ['unknown', t('unknown')]], e.people, t('people'))),
+        e.type === 'document' ? field(t('docType'), h('select', {name: 'doc_type'}, [['consent', t('dConsent')], ['notice', t('dNotice')], ['other', t('dOther')]].map(function (o) {
+          return h('option', {value: o[0], selected: o[0] === e.doc_type}, o[1]);
+        }))) : null));
+      var form = h('form', {novalidate: true, class: 'entry'},
+        titleIn, field(t('when'), whenIn), h('div', {class: 'writing'}, ta, tools), grid, busyLine,
+        /* Trois gestes distincts : l'appareil photo, la galerie, un fichier. Aucun n'est imposé. */
+        h('div', {class: 'adders'},
+          h('label', {class: 'filebtn camera'}, icon('photo'), h('span', {text: t('addCamera')}), fileInput({accept: 'image/*', capture: 'environment', 'aria-label': t('addCamera')}, addFiles)),
+          h('label', {class: 'filebtn gallery'}, icon('gallery'), h('span', {text: t('addPhoto')}), fileInput({accept: 'image/*', multiple: true, 'aria-label': t('addPhoto')}, addFiles)),
+          h('label', {class: 'filebtn sec'}, icon('clip'), h('span', {text: t('addFile')}), fileInput({multiple: true, 'aria-label': t('addFile')}, addFiles))),
+        h('p', {class: 'note', text: t('gps') + ' ' + t('fileHint')}),
+        field(t('place'), placeIn, t('placeHint')),
+        field(t('folder'), folderIn, t('folderHint')), folderList,
+        more,
+        h('div', {class: 'acts'}, pinBtn, shareBtn),
+        h('button', {class: 'btn', type: 'submit'}, t('done')),
+        h('p', {class: 'note center', text: t('autosave')}),
+        h('button', {class: 'btn danger', type: 'button', onclick: function () {
+          if (!window.confirm(t('delQ'))) return;
+          gone = true; clearTimeout(timer);
+          chain.then(function () { return queue; }).then(function () { return delEntry(e); }).then(function () { toast(t('deleted')); toList(); }).catch(fail);
+        }}, t('del')));
+      form.addEventListener('input', function (ev) {
+        e.title = titleIn.value; e.text = ta.value; e.place = placeIn.value.trim(); e.folder = folderIn.value.trim();
+        /* Seul le champ de date change la date : sinon l'heure exacte (secondes) est gardée, et l'ordre des notes avec elle. */
+        if (ev.target === whenIn && whenIn.value) { var d = new Date(whenIn.value); if (!isNaN(d.getTime()) && d.getFullYear() >= 2000 && d.getFullYear() <= 2100) e.created_at = d.toISOString(); }
+        e.kind = val(form, 'kind') || e.kind; e.link = val(form, 'link'); e.people = val(form, 'people') || e.people;
+        if (form.elements.doc_type) e.doc_type = val(form, 'doc_type') || e.doc_type;
+        grow(); touch(); shareBtn.disabled = sharing || isEmpty(e); paintCount();
+        if (ev.target === ta && ta.selectionEnd >= ta.value.length - 1) reveal(ta, true);
+      });
+      form.addEventListener('focusin', function (ev) {
+        var el = ev.target; if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.type === 'file' || el.type === 'radio') return;
+        setTimeout(function () { if (document.activeElement === el && el !== ta) reveal(el); }, 350);
+      });
+      form.addEventListener('submit', function (ev) { ev.preventDefault(); if (!isEmpty(e)) toast(t('saved')); toList(); });
+      titleIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ta.focus(); } });
+      shell({back: '#/', onback: function (ev) { ev.preventDefault(); toList(); }, right: status, cls: 'is-entry', h1: found ? titleOf(e) : t('newNote')}, form);
+      paintAtt(); grow();
+      if (incoming) { var files = incoming; incoming = null; addFiles(files); }
+      else if (!found && e.type === 'note') titleIn.focus();
+    }).catch(fail);
+  }
+
+  /* -------- archive */
+  function outcome(out, res, labels, key, after) {
+    var file = null; try { file = new File([res.blob], res.name, {type: 'application/zip'}); } catch (e) { file = null; }
+    var url = URL.createObjectURL(res.blob);
+    function done() { mark(res.ids, res.at, key).then(after).catch(fail); }
+    out.appendChild(h('p', {class: 'ok', text: labels.ready + ' · ' + (labels.next ? plural(res.count, t('nNotes')) : res.count) + ' · ' + fmtSize(res.blob.size)}));
+    out.appendChild(h('p', {class: 'fileline', text: res.name}));
+    var canShare = false; try { canShare = !!(file && navigator.canShare && navigator.canShare({files: [file]})); } catch (e) { canShare = false; }
+    if (canShare) {
+      out.appendChild(h('button', {class: 'btn', type: 'button', onclick: function () {
+        navigator.share({files: [file], title: res.name}).then(done).catch(function () { /* partage annulé */ });
+      }}, labels.share));
+    }
+    out.appendChild(h('a', {class: 'btn' + (canShare ? ' sec' : ''), href: url, download: res.name, onclick: done}, labels.download));
+    if (labels.next) out.appendChild(h('section', {class: 'card next'}, h('h2', null, t('nextT')),
+      h('ol', {class: 'steps'}, h('li', null, canShare ? t(isIOS() ? 'nextIos' : 'nextAndroid') : t('nextDl')), h('li', null, t('nextPc')))));
+    return url;
+  }
+  function archiveView() {
+    allItems().then(function (items) {
+      var folders = [], seen = {};
+      items.forEach(function (e) { if (e.folder && !seen[e.folder]) { seen[e.folder] = 1; folders.push(e.folder); } });
+      var out = h('div', {class: 'btns', 'aria-live': 'polite'}), lastUrl = null;
+      var hasNew = items.some(function (e) { return !e.archived_at; }), hasOld = items.some(function (e) { return e.archived_at; });
+      var first = items.length ? localDay(items[items.length - 1].created_at) : '', last = items.length ? localDay(items[0].created_at) : '';
+      var fromIn = h('input', {type: 'date', name: 'from', value: first}), toIn = h('input', {type: 'date', name: 'to', value: last});
+      var period = h('div', {class: 'two', hidden: true}, field(t('from'), fromIn), field(t('to'), toIn));
+      var est = h('p', {class: 'note'});
+      var buildBtn = h('button', {class: 'btn', type: 'submit', disabled: !items.length}, t('build'));
+      var scopeBox = h('div', {class: 'choices', role: 'radiogroup', 'aria-label': t('scope')}, [['all', t('scAll')], ['new', t('scNew')], ['period', t('scPeriod')]].map(function (o) {
+        return h('label', {class: 'choice'}, h('input', {type: 'radio', name: 'scope', value: o[0], checked: o[0] === (hasNew && hasOld ? 'new' : 'all')}), h('span', null, o[1]));
+      }));
+      var folderSel = folders.length ? field(t('whichFolder'), h('select', {name: 'folder'}, h('option', {value: '*'}, t('anyFolder')), folders.map(function (f) { return h('option', {value: f}, f); }))) : null;
+      var form = h('form', {novalidate: true},
+        h('h1', {class: 'h1', text: t('archT')}), h('p', {class: 'lead', text: t('archLead')}),
+        h('div', {class: 'lab'}, h('span', {class: 'fl', text: t('scope')}), scopeBox), period, folderSel, est, buildBtn, out);
+      function options() { return {scope: val(form, 'scope') || 'all', from: fromIn.value, to: toIn.value, folder: form.elements.folder ? form.elements.folder.value : '*'}; }
+      function recount() {
+        var o = options(); period.hidden = o.scope !== 'period';
+        var chosen = pickForArchive(items, o);
+        est.textContent = items.length ? plural(chosen.length, t('nNotes')) + ' · ' + t('estimate').toLowerCase() + ' ' + fmtSize(sizeOf(chosen)) : t('archEmpty');
+      }
+      form.addEventListener('change', function () { out.textContent = ''; recount(); });
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault(); if (buildBtn.disabled) return;
+        buildBtn.disabled = true; buildBtn.textContent = t('building') + '…'; out.textContent = ''; working = true;
+        buildArchive(options(), function (i, n) { buildBtn.textContent = t('building') + ' ' + i + ' / ' + n; }).then(function (res) {
+          buildBtn.disabled = false; buildBtn.textContent = t('build');
+          if (!res) { working = false; out.appendChild(h('p', {class: 'note', text: t('nothing')})); return; }
+          if (lastUrl) URL.revokeObjectURL(lastUrl);
+          lastUrl = outcome(out, res, {ready: t('ready'), share: t('share'), download: t('download'), next: true}, 'archived_at', function () {
+            return allItems().then(function (xs) { items = xs; purge.hidden = !xs.some(function (e) { return e.archived_at; }); });
+          });
+          if (res.blob.size > MAIL_LIMIT) out.appendChild(h('p', {class: 'note warn', text: t('heavy')}));
+        }).catch(function (e) { working = false; buildBtn.disabled = false; buildBtn.textContent = t('build'); out.appendChild(h('p', {class: 'note warn', role: 'alert', text: t('archFail')})); if (window.console) console.error(e); });
+      });
+      var purge = h('button', {class: 'btn danger', type: 'button', hidden: !hasOld, onclick: function () {
+        if (!window.confirm(t('purgeQ'))) return;
+        allItems().then(function (xs) { return Promise.all(xs.filter(function (e) { return e.archived_at; }).map(delEntry)); })
+          .then(function () { toast(t('purged')); route(); }).catch(fail);
+      }}, t('purge'));
+      shell({tab: 'archive'}, [form,
+        h('a', {class: 'link', href: '#/recuperer', text: t('howGet') + ' ›'}),
+        purge,
+        h('a', {class: 'link quiet', href: '#/paquet', text: t('toPlatform') + ' ›'})]);
+      recount();
+    }).catch(fail);
+  }
+  function packageView() {
+    allItems().then(function (items) {
+      var pending = items.filter(function (e) { return !e.exported_at; }).length;
+      var out = h('div', {class: 'btns', 'aria-live': 'polite'}), lastUrl = null;
+      var buildBtn = h('button', {class: 'btn', type: 'submit', disabled: !items.length}, t('pkgBuild'));
+      var optNew = h('option', {value: 'new'}, t('pkgNew') + ' (' + pending + ')'), optAll = h('option', {value: 'all'}, t('pkgAll') + ' (' + items.length + ')');
+      var s = study();
+      var form = h('form', {novalidate: true},
+        h('h1', {class: 'h1', text: t('pkgT')}), h('p', {class: 'lead', text: t('pkgLead')}),
+        field(t('pkgWhat'), h('select', {name: 'scope'}, optNew, optAll)),
+        field(t('studyCode'), h('input', {type: 'text', name: 'code', value: s.code, placeholder: t('studyCodePh'), autocapitalize: 'characters', autocomplete: 'off'})),
+        buildBtn, out);
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault(); if (buildBtn.disabled) return;
+        setLS('ct-study-code', val(form, 'code'));
+        buildBtn.disabled = true; buildBtn.textContent = t('building') + '…'; out.textContent = ''; working = true;
+        buildPackage(val(form, 'scope') !== 'all').then(function (res) {
+          buildBtn.disabled = false; buildBtn.textContent = t('pkgBuild');
+          if (!res) { working = false; out.appendChild(h('p', {class: 'note', text: t('nothing')})); return; }
+          if (lastUrl) URL.revokeObjectURL(lastUrl);
+          lastUrl = outcome(out, res, {ready: t('pkgReady'), share: t('pkgShare'), download: t('pkgDownload')}, 'exported_at', function () {
+            return allItems().then(function (xs) {
+              optNew.textContent = t('pkgNew') + ' (' + xs.filter(function (e) { return !e.exported_at; }).length + ')'; optAll.textContent = t('pkgAll') + ' (' + xs.length + ')';
+            });
+          });
+          if (res.skipped) out.appendChild(h('p', {class: 'note', text: t('pkgSkipped')}));
+        }).catch(function (e) { working = false; buildBtn.disabled = false; buildBtn.textContent = t('pkgBuild'); out.appendChild(h('p', {class: 'note warn', role: 'alert', text: t('archFail')})); if (window.console) console.error(e); });
+      });
+      shell({back: '#/archive', backLabel: t('tabArchive')}, [form]);
+    }).catch(fail);
+  }
+
+  /* -------- textes : récupérer l'archive, pourquoi */
+  function steps(title, list, ordered) {
+    return h('section', {class: 'card'}, h('h2', null, title), h(ordered ? 'ol' : 'ul', {class: 'steps'}, list.map(function (s) { return h('li', null, s); })));
+  }
+  function getView() {
+    var ios = steps(t('getIos'), t('getIosSteps'), true), android = steps(t('getAndroid'), t('getAndroidSteps'), true);
+    shell({back: '#/archive', backLabel: t('tabArchive')}, [
+      h('h1', {class: 'h1', text: t('getT')}), h('p', {class: 'lead', text: t('getLead')}),
+      isIOS() ? [ios, android] : [android, ios],
+      steps(t('getPc'), t('getPcSteps'), true), steps(t('getLimits'), t('getLimitsList'), false),
+      h('a', {class: 'btn', href: '#/archive', text: t('archT')})]);
+  }
+  function whyView() {
+    shell({tab: 'why'}, [
+      h('h1', {class: 'h1', text: t('whyT')}), h('p', {class: 'lead', text: t('whyLead')}),
+      h('ol', {class: 'why'}, t('why').map(function (w, i) { return h('li', null, h('span', {class: 'no', text: pad2(i + 1)}), h('h2', null, w[0]), h('p', null, w[1])); })),
+      steps(t('handyT'), t('handy'), false),
+      h('section', {class: 'card dark'}, h('h2', null, t('whyCorpusT')), h('p', null, t('whyCorpus')),
+        h('a', {class: 'btn light', href: SITE[lang] || SITE.fr, target: '_blank', rel: 'noopener', text: t('whyCorpusLink')})),
+      steps(t('careT'), t('care'), false),
+      h('a', {class: 'link', href: '#/recuperer', text: t('howGet') + ' ›'})]);
+  }
+
+  /* -------- réglages */
+  function settingsView() {
+    var s = study();
+    var storageLine = h('p', {class: 'note', text: ''});
+    if (navigator.storage && navigator.storage.estimate) {
+      navigator.storage.estimate().then(function (e) {
+        var p = navigator.storage.persisted ? navigator.storage.persisted() : Promise.resolve(false);
+        return p.then(function (persisted) { storageLine.textContent = fmtSize(e.usage || 0) + ' ' + t('used') + '. ' + (persisted ? t('persistOn') : t('persistOff')); });
+      }).catch(function () {});
+    }
+    var form = h('form', {novalidate: true},
+      h('h1', {class: 'h1', text: t('setT')}),
+      field(t('lang'), h('select', {name: 'lang'}, [['fr', 'Français'], ['en', 'English'], ['ru', 'Русский']].map(function (o) {
+        return h('option', {value: o[0], selected: o[0] === lang}, o[1]);
+      }))),
+      h('div', {class: 'lab'}, h('span', {class: 'fl', text: t('theme')}), seg('theme', [['auto', t('thAuto')], ['light', t('thLight')], ['dark', t('thDark')]], getLS('ct-theme', 'auto'), t('theme'))),
+      h('details', {class: 'more'}, h('summary', null, t('advanced')), h('div', {class: 'more-body'},
+        field(t('studyCode'), h('input', {type: 'text', name: 'code', value: s.code, placeholder: t('studyCodePh'), autocapitalize: 'characters', autocomplete: 'off'})),
+        field(t('device'), h('input', {type: 'text', name: 'device', value: getLS('ct-device', ''), placeholder: t('devicePh'), autocomplete: 'off'})))));
+    function apply() {
+      setLS('ct-study-code', val(form, 'code')); setLS('ct-device', val(form, 'device'));
+      setLS('ct-theme', val(form, 'theme') || 'auto'); applyTheme();
+      var next = val(form, 'lang') || lang;
+      if (next !== lang) { lang = next; setLS('ct-lang', lang); settingsView(); }
+    }
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); apply(); });
+    shell({back: '#/'}, [form,
+      h('section', {class: 'card'}, h('h2', null, t('storage')), storageLine),
+      standalone() ? h('p', {class: 'note ok', text: t('installed')}) : installCard(),
+      h('button', {class: 'btn danger', type: 'button', onclick: function () {
+        if (!window.confirm(t('wipeQ'))) return;
+        wipeAll().then(function () { delLS('ct-draft'); delLS('ct-links'); delLS('ct-last-link'); delLS('ct-folder'); delLS('ct-view'); delLS('ct-remind-later'); toast(t('wiped')); location.hash = '#/'; }).catch(fail);
+      }}, t('wipe')),
+      h('a', {class: 'link', href: GUIDE[lang] || GUIDE.fr, text: t('guide')}),
+      h('p', {class: 'foot', text: 'Corpus terrain · ' + VERSION})]);
+  }
+
+  /* ------------------------------------------------------------------ navigation */
+  function render() {
+    var p = (location.hash || '#/').slice(1);
+    if (p.indexOf('/new/') === 0) editor(null, p.slice(5));
+    else if (p === '/note') editor(null, 'note');
+    else if (p.indexOf('/e/') === 0) editor(p.slice(3));
+    else if (p.indexOf('/element/') === 0) editor(p.slice(9));
+    else if (p === '/archive') archiveView();
+    else if (p === '/paquet') packageView();
+    else if (p === '/recuperer') getView();
+    else if (p === '/pourquoi') whyView();
+    else if (p === '/reglages') settingsView();
+    else home();
+  }
+  /* Une note ouverte depuis le carnet le note dans son pas d'historique : « Terminé », la flèche et la suppression reviennent
+     alors d'un pas en arrière, et le « retour » du téléphone, une fois dans la liste, ne rouvre pas la note qu'on vient de fermer.
+     Note ouverte par son adresse (ou page rechargée sans ce repère) : la liste prend la place de la note. */
+  var lastPath = null;
+  function stateNow() { try { return history.state; } catch (e) { return null; } }
+  var leaving = false;
+  function toList() {
+    /* Double appui sur « Terminé » : un seul pas en arrière, sinon le second ferait quitter le carnet. */
+    if (leaving) return;
+    leaving = true; setTimeout(function () { leaving = false; }, 1500);
+    var st = stateNow();
+    if (st && st.fromHome && history.length > 1) { try { history.back(); return; } catch (e) { /* on passe par l'adresse */ } }
+    location.replace('#/');
+  }
+  function route() {
+    /* picking aussi : un vieux Safari ne dit pas que la galerie a été refermée sans choix (pas d'évènement cancel),
+       et la mise à jour attendrait pour toujours. Changer d'écran prouve que la galerie n'est plus ouverte. */
+    working = false; picking = false; setTimeout(applyUpdate, 0);
+    var before = leave; leave = null;
+    (before ? before().catch(function (e) { if (window.console) console.error(e); }) : Promise.resolve()).then(function () {
+      var p = location.hash || '#/'; if (p === '#') p = '#/';
+      if (lastPath === '#/' && /^#\/(new\/|e\/|element\/|note$)/.test(p) && !(stateNow() || {}).fromHome) {
+        try { history.replaceState({fromHome: 1}, ''); } catch (e) { /* sans importance */ }
+      }
+      lastPath = p; leaving = false;
+      render();
+    });
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', function () { if (sheet && !sheetStep()) closeSheet(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (flushNow) flushNow();
+    applyUpdate();
+  });
+  /* Le curseur quitte un champ : s'il n'entre pas dans un autre, la mise à jour en attente peut passer. */
+  document.addEventListener('focusout', function () { if (updateState === 'waiting') setTimeout(applyUpdate, 120); });
+  document.addEventListener('click', function (ev) { if (ev.target && ev.target.type === 'file') picking = true; }, true);
+  ['change', 'cancel'].forEach(function (name) {
+    document.addEventListener(name, function (ev) { if (ev.target && ev.target.type === 'file') { picking = false; setTimeout(applyUpdate, 120); } }, true);
+  });
+  window.addEventListener('pagehide', function () { if (flushNow) flushNow(); });
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredInstall = e; delLS('ct-installed');
+    if (sheet && sheet.querySelector('.isteps, .qr')) installSheet();
+    refreshHome();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstall = null; setLS('ct-installed', '1'); closeSheet(); toast(t('installedToast')); refreshHome();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && sheet) closeSheet(); else sheetTab(ev); });
+  /* Clavier : on mesure ce qu'il cache, pour que les messages restent visibles et que le champ en cours ne passe pas dessous. */
+  function keyboard() {
+    var vv = window.visualViewport; if (!vv) return;
+    var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); if (kb < 80) kb = 0;
+    document.body.style.setProperty('--kb', kb + 'px');
+    document.documentElement.classList.toggle('kb-open', kb > 0);
+  }
+  /* end : on écrit à la fin d'un long texte, c'est le bas du champ qui doit rester au-dessus du clavier. */
+  function reveal(el, end) {
+    var vv = window.visualViewport; if (!vv || !el.getBoundingClientRect) return;
+    var r = el.getBoundingClientRect(), limit = vv.offsetTop + vv.height - 20, by = r.bottom - limit;
+    if (by > 0) window.scrollBy(0, end ? by : Math.min(by, r.top - vv.offsetTop - 70));
+  }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', keyboard); window.visualViewport.addEventListener('scroll', keyboard); }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    /* Une nouvelle version prend la main : on recharge une fois, mais jamais sous les doigts (voir applyUpdate). */
+    var hadWorker = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadWorker || updateState) return;
+      updateState = 'waiting';
+      if (!applyUpdate()) toast(t('updated'));
+    });
+    navigator.serviceWorker.register(QA ? 'sw.js?channel=qa' : 'sw.js').catch(function () { /* hors ligne indisponible : l'application marche quand même */ });
+  }
+  /* moncorpus.fr/terrain/?installer=1 : le bouton « Installer » du site ouvre tout de suite la feuille d'installation. */
+  /* Page rechargée feuille ouverte : le pas d'historique de la feuille n'a plus de feuille. */
+  if (sheetStep()) { try { history.replaceState(null, '', location.href); } catch (e) { /* sans importance */ } }
+  var wantInstall = /[?&]installer=1(&|$)/.test(location.search);
+  if (wantInstall) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* adresse inchangée */ } }
+  /* Brouillon de la version 0.1.x : il devient une note, pour que rien ne se perde à la mise à jour. */
+  function adoptDraft() {
+    var d = null; try { d = JSON.parse(getLS('ct-draft', 'null')); } catch (e) { d = null; }
+    delLS('ct-draft');
+    if (!d || !d.text || !String(d.text).trim()) return Promise.resolve();
+    var e = blank('note'); e.text = String(d.text); e.place = d.place || ''; e.link = d.link || ''; e.kind = d.kind || 'observation';
+    e.folder = getLS('ct-study-title', '') || e.folder;
+    return putItem(e).catch(function () {});
+  }
+  if (!getLS('ct-folder', '') && getLS('ct-study-title', '')) setLS('ct-folder', getLS('ct-study-title', ''));
+  adoptDraft().then(sweep).then(route).then(function () { if (wantInstall) installSheet(); });
+})();
