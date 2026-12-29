@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.3.1';
+  var VERSION = '0.3.2';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -30,7 +30,7 @@
       remind: ['note hors archive depuis le {d}.', 'notes hors archive depuis le {d}.'], remindGo: 'Faire une archive', remindLater: 'Masquer pendant une semaine',
       tabHome: 'Carnet', tabArchive: 'Archive', tabWhy: 'À propos', settings: 'Réglages', back: 'Carnet', backTo: 'Retour',
       insBar: 'Insérer dans le texte', insS: {stamp: 'Heure', photo: 'Photo', quote: 'Citation', place: 'Lieu', foot: 'Renvoi', draw: 'Dessin', table: 'Tableau', net: 'Schéma'}, insPhoto: 'Insérer une photo', insQuote: 'Insérer une citation', insPlace: 'Insérer un lieu', insFoot: 'Insérer une note de bas de page',
-      quote: 'Citation', quotePh: 'Les mots, tels qu’ils ont été dits', who: 'Qui parle', whoPh: 'Un code ou un rôle, jamais un nom',
+      quote: 'Citation', quotePh: 'Les mots, tels qu’ils ont été dits', who: 'Qui parle', whoPh: 'Un code ou un rôle : P3, vendeuse', netPh: 'Libellé : code ou rôle',
       foots: 'Notes de bas de page', footPh: 'Texte de la note', footN: 'Note {n}', footDel: 'Supprimer la note {n}', aNotes: 'Notes',
       blkMore: 'Déplacer ou supprimer', up: 'Monter', down: 'Descendre', delB: 'Supprimer', fromText: 'Retirer du texte', undo: 'Annuler',
       toText: 'Placer dans le texte', toTextS: 'Dans le texte',
@@ -39,7 +39,7 @@
       widthL: 'Épaisseur du trait', widths: ['Fin', 'Moyen', 'Épais'], redo: 'Rétablir', clear: 'Tout effacer', clearQ: 'Effacer tout le dessin ?', nDraw: ['dessin', 'dessins'], aDraw: 'Dessin',
       insTable: 'Insérer un tableau', table: 'Tableau', rowS: 'Ligne', colS: 'Colonne', addRow: 'Ajouter une ligne', addCol: 'Ajouter une colonne', delRow: 'Supprimer la ligne', delCol: 'Supprimer la colonne',
       headRow: 'La première ligne est un en-tête', cellL: 'Ligne {r}, colonne {c}', goneRow: 'Ligne supprimée', goneCol: 'Colonne supprimée',
-      insNet: 'Insérer un schéma', netT: 'Schéma', netEdit: 'Modifier le schéma', netArea: 'Schéma : {n} points, {l} liens', netLabel: 'Nom du point ou du lien',
+      insNet: 'Insérer un schéma', netT: 'Schéma', netEdit: 'Modifier le schéma', netArea: 'Schéma : {n} points, {l} liens', netLabel: 'Libellé du point ou du lien',
       netHint: 'Touchez un endroit vide pour ajouter un point.', netHintLink: 'Touchez un point, puis un autre.', netLink: 'Relier', nNet: ['schéma', 'schémas'], aNet: 'Schéma', aNetCsv: 'réseau', aCsv: 'Liens',
       gapPh: 'Continuer le texte…', footOff: 'Sans place dans le texte', footOffN: 'Note sans place dans le texte', footPut: 'Placer à l’endroit du curseur', footOffDel: 'Supprimer la note sans place',
       drawGoneQ: 'Le dessin est vide. Le retirer de la note ?', netGoneQ: 'Le schéma n’a plus de point. Le retirer de la note ?', netAdd: 'Point', netAddL: 'Ajouter un point',
@@ -161,7 +161,7 @@
       remind: ['note not exported since {d}.', 'notes not exported since {d}.'], remindGo: 'Export now', remindLater: 'Hide for a week',
       tabHome: 'Notes', tabArchive: 'Export', tabWhy: 'About', settings: 'Settings', back: 'Notes', backTo: 'Back',
       insBar: 'Insert into note', insS: {stamp: 'Time', photo: 'Photo', quote: 'Quote', place: 'Place', foot: 'Footnote', draw: 'Sketch', table: 'Table', net: 'Diagram'}, insPhoto: 'Insert photo', insQuote: 'Insert quote', insPlace: 'Insert place', insFoot: 'Insert footnote',
-      quote: 'Quote', quotePh: 'The words as spoken', who: 'Speaker', whoPh: 'A code or role, never a name',
+      quote: 'Quote', quotePh: 'The words as spoken', who: 'Speaker', whoPh: 'A code or role: P3, vendor', netPh: 'Label: code or role',
       foots: 'Footnotes', footPh: 'Footnote text', footN: 'Footnote {n}', footDel: 'Delete footnote {n}', aNotes: 'Notes',
       blkMore: 'Move or delete', up: 'Move up', down: 'Move down', delB: 'Delete', fromText: 'Remove from text', undo: 'Undo',
       toText: 'Move into text', toTextS: 'Into text',
@@ -292,7 +292,7 @@
       remind: ['заметка не выгружена с {d}.', 'заметки не выгружены с {d}.', 'заметок не выгружено с {d}.'], remindGo: 'Выгрузить', remindLater: 'Скрыть на неделю',
       tabHome: 'Блокнот', tabArchive: 'Архив', tabWhy: 'О блокноте', settings: 'Настройки', back: 'Блокнот', backTo: 'Назад',
       insBar: 'Вставить в текст', insS: {stamp: 'Время', photo: 'Фото', quote: 'Цитата', place: 'Место', foot: 'Сноска', draw: 'Рисунок', table: 'Таблица', net: 'Схема'}, insPhoto: 'Вставить фото', insQuote: 'Вставить цитату', insPlace: 'Вставить место', insFoot: 'Вставить сноску',
-      quote: 'Цитата', quotePh: 'Слова, как они прозвучали', who: 'Кто сказал', whoPh: 'Шифр или роль, не имя',
+      quote: 'Цитата', quotePh: 'Слова, как они прозвучали', who: 'Кто сказал', whoPh: 'Шифр или роль, не имя', netPh: 'Подпись: шифр или роль',
       foots: 'Сноски', footPh: 'Текст сноски', footN: 'Сноска {n}', footDel: 'Удалить сноску {n}', aNotes: 'Примечания',
       blkMore: 'Переместить или удалить', up: 'Выше', down: 'Ниже', delB: 'Удалить', fromText: 'Убрать из текста', undo: 'Отменить',
       toText: 'Вставить в текст', toTextS: 'В текст',
@@ -1566,12 +1566,28 @@
   function closeSheet(fromBack) {
     if (!sheet) return;
     if (fromBack !== true && sheetStep()) { try { history.back(); } catch (e) { /* sans importance */ } }
-    sheet.remove(); sheet = null; document.documentElement.classList.remove('sheet-open'); behindSheet(false);
+    sheet.remove(); sheet = null; lockPage(false); behindSheet(false);
     if (sheetFrom && document.contains(sheetFrom)) { try { sheetFrom.focus({preventScroll: true}); } catch (e) { /* sans importance */ } }
     sheetFrom = null;
     /* Ce que la feuille doit faire en se fermant, quelle que soit la façon de la fermer (le dessin s'enregistre). */
     var bye = sheetBye; sheetBye = null; if (bye) bye();
     setTimeout(applyUpdate, 0);
+  }
+  /* Tant qu'une feuille est ouverte, la page dessous ne défile pas et ne glisse pas : sur iPhone, « overflow: hidden » ne suffit
+     pas (le clavier fait défiler la page sous la feuille). Le corps est figé à sa place, puis remis où il était. */
+  var lockY = null;
+  function lockPage(on) {
+    var root = document.documentElement, b = document.body;
+    if (on) {
+      if (lockY !== null) return;
+      lockY = Math.max(0, Math.round(window.pageYOffset || root.scrollTop || 0));
+      b.style.setProperty('--lock-y', lockY + 'px'); root.classList.add('sheet-open');
+    } else {
+      if (lockY === null) return;
+      var y = lockY; lockY = null;
+      root.classList.remove('sheet-open'); b.style.removeProperty('--lock-y');
+      window.scrollTo(0, y);
+    }
   }
   /* Derrière la feuille, la page ne reçoit ni le toucher, ni le clavier, ni le lecteur d'écran. */
   function behindSheet(on) {
@@ -1601,8 +1617,10 @@
     var box = h('section', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sheet-title', tabindex: '-1'},
       h('div', {class: 'sheet-head'}, h('h2', {id: 'sheet-title', text: title}), x), parts);
     sheet = h('div', {class: 'sheet-back', onclick: function (ev) { if (ev.target === sheet) closeSheet(); }}, box, outside);
-    document.body.appendChild(sheet); document.documentElement.classList.add('sheet-open'); behindSheet(true);
+    document.body.appendChild(sheet); behindSheet(true);
     if (!sheetStep()) { try { history.pushState({sheet: 1}, ''); } catch (e) { /* sans importance */ } }
+    /* Après le pas d'historique : le navigateur y note le défilement de la page, il doit noter le vrai, pas celui de la page figée. */
+    lockPage(true); keyboard();
     try { box.focus({preventScroll: true}); } catch (e) { /* sans importance */ }
   }
   function istep(n, ic, title, sub) {
@@ -2580,7 +2598,7 @@
         }
         svg.addEventListener('pointerdown', function (ev) {
           if (pid !== null || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
-          ev.preventDefault(); pid = ev.pointerId; down = {x: ev.clientX, y: ev.clientY, hit: hit(ev), moved: false};
+          ev.preventDefault(); pid = ev.pointerId; down = {x: ev.clientX, y: ev.clientY, hit: hit(ev), moved: false, typing: document.activeElement === labelIn};
           try { svg.setPointerCapture(pid); } catch (err) { /* sans capture, le geste marche tant que le doigt reste sur le schéma */ }
         });
         svg.addEventListener('pointermove', function (ev) {
@@ -2600,13 +2618,15 @@
             linkTap(d.hit.node); return;
           }
           if (d.hit) { from = null; pick({link: d.hit.link}, false); return; }
+          /* On était en train d'écrire un nom : toucher le fond le valide (il est déjà gardé) et referme le clavier, sans poser de point. */
+          if (d.typing) { from = null; pick(null, false); return; }
           if (linking) { from = null; render(); return; }
           if (net.nodes.length >= NET.max) return;
           snap(); var n = {id: bid(), label: '', x: p.x, y: p.y}; net.nodes.push(n); pick({node: n.id}, true);
         }
         svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
         var hint = h('p', {class: 'net-hint', role: 'status'});
-        var labelIn = h('input', {type: 'text', class: 'net-label', placeholder: t('whoPh'), 'aria-label': t('netLabel'), autocomplete: 'off', maxlength: '40', enterkeyhint: 'done', disabled: true,
+        var labelIn = h('input', {type: 'text', class: 'net-label', name: 'pt-label', placeholder: t('netPh'), autocorrect: 'on', spellcheck: 'false', 'aria-label': t('netLabel'), autocomplete: 'off', autocapitalize: 'sentences', inputmode: 'text', maxlength: '40', enterkeyhint: 'done', disabled: true,
           oninput: function () { var c = chosen(); if (!c) return; if (!typed) { snap(); typed = true; } else moved(); if (labelIn.value || c.x !== undefined) c.label = labelIn.value; else delete c.label; render(); },
           onkeydown: function (ev) {
             if (ev.key !== 'Enter') return;
@@ -3100,11 +3120,17 @@
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && sheet) closeSheet(); else sheetTab(ev); });
   /* Clavier : on mesure ce qu'il cache, pour que les messages restent visibles et que le champ en cours ne passe pas dessous. */
+  /* iPhone : le clavier ne raccourcit pas la page, il la fait glisser (offsetTop). --kb dit ce qui est caché en bas ;
+     --vv-top et --vv-h disent où est la partie réellement visible : les feuilles s'y tiennent tant que le clavier est ouvert. */
   function keyboard() {
-    var vv = window.visualViewport; if (!vv) return;
-    var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); if (kb < 80) kb = 0;
+    var vv = window.visualViewport, root = document.documentElement; if (!vv) return;
+    var top = Math.max(0, Math.round(vv.offsetTop || 0)), tall = Math.max(0, Math.round(vv.height));
+    var kb = Math.max(0, Math.round(window.innerHeight - vv.height - top)); if (kb < 80) kb = 0;
+    /* Clavier ouvert : la partie visible est nettement plus courte que la fenêtre (un zoom des doigts ne compte pas). */
+    var open = window.innerHeight - vv.height * (vv.scale || 1) >= 80;
     document.body.style.setProperty('--kb', kb + 'px');
-    document.documentElement.classList.toggle('kb-open', kb > 0);
+    root.style.setProperty('--vv-top', (open ? top : 0) + 'px'); root.style.setProperty('--vv-h', tall + 'px');
+    root.classList.toggle('kb-open', open);
   }
   /* end : on écrit à la fin d'un long texte, c'est le bas du champ qui doit rester au-dessus du clavier. */
   function reveal(el, end) {
