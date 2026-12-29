@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.2.5';
+  var VERSION = '0.3.0';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -28,6 +28,18 @@
       nPhotos: ['photo', 'photos'], nFiles: ['fichier', 'fichiers'], nNotes: ['note', 'notes'], nWords: ['mot', 'mots'], nAudio: ['audio', 'audios'],
       remind: ['note hors archive depuis le {d}.', 'notes hors archive depuis le {d}.'], remindGo: 'Faire une archive', remindLater: 'Masquer pendant une semaine',
       tabHome: 'Carnet', tabArchive: 'Archive', tabWhy: 'À propos', settings: 'Réglages', back: 'Carnet', backTo: 'Retour',
+      insBar: 'Insérer dans le texte', insS: {stamp: 'Heure', photo: 'Photo', quote: 'Citation', place: 'Lieu', foot: 'Note', draw: 'Dessin', table: 'Tableau', net: 'Schéma'}, insPhoto: 'Insérer une photo', insQuote: 'Insérer une citation', insPlace: 'Insérer un lieu', insFoot: 'Insérer une note de bas de page',
+      quote: 'Citation', quotePh: 'Les mots, tels qu’ils ont été dits', who: 'Qui parle', whoPh: 'Un code ou un rôle, jamais un nom',
+      foots: 'Notes de bas de page', footPh: 'Texte de la note', footN: 'Note {n}', footDel: 'Supprimer la note {n}', aNotes: 'Notes',
+      blkMore: 'Déplacer ou supprimer', up: 'Monter', down: 'Descendre', delB: 'Supprimer', fromText: 'Retirer du texte', undo: 'Annuler',
+      toText: 'Placer dans le texte', toTextS: 'Dans le texte',
+      gone: {quote: 'Citation supprimée', place: 'Lieu supprimé', photo: 'Photo retirée du texte', draw: 'Dessin retiré du texte', table: 'Tableau supprimé', net: 'Schéma retiré du texte', foot: 'Note supprimée'},
+      insDraw: 'Insérer un dessin', drawT: 'Dessin', drawEdit: 'Modifier le dessin', drawArea: 'Zone de dessin', pen: 'Couleur', pens: ['Noir', 'Bleu', 'Rouge', 'Vert', 'Orange'], eraser: 'Gomme',
+      widthL: 'Épaisseur du trait', widths: ['Fin', 'Moyen', 'Épais'], redo: 'Rétablir', clear: 'Tout effacer', clearQ: 'Effacer tout le dessin ?', nDraw: ['dessin', 'dessins'], aDraw: 'Dessin',
+      insTable: 'Insérer un tableau', table: 'Tableau', rowS: 'Ligne', colS: 'Colonne', addRow: 'Ajouter une ligne', addCol: 'Ajouter une colonne', delRow: 'Supprimer la ligne', delCol: 'Supprimer la colonne',
+      headRow: 'La première ligne est un en-tête', cellL: 'Ligne {r}, colonne {c}', goneRow: 'Ligne supprimée', goneCol: 'Colonne supprimée',
+      insNet: 'Insérer un schéma', netT: 'Schéma', netEdit: 'Modifier le schéma', netArea: 'Schéma : {n} points, {l} liens', netLabel: 'Nom du point ou du lien',
+      netHint: 'Touchez un endroit vide pour ajouter un point.', netHintLink: 'Touchez un point, puis un autre.', netLink: 'Relier', nNet: ['schéma', 'schémas'], aNet: 'Schéma', aNetCsv: 'réseau', aCsv: 'Liens',
       stamp: 'Insérer l’heure', pin: 'Épingler', unpin: 'Désépingler', pinned: 'Épinglées',
       shareNote: 'Partager la note', noteReady: 'Note prête', shareGo: 'Partager', wordGet: 'Télécharger le document Word', wordSaved: 'Document Word téléchargé',
       title: 'Titre', titlePh: 'Titre de la note', text: 'Texte', textPh: 'Ce que vous voyez, entendez, comprenez…',
@@ -86,6 +98,11 @@
         ['Les photos ne disent pas où vous étiez', 'Les coordonnées GPS et le modèle du téléphone sont retirés de chaque photo. Le lieu, c’est vous qui l’écrivez, en mots.'],
         ['Une seule archive au lieu de dix envois', 'Un document Word par note, daté et titré, les photos rangées à côté. Prêt à ouvrir sur l’ordinateur.'],
         ['Ça marche sans réseau', 'Dans le métro, dans une cave, à l’étranger. Et ce que vous écrivez s’enregistre à mesure, sans bouton.']],
+      oneT: 'Une seule note pour toute l’observation', one: [
+        'Sous le texte, une barre insère à l’endroit du curseur : l’heure, une photo, une citation, un lieu, une note de bas de page.',
+        'Un dessin au doigt, un tableau, un schéma de qui parle avec qui : sans quitter la note.',
+        'Chaque bloc se déplace ou se supprime, et une suppression s’annule.',
+        'Le document Word reprend le même ordre. Le schéma est aussi exporté en CSV.'],
       handyT: 'Pratique sur le terrain', handy: [
         'L’icône d’horloge, sous le texte, insère l’heure à l’endroit du curseur.',
         '« Épingler » garde une note en tête du carnet : une grille d’entretien, par exemple.',
@@ -138,6 +155,18 @@
       nPhotos: ['photo', 'photos'], nFiles: ['file', 'files'], nNotes: ['note', 'notes'], nWords: ['word', 'words'], nAudio: ['recording', 'recordings'],
       remind: ['note not exported since {d}.', 'notes not exported since {d}.'], remindGo: 'Export now', remindLater: 'Hide for a week',
       tabHome: 'Notes', tabArchive: 'Export', tabWhy: 'About', settings: 'Settings', back: 'Notes', backTo: 'Back',
+      insBar: 'Insert into note', insS: {stamp: 'Time', photo: 'Photo', quote: 'Quote', place: 'Place', foot: 'Footnote', draw: 'Sketch', table: 'Table', net: 'Diagram'}, insPhoto: 'Insert photo', insQuote: 'Insert quote', insPlace: 'Insert place', insFoot: 'Insert footnote',
+      quote: 'Quote', quotePh: 'The words as spoken', who: 'Speaker', whoPh: 'A code or role, never a name',
+      foots: 'Footnotes', footPh: 'Footnote text', footN: 'Footnote {n}', footDel: 'Delete footnote {n}', aNotes: 'Notes',
+      blkMore: 'Move or delete', up: 'Move up', down: 'Move down', delB: 'Delete', fromText: 'Remove from text', undo: 'Undo',
+      toText: 'Move into text', toTextS: 'Into text',
+      gone: {quote: 'Quote deleted', place: 'Place deleted', photo: 'Photo moved back below the text', draw: 'Sketch moved back below the text', table: 'Table deleted', net: 'Diagram moved back below the text', foot: 'Footnote deleted'},
+      insDraw: 'Insert sketch', drawT: 'Sketch', drawEdit: 'Edit sketch', drawArea: 'Drawing area', pen: 'Color', pens: ['Black', 'Blue', 'Red', 'Green', 'Orange'], eraser: 'Eraser',
+      widthL: 'Line width', widths: ['Thin', 'Medium', 'Thick'], redo: 'Redo', clear: 'Clear', clearQ: 'Clear the whole sketch?', nDraw: ['sketch', 'sketches'], aDraw: 'Sketch',
+      insTable: 'Insert table', table: 'Table', rowS: 'Row', colS: 'Column', addRow: 'Add row', addCol: 'Add column', delRow: 'Delete row', delCol: 'Delete column',
+      headRow: 'First row is a header', cellL: 'Row {r}, column {c}', goneRow: 'Row deleted', goneCol: 'Column deleted',
+      insNet: 'Insert diagram', netT: 'Diagram', netEdit: 'Edit diagram', netArea: 'Diagram: {n} points, {l} links', netLabel: 'Label for the point or link',
+      netHint: 'Tap an empty spot to add a point.', netHintLink: 'Tap one point, then another.', netLink: 'Connect', nNet: ['diagram', 'diagrams'], aNet: 'Diagram', aNetCsv: 'network', aCsv: 'Links',
       stamp: 'Insert time', pin: 'Pin', unpin: 'Unpin', pinned: 'Pinned',
       shareNote: 'Share note', noteReady: 'Note ready', shareGo: 'Share', wordGet: 'Download Word document', wordSaved: 'Word document downloaded',
       title: 'Title', titlePh: 'Title', text: 'Note', textPh: 'What you see, hear, and notice…',
@@ -196,6 +225,11 @@
         ['Photos don’t reveal where you were', 'GPS coordinates and the phone model are removed from every photo. The place is whatever you type.'],
         ['One export instead of ten emails', 'A dated, titled Word document for each note, with its photos alongside. Ready to open on your computer.'],
         ['Works offline', 'On the subway, in a basement, abroad. And everything saves as you type, with no Save button.']],
+      oneT: 'One note for the whole observation', one: [
+        'The bar under the text inserts at the cursor: the time, a photo, a quote, a place, a footnote.',
+        'Sketch with your finger, add a table, or map who talks to whom, all without leaving the note.',
+        'Move or delete any block. A deletion can be undone.',
+        'The Word document keeps the same order. Diagrams also export as CSV.'],
       handyT: 'Handy in the field', handy: [
         'The clock icon under the text inserts the current time at the cursor.',
         'Pin a note, like an interview guide, to keep it at the top of your notes.',
@@ -248,6 +282,18 @@
       nPhotos: ['фото', 'фото'], nFiles: ['файл', 'файла', 'файлов'], nNotes: ['заметка', 'заметки', 'заметок'], nWords: ['слово', 'слова', 'слов'], nAudio: ['аудио', 'аудио'],
       remind: ['заметка не выгружена с {d}.', 'заметки не выгружены с {d}.', 'заметок не выгружены с {d}.'], remindGo: 'Выгрузить', remindLater: 'Скрыть на неделю',
       tabHome: 'Блокнот', tabArchive: 'Архив', tabWhy: 'О блокноте', settings: 'Настройки', back: 'Блокнот', backTo: 'Назад',
+      insBar: 'Вставить в текст', insS: {stamp: 'Время', photo: 'Фото', quote: 'Цитата', place: 'Место', foot: 'Сноска', draw: 'Рисунок', table: 'Таблица', net: 'Схема'}, insPhoto: 'Вставить фото', insQuote: 'Вставить цитату', insPlace: 'Вставить место', insFoot: 'Вставить сноску',
+      quote: 'Цитата', quotePh: 'Слова, как они прозвучали', who: 'Кто сказал', whoPh: 'Шифр или роль, не имя',
+      foots: 'Сноски', footPh: 'Текст сноски', footN: 'Сноска {n}', footDel: 'Удалить сноску {n}', aNotes: 'Примечания',
+      blkMore: 'Переместить или удалить', up: 'Выше', down: 'Ниже', delB: 'Удалить', fromText: 'Убрать из текста', undo: 'Отменить',
+      toText: 'Вставить в текст', toTextS: 'В текст',
+      gone: {quote: 'Цитата удалена', place: 'Место удалено', photo: 'Фото убрано из текста', draw: 'Рисунок убран из текста', table: 'Таблица удалена', net: 'Схема убрана из текста', foot: 'Сноска удалена'},
+      insDraw: 'Вставить рисунок', drawT: 'Рисунок', drawEdit: 'Изменить рисунок', drawArea: 'Поле для рисования', pen: 'Цвет', pens: ['Чёрный', 'Синий', 'Красный', 'Зелёный', 'Оранжевый'], eraser: 'Ластик',
+      widthL: 'Толщина линии', widths: ['Тонкая', 'Средняя', 'Толстая'], redo: 'Вернуть', clear: 'Очистить', clearQ: 'Стереть весь рисунок?', nDraw: ['рисунок', 'рисунка', 'рисунков'], aDraw: 'Рисунок',
+      insTable: 'Вставить таблицу', table: 'Таблица', rowS: 'Строка', colS: 'Столбец', addRow: 'Добавить строку', addCol: 'Добавить столбец', delRow: 'Удалить строку', delCol: 'Удалить столбец',
+      headRow: 'Первая строка как шапка', cellL: 'Строка {r}, столбец {c}', goneRow: 'Строка удалена', goneCol: 'Столбец удалён',
+      insNet: 'Вставить схему', netT: 'Схема', netEdit: 'Изменить схему', netArea: 'Схема: точек {n}, связей {l}', netLabel: 'Подпись точки или связи',
+      netHint: 'Нажмите на пустое место, чтобы добавить точку.', netHintLink: 'Нажмите одну точку, затем другую.', netLink: 'Связать', nNet: ['схема', 'схемы', 'схем'], aNet: 'Схема', aNetCsv: 'сеть', aCsv: 'Связи',
       stamp: 'Вставить время', pin: 'Закрепить', unpin: 'Открепить', pinned: 'Закреплённые',
       shareNote: 'Поделиться заметкой', noteReady: 'Заметка готова', shareGo: 'Поделиться', wordGet: 'Скачать документ Word', wordSaved: 'Документ Word скачан',
       title: 'Название', titlePh: 'Название заметки', text: 'Текст', textPh: 'Что вы видите, слышите, понимаете…',
@@ -306,6 +352,11 @@
         ['Фото не выдают, где вы были', 'Координаты GPS и модель телефона удаляются из каждого фото. Место вы пишете сами, словами.'],
         ['Один архив вместо десяти пересылок', 'Документ Word на каждую заметку, с датой и названием, фото лежат рядом. Остаётся открыть на компьютере.'],
         ['Работает без сети', 'В метро, в подвале, за границей. А написанное сохраняется само, по ходу, без кнопки.']],
+      oneT: 'Одна запись на всё наблюдение', one: [
+        'Панель под текстом вставляет туда, где стоит курсор: время, фото, цитату, место, сноску.',
+        'Рисунок пальцем, таблица, схема «кто с кем говорит»: всё внутри заметки.',
+        'Любой блок можно передвинуть или удалить, а удаление отменить.',
+        'В документе Word всё идёт в том же порядке. Схема выгружается ещё и в CSV.'],
       handyT: 'Удобно в поле', handy: [
         'Значок часов под текстом вставляет текущее время туда, где стоит курсор.',
         'Закреплённая заметка, например гайд интервью, стоит в блокноте первой.',
@@ -422,6 +473,15 @@
     gallery: ['M4 5h16v14H4z', 'M4 16l5-5 4 4 3-3 4 4', 'M15.5 9.5h.01'], clip: ['M20.5 11.5l-8.6 8.6a5.6 5.6 0 0 1-7.9-7.9l8.6-8.6a3.7 3.7 0 0 1 5.3 5.3l-8.6 8.6a1.9 1.9 0 0 1-2.6-2.6l7.9-7.9'],
     pin: ['M9 4h6l-1 6 3 3H7l3-3z', 'M12 13v7'],
     clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7.5V12l3 2'],
+    quote: ['M5 7h5v6l-2 4H6l1.5-4H5z', 'M14 7h5v6l-2 4h-2l1.5-4H14z'],
+    pinmap: ['M12 21s-6-5.7-6-10.5a6 6 0 1 1 12 0C18 15.3 12 21 12 21z', 'M12 12.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+    foot: ['M4 8h8', 'M4 13h8', 'M4 18h6', 'M16.5 7l2.5-2v8'],
+    up: ['M12 20V5', 'M6 11l6-6 6 6'], trash: ['M5 7h14', 'M9 7V4h6v3', 'M7 7l1 13h8l1-13'], intext: ['M4 5h16', 'M4 19h16', 'M12 8v8', 'M9 13l3 3 3-3'],
+    draw: ['M4 20l1-4L16 5l3 3L8 19z', 'M14 7l3 3'], eraser: ['M4 15l9-9 6 6-7 7H8z', 'M9 10l6 6', 'M12 19h8'],
+    undo: ['M5 9h9a5 5 0 0 1 0 10H9', 'M9 5L5 9l4 4'], redo: ['M19 9h-9a5 5 0 0 0 0 10h5', 'M15 5l4 4-4 4'],
+    table: ['M4 5h16v14H4z', 'M4 10h16', 'M4 14.5h16', 'M10 5v14'],
+    net: ['M6 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', 'M18 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', 'M11 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', 'M8.4 6.5l7.2 1.2', 'M7 8.3l3 7.4', 'M16.6 10l-4.2 5.8'],
+    linkto: ['M7 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M17 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M9.8 12.9l4.4-1.8'],
     copy: ['M9 9h11v11H9z', 'M5 15H4V4h11v1'], check: ['M5 12.5l4.5 4.5L19 7']
   };
   function uuid() {
@@ -487,10 +547,14 @@
     return marked((start ? '…' : '') + flat.slice(start, start + 120), q);
   }
   var toastTimer = null;
-  function toast(msg) {
+  /* label, fn : un bouton dans le message (« Annuler »), qui reste alors quelques secondes de plus. */
+  function toast(msg, label, fn) {
     var old = document.querySelector('.toast'); if (old) old.remove();
-    var el = h('div', {class: 'toast', role: 'status', text: msg}); document.body.appendChild(el);
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.remove(); }, Math.max(2400, 60 * String(msg).length));
+    var el = h('div', {class: 'toast' + (label ? ' has-act' : ''), role: 'status'}, h('span', {text: msg}),
+      label ? h('button', {type: 'button', class: 'toast-act', onclick: function () { el.remove(); fn(); }}, label) : null);
+    document.body.appendChild(el);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.remove(); }, label ? 8000 : Math.max(2400, 60 * String(msg).length));
+    return el;
   }
   function fail(e) { toast(t('error')); if (window.console) console.error(e); }
 
@@ -764,7 +828,7 @@
   var EXT = {'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac',
              'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/webm': 'webm', 'audio/3gpp': '3gp', 'audio/amr': 'amr', 'video/mp4': 'mp4'};
   function extOf(a) {
-    if (a.kind === 'photo') return 'jpg';
+    if (a.kind === 'photo') return a.mime === 'image/png' ? 'png' : 'jpg';
     var m = /\.([A-Za-z0-9]{1,5})$/.exec(a.name || ''); if (m) return m[1].toLowerCase();
     return EXT[a.mime] || 'bin';
   }
@@ -773,6 +837,105 @@
     var line = (e.text || '').replace(/\s+/g, ' ').trim();
     if (line) { var words = line.split(' ').slice(0, 8).join(' '); return words.length > 60 ? words.slice(0, 60) : words; }
     return T[lang].types[e.type] || t('untitled');
+  }
+
+  /* ------------------------------------------------------------------ la note en blocs (0.3.0)
+     Une note est une suite de blocs : du texte, et entre les morceaux de texte une photo, une citation, un lieu…
+     « blocks » ne s'écrit que si la note en a besoin ; « text » garde toujours toute la note en une seule chaîne
+     (recherche, paquet, versions précédentes). Si « text » ne correspond plus à « blocks », c'est qu'une version
+     précédente a modifié la note : son texte fait foi, et les blocs qui ne sont pas du texte sont gardés à la suite. */
+  var bseq = 0;
+  function bid() { bseq++; return 'b' + Date.now().toString(36) + bseq.toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function flat(blocks, foot) {
+    var out = [];
+    (blocks || []).forEach(function (b) {
+      if (b.type === 'text') out.push(b.text || '');
+      else if (b.type === 'quote') { if ((b.text || '').trim() || (b.who || '').trim()) out.push('“' + (b.text || '') + '”' + ((b.who || '').trim() ? ' (' + b.who.trim() + ')' : '')); }
+      else if (b.type === 'place') { if ((b.text || '').trim()) out.push('@ ' + b.text.trim()); }
+      else if (b.type === 'table') { if (tableRows(b).some(function (r) { return r.join('').trim(); })) tableRows(b).forEach(function (r) { out.push(r.join('\t')); }); }
+    });
+    (foot || []).forEach(function (f, i) { out.push('[' + (i + 1) + '] ' + (f.text || '')); });
+    return out.join('\n');
+  }
+  var IN_TEXT = {text: 1, quote: 1, place: 1}, MAX_COLS = 8, MAX_ROWS = 40;
+  /* Les lignes d'un tableau, toutes de la même largeur, quoi que contienne la note enregistrée. */
+  function tableRows(b) {
+    var rows = Array.isArray(b.rows) ? b.rows.filter(Array.isArray) : [], n = 1;
+    rows.forEach(function (r) { n = Math.max(n, r.length); });
+    if (!rows.length) rows = [[]];
+    return rows.map(function (r) { var out = [], i; for (i = 0; i < n; i++) out.push(r[i] === undefined || r[i] === null ? '' : String(r[i]).replace(/[\t\n\r]+/g, ' ')); return out; });
+  }
+  function blocksOf(e) {
+    var bl = Array.isArray(e.blocks) ? e.blocks : null, has = {}, out;
+    (e.att || []).forEach(function (a) { has[a.id] = 1; });
+    function ok(b) { return !!b && typeof b === 'object' && typeof b.type === 'string' && (!b.att || has[b.att]); }
+    if (bl && flat(bl, e.foot) === String(e.text || '')) out = {blocks: clone(bl.filter(ok)), foot: clone(Array.isArray(e.foot) ? e.foot : [])};
+    else {
+      out = {blocks: [{type: 'text', text: String(e.text || '')}], foot: []};
+      if (bl) bl.forEach(function (b) { if (ok(b) && !IN_TEXT[b.type]) out.blocks.push(clone(b)); });
+    }
+    out.blocks.forEach(function (b) { if (!b.id) b.id = bid(); if (b.type === 'text') b.text = String(b.text || ''); });
+    out.foot = out.foot.filter(function (f) { return !!f && typeof f === 'object'; });
+    out.foot.forEach(function (f) { if (!f.id) f.id = bid(); f.text = String(f.text || ''); });
+    return out;
+  }
+  /* Les appels de note dans un texte : « [n] », n de 1 au nombre de notes, la première fois que n paraît. */
+  function footMarks(text, count, seen, each) {
+    var re = /\[(\d{1,3})\]/g, m;
+    while ((m = re.exec(text))) { var n = Number(m[1]); if (n >= 1 && n <= count && !seen[n]) { seen[n] = 1; each(m.index, m[0].length, n); } }
+  }
+
+  /* ------------------------------------------------------------------ dessin
+     La feuille fait toujours 1200 × 900 points : les traits se gardent dans ces coordonnées, l'écran ne fait que l'agrandir ou
+     la réduire. Un trait : {c : numéro de couleur, w : épaisseur, e : 1 pour la gomme, p : [x0, y0, x1, y1…]}. */
+  var PAPER = {w: 1200, h: 900}, PENS = ['#1a1917', '#2546a8', '#b02a20', '#2f6f4c', '#c97a00'], WIDTHS = [4, 9, 18];
+  function strokePath(ctx, s) {
+    var p = s.p || [], n = p.length >> 1, i;
+    if (!n) return;
+    ctx.strokeStyle = ctx.fillStyle = s.e ? '#ffffff' : (PENS[s.c] || PENS[0]); ctx.lineWidth = s.w || WIDTHS[0]; ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if (n === 1) { ctx.arc(p[0], p[1], ctx.lineWidth / 2, 0, 2 * Math.PI); ctx.fill(); return; }
+    ctx.moveTo(p[0], p[1]);
+    /* Ligne lissée : chaque point sert de contrôle, la courbe passe par les milieux. */
+    for (i = 1; i < n - 1; i++) ctx.quadraticCurveTo(p[2 * i], p[2 * i + 1], (p[2 * i] + p[2 * i + 2]) / 2, (p[2 * i + 1] + p[2 * i + 3]) / 2);
+    ctx.lineTo(p[2 * n - 2], p[2 * n - 1]); ctx.stroke();
+  }
+  function paintPaper(c, strokes) {
+    var ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    strokes.forEach(function (s) { strokePath(ctx, s); });
+  }
+  /* Schéma : des points nommés et des liens, sur un champ de 600 × 450 ; l'image (PNG) fait le double. */
+  var NET = {w: 600, h: 450, max: 40}, NET_INK = '#1a1917', NET_DOT = '#2546a8', NET_LINE = '#5c5852';
+  function netNode(net, id) { return net.nodes.filter(function (n) { return n.id === id; })[0] || null; }
+  function netName(net, n) { return String(n.label || '').trim() || 'P' + (net.nodes.indexOf(n) + 1); }
+  function netPaint(c, net) {
+    var ctx = c.getContext('2d'), k = c.width / NET.w;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.save(); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    function label(text, x, y, size) {
+      if (!text) return;
+      ctx.font = '500 ' + size + 'px Onest, "Segoe UI", Roboto, Arial, sans-serif'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.strokeText(text, x, y); ctx.fillStyle = NET_INK; ctx.fillText(text, x, y);
+    }
+    net.links.forEach(function (l) {
+      var a = netNode(net, l.a), b = netNode(net, l.b); if (!a || !b) return;
+      ctx.strokeStyle = NET_LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    });
+    net.links.forEach(function (l) { var a = netNode(net, l.a), b = netNode(net, l.b); if (a && b) label(String(l.label || ''), (a.x + b.x) / 2, (a.y + b.y) / 2 - 7, 18); });
+    net.nodes.forEach(function (n) { ctx.fillStyle = NET_DOT; ctx.beginPath(); ctx.arc(n.x, n.y, 13, 0, 2 * Math.PI); ctx.fill(); });
+    net.nodes.forEach(function (n) { label(String(n.label || ''), n.x, n.y + 36, 21); });
+    ctx.restore();
+  }
+  /* « Qui avec qui » : une ligne par lien, lisible par un tableur et par la plateforme Corpus (source, target, label). */
+  function netCsv(net) {
+    function cell(v) { v = String(v === undefined || v === null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    var rows = ['source,target,label'];
+    net.links.forEach(function (l) { var a = netNode(net, l.a), b = netNode(net, l.b); if (a && b) rows.push([cell(netName(net, a)), cell(netName(net, b)), cell(l.label)].join(',')); });
+    return rows.length > 1 ? rows.join('\r\n') + '\r\n' : '';
+  }
+  function hasNet(a) { return !!a && !!a.net && Array.isArray(a.net.nodes) && Array.isArray(a.net.links); }
+  function pngBuf(c) {
+    return new Promise(function (res, rej) { c.toBlob(function (b) { if (!b) { rej(new Error('png')); return; } readAs(b).then(res, rej); }, 'image/png'); });
   }
 
   /* ------------------------------------------------------------------ document Word (.docx) */
@@ -798,6 +961,20 @@
       '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
       '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
   }
+  /* Un vrai tableau Word, sur toute la largeur du texte (9072 twips) ; la première ligne en gras si c'est un en-tête. */
+  function wTable(rows, head) {
+    var cols = rows[0].length, cw = Math.floor(9072 / cols), i, grid = '';
+    function edge(k) { return '<w:' + k + ' w:val="single" w:sz="4" w:space="0" w:color="8F8878"/>'; }
+    for (i = 0; i < cols; i++) grid += '<w:gridCol w:w="' + cw + '"/>';
+    return '<w:tbl><w:tblPr><w:tblW w:w="' + cw * cols + '" w:type="dxa"/><w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(edge).join('') +
+      '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' +
+      rows.map(function (r, ri) {
+        var bold = head && ri === 0;
+        return '<w:tr>' + (bold ? '<w:trPr><w:tblHeader/></w:trPr>' : '') + r.map(function (c) {
+          return '<w:tc><w:tcPr><w:tcW w:w="' + cw + '" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>' + (c ? wRun(c, bold ? '<w:b/>' : '') : '') + '</w:p></w:tc>';
+        }).join('') + '</w:tr>';
+      }).join('') + '</w:tbl>';
+  }
   var W_LANG = {fr: 'fr-FR', en: 'en-US', ru: 'ru-RU'};
   var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
   function stylesXml() {
@@ -814,6 +991,10 @@
       st('Heading2', 'heading 2', '<w:keepNext/><w:spacing w:before="320" w:after="120"/><w:outlineLvl w:val="1"/>', '<w:b/><w:sz w:val="26"/><w:szCs w:val="26"/>') +
       st('Picture', 'Picture', '<w:keepNext/><w:spacing w:before="200" w:after="60"/>', '') +
       st('Caption', 'caption', '<w:spacing w:after="200"/>', '<w:color w:val="5C5852"/><w:sz w:val="18"/><w:szCs w:val="18"/>') +
+      st('Quote', 'Quote', '<w:spacing w:before="120" w:after="60"/><w:ind w:left="567" w:right="284"/>', '<w:i/><w:iCs/>') +
+      st('QuoteBy', 'Quote By', '<w:spacing w:after="160"/><w:ind w:left="567" w:right="284"/>', '<w:color w:val="5C5852"/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      st('Place', 'Place', '<w:spacing w:before="80" w:after="160"/>', '<w:color w:val="5C5852"/><w:sz w:val="20"/><w:szCs w:val="20"/>') +
+      st('Note', 'Note', '<w:spacing w:after="80"/>', '<w:sz w:val="20"/><w:szCs w:val="20"/>') +
       '</w:styles>';
   }
   /* photos : [{n, bytes, w, h, path}], files : [{path, name}] */
@@ -823,14 +1004,42 @@
     if (e.place) body += wMeta(t('aPlace'), e.place);
     if (e.folder) body += wMeta(t('aFolder'), e.folder);
     body += wPara('Meta', '');
-    String(e.text || '').replace(/\r\n?/g, '\n').split('\n').forEach(function (line) { body += wPara('', line ? wRun(line) : ''); });
-    var rels = '', maxW = 5760000, maxH = 7560000;
-    if (photos.length) body += wPara('Heading2', wRun(t('aPhotos')));
-    photos.forEach(function (p) {
+    var rels = '', maxW = 5760000, maxH = 7560000, view = blocksOf(e), byAtt = {}, placed = {}, seen = {};
+    photos.forEach(function (p) { if (p.id) byAtt[p.id] = p; });
+    function lines(s) { return String(s || '').replace(/\r\n?/g, '\n').split('\n'); }
+    function picture(p) {
       var w = p.w || 1600, hh = p.h || 1200, k = Math.min(maxW / w, maxH / hh), cx = Math.round(w * k), cy = Math.round(hh * k);
-      body += wImage(p.n, cx, cy, titleOf(e)) + wPara('Caption', wRun(t('aPhoto') + ' ' + p.n + colon() + p.path));
+      body += wImage(p.n, cx, cy, titleOf(e)) + wPara('Caption', wRun(t(p.net ? 'aNet' : (p.draw ? 'aDraw' : 'aPhoto')) + ' ' + p.n + colon() + p.path));
       rels += '<Relationship Id="rImg' + p.n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image' + p.n + '.jpeg"/>';
+    }
+    /* Une ligne de texte ; les appels de note « [n] » deviennent des chiffres en exposant. */
+    function textRuns(line) {
+      var out = '', from = 0;
+      footMarks(line, view.foot.length, seen, function (at, len, n) {
+        if (at > from) out += wRun(line.slice(from, at));
+        out += wRun(String(n), '<w:vertAlign w:val="superscript"/>'); from = at + len;
+      });
+      if (from < line.length) out += wRun(line.slice(from));
+      return out;
+    }
+    /* Dans l'ordre de la note : le texte, et à leur place les photos, les citations et les lieux. */
+    view.blocks.forEach(function (b) {
+      if (b.type === 'text') lines(b.text).forEach(function (line) { body += wPara('', textRuns(line)); });
+      else if (b.type === 'photo') { if (byAtt[b.att] && !placed[b.att]) { placed[b.att] = 1; picture(byAtt[b.att]); } }
+      else if (b.type === 'quote') {
+        if ((b.text || '').trim()) lines(b.text).forEach(function (line) { body += wPara('Quote', line ? wRun(line) : ''); });
+        if ((b.who || '').trim()) body += wPara('QuoteBy', wRun(b.who.trim()));
+      }
+      else if (b.type === 'place') { if ((b.text || '').trim()) body += wPara('Place', wRun(t('aPlace') + colon(), '<w:b/>') + wRun(b.text.trim())); }
+      else if (b.type === 'table') body += wTable(tableRows(b), !!b.head) + wPara('', '');
     });
+    var rest = photos.filter(function (p) { return !placed[p.id]; });
+    if (rest.length) body += wPara('Heading2', wRun(t('aPhotos')));
+    rest.forEach(picture);
+    if (view.foot.length) {
+      body += wPara('Heading2', wRun(t('aNotes')));
+      view.foot.forEach(function (f, i) { body += wPara('Note', wRun((i + 1) + '. ' + (f.text || ''))); });
+    }
     if (files.length) {
       body += wPara('Heading2', wRun(t('aFiles')));
       files.forEach(function (f) { body += wPara('', wRun(f.path + (f.name ? ' (' + t('aOrig') + colon() + f.name + ')' : ''))); });
@@ -882,7 +1091,7 @@
           var dir = e.folder ? safeName(e.folder, 60) : ''; dir = dir ? dir + '/' : '';
           var base = localDay(e.created_at) + ' ' + (safeName(titleOf(e), 70) || t('untitled'));
           var docPath = names.take(dir, base, 'docx'), stem = docPath.slice(dir.length, -5);
-          var photos = [], files = [], inner = Promise.resolve();
+          var photos = [], files = [], csvs = [], inner = Promise.resolve();
           var shots = e.att.filter(function (a) { return a.kind === 'photo'; });
           e.att.forEach(function (a) {
             inner = inner.then(function () { return getFile(a.id); }).then(function (f) {
@@ -894,10 +1103,11 @@
                 return null;
               }
               var n = photos.length + 1;
-              var p = names.take(dir + (e.type === 'document' ? t('aDocs') : t('aPhotos')) + '/', stem + (shots.length > 1 ? ' ' + n : ''), 'jpg');
+              var p = names.take(dir + (e.type === 'document' ? t('aDocs') : t('aPhotos')) + '/', stem + (shots.length > 1 ? ' ' + n : ''), extOf(a));
               z.add(p, u8);
               return getFile(a.id + '/m').then(function (m) {
-                photos.push({n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p.slice(dir.length)});
+                if (hasNet(a) && netCsv(a.net)) { var cp = names.take(dir, stem + ' ' + t('aNetCsv'), 'csv'); z.add(cp, utf8(netCsv(a.net))); csvs.push(cp); }
+                photos.push({id: a.id, draw: !!a.draw, net: hasNet(a), n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p.slice(dir.length)});
               });
             });
           });
@@ -907,7 +1117,8 @@
             if (e.place) lines.push('    ' + t('aPlace') + colon() + e.place);
             if (e.folder) lines.push('    ' + t('aFolder') + colon() + e.folder);
             lines.push('    ' + t('aWord') + colon() + docPath);
-            photos.forEach(function (p) { lines.push('    ' + t('aPhoto') + colon() + dir + p.path); });
+            photos.forEach(function (p) { lines.push('    ' + t(p.net ? 'aNet' : (p.draw ? 'aDraw' : 'aPhoto')) + colon() + dir + p.path); });
+            csvs.forEach(function (c) { lines.push('    ' + t('aCsv') + colon() + c); });
             files.forEach(function (f) { lines.push('    ' + dir + f.path + (f.name ? '  (' + t('aOrig') + colon() + f.name + ')' : '')); });
             lines.push('');
             done++; if (progress) progress(done, chosen.length);
@@ -936,10 +1147,11 @@
       inner = inner.then(function () { return getFile(a.id); }).then(function (f) {
         if (!f) return null;
         if (a.kind !== 'photo') { files.push({path: a.name || T[lang].types[a.kind === 'audio' ? 'audio' : 'document'], name: ''}); return null; }
-        var n = photos.length + 1, u8 = new Uint8Array(f.buf), p = names.take('', base + (shots.length > 1 ? ' ' + n : ''), 'jpg');
-        out.push({name: p, data: u8});
+        var n = photos.length + 1, u8 = new Uint8Array(f.buf), p = names.take('', base + (shots.length > 1 ? ' ' + n : ''), extOf(a));
+        out.push({name: p, data: u8, type: a.mime === 'image/png' ? 'image/png' : 'image/jpeg'});
         return getFile(a.id + '/m').then(function (m) {
-          photos.push({n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p});
+          if (hasNet(a) && netCsv(a.net)) out.push({name: names.take('', base + ' ' + t('aNetCsv'), 'csv'), data: utf8(netCsv(a.net)), type: 'text/csv'});
+          photos.push({id: a.id, draw: !!a.draw, net: hasNet(a), n: n, bytes: m ? new Uint8Array(m.buf) : u8, w: m ? m.width : a.width, h: m ? m.height : a.height, path: p});
         });
       });
     });
@@ -975,6 +1187,20 @@
         }
         e.att.forEach(function (a) {
           if (a.kind === 'file') { skipped++; return; }
+          /* Le paquet ne connaît que le JPEG : un dessin y entre par sa copie JPEG, avec sa propre empreinte. */
+          if (a.draw || hasNet(a)) {
+            chain = chain.then(function () { return getFile(a.id + '/m'); }).then(function (m) {
+              if (!m) return null;
+              return sha256(m.buf).then(function (digest) {
+                var path = 'fichiers/' + a.id + '.jpg';
+                listed.push({id: a.id, type: 'photo', created_at: e.created_at, link: e.link || '', place: e.place || '', caption: caption, people: 'no',
+                  file: {path: path, name: String(a.name || 'dessin').replace(/\.png$/i, '') + '.jpg', mime: 'image/jpeg', size: m.buf.byteLength, sha256: digest, captured_at: a.captured_at || null, width: PAPER.w, height: PAPER.h}});
+                files.push({path: path, buf: m.buf});
+                md.push('## ' + T[lang].types.photo + ' · ' + e.created_at + (e.link ? ' · ' + e.link : ''), caption, path + ' · sha256 ' + digest, '');
+              });
+            });
+            return;
+          }
           chain = chain.then(function () { return getFile(a.id); }).then(function (f) {
             if (!f) return;
             var type = a.kind === 'audio' ? 'audio' : (e.type === 'document' ? 'document' : 'photo');
@@ -1076,7 +1302,7 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, old); else old();
   }
-  var sheet = null, sheetFrom = null;
+  var sheet = null, sheetFrom = null, sheetBye = null;
   /* La feuille occupe un pas d'historique : le bouton ou le geste « retour » la ferme au lieu de quitter le carnet.
      fromBack : c'est justement ce retour qui ferme, le pas est déjà défait. */
   function sheetStep() { try { return !!(history.state && history.state.sheet); } catch (e) { return false; } }
@@ -1086,6 +1312,8 @@
     sheet.remove(); sheet = null; document.documentElement.classList.remove('sheet-open'); behindSheet(false);
     if (sheetFrom && document.contains(sheetFrom)) { try { sheetFrom.focus({preventScroll: true}); } catch (e) { /* sans importance */ } }
     sheetFrom = null;
+    /* Ce que la feuille doit faire en se fermant, quelle que soit la façon de la fermer (le dessin s'enregistre). */
+    var bye = sheetBye; sheetBye = null; if (bye) bye();
     setTimeout(applyUpdate, 0);
   }
   /* Derrière la feuille, la page ne reçoit ni le toucher, ni le clavier, ni le lecteur d'écran. */
@@ -1110,7 +1338,7 @@
   }
   function openSheet(title, parts, outside) {
     var from = sheet ? sheetFrom : document.activeElement;
-    if (sheet) { sheet.remove(); sheet = null; }
+    if (sheet) { sheet.remove(); sheet = null; var bye = sheetBye; sheetBye = null; if (bye) bye(); }
     sheetFrom = from;
     var x = h('button', {type: 'button', class: 'sheet-x', 'aria-label': t('close'), onclick: closeSheet}, icon('close'));
     var box = h('section', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sheet-title', tabindex: '-1'},
@@ -1221,12 +1449,15 @@
   function row(e, dated, q) {
     var first = e.att.filter(function (a) { return a.thumb; })[0];
     var lead = first ? h('img', {class: 'thumb', src: first.thumb, alt: ''}) : h('span', {class: 'tag'}, icon(e.type === 'note' ? 'note' : e.type));
-    var photos = e.att.filter(function (a) { return a.kind === 'photo'; }).length, others = e.att.length - photos;
+    var draws = e.att.filter(function (a) { return a.draw; }).length, nets = e.att.filter(function (a) { return !a.draw && hasNet(a); }).length;
+    var photos = e.att.filter(function (a) { return a.kind === 'photo'; }).length - draws - nets, others = e.att.length - photos - draws - nets;
     var bits = [fmtTime(e.created_at)];
     /* Une note épinglée sort de son jour : sa ligne porte donc la date. */
     if (dated) { try { bits.unshift(new Date(e.created_at).toLocaleDateString(lang, {day: 'numeric', month: 'short'})); } catch (err) { bits.unshift(localDay(e.created_at)); } }
     if (e.place) bits.push(e.place);
     if (photos) bits.push(plural(photos, t('nPhotos')));
+    if (draws) bits.push(plural(draws, t('nDraw')));
+    if (nets) bits.push(plural(nets, t('nNet')));
     if (others) bits.push(plural(others, t('nFiles')));
     return h('li', null, h('a', {class: 'row', href: '#/e/' + e.id}, lead,
       h('span', {class: 'body'}, h('span', {class: 'l1'}, (q && marked(titleOf(e), q)) || titleOf(e)), h('span', {class: 'l2'}, (q && found(e, bits.join(' · '), q)) || bits.join(' · '))),
@@ -1385,11 +1616,12 @@
       function attach(a, files) {
         clearTimeout(timer);
         var snap = JSON.parse(JSON.stringify(e)), now = new Date().toISOString();
-        snap.att.push(a); snap.updated_at = now; snap.archived_at = null; snap.exported_at = null;
+        function put(list) { var at = -1; list.forEach(function (x, i) { if (x.id === a.id) at = i; }); if (at >= 0) list[at] = a; else list.push(a); }
+        put(snap.att); snap.updated_at = now; snap.archived_at = null; snap.exported_at = null;
         var wasChanged = changed; changed = false; status.textContent = t('saving');
         var p = chain.then(function () { return putEntry(snap, files); });
         chain = p.then(function () {
-          persisted = true; e.att.push(a); e.updated_at = now; e.archived_at = null; e.exported_at = null; askPersist();
+          persisted = true; put(e.att); e.updated_at = now; e.archived_at = null; e.exported_at = null; askPersist();
           if (!gone && !sheet && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(stateNow(), '', '#/e/' + e.id);
           if (!changed) { status.textContent = t('saved') + ' · ' + fmtTime(now); status.classList.add('is-ok'); }
         }, function () {
@@ -1405,12 +1637,289 @@
       };
 
       var titleIn = h('input', {type: 'text', name: 'title', class: 'title-in', value: e.title, placeholder: t('titlePh'), 'aria-label': t('title'), autocomplete: 'off', enterkeyhint: 'next', maxlength: '160'});
-      var ta = h('textarea', {name: 'text', placeholder: t('textPh'), 'aria-label': t('text'), rows: '6'}); ta.value = e.text;
-      function grow() { ta.style.height = 'auto'; ta.style.height = Math.max(160, ta.scrollHeight + 2) + 'px'; }
+      /* La note : une suite de blocs. À l'écran il y a toujours du texte au début, à la fin et entre deux blocs qui ne sont
+         pas du texte, pour pouvoir écrire partout ; ces textes vides ne s'enregistrent pas (voir sync). */
+      var view = blocksOf(e), blocks = [], foot = view.foot, els = {}, mem = null;
+      var box = h('div', {class: 'blocks'}), footBox = h('div', {class: 'foots', hidden: true});
+      function tb(text) { return {id: bid(), type: 'text', text: text || ''}; }
+      function find(id) { return blocks.filter(function (b) { return b.id === id; })[0] || null; }
+      function norm(list) {
+        var out = [];
+        list.forEach(function (b) {
+          var last = out[out.length - 1];
+          if (b.type === 'text') {
+            if (last && last.type === 'text') { if (b.text === '') return; if (last.text === '') { out[out.length - 1] = b; return; } }
+          } else if (!last || last.type !== 'text') out.push(tb(''));
+          out.push(b);
+        });
+        if (!out.length || out[out.length - 1].type !== 'text') out.push(tb(''));
+        return out;
+      }
+      blocks = norm(view.blocks);
+      /* Ce qui compte : tout sauf les textes vides. Deux textes qui se suivent n'en font qu'un. */
+      function units() { return blocks.filter(function (b) { return b.type !== 'text' || b.text !== ''; }); }
+      function joined(list) {
+        var out = [];
+        list.forEach(function (b) { var last = out[out.length - 1]; if (b.type === 'text' && last && last.type === 'text') last.text += '\n' + b.text; else out.push(b); });
+        return out;
+      }
+      /* Vers la note enregistrée. Un seul texte et rien d'autre : la note garde exactement la forme d'avant (sans « blocks »). */
+      function sync() {
+        var u = joined(units().map(clone));
+        if (!u.length || (u.length === 1 && u[0].type === 'text' && !foot.length)) { delete e.blocks; delete e.foot; e.text = u.length ? u[0].text : ''; return; }
+        e.blocks = u;
+        if (foot.length) e.foot = clone(foot); else delete e.foot;
+        e.text = flat(u, foot);
+      }
+      function grow(el) { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
+      function growAll() { Array.prototype.forEach.call(box.querySelectorAll('textarea'), grow); }
+      function attOf(b) { return e.att.filter(function (x) { return x.id === b.att; })[0] || null; }
+      function isDraw(b) { var a = b.type === 'photo' ? attOf(b) : null; return !!a && !!a.draw; }
+      function isNet(b) { var a = b.type === 'photo' ? attOf(b) : null; return !!a && !a.draw && hasNet(a); }
+      function blockName(b) { return b.type === 'quote' ? t('quote') : (b.type === 'place' ? t('place') : (b.type === 'table' ? t('table') : (isDraw(b) ? t('drawT') : (isNet(b) ? t('netT') : t('photo'))))); }
+      /* Un bloc redessiné seul (une ligne ou une colonne de plus), sans toucher au reste de la note. */
+      function repaint(b) { var el = blockEl(b); box.replaceChild(el, els[b.id]); els[b.id] = el; sync(); touch(); paintCount(); shareBtn.disabled = sharing || isEmpty(e); return el; }
+      function tableEl(b, more, menu, name) {
+        b.rows = tableRows(b);
+        var cur = b.cur || [b.rows.length - 1, b.rows[0].length - 1]; delete b.cur;
+        function at() { return [Math.min(cur[0], b.rows.length - 1), Math.min(cur[1], b.rows[0].length - 1)]; }
+        function again(r, c, toastKey, was) {
+          b.cur = [r, c]; repaint(b);
+          if (toastKey) toast(t(toastKey), t('undo'), function () { if (gone || !find(b.id)) return; b.rows = was; b.cur = [r, c]; repaint(b); });
+        }
+        var table = h('table', null, h('tbody', null, b.rows.map(function (row, r) {
+          return h('tr', null, row.map(function (v, c) {
+            return h(b.head && r === 0 ? 'th' : 'td', null, h('input', {type: 'text', value: v, 'aria-label': t('cellL').replace('{r}', r + 1).replace('{c}', c + 1), 'data-b': b.id, 'data-r': String(r), 'data-c': String(c),
+              autocomplete: 'off', maxlength: '200', enterkeyhint: 'next', onfocus: function () { cur = [r, c]; }}));
+          }));
+        })));
+        function act(cls, ic, label, short, off, fn) { return h('button', {type: 'button', class: cls, 'aria-label': label, title: label, disabled: off, onclick: fn}, icon(ic), short); }
+        var acts = h('div', {class: 'tbl-acts'},
+          act('add-row', 'plus', t('addRow'), t('rowS'), b.rows.length >= MAX_ROWS, function () { b.rows.push(b.rows[0].map(function () { return ''; })); again(b.rows.length - 1, at()[1]); }),
+          act('add-col', 'plus', t('addCol'), t('colS'), b.rows[0].length >= MAX_COLS, function () { b.rows.forEach(function (r) { r.push(''); }); again(at()[0], b.rows[0].length - 1); }),
+          act('del-row', 'trash', t('delRow'), t('rowS'), b.rows.length <= 1, function () {
+            var r = at()[0], c = at()[1], was = clone(b.rows), full = b.rows[r].join('').trim();
+            b.rows.splice(r, 1); again(r, c, full ? 'goneRow' : '', was);
+          }),
+          act('del-col', 'trash', t('delCol'), t('colS'), b.rows[0].length <= 1, function () {
+            var r = at()[0], c = at()[1], was = clone(b.rows), full = b.rows.map(function (x) { return x[c]; }).join('').trim();
+            b.rows.forEach(function (x) { x.splice(c, 1); }); again(r, c, full ? 'goneCol' : '', was);
+          }));
+        var headIn = h('input', {type: 'checkbox', checked: !!b.head, onchange: function () { b.head = headIn.checked; b.cur = at(); repaint(b); }});
+        return [h('div', {class: 'blk-head'}, icon('table'), h('span', {class: 'blk-t', text: name}), more), menu,
+          h('div', {class: 'tbl-wrap'}, table), h('label', {class: 'tbl-head'}, headIn, h('span', {text: t('headRow')})), acts];
+      }
+      function blockEl(b) {
+        var name = blockName(b), body;
+        var upB = h('button', {type: 'button', class: 'up', onclick: function () { moveBlock(b, -1); }}, icon('up'), t('up'));
+        var downB = h('button', {type: 'button', class: 'down', onclick: function () { moveBlock(b, 1); }}, icon('down'), t('down'));
+        var delB = h('button', {type: 'button', class: 'del', onclick: function (ev) { removeBlock(b, ev.detail === 0); }}, icon(b.type === 'photo' ? 'intext' : 'trash'), t(b.type === 'photo' ? 'fromText' : 'delB'));
+        var menu = h('div', {class: 'blk-menu', role: 'group', 'aria-label': name, hidden: true}, upB, downB, delB);
+        var more = h('button', {type: 'button', class: 'blk-more', 'aria-label': t('blkMore') + colon() + name, title: t('blkMore'), 'aria-expanded': 'false', onclick: function () {
+          var open = menu.hidden, u = units(), i = u.indexOf(b);
+          menu.hidden = !open; more.setAttribute('aria-expanded', open ? 'true' : 'false');
+          upB.disabled = i <= 0; downB.disabled = i < 0 || i >= u.length - 1;
+        }}, icon('dots'));
+        if (b.type === 'table') body = tableEl(b, more, menu, name);
+        else if (b.type === 'quote') {
+          var words = h('textarea', {class: 'bq', rows: '1', placeholder: t('quotePh'), 'aria-label': t('quote'), 'data-b': b.id, 'data-k': 'text'}); words.value = b.text || '';
+          body = [h('div', {class: 'blk-head'}, icon('quote'), h('span', {class: 'blk-t', text: name}), more), menu, words,
+            h('input', {type: 'text', class: 'bwho', value: b.who || '', placeholder: t('whoPh'), 'aria-label': t('who'), 'data-b': b.id, 'data-k': 'who', autocomplete: 'off', maxlength: '80', enterkeyhint: 'done'})];
+        } else if (b.type === 'place') {
+          body = [h('div', {class: 'blk-head'}, icon('pinmap'),
+            h('input', {type: 'text', value: b.text || '', placeholder: t('placePh'), 'aria-label': t('place'), 'data-b': b.id, 'data-k': 'text', autocomplete: 'off', maxlength: '200', enterkeyhint: 'done'}), more), menu];
+        } else {
+          var a = attOf(b), made = !!a && (!!a.draw || hasNet(a)), img = a && a.thumb ? h('img', {src: a.thumb, alt: made ? '' : (a.name || t('photo'))}) : null;
+          /* Un dessin ou un schéma se rouvre d'un toucher, pour le continuer. */
+          if (made) img = h('button', {type: 'button', class: 'blk-edit', 'aria-label': t(a.draw ? 'drawEdit' : 'netEdit'), title: t(a.draw ? 'drawEdit' : 'netEdit'),
+            onclick: function () { if (attOf(b).draw) drawSheet(attOf(b), null); else netSheet(attOf(b), null); }}, img);
+          body = [h('div', {class: 'blk-pic'}, img, more), menu];
+        }
+        return h('div', {class: 'blk blk-' + b.type + (isDraw(b) ? ' is-draw' : '') + (isNet(b) ? ' is-draw is-net' : ''), role: 'group', 'aria-label': name, 'data-id': b.id}, body);
+      }
+      var KNOWN = {quote: 1, place: 1, photo: 1, table: 1};
+      function paintBlocks() {
+        var solo = blocks.length === 1, first = true;
+        box.textContent = ''; els = {};
+        box.className = 'blocks' + (solo ? ' solo' : '');
+        blocks.forEach(function (b) {
+          var el;
+          if (b.type === 'text') {
+            el = h('textarea', {class: 'bt', name: first ? 'text' : null, placeholder: solo ? t('textPh') : '…', 'aria-label': t('text'), rows: '1', 'data-b': b.id, 'data-k': 'text'});
+            el.value = b.text; first = false;
+          } else if (KNOWN[b.type]) el = blockEl(b);
+          else return;                  /* bloc d'une version plus récente : gardé tel quel, pas montré */
+          els[b.id] = el; box.appendChild(el);
+        });
+        growAll();
+      }
+      function paintFoot() {
+        footBox.textContent = ''; footBox.hidden = !foot.length;
+        if (!foot.length) return;
+        footBox.appendChild(h('p', {class: 'foots-t', text: t('foots')}));
+        foot.forEach(function (f, i) {
+          footBox.appendChild(h('div', {class: 'foot-row'}, h('span', {class: 'foot-n', 'aria-hidden': 'true', text: String(i + 1)}),
+            h('input', {type: 'text', value: f.text, placeholder: t('footPh'), 'aria-label': t('footN').replace('{n}', i + 1), 'data-f': f.id, autocomplete: 'off', maxlength: '1000', enterkeyhint: 'done'}),
+            h('button', {type: 'button', class: 'rm', 'aria-label': t('footDel').replace('{n}', i + 1), onclick: function () { dropFoot(f); }}, icon('close'))));
+        });
+      }
+      /* Après un changement de structure : l'écran, la note, l'enregistrement. */
+      function redraw() { paintBlocks(); paintFoot(); sync(); touch(); paintAtt(); }
+      function focusOn(el, at) {
+        if (!el) return;
+        try { el.focus({preventScroll: true}); } catch (err) { el.focus(); }
+        if (typeof at === 'number' && el.setSelectionRange) el.setSelectionRange(at, at);
+      }
+      /* Le point d'insertion : le curseur du texte en cours ; sinon le dernier curseur connu ; sinon la fin de la note. */
+      function caret() {
+        var a = document.activeElement, b = a && a.classList && a.classList.contains('bt') ? find(a.getAttribute('data-b')) : null;
+        if (b) return {id: b.id, a: a.selectionStart, b: a.selectionEnd};
+        if (mem && find(mem.id)) return {id: mem.id, a: Math.min(mem.a, find(mem.id).text.length), b: Math.min(mem.b, find(mem.id).text.length)};
+        b = blocks[blocks.length - 1];
+        return {id: b.id, a: b.text.length, b: b.text.length};
+      }
+      box.addEventListener('focusout', function (ev) {
+        var el = ev.target; if (el && el.classList && el.classList.contains('bt')) mem = {id: el.getAttribute('data-b'), a: el.selectionStart, b: el.selectionEnd};
+      });
+      /* Un bloc au point d'insertion : le texte en cours est coupé en deux. Rend le texte qui suit le bloc. */
+      function place(c, nb) {
+        var b = find(c.id), i;
+        if (!b || b.type !== 'text') { b = blocks[blocks.length - 1]; c = {b: b.text.length}; }
+        i = blocks.indexOf(b);
+        var at = Math.min(c.b, b.text.length), before = b.text.slice(0, at), after = b.text.slice(at);
+        if (before.slice(-1) === '\n') before = before.slice(0, -1);
+        if (after.charAt(0) === '\n') after = after.slice(1);
+        b.text = before;
+        blocks.splice(i + 1, 0, nb, tb(after)); blocks = norm(blocks);
+        return blocks[blocks.indexOf(nb) + 1];
+      }
+      function insert(type) {
+        var nb = {id: bid(), type: type, text: ''}; if (type === 'quote') nb.who = '';
+        if (type === 'table') nb = {id: nb.id, type: type, head: true, rows: [['', '', ''], ['', '', ''], ['', '', '']]};
+        var next = place(caret(), nb); mem = {id: next.id, a: 0, b: 0};
+        renumber(marks()); redraw();
+        focusOn(els[nb.id].querySelector('textarea, input'));
+      }
+      function moveBlock(b, dir) {
+        var u = units(), i = u.indexOf(b), j = i + dir;
+        if (i < 0 || j < 0 || j >= u.length) return;
+        u[i] = u[j]; u[j] = b; blocks = norm(joined(u));
+        renumber(marks()); redraw();
+        focusOn(els[b.id].querySelector('.blk-more'));
+      }
+      /* Supprimer, avec « Annuler » pendant quelques secondes. Une photo n'est pas effacée : elle retourne sous le texte. */
+      function removeBlock(b, byKeyboard) {
+        var i = blocks.indexOf(b), after = null, j; if (i < 0) return;
+        for (j = i - 1; j >= 0; j--) if (blocks[j].type !== 'text' || blocks[j].text !== '') { after = blocks[j].id; break; }
+        blocks.splice(i, 1); blocks = norm(blocks); redraw();
+        var el = toast(t('gone')[isDraw(b) ? 'draw' : (isNet(b) ? 'net' : b.type)], t('undo'), function () {
+          if (gone || find(b.id)) return;
+          blocks.splice(after && find(after) ? blocks.indexOf(find(after)) + 1 : 0, 0, b); blocks = norm(blocks); redraw();
+          focusOn(els[b.id].querySelector('.blk-more'));
+        });
+        if (byKeyboard) focusOn(el.querySelector('button'));
+      }
+      /* Notes de bas de page : l'appel « [n] » est dans le texte, la note dans la liste sous le texte. marks() rend les appels
+         dans l'ordre de la note ; renumber() réécrit les numéros et range la liste dans le même ordre. */
+      function marks() {
+        var seen = {}, out = [];
+        blocks.forEach(function (b) {
+          if (b.type === 'text') footMarks(b.text, foot.length, seen, function (at, len, n) { out.push({b: b, at: at, len: len, f: foot[n - 1]}); });
+        });
+        return out;
+      }
+      function renumber(list) {
+        var kept = list.filter(function (x) { return !x.drop; }), lost = foot.filter(function (f) { return !kept.some(function (x) { return x.f === f; }); });
+        kept.forEach(function (x, i) { x.to = '[' + (i + 1) + ']'; });
+        blocks.forEach(function (b) {
+          var mine = list.filter(function (x) { return x.b === b; }); if (!mine.length) return;
+          var el = els[b.id], live = !!el && document.activeElement === el, s = b.text, out = '', from = 0;
+          var sel = live ? {a: el.selectionStart, b: el.selectionEnd} : (mem && mem.id === b.id ? mem : null), da = 0, db = 0;
+          mine.forEach(function (x) {
+            var to = x.drop ? '' : x.to, d = to.length - x.len;
+            out += s.slice(from, x.at) + to; from = x.at + x.len;
+            if (sel && x.at + x.len <= sel.a) da += d;
+            if (sel && x.at + x.len <= sel.b) db += d;
+          });
+          out += s.slice(from);
+          if (sel && !live) mem = {id: b.id, a: sel.a + da, b: sel.b + db};
+          if (out === s) return;
+          b.text = out;
+          if (el && el.value !== out) { el.value = out; if (live) el.setSelectionRange(sel.a + da, sel.b + db); grow(el); }
+        });
+        foot = kept.map(function (x) { return x.f; });
+        return lost;
+      }
+      /* Une note (nouvelle ou rendue par « Annuler ») au point c : son appel prend le numéro de sa place. */
+      function putFoot(f, c) {
+        var b = find(c.id); if (!b || b.type !== 'text') { c = caret(); b = find(c.id); }
+        var list = marks(), bi = blocks.indexOf(b), at = Math.min(c.b, b.text.length), k = 0;
+        list.forEach(function (x) { if (x.b === b && x.at < at && at < x.at + x.len) at = x.at + x.len; });
+        while (k < list.length && (blocks.indexOf(list[k].b) < bi || (list[k].b === b && list[k].at + list[k].len <= at))) k++;
+        list.splice(k, 0, {b: b, at: at, len: 0, f: f});
+        if (document.activeElement !== els[b.id]) mem = {id: b.id, a: at, b: at};
+        else els[b.id].setSelectionRange(at, at);
+        renumber(list);
+        return foot.indexOf(f);
+      }
+      function footChanged() { paintFoot(); sync(); touch(); paintCount(); shareBtn.disabled = sharing || isEmpty(e); }
+      function addFoot() {
+        var k = putFoot({id: bid(), text: ''}, caret());
+        /* Le curseur restera juste après l'appel : Entrée, dans la note, y ramène. */
+        var a = document.activeElement; if (a && a.classList && a.classList.contains('bt')) mem = {id: a.getAttribute('data-b'), a: a.selectionStart, b: a.selectionEnd};
+        footChanged();
+        focusOn(footBox.querySelectorAll('input')[k]);
+      }
+      function dropFoot(f) {
+        var list = marks(), x = list.filter(function (m) { return m.f === f; })[0];
+        var where = x ? {id: x.b.id, a: x.at, b: x.at} : null;
+        if (x) x.drop = true;
+        renumber(list); foot = foot.filter(function (y) { return y !== f; }); footChanged();
+        toast(t('gone').foot, t('undo'), function () {
+          if (gone || foot.indexOf(f) >= 0) return;
+          putFoot(f, where || caret()); footChanged();
+        });
+      }
+      /* Après une frappe : un appel effacé emporte sa note (« Annuler » la rend), un appel déplacé change les numéros. */
+      function reconcile() {
+        var list = marks();
+        if (list.length === foot.length && list.every(function (x, i) { return x.f === foot[i]; })) return;
+        var lost = renumber(list).filter(function (f) { return f.text.trim(); });
+        paintFoot();
+        if (lost.length) toast(t('gone').foot, t('undo'), function () {
+          if (gone) return;
+          lost.forEach(function (f) { if (foot.indexOf(f) < 0) putFoot(f, caret()); });
+          footChanged();
+        });
+      }
+      /* Effacer d'un coup l'appel « [n] » que le curseur touche, au lieu d'en laisser un morceau. */
+      box.addEventListener('beforeinput', function (ev) {
+        var el = ev.target, back = ev.inputType === 'deleteContentBackward', fwd = ev.inputType === 'deleteContentForward';
+        if (!foot.length || !(back || fwd) || !el.classList || !el.classList.contains('bt') || el.selectionStart !== el.selectionEnd) return;
+        var b = find(el.getAttribute('data-b')), c = el.selectionStart;
+        var x = marks().filter(function (m) { return m.b === b && (back ? m.at + m.len === c : m.at === c); })[0];
+        if (!x || !el.setRangeText) return;
+        ev.preventDefault(); el.setRangeText('', x.at, x.at + x.len, 'end');
+        el.dispatchEvent(new Event('input', {bubbles: true}));
+      });
+      box.addEventListener('compositionend', function (ev) { if (ev.target && ev.target.classList.contains('bt')) setTimeout(function () { if (!gone) { reconcile(); sync(); } }, 0); });
+      /* Entrée dans un champ d'une ligne (qui parle, lieu, note) : on revient au texte au lieu de fermer la note. */
+      function lineEnter(ev) {
+        var el = ev.target; if (ev.key !== 'Enter' || !el || el.tagName !== 'INPUT') return;
+        ev.preventDefault();
+        if (el.getAttribute('data-f')) { var c = caret(); focusOn(els[c.id], c.b); return; }
+        var b = find(el.getAttribute('data-b')), next = b ? blocks[blocks.indexOf(b) + 1] : null;
+        if (b && el.hasAttribute('data-r')) {
+          var below = els[b.id].querySelectorAll('tr')[Number(el.getAttribute('data-r')) + 1];
+          if (below) { focusOn(below.querySelectorAll('input')[Number(el.getAttribute('data-c'))]); return; }
+        }
+        if (next && els[next.id]) focusOn(els[next.id], 0);
+      }
+      box.addEventListener('keydown', lineEnter); footBox.addEventListener('keydown', lineEnter);
       /* L'heure du téléphone, à l'instant du toucher, là où se trouve le curseur ; à la ligne si le curseur n'est pas en début
          de ligne. Le curseur reste dans le texte, juste après l'heure : le clavier ne se referme pas. */
       function stamp() {
-        var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+        var c = caret(), ta = els[c.id], v = ta.value, a = c.a, b = c.b;
         if (typeof a !== 'number' || typeof b !== 'number' || a > b) a = b = v.length;
         /* Une espace suit déjà le curseur : on la garde comme séparateur au lieu d'en ajouter une seconde. */
         var spaced = v.charAt(b) === ' ';
@@ -1424,17 +1933,239 @@
       /* « 312 mots · 2 photos · 1 audio » : une seule ligne, de hauteur fixe. */
       var count = h('p', {class: 'count'});
       function paintCount() {
-        var n = {photo: 0, audio: 0, file: 0};
-        e.att.forEach(function (a) { n[a.kind === 'photo' ? 'photo' : (a.kind === 'audio' ? 'audio' : 'file')]++; });
-        var bits = [plural((ta.value.match(/\S+/g) || []).length, t('nWords'))];
+        var n = {photo: 0, draw: 0, net: 0, audio: 0, file: 0}, words = [];
+        e.att.forEach(function (a) { n[a.draw ? 'draw' : (hasNet(a) ? 'net' : (a.kind === 'photo' ? 'photo' : (a.kind === 'audio' ? 'audio' : 'file')))]++; });
+        blocks.forEach(function (b) { if (b.type === 'table') words.push(tableRows(b).map(function (r) { return r.join(' '); }).join(' ')); else if (IN_TEXT[b.type]) words.push(b.type === 'text' && foot.length ? b.text.replace(/\[\d{1,3}\]/g, ' ') : (b.text || '')); });
+        foot.forEach(function (f) { words.push(f.text); });
+        var bits = [plural((words.join(' ').match(/\S+/g) || []).length, t('nWords'))];
         if (n.photo) bits.push(plural(n.photo, t('nPhotos')));
+        if (n.draw) bits.push(plural(n.draw, t('nDraw')));
+        if (n.net) bits.push(plural(n.net, t('nNet')));
         if (n.audio) bits.push(plural(n.audio, t('nAudio')));
         if (n.file) bits.push(plural(n.file, t('nFiles')));
         count.textContent = bits.join(' · ');
       }
-      var tools = h('div', {class: 'tools'}, count,
-        /* mousedown annulé : le bouton ne prend pas le curseur au texte. */
-        h('button', {type: 'button', class: 'stamp', 'aria-label': t('stamp'), title: t('stamp'), onmousedown: function (ev) { ev.preventDefault(); }, onclick: stamp}, icon('clock')));
+      /* Dessin : une feuille plein écran. a : le dessin à continuer (ou null) ; into : où le poser dans le texte.
+         Fermer la feuille, de quelque façon que ce soit, garde le dessin. */
+      function drawSheet(a, into) {
+        var list = a && Array.isArray(a.strokes) ? clone(a.strokes) : [], redo = [], dirty = false, pen = 0, wide = 1, cur = null, pid = null, raf = 0;
+        var canvas = h('canvas', {class: 'draw', width: PAPER.w, height: PAPER.h, role: 'img', 'aria-label': t('drawArea')});
+        var under = document.createElement('canvas'); under.width = PAPER.w; under.height = PAPER.h;
+        var stage = h('div', {class: 'draw-stage'}, canvas);
+        /* « Tout effacer » est un pas comme un autre ({x: 1}) : « Annuler » rend le dessin. */
+        function live() { var k = list.length - 1; while (k >= 0 && !list[k].x) k--; return list.slice(k + 1); }
+        function show() { raf = 0; var ctx = canvas.getContext('2d'); ctx.drawImage(under, 0, 0); if (cur) strokePath(ctx, cur); }
+        function settle() {
+          paintPaper(under, live()); show();
+          canvas.setAttribute('data-strokes', String(live().length)); undoB.disabled = !list.length; redoB.disabled = !redo.length;
+        }
+        function at(ev) { var r = canvas.getBoundingClientRect(); return [Math.round((ev.clientX - r.left) * PAPER.w / (r.width || 1)), Math.round((ev.clientY - r.top) * PAPER.h / (r.height || 1))]; }
+        function add(ev) { var q = at(ev), p = cur.p, n = p.length; if (Math.abs(q[0] - p[n - 2]) + Math.abs(q[1] - p[n - 1]) >= 3) p.push(q[0], q[1]); }
+        function end(ev) {
+          if (ev.pointerId !== pid) return;
+          pid = null;
+          if (cur) { list.push(cur); cur = null; redo = []; dirty = true; settle(); }
+        }
+        canvas.addEventListener('pointerdown', function (ev) {
+          if (pid !== null || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+          ev.preventDefault(); pid = ev.pointerId;
+          try { canvas.setPointerCapture(pid); } catch (err) { /* le trait suit quand même tant que le doigt reste sur la feuille */ }
+          cur = {c: pen < PENS.length ? pen : 0, w: pen < PENS.length ? WIDTHS[wide] : WIDTHS[wide] * 3, p: at(ev)}; if (pen >= PENS.length) cur.e = 1;
+          show();
+        });
+        canvas.addEventListener('pointermove', function (ev) {
+          if (ev.pointerId !== pid || !cur) return;
+          ev.preventDefault();
+          var evs = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; if (!evs.length) evs = [ev];
+          evs.forEach(add); if (!raf) raf = requestAnimationFrame(show);
+        });
+        canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+        function radios(cls, name, label, items, value, pick) {
+          return h('div', {class: cls, role: 'radiogroup', 'aria-label': label}, items.map(function (it, i) {
+            return h('label', {title: it[0]}, h('input', {type: 'radio', name: name, value: String(i), checked: i === value, 'aria-label': it[0], onchange: function () { pick(i); }}), h('span', {class: it[1]}, it[2] || null));
+          }));
+        }
+        var pens = radios('draw-pens', 'pen', t('pen'), t('pens').map(function (n, i) { return [n, 'sw sw-' + i]; }).concat([[t('eraser'), 'sw sw-e', icon('eraser')]]), pen, function (i) { pen = i; });
+        var widths = radios('draw-widths', 'wide', t('widthL'), t('widths').map(function (n, i) { return [n, 'wd wd-' + i]; }), wide, function (i) { wide = i; });
+        var undoB = h('button', {type: 'button', class: 'undo', onclick: function () { if (list.length) { redo.push(list.pop()); dirty = true; settle(); } }}, icon('undo'), t('undo'));
+        var redoB = h('button', {type: 'button', class: 'redo', onclick: function () { if (redo.length) { list.push(redo.pop()); dirty = true; settle(); } }}, icon('redo'), t('redo'));
+        var clearB = h('button', {type: 'button', class: 'clear', onclick: function () {
+          if (!live().length || !window.confirm(t('clearQ'))) return;
+          list.push({x: 1}); redo = []; dirty = true; settle();
+        }}, icon('trash'), t('clear'));
+        function fit() {
+          var r = stage.getBoundingClientRect(), k = Math.min(r.width / PAPER.w, r.height / PAPER.h);
+          if (k > 0) { canvas.style.width = Math.floor(PAPER.w * k) + 'px'; canvas.style.height = Math.floor(PAPER.h * k) + 'px'; }
+        }
+        openSheet(t('drawT'), [stage, h('div', {class: 'draw-tools'}, pens, widths, h('div', {class: 'draw-acts'}, undoB, redoB, clearB),
+          h('button', {type: 'button', class: 'btn draw-done', onclick: closeSheet}, t('done')))]);
+        sheet.classList.add('draw-back');
+        var watch = window.ResizeObserver ? new ResizeObserver(fit) : null;
+        if (watch) watch.observe(stage);
+        window.addEventListener('resize', fit);
+        sheetBye = function () {
+          window.removeEventListener('resize', fit); if (watch) watch.disconnect();
+          if (raf) cancelAnimationFrame(raf);
+          var strokes = live();
+          if (dirty && strokes.length && !gone) savePicture(a, into, function (c) { paintPaper(c, strokes); }, {draw: true, strokes: strokes}, t('aDraw'));
+        };
+        fit(); settle();
+      }
+      /* Schéma de liens : toucher un endroit vide pose un point et demande son nom ; glisser le déplace ; « Relier » : un point,
+         puis un autre ; toucher un point ou un lien permet de le renommer ou de le supprimer. */
+      function netSheet(a, into) {
+        var net = hasNet(a) ? clone(a.net) : {nodes: [], links: []}, past = [], dirty = false, sel = null, linking = false, from = null, down = null, pid = null, typed = false;
+        var svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'net'); svg.setAttribute('viewBox', '0 0 ' + NET.w + ' ' + NET.h); svg.setAttribute('role', 'img');
+        var stage = h('div', {class: 'draw-stage'}, svg);
+        function el(tag, attrs, text) { var x = document.createElementNS(SVGNS, tag), k; for (k in attrs) x.setAttribute(k, attrs[k]); if (text !== undefined) x.textContent = text; return x; }
+        function snap() { past.push(clone(net)); if (past.length > 80) past.shift(); dirty = true; }
+        function chosen() { return sel && sel.node ? netNode(net, sel.node) : (sel && typeof sel.link === 'number' ? net.links[sel.link] || null : null); }
+        function render() {
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
+          svg.appendChild(el('rect', {x: 0, y: 0, width: NET.w, height: NET.h, fill: '#ffffff', stroke: 'none'}));
+          net.links.forEach(function (l, i) {
+            var p = netNode(net, l.a), q = netNode(net, l.b); if (!p || !q) return;
+            var g = el('g', {class: 'link', 'data-link': String(i)}), on = !!sel && sel.link === i;
+            g.appendChild(el('line', {x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: on ? NET_DOT : NET_LINE, 'stroke-width': on ? 4 : 2}));
+            g.appendChild(el('line', {x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: '#000000', 'stroke-opacity': 0, 'stroke-width': 30}));
+            g.appendChild(el('text', {x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 - 7, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 500, fill: NET_INK, stroke: '#ffffff', 'stroke-width': 5, 'paint-order': 'stroke', 'pointer-events': 'none'}, String(l.label || '')));
+            svg.appendChild(g);
+          });
+          net.nodes.forEach(function (n) {
+            var g = el('g', {class: 'node', 'data-id': n.id}), on = (!!sel && sel.node === n.id) || from === n.id;
+            g.appendChild(el('circle', {cx: n.x, cy: n.y, r: 34, fill: '#000000', 'fill-opacity': 0, stroke: 'none'}));
+            if (on) g.appendChild(el('circle', {cx: n.x, cy: n.y, r: 20, fill: 'none', stroke: NET_DOT, 'stroke-width': 2.5}));
+            g.appendChild(el('circle', {cx: n.x, cy: n.y, r: 13, fill: NET_DOT, stroke: 'none'}));
+            g.appendChild(el('text', {x: n.x, y: n.y + 36, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 500, fill: NET_INK, stroke: '#ffffff', 'stroke-width': 5, 'paint-order': 'stroke', 'pointer-events': 'none'}, String(n.label || '')));
+            svg.appendChild(g);
+          });
+          svg.setAttribute('data-nodes', String(net.nodes.length)); svg.setAttribute('data-links', String(net.links.length));
+          svg.setAttribute('aria-label', t('netArea').replace('{n}', net.nodes.length).replace('{l}', net.links.length));
+          var c = chosen();
+          labelIn.disabled = !c; delB.disabled = !c; undoB.disabled = !past.length;
+          hint.textContent = t(linking ? 'netHintLink' : 'netHint'); linkB.setAttribute('aria-pressed', linking ? 'true' : 'false');
+        }
+        /* Changer de point ou de lien choisi : le champ du nom le suit. */
+        function pick(next, focus) {
+          sel = next; typed = false; var c = chosen();
+          labelIn.disabled = !c; labelIn.value = c ? String(c.label || '') : '';
+          render();
+          if (c && focus) focusOn(labelIn); else if (!c && document.activeElement === labelIn) labelIn.blur();
+        }
+        function pt(ev) {
+          var r = svg.getBoundingClientRect();
+          return {x: Math.max(18, Math.min(NET.w - 18, Math.round((ev.clientX - r.left) * NET.w / (r.width || 1)))), y: Math.max(18, Math.min(NET.h - 46, Math.round((ev.clientY - r.top) * NET.h / (r.height || 1))))};
+        }
+        function hit(ev) {
+          var x = ev.target;
+          while (x && x !== svg && x.getAttribute) { if (x.getAttribute('data-id')) return {node: x.getAttribute('data-id')}; if (x.getAttribute('data-link') !== null) return {link: Number(x.getAttribute('data-link'))}; x = x.parentNode; }
+          return null;
+        }
+        svg.addEventListener('pointerdown', function (ev) {
+          if (pid !== null || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+          ev.preventDefault(); pid = ev.pointerId; down = {x: ev.clientX, y: ev.clientY, hit: hit(ev), moved: false};
+          try { svg.setPointerCapture(pid); } catch (err) { /* sans capture, le geste marche tant que le doigt reste sur le schéma */ }
+        });
+        svg.addEventListener('pointermove', function (ev) {
+          if (ev.pointerId !== pid || !down) return;
+          if (!down.moved && Math.abs(ev.clientX - down.x) + Math.abs(ev.clientY - down.y) < 8) return;
+          var n = down.hit && down.hit.node && !linking ? netNode(net, down.hit.node) : null;
+          if (!down.moved) { down.moved = true; if (n) snap(); }
+          if (n) { var p = pt(ev); n.x = p.x; n.y = p.y; render(); }
+        });
+        function up(ev) {
+          if (ev.pointerId !== pid) return;
+          var d = down, p = pt(ev); pid = null; down = null;
+          if (!d || ev.type === 'pointercancel') { render(); return; }
+          if (d.moved) { render(); return; }
+          if (d.hit && d.hit.node) {
+            if (!linking) { pick({node: d.hit.node}, false); return; }
+            if (!from || from === d.hit.node) from = from ? null : d.hit.node;
+            else {
+              var a0 = from, b0 = d.hit.node; from = null;
+              if (!net.links.some(function (l) { return (l.a === a0 && l.b === b0) || (l.a === b0 && l.b === a0); })) { snap(); net.links.push({a: a0, b: b0}); }
+            }
+            render(); return;
+          }
+          if (d.hit) { from = null; pick({link: d.hit.link}, false); return; }
+          if (linking) { from = null; render(); return; }
+          if (net.nodes.length >= NET.max) return;
+          snap(); var n = {id: bid(), label: '', x: p.x, y: p.y}; net.nodes.push(n); pick({node: n.id}, true);
+        }
+        svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+        var hint = h('p', {class: 'net-hint', role: 'status'});
+        var labelIn = h('input', {type: 'text', class: 'net-label', placeholder: t('whoPh'), 'aria-label': t('netLabel'), autocomplete: 'off', maxlength: '40', enterkeyhint: 'done', disabled: true,
+          oninput: function () { var c = chosen(); if (!c) return; if (!typed) { snap(); typed = true; } if (labelIn.value || c.x !== undefined) c.label = labelIn.value; else delete c.label; render(); },
+          onkeydown: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); pick(null, false); } }});
+        var linkB = h('button', {type: 'button', class: 'link', 'aria-pressed': 'false', onclick: function () { linking = !linking; from = null; pick(null, false); }}, icon('linkto'), t('netLink'));
+        var delB = h('button', {type: 'button', class: 'del', disabled: true, onclick: function () {
+          var c = chosen(); if (!c) return;
+          snap();
+          if (sel.node) { net.nodes = net.nodes.filter(function (n) { return n !== c; }); net.links = net.links.filter(function (l) { return l.a !== c.id && l.b !== c.id; }); }
+          else net.links.splice(sel.link, 1);
+          pick(null, false);
+        }}, icon('trash'), t('delB'));
+        var undoB = h('button', {type: 'button', class: 'undo', disabled: true, onclick: function () { if (!past.length) return; net = past.pop(); from = null; dirty = true; pick(null, false); }}, icon('undo'), t('undo'));
+        function fit() {
+          var r = stage.getBoundingClientRect(), k = Math.min(r.width / NET.w, r.height / NET.h);
+          if (k > 0) { svg.style.width = Math.floor(NET.w * k) + 'px'; svg.style.height = Math.floor(NET.h * k) + 'px'; }
+        }
+        openSheet(t('netT'), [h('div', {class: 'net-top'}, labelIn, hint), stage, h('div', {class: 'draw-tools'}, h('div', {class: 'draw-acts net-acts'}, linkB, delB, undoB),
+          h('button', {type: 'button', class: 'btn draw-done', onclick: closeSheet}, t('done')))]);
+        sheet.classList.add('draw-back');
+        var watch = window.ResizeObserver ? new ResizeObserver(fit) : null;
+        if (watch) watch.observe(stage);
+        window.addEventListener('resize', fit);
+        sheetBye = function () {
+          window.removeEventListener('resize', fit); if (watch) watch.disconnect();
+          if (!dirty || !net.nodes.length || gone || (hasNet(a) && JSON.stringify(a.net) === JSON.stringify(net))) return;
+          net.links.forEach(function (l) { if (!l.label) delete l.label; });
+          savePicture(a, into, function (c) { netPaint(c, net); }, {net: net}, t('aNet'));
+        };
+        fit(); render();
+      }
+      /* Le dessin (ou le schéma) devient une pièce jointe : le PNG sur fond blanc, une copie JPEG pour Word, une vignette,
+         et dans « more » ce qu'il faut pour le rouvrir (les traits, ou les points et les liens). */
+      function savePicture(a, into, paint, more, name) {
+        var c = document.createElement('canvas'); c.width = PAPER.w; c.height = PAPER.h; paint(c);
+        busy++; uploads++; busyLine.hidden = false;
+        queue = queue.then(function () { return pngBuf(c); }).then(function (buf) {
+          var small = draw(c, 720), thumb = small.toDataURL('image/jpeg', 0.82); free(small);
+          return canvasBuf(c, 0.9).then(function (med) {
+            free(c);
+            return sha256(buf).then(function (digest) {
+              var id = a ? a.id : uuid();
+              var att = {id: id, kind: 'photo', name: (a && a.name) || name + '.png', mime: 'image/png', size: buf.byteLength, sha256: digest,
+                         captured_at: (a && a.captured_at) || new Date().toISOString(), width: PAPER.w, height: PAPER.h, thumb: thumb}, k;
+              for (k in more) att[k] = more[k];
+              return {att: att,
+                      files: [{id: id, mime: 'image/png', buf: buf}, {id: id + '/m', mime: 'image/jpeg', buf: med, width: PAPER.w, height: PAPER.h}]};
+            });
+          });
+        }).then(function (got) {
+          if (gone) return;
+          return attach(got.att, got.files).then(function () {
+            if (gone) return;
+            if (!a && into) { var next = place(into, {id: bid(), type: 'photo', att: got.att.id}); mem = {id: next.id, a: 0, b: 0}; renumber(marks()); }
+            redraw();
+          });
+        }).catch(fail).then(function () { busy--; uploads--; busyLine.hidden = busy <= 0; });
+      }
+      /* La barre d'insertion, sous le texte. mousedown annulé : un bouton ne prend pas le curseur au texte. */
+      function keep(ev) { ev.preventDefault(); }
+      function insBtn(cls, ic, label, fn, key) { return h('button', {type: 'button', class: cls, 'aria-label': label, title: label, onmousedown: keep, onclick: fn}, icon(ic), h('span', {'aria-hidden': 'true', text: t('insS')[key]})); }
+      var tools = h('div', {class: 'tools'},
+        h('div', {class: 'ins', role: 'toolbar', 'aria-label': t('insBar')},
+          insBtn('stamp', 'clock', t('stamp'), stamp, 'stamp'),
+          h('label', {class: 'ins-b ins-photo', title: t('insPhoto')}, icon('photo'), h('span', {'aria-hidden': 'true', text: t('insS').photo}),
+            fileInput({accept: 'image/*', multiple: true, 'aria-label': t('insPhoto')}, function (files) { addFiles(files, caret()); })),
+          insBtn('ins-b ins-quote', 'quote', t('insQuote'), function () { insert('quote'); }, 'quote'),
+          insBtn('ins-b ins-place', 'pinmap', t('insPlace'), function () { insert('place'); }, 'place'),
+          insBtn('ins-b ins-foot', 'foot', t('insFoot'), addFoot, 'foot'),
+          insBtn('ins-b ins-draw', 'draw', t('insDraw'), function () { drawSheet(null, caret()); }, 'draw'),
+          insBtn('ins-b ins-table', 'table', t('insTable'), function () { insert('table'); }, 'table'),
+          insBtn('ins-b ins-net', 'net', t('insNet'), function () { netSheet(null, caret()); }, 'net')),
+        count);
       /* Épingler ne change pas le contenu : la note reste « dans l'archive » si elle y était. */
       var pinBtn = h('button', {type: 'button', class: 'btn sec pin', onclick: function () {
         if (e.pinned) delete e.pinned; else e.pinned = true;
@@ -1452,7 +2183,7 @@
           var doc = null, set = null, blob = new Blob([res.bytes], {type: DOCX});
           try {
             doc = new File([res.bytes], res.name, {type: DOCX});
-            var all = [doc].concat(res.photos.map(function (p) { return new File([p.data], p.name, {type: 'image/jpeg'}); }));
+            var all = [doc].concat(res.photos.map(function (p) { return new File([p.data], p.name, {type: p.type || 'image/jpeg'}); }));
             if (navigator.share && navigator.canShare) set = navigator.canShare({files: all}) ? all : (navigator.canShare({files: [doc]}) ? [doc] : null);
           } catch (err) { set = null; }
           function get() { saveAs(blob, res.name); toast(t('wordSaved')); }
@@ -1474,26 +2205,37 @@
       allItems().then(function (xs) { var s = {}; xs.forEach(function (x) { if (x.folder && !s[x.folder]) { s[x.folder] = 1; folderList.appendChild(h('option', {value: x.folder})); } }); });
       var grid = h('div', {class: 'att'}), busyLine = h('p', {class: 'note busy', hidden: true, text: t('wait')});
       function paintAtt() {
+        var inText = {};
+        blocks.forEach(function (b) { if (b.att) inText[b.att] = 1; });
         grid.textContent = '';
         e.att.forEach(function (a) {
+          if (inText[a.id]) return;
           var rm = h('button', {type: 'button', class: 'rm', 'aria-label': t('remove') + ' : ' + (a.name || a.kind), onclick: function () {
             if (!window.confirm(t('removeQ'))) return;
-            e.att = e.att.filter(function (x) { return x.id !== a.id; }); paintAtt(); touch();
+            e.att = e.att.filter(function (x) { return x.id !== a.id; }); sync(); paintAtt(); touch();
             flush().then(function () { return delFiles([a.id]); }).catch(fail);
           }}, icon('close'));
-          if (a.kind === 'photo') grid.appendChild(h('div', {class: 'ph'}, a.thumb ? h('img', {src: a.thumb, alt: a.name || t('photo')}) : null, rm));
+          if (a.kind === 'photo') grid.appendChild(h('div', {class: 'ph'}, a.thumb ? h('img', {src: a.thumb, alt: a.name || t('photo')}) : null, rm,
+            h('button', {type: 'button', class: 'totext', 'aria-label': t('toText') + colon() + (a.name || t('photo')), onclick: function () {
+              var next = place(caret(), {id: bid(), type: 'photo', att: a.id}); mem = {id: next.id, a: 0, b: 0}; renumber(marks()); redraw();
+            }}, icon('intext'), h('span', {text: t('toTextS')}))));
           else grid.appendChild(h('div', {class: 'fl-row'}, h('span', {class: 'tag'}, icon(a.kind === 'audio' ? 'audio' : 'document')),
             h('span', {class: 'body'}, h('span', {class: 'l1', text: a.name || T[lang].types[a.kind === 'audio' ? 'audio' : 'document']}), h('span', {class: 'l2', text: fmtSize(a.size)})), rm));
         });
-        grid.hidden = !e.att.length;
+        grid.hidden = !grid.firstChild;
         shareBtn.disabled = sharing || isEmpty(e); paintCount();
       }
-      function addFiles(files) {
+      /* into : le point d'insertion dans le texte (barre d'insertion) ; sans lui, la photo se range sous le texte. */
+      function addFiles(files, into) {
         files.forEach(function (f) {
           busy++; uploads++; busyLine.hidden = false;
           queue = queue.then(function () { return ingest(f); }).then(function (got) {
             if (gone) return;
-            return attach(got.att, got.files).then(paintAtt);
+            return attach(got.att, got.files).then(function () {
+              if (gone || !into || got.att.kind !== 'photo') { paintAtt(); return; }
+              var next = place(into, {id: bid(), type: 'photo', att: got.att.id}); into = {id: next.id, a: 0, b: 0}; mem = into;
+              renumber(marks()); redraw();
+            });
           }).catch(function (err) {
             if (err && (err.message === 'tooBig' || err.message === 'badImage')) toast(t(err.message)); else fail(err);
           }).then(function () { busy--; uploads--; busyLine.hidden = busy <= 0; });
@@ -1508,7 +2250,7 @@
           return h('option', {value: o[0], selected: o[0] === e.doc_type}, o[1]);
         }))) : null));
       var form = h('form', {novalidate: true, class: 'entry'},
-        titleIn, field(t('when'), whenIn), h('div', {class: 'writing'}, ta, tools), grid, busyLine,
+        titleIn, field(t('when'), whenIn), h('div', {class: 'writing'}, box, footBox, tools), grid, busyLine,
         /* Trois gestes distincts : l'appareil photo, la galerie, un fichier. Aucun n'est imposé. */
         h('div', {class: 'adders'},
           h('label', {class: 'filebtn camera'}, icon('photo'), h('span', {text: t('addCamera')}), fileInput({accept: 'image/*', capture: 'environment', 'aria-label': t('addCamera')}, addFiles)),
@@ -1527,22 +2269,31 @@
           chain.then(function () { return queue; }).then(function () { return delEntry(e); }).then(function () { toast(t('deleted')); toList(); }).catch(fail);
         }}, t('del')));
       form.addEventListener('input', function (ev) {
-        e.title = titleIn.value; e.text = ta.value; e.place = placeIn.value.trim(); e.folder = folderIn.value.trim();
+        var el = ev.target, blk = el && el.getAttribute ? find(el.getAttribute('data-b')) : null, fid = el && el.getAttribute ? el.getAttribute('data-f') : null;
+        if (blk) {
+          if (el.hasAttribute('data-r')) blk.rows[Number(el.getAttribute('data-r'))][Number(el.getAttribute('data-c'))] = el.value;
+          else blk[el.getAttribute('data-k')] = el.value;
+          if (el.tagName === 'TEXTAREA') grow(el);
+          if (blk.type === 'text' && !ev.isComposing) reconcile();
+        }
+        if (fid) foot.forEach(function (f) { if (f.id === fid) f.text = el.value; });
+        sync();
+        e.title = titleIn.value; e.place = placeIn.value.trim(); e.folder = folderIn.value.trim();
         /* Seul le champ de date change la date : sinon l'heure exacte (secondes) est gardée, et l'ordre des notes avec elle. */
         if (ev.target === whenIn && whenIn.value) { var d = new Date(whenIn.value); if (!isNaN(d.getTime()) && d.getFullYear() >= 2000 && d.getFullYear() <= 2100) e.created_at = d.toISOString(); }
         e.kind = val(form, 'kind') || e.kind; e.link = val(form, 'link'); e.people = val(form, 'people') || e.people;
         if (form.elements.doc_type) e.doc_type = val(form, 'doc_type') || e.doc_type;
-        grow(); touch(); shareBtn.disabled = sharing || isEmpty(e); paintCount();
-        if (ev.target === ta && ta.selectionEnd >= ta.value.length - 1) reveal(ta, true);
+        touch(); shareBtn.disabled = sharing || isEmpty(e); paintCount();
+        if (blk && el.tagName === 'TEXTAREA' && el.selectionEnd >= el.value.length - 1) reveal(el, true);
       });
       form.addEventListener('focusin', function (ev) {
         var el = ev.target; if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.type === 'file' || el.type === 'radio') return;
-        setTimeout(function () { if (document.activeElement === el && el !== ta) reveal(el); }, 350);
+        setTimeout(function () { if (document.activeElement === el && !el.classList.contains('bt')) reveal(el); }, 350);
       });
       form.addEventListener('submit', function (ev) { ev.preventDefault(); if (!isEmpty(e)) toast(t('saved')); toList(); });
-      titleIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ta.focus(); } });
+      titleIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); focusOn(els[blocks[0].id]); } });
       shell({back: '#/', onback: function (ev) { ev.preventDefault(); toList(); }, right: status, cls: 'is-entry', h1: found ? titleOf(e) : t('newNote')}, form);
-      paintAtt(); grow();
+      paintBlocks(); paintFoot(); paintAtt();
       if (incoming) { var files = incoming; incoming = null; addFiles(files); }
       else if (!found && e.type === 'note') titleIn.focus();
     }).catch(fail);
@@ -1664,6 +2415,7 @@
     shell({tab: 'why'}, [
       h('h1', {class: 'h1', text: t('whyT')}), h('p', {class: 'lead', text: t('whyLead')}),
       h('ol', {class: 'why'}, t('why').map(function (w, i) { return h('li', null, h('span', {class: 'no', text: pad2(i + 1)}), h('h2', null, w[0]), h('p', null, w[1])); })),
+      steps(t('oneT'), t('one'), false),
       steps(t('handyT'), t('handy'), false),
       h('section', {class: 'card dark'}, h('h2', null, t('whyCorpusT')), h('p', null, t('whyCorpus')),
         h('a', {class: 'btn light', href: SITE[lang] || SITE.fr, target: '_blank', rel: 'noopener', text: t('whyCorpusLink')})),
@@ -1741,6 +2493,7 @@
     /* picking aussi : un vieux Safari ne dit pas que la galerie a été refermée sans choix (pas d'évènement cancel),
        et la mise à jour attendrait pour toujours. Changer d'écran prouve que la galerie n'est plus ouverte. */
     working = false; picking = false; setTimeout(applyUpdate, 0);
+    var act = document.querySelector('.toast.has-act'); if (act) act.remove();      /* « Annuler » ne vaut que sur l'écran où il est né */
     var before = leave; leave = null;
     (before ? before().catch(function (e) { if (window.console) console.error(e); }) : Promise.resolve()).then(function () {
       var p = location.hash || '#/'; if (p === '#') p = '#/';
@@ -1755,6 +2508,8 @@
   window.addEventListener('popstate', function () { if (sheet && !sheetStep()) closeSheet(true); });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'hidden') return;
+    /* Dessin ou schéma en cours : la feuille se ferme, donc il s'enregistre, au cas où le téléphone fermerait l'application. */
+    if (sheet && sheetBye) closeSheet();
     if (flushNow) flushNow();
     applyUpdate();
   });
