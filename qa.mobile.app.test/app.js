@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.3.3';
+  var VERSION = '0.3.4';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -675,7 +675,7 @@
   function attSame(a, b) { return !!a && !!b && a.sha256 === b.sha256 && a.size === b.size && a.name === b.name; }
   /* Rend {item : la note à écrire, write : faut-il écrire}. */
   function merge3(cur, base, mine) {
-    if (!cur) return {item: mine, write: true};
+    if (!cur) return base ? {item: mine, write: false, deleted: true} : {item: mine, write: true};   /* supprimée dans une autre fenêtre : elle le reste */
     cur = upgrade1(cur, '');
     var out = {}, k, touched = false, moved = false, b = base || {att: []};
     for (k in cur) out[k] = cur[k];
@@ -714,6 +714,7 @@
           r.onsuccess = function () {
             try {
               var m = merge3(r.result, base, mine); got = m.item;
+              if (m.deleted) { bad = new Error('deleted'); bad.deleted = true; tx.abort(); return; }
               if (m.write || (files && files.length)) st.put(got);
               (files || []).forEach(function (f) { tx.objectStore('files').put(f); });
               (drop || []).forEach(function (k) { tx.objectStore('files').delete(k); });
@@ -726,23 +727,53 @@
   /* Filet de sécurité : ce qui n'a pas eu le temps d'atteindre la base (page rechargée ou fermée dans la demi-seconde, stockage
      plein) est gardé dans localStorage, puis repris au lancement suivant, avant tout affichage. */
   var UNSAVED = 'ct-unsaved:', UNSAVED_PIC = 'ct-unsavedpic:';
+  /* Les fenêtres se préviennent quand une note est écrite : celle qui l'affiche sans y toucher la relit. */
+  var wire = null; try { wire = new BroadcastChannel(lsKey('ct-notes')); } catch (e) { wire = null; }
   function lsKeys(prefix) {
     var out = [], p = lsKey(prefix), i;
     try { for (i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(p) === 0) out.push(prefix + k.slice(p.length)); } } catch (e) { /* stockage refusé */ }
     return out;
   }
+  function plain(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function dropPics(note) { lsKeys(UNSAVED_PIC).forEach(function (k) { if (k.indexOf(UNSAVED_PIC + note + ':') === 0) delLS(k); }); }
+  /* Le brouillon d'une note, s'il a la forme que l'application écrit ; sinon rien. */
+  function draftOf(key) {
+    var d = null; try { d = JSON.parse(getLS(key, 'null')); } catch (e) { d = null; }
+    if (!plain(d) || !plain(d.mine) || typeof d.mine.id !== 'string' || !d.mine.id || typeof d.mine.updated_at !== 'string') return null;
+    if (!plain(d.base)) d.base = null;
+    d.mine.att = []; if (d.base) d.base.att = [];
+    return d;
+  }
   function adoptUnsaved() {
     var chain = Promise.resolve();
     lsKeys(UNSAVED).forEach(function (key) {
-      var d = null; try { d = JSON.parse(getLS(key, 'null')); } catch (e) { d = null; }
-      if (!d || !d.mine || !d.mine.id) { delLS(key); return; }
+      var d = draftOf(key);
+      if (!d) { delLS(key); return; }
       chain = chain.then(function () { return getItem(d.mine.id); }).then(function (cur) {
-        /* La note a été modifiée après ce brouillon (autre fenêtre, version précédente) : la note fait foi. */
-        if (cur && (cur.updated_at || '') > (d.mine.updated_at || '')) return null;
-        if (!cur && (d.base || isEmpty(d.mine))) return null;      /* note supprimée entre-temps, ou brouillon vide */
-        d.mine.att = []; if (d.base) d.base.att = [];
-        return saveItem(d.mine, d.base || null, []);
-      }).then(function () { delLS(key); }, function () { /* pas de place : le brouillon attend le prochain lancement */ });
+        if (!cur) {
+          /* note supprimée entre-temps, brouillon vide ou incomplet : rien à reprendre */
+          if (d.base || isEmpty(d.mine) || !d.mine.v || typeof d.mine.created_at !== 'string') return null;
+          return saveItem(d.mine, null, []);
+        }
+        if ((cur.updated_at || '') > d.mine.updated_at) {
+          /* La note a été modifiée après ce brouillon (autre fenêtre) : elle fait foi, sauf là où elle n'a pas bougé depuis la base du brouillon. */
+          if (!d.base) return null;
+          var mine = clone(cur), took = false;
+          FIELDS.forEach(function (f) {
+            if (same(d.mine[f], d.base[f]) || !same(cur[f], d.base[f])) return;
+            if (d.mine[f] === undefined) delete mine[f]; else mine[f] = d.mine[f];
+            took = true;
+          });
+          if (!same(bodyOf(d.mine), bodyOf(d.base)) && same(bodyOf(cur), bodyOf(d.base))) {
+            BODY.forEach(function (f) { if (d.mine[f] === undefined) delete mine[f]; else mine[f] = d.mine[f]; });
+            took = true;
+          }
+          if (!took) return null;
+          mine.updated_at = new Date().toISOString();
+          return saveItem(mine, cur, []);
+        }
+        return saveItem(d.mine, d.base, []);
+      }).then(function () { delLS(key); }, function (err) { if (err && err.deleted) delLS(key); /* sinon pas de place : le brouillon attend */ });
     });
     chain = chain.then(function () {
       return run(['files'], 'readonly', function (tx) { return tx.objectStore('files').getAll(IDBKeyRange.bound(INTAKE, INTAKE + '\uffff')); });
@@ -766,8 +797,10 @@
     }).catch(function () {});
     lsKeys(UNSAVED_PIC).forEach(function (key) {
       var d = null; try { d = JSON.parse(getLS(key, 'null')); } catch (e) { d = null; }
-      var okNet = !!d && d.more && hasNet(d.more) && d.more.net.nodes.length, okDraw = !!d && d.more && Array.isArray(d.more.strokes) && d.more.strokes.length;
-      if (!d || !d.note || !d.id || !(okNet || okDraw)) { delLS(key); return; }
+      var more = plain(d) && plain(d.more) ? d.more : null;
+      var okNet = !!more && hasNet(more) && more.net.nodes.length > 0 && more.net.nodes.every(function (n) { return plain(n) && typeof n.x === 'number' && typeof n.y === 'number'; }) && more.net.links.every(plain);
+      var okDraw = !!more && Array.isArray(more.strokes) && more.strokes.length > 0 && more.strokes.every(function (st) { return plain(st) && Array.isArray(st.p) && st.p.length >= 2 && st.p.every(function (v) { return typeof v === 'number'; }); });
+      if (!more || typeof d.note !== 'string' || !d.note || typeof d.id !== 'string' || !d.id || !(okNet || okDraw)) { delLS(key); return; }
       chain = chain.then(function () { return getItem(d.note); }).then(function (cur) {
         var prev = cur ? cur.att.filter(function (a) { return a.id === d.id; })[0] : null;
         return makePicture(d.id, prev, function (c) { if (okNet) netPaint(c, d.more.net); else paintPaper(c, d.more.strokes); }, d.more, d.name).then(function (got) {
@@ -779,7 +812,7 @@
           if (!bl.some(function (b) { return b.att === d.id; })) { mine.blocks = bl.concat([{id: bid(), type: 'photo', att: d.id}]); mine.text = flat(mine.blocks, mine.foot, mine.foot_off); }
           return saveItem(mine, base, got.files);
         });
-      }).then(function () { delLS(key); }, function () { /* idem */ });
+      }).then(function () { delLS(key); }, function (err) { if (err && err.deleted) delLS(key); });
     });
     return chain.catch(function () {});
   }
@@ -1873,6 +1906,14 @@
       var base = found ? clone(found) : null, failed = false, told = false, writing = 0, alive = true;
       var chain = Promise.resolve(), queue = Promise.resolve(), timer = null;
       var status = h('span', {class: 'savestate' + (persisted ? ' is-ok' : ''), role: 'status', text: persisted ? t('saved') : ''});
+      /* Une écriture avait échoué et la note a été quittée : ce qui était tapé revient à l'écran et repart vers la base. */
+      var kept = found ? draftOf(UNSAVED + e.id) : null, drafted = false;   /* drafted : la copie de secours vient de cette fenêtre */
+      if (kept && kept.mine.updated_at >= (found.updated_at || '')) {
+        /* Un champ absent de la copie mais présent dans sa base a été retiré (note désépinglée). */
+        FIELDS.concat(BODY).forEach(function (f) { if (kept.mine[f] !== undefined) e[f] = kept.mine[f]; else if (kept.base && kept.base[f] !== undefined) delete e[f]; });
+        e.updated_at = kept.mine.updated_at; changed = true; drafted = true;
+        status.textContent = t('saving'); status.classList.remove('is-ok'); timer = setTimeout(flush, 400);
+      }
       function touch() {
         changed = true; e.updated_at = new Date().toISOString(); e.archived_at = null; e.exported_at = null;
         status.textContent = t('saving'); status.classList.remove('is-ok'); clearTimeout(timer); timer = setTimeout(flush, 400);
@@ -1900,14 +1941,36 @@
       function wrote(out, snap, at) {
         persisted = true; failed = false; told = false; base = out; absorb(out, snap); askPersist();
         if (alive && !gone && !sheet && (location.hash || '').indexOf('#/new/') === 0) history.replaceState(stateNow(), '', '#/e/' + e.id);
-        if (!changed && !writing) { delLS(UNSAVED + e.id); status.textContent = t('saved') + ' · ' + fmtTime(at); status.classList.add('is-ok'); }
+        if (!changed && !writing) { if (drafted) { delLS(UNSAVED + e.id); drafted = false; } status.textContent = t('saved') + ' · ' + fmtTime(at); status.classList.add('is-ok'); }
+        if (wire) { try { wire.postMessage({id: e.id}); } catch (err) { /* canal fermé */ } }
       }
+      /* La note a été supprimée dans une autre fenêtre : on le dit et on revient au carnet. */
+      function vanished() {
+        var open = alive && !gone; gone = true; clearTimeout(timer); delLS(UNSAVED + e.id); dropPics(e.id);
+        if (open) { toast(t('deleted')); toList(); }
+      }
+      function heard(ev) {
+        if (!alive || gone || changed || writing || !base || !ev.data || ev.data.id !== e.id) return;
+        getItem(e.id).then(function (cur) {
+          if (!cur || !alive || gone || changed || writing || !base || same(cur.rev, base.rev)) return;
+          /* Le curseur de cette fenêtre reste où il était, même si la note est redessinée. */
+          var sel = 'form.entry textarea, form.entry input', act = document.activeElement, at = act ? Array.prototype.indexOf.call(document.querySelectorAll(sel), act) : -1, a = 0, z = 0;
+          if (at >= 0) { try { a = act.selectionStart; z = act.selectionEnd; } catch (err) { a = z = null; } }
+          absorb(cur, base); base = clone(cur);
+          var now = at >= 0 ? document.querySelectorAll(sel)[at] : null;
+          if (now && now !== document.activeElement && now.tagName === act.tagName && !now.disabled) {
+            try { now.focus({preventScroll: true}); if (a !== null && typeof a === 'number') now.setSelectionRange(Math.min(a, now.value.length), Math.min(z, now.value.length)); } catch (err) { /* champ sans sélection */ }
+          }
+        }).catch(function () {});
+      }
+      if (wire) wire.addEventListener('message', heard);
       /* L'écriture a échoué (plus de place) : on le dit une fois, on garde une copie de secours et on réessaie tout seul. */
       function broke(err) {
+        if (err && err.deleted) { vanished(); return; }
         failed = true; changed = true; status.textContent = t('error'); status.classList.remove('is-ok');
         if (!told) { told = true; fail(err); }
         writeDraft();
-        clearTimeout(timer); if (!gone) timer = setTimeout(flush, 2500);
+        clearTimeout(timer); if (!gone && alive) timer = setTimeout(flush, 2500);
       }
       function writeDraft() {
         if (gone || (!changed && !writing) || (isEmpty(e) && !persisted)) return;
@@ -1915,7 +1978,7 @@
         for (k in e) if (k !== 'att') mine[k] = e[k];
         mine.att = [];
         if (base) { b = {att: []}; FIELDS.concat(BODY).forEach(function (f) { if (base[f] !== undefined) b[f] = base[f]; }); }
-        setLS(UNSAVED + e.id, JSON.stringify({mine: mine, base: b}));
+        setLS(UNSAVED + e.id, JSON.stringify({mine: mine, base: b})); drafted = true;
       }
       function flush() {
         clearTimeout(timer);
@@ -1944,8 +2007,9 @@
         chain = p.then(function (out) {
           writing--; put(e.att); e.updated_at = now; e.archived_at = null; e.exported_at = null;
           wrote(out, snap, now);
-        }, function () {
-          writing--; status.textContent = t('error');
+        }, function (err) {
+          writing--; if (err && err.deleted) { vanished(); return; }
+          status.textContent = t('error');
           if (was || changed) { changed = true; clearTimeout(timer); timer = setTimeout(flush, 400); }
         });
         return p.then(function () { return chain; });
@@ -1955,9 +2019,10 @@
       leave = function () {
         flushNow = null;
         return queue.then(flush).then(function () {
-          alive = false;
-          if (failed) writeDraft();
+          alive = false; clearTimeout(timer); if (wire) wire.removeEventListener('message', heard);
           if (!gone && isEmpty(e)) { delLS(UNSAVED + e.id); return delEntry(e); }
+          /* L'écriture échoue encore : la copie de secours reste, plus de nouvel essai en arrière-plan ; un dernier essai tout de suite. */
+          if (failed && !gone) { writeDraft(); return adoptUnsaved(); }
         });
       };
 
@@ -2832,8 +2897,8 @@
         h('p', {class: 'note center', text: t('autosave')}),
         h('button', {class: 'btn danger', type: 'button', onclick: function () {
           if (!window.confirm(t('delQ'))) return;
-          gone = true; clearTimeout(timer);
-          chain.then(function () { return queue; }).then(function () { return delEntry(e); }).then(function () { toast(t('deleted')); toList(); }).catch(fail);
+          gone = true; clearTimeout(timer); delLS(UNSAVED + e.id); dropPics(e.id);
+          chain.then(function () { return queue; }).then(function () { return delEntry(e); }).then(function () { delLS(UNSAVED + e.id); dropPics(e.id); toast(t('deleted')); toList(); }).catch(fail);
         }}, t('del')));
       form.addEventListener('input', function (ev) {
         var el = ev.target, blk = el && el.getAttribute ? find(el.getAttribute('data-b')) : null, fid = el && el.getAttribute ? el.getAttribute('data-f') : null;
