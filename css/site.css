@@ -406,6 +406,8 @@ main:focus { outline: none; }
 .phone-strip.phone-strip-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 62rem; }
 .why-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .why-cards .pair-no { margin-bottom: .7rem; }
+.why-cards.block-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.block-cards .card h3 { margin-top: 0; }
 .archive-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .tree { margin: 0; min-width: 0; }
 .archive-grid > * { min-width: 0; }
@@ -431,6 +433,7 @@ main:focus { outline: none; }
 .pocket-phones img { display: block; width: 100%; height: auto; border-radius: clamp(.9rem, 2vw, 1.5rem); border: 1px solid #34322e; }
 .pocket-phones img + img { margin-top: 2.5rem; }
 @media (max-width: 1000px) { .why-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .why-cards.block-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .app-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .archive-grid, .know-grid, .pocket { grid-template-columns: 1fr; }
@@ -439,6 +442,7 @@ main:focus { outline: none; }
 @media (max-width: 720px) {
   .phone-strip.phone-strip-4 { grid-template-columns: none; max-width: none; }
   .why-cards { grid-template-columns: 1fr; }
+  .why-cards.block-cards { grid-template-columns: 1fr; }
   .pocket-facts { grid-template-columns: 1fr; }
 }
 @media (max-width: 1000px) { .use-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,8 +1,13 @@
 /* Corpus terrain : l'application s'ouvre sans réseau. Aucune donnée n'est envoyée. */
 'use strict';
-const CACHE = 'corpus-terrain-0.2.4';
+/* Canal « qa » (copie d'essai à une autre adresse du même domaine, enregistrée par « sw.js?channel=qa ») : son cache porte un
+   autre nom, et chaque version ne nettoie que ses propres anciens caches. Le préfixe « qa- » est devant : la version 0.2.4
+   du carnet principal efface tout ce qui commence par « corpus-terrain- ». */
+const QA = new URL(self.location.href).searchParams.get('channel') === 'qa';
+const CACHE = (QA ? 'qa-' : '') + 'corpus-terrain-0.3.4';
+const mine = (k) => (QA ? k.startsWith('qa-corpus-terrain-') : k.startsWith('corpus-terrain-') && !k.startsWith('corpus-terrain-qa-'));
 const ASSETS = [
-  './', 'index.html', 'app.css?v=0.2.4', 'app.js?v=0.2.4', 'manifest.json',
+  './', 'index.html', 'app.css?v=0.3.4', 'app.js?v=0.3.4', 'manifest.json',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', '../img/terrain/qr.svg',
   '../fonts/onest-latin-wght-normal.woff2', '../fonts/onest-cyrillic-wght-normal.woff2',
   '../fonts/ibm-plex-mono-latin-500-normal.woff2', '../fonts/ibm-plex-mono-cyrillic-500-normal.woff2'
@@ -15,7 +20,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('corpus-terrain-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => mine(k) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
