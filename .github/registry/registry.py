@@ -100,13 +100,14 @@ def spaced(text: str) -> str:
     return text
 
 
-def fixes() -> dict[str, str]:
-    """Слова, которые в источнике слиплись или искажены: curated.toml, [words]."""
+def fixes(table: str) -> dict[str, str]:
+    """Исправления для слипшихся слов ([words]) и названий опросов ([surveys]) из curated.toml."""
     with open(HERE / "curated.toml", "rb") as f:
-        return tomllib.load(f).get("words", {})
+        return tomllib.load(f).get(table, {})
 
 
-FIXES = fixes()
+FIXES = fixes("words")
+SURVEYS = fixes("surveys")
 
 
 def repair(text: str) -> str:
@@ -403,6 +404,46 @@ def parse_anr(rows: list[dict]) -> list[dict]:
     return list(out.values())
 
 
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def anr_end(page: str, year: str) -> str:
+    """Конец проекта с карточки ANR: «octobre 2022 - 48 Mois» → 2026-09-30.
+
+    Начало бывает пустым. Тогда считаем от самого позднего обычного начала (апрель следующего года) и
+    ставим дату, только если проект и по этому счёту уже закончился: такая запись уйдёт с витрины.
+    """
+    text = clean(page).lower()
+    found = re.search(
+        r"dur[ée]e du projet scientifique\s*:?\s*(?:([a-zéû]+)\s+(\d{4}))?\s*[-–]\s*(\d+)\s*mois", text
+    )
+    if not found:
+        return ""
+    known = found[1] in MOIS
+    first = int(found[2]) * 12 + MOIS.index(found[1]) if known else (int(year) + 1) * 12 + 3
+    after = first + int(found[3])  # первый месяц после конца
+    end = (dt.date(after // 12, after % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
+    return end if known or end < dt.date.today().isoformat() else ""
+
+
+def with_anr_ends(net: Net, records: list[dict], old: dict) -> list[dict]:
+    """Срок есть только на карточке проекта. Каждую читаем один раз: дата остаётся в нашей базе."""
+    ends = {r["i"]: r["e"] for r in old.get("items", []) if r["s"] == "anr" and r.get("e")}
+    failed = 0
+    for r in records:
+        end = ends.get(r["i"], "")
+        if not end and failed < 5:  # карточки не отвечают: не стучимся дальше, срок появится в другой раз
+            try:
+                end = anr_end(net.get(f"https://anr.fr/Projet-{r['i']}"), r["d"])
+                failed = 0
+            except Exception as error:
+                failed += 1
+                print(f"::warning::карточка {r['i']}: {type(error).__name__}: {error}")
+        if end:
+            r["e"] = end
+    return records
+
+
 # Поиск реестра отдаёт и далёкое (аквакультура, римские города), поэтому проверяем название.
 SOCIAL_HZ = re.compile(
     r"sociolog|social|inequal|discriminat|gender|women|racis|migra|visa|generation|youth|famil|welfare|civic|participat|"
@@ -618,11 +659,12 @@ def parse_cnis_card(row: dict, page: str) -> dict | None:
     if end < dt.date.today().isoformat():
         return None
     field = re.search(r"Champ statistique</h3>.*?<p>(.*?)</p>", page, re.S)
+    ident = row["url"].rstrip("/").rsplit("/", 1)[1]
     return item(
         "cnis",
-        row["url"].rstrip("/").rsplit("/", 1)[1],
+        ident,
         "enquete",
-        survey_name(row["name"]),
+        SURVEYS.get(ident) or survey_name(row["name"]),
         u=row["url"],
         o=producer_name(row["producer"]),
         d=iso(dates.group(1)),
@@ -1297,6 +1339,8 @@ def main() -> int:
                 fresh[name] = FETCH[name](net)
                 if name == "theses":
                     fresh[name] += labs_or_known(net, fresh[name], old)
+                if name == "anr":
+                    fresh[name] = with_anr_ends(net, fresh[name], old)
                 print(f"{name}: {len(fresh[name])}")
             except Exception as error:  # один упавший источник не должен останавливать остальные
                 fresh[name] = None

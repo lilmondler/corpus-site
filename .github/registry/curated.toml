@@ -780,3 +780,19 @@ theses = [
 "chezles " = "chez les "
 "dumarché" = "du marché"
 "GolfePersique" = "Golfe Persique"
+
+# Опросы Cnis: в таблице слова «Enquête sur…» опущены, и часть названий читается как обрывок.
+# Слева конец адреса карточки, справа полное название.
+[surveys]
+"francaise-sur-la-sante-et-le-bien-etre-des-enfants-frisbee" = "Enquête française sur la santé et le bien-être des enfants (Frisbee)"
+"parcours-de-fecondite-et-la-sante-reproductive-dans-les-4-departements-doutre-mer" = "Enquête sur les parcours de fécondité et la santé reproductive dans les 4 départements d’outre-mer"
+"sante-et-les-consommations-lors-de-la-journee-dappel-et-de-preparation-a-la-defense-escapad" = "Enquête sur la santé et les consommations lors de la Journée d’appel et de préparation à la défense (ESCAPAD)"
+"ressources-et-les-conditions-de-vie-des-menages-srcv" = "Enquête sur les ressources et les conditions de vie des ménages (SRCV)"
+"participation-associative-et-les-dons-parad" = "Enquête sur la participation associative et les dons (PARAD)"
+"sante-la-biosurveillance-lalimentation-et-la-nutrition-albane" = "Enquête sur la santé, la biosurveillance, l’alimentation et la nutrition (ALBANE)"
+"mobilite-certifiees-ceremaemc%c2%b2" = "Enquêtes mobilité certifiées Cerema (EMC²)"
+"climat-scolaire-et-de-victimation-aupres-des-personnels-des-ecoles-et-etablissements-scolaires" = "Enquête de climat scolaire et de victimation auprès des personnels des écoles et établissements scolaires"
+"climat-scolaire-et-de-victimation-aupres-des-personnels-du-second-degre-de-leducation-nationale" = "Enquête de climat scolaire et de victimation auprès des personnels du second degré de l’Éducation nationale"
+"climat-scolaire-et-de-victimation-aupres-des-ecoliers" = "Enquête de climat scolaire et de victimation auprès des écoliers"
+"climat-scolaire-et-de-victimation-aupres-des-collegiens" = "Enquête de climat scolaire et de victimation auprès des collégiens"
+"conjoncture-aupres-des-menages-mensuelle-camme" = "Enquête mensuelle de conjoncture auprès des ménages (Camme)"
