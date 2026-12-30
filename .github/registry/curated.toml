@@ -1,6 +1,6 @@
 # Записи, которых нет ни в одном машиночитаемом источнике. Добавлены вручную, у каждой есть ссылка
 # на официальную страницу. Поля: i (ключ), k (enquete | projet | centre), t (название), o (кто проводит),
-# p (страна или город), d / e (начало / окончание, если известны), u (ссылка), h (темы).
+# p (страна или город), d / e (начало / окончание, если известны), x (день перепроверки, если срока нет; на сайте не виден), u (ссылка), h (темы).
 # Запись с прошедшей датой e на сайт не попадает.
 # Проверено 30.12.2026.
 
@@ -539,3 +539,236 @@ t = "Optimisation et aménagement du territoire"
 o = "ANR, sélection 2026"
 d = "2026"
 u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+
+# --- Institut Robert Badinter (droit et justice) : liste des recherches en cours, janvier 2026 ---------
+# Только работы, где среди методов или лабораторий есть социология. e: месяц ожидаемого отчёта.
+[[fr]]
+i = "irb-rapport-justice"
+k = "projet"
+t = "Les dimensions sociales du rapport à la justice. Représentations, usages et non-recours"
+o = "EHESS, Iris"
+d = "2025-02-01"
+e = "2028-01-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-inclusion-scolaire"
+k = "projet"
+t = "Rendre inclusif : recourir à la justice ? Une comparaison franco-canadienne du contentieux de l’inclusion scolaire des élèves en situation de handicap"
+o = "CNRS, Triangle"
+d = "2026-04-01"
+e = "2029-09-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-demain"
+k = "projet"
+t = "Dispositif d’étude et de mesure des attitudes et des inégalités au sein des nouvelles générations (DEMAIN)"
+o = "CNRS, Printemps"
+d = "2025-12-01"
+e = "2028-04-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-transfo-num"
+k = "projet"
+t = "La « transformation numérique » de la justice, de l’administration centrale aux juridictions : acteurs, pratiques, organisations"
+o = "CNRS, Printemps"
+d = "2025-11-01"
+e = "2027-09-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-condamnes"
+k = "projet"
+t = "Condamnés à l’épreuve : le processus d’exécution des peines et mesures probatoires"
+o = "Nantes Université, CENS"
+d = "2026-02-01"
+e = "2028-06-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-avocates"
+k = "projet"
+t = "Avocates au Conseil d’État et à la Cour de cassation. Des robes comme les autres ?"
+o = "CNRS, Centre Maurice Halbwachs"
+d = "2025-11-01"
+e = "2027-09-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-hierarchies"
+k = "projet"
+t = "Hiérarchies genrées et inégalités intra-genre dans la profession d’avocat. Une analyse socioéconomique"
+o = "CNRS, EconomiX"
+d = "2025-11-01"
+e = "2028-09-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-polynesie"
+k = "projet"
+t = "L’accès au travail des personnes placées sous main de justice aux marges de la République : le cas de la Polynésie française"
+o = "Université Paris Cité, Urmis"
+d = "2025-02-01"
+e = "2027-02-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-etape"
+k = "projet"
+t = "ETAPE - Effets sur les parcours d’insertion, Travail et Accompagnement en milieu Pénitentiaire"
+o = "Askoria"
+d = "2025-01-01"
+e = "2027-01-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-normapat"
+k = "projet"
+t = "Innovations normatives pour l’environnement et la santé dans les projets alimentaires (NormaPAT)"
+o = "CNRS, Droit et changement social"
+d = "2025-02-01"
+e = "2027-02-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-juvic"
+k = "projet"
+t = "Les violences dans le couple au XXIe siècle en France : quel rapport des victimes à la judiciarisation ? (JUVIC)"
+o = "Nantes Université, CENS"
+d = "2024-08-01"
+e = "2027-09-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-parente-trans"
+k = "projet"
+t = "La parenté procréative transgenre"
+o = "Université Lumière Lyon 2"
+d = "2024-06-01"
+e = "2027-06-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+[[fr]]
+i = "irb-env-bfc"
+k = "projet"
+t = "L’exécution des décisions en matière environnementale en Bourgogne Franche-Comté"
+o = "Université de Bourgogne, Credespo et Credimi"
+d = "2024-05-01"
+e = "2027-05-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+
+# --- ONPE (защита детства): список на 5 марта 2026, помечены «en cours». Срока нет: x, день перепроверки -
+[[fr]]
+i = "onpe-paris"
+k = "projet"
+t = "Co-construire des supports pour la prévention et la protection des enfants parisiens"
+o = "Université Paris Nanterre"
+d = "2023"
+x = "2027-04-30"
+u = "https://onpe.france-enfance-protegee.fr/wp-content/uploads/2026/03/les-recherches-soutenues-par-le-cs-depuis-2005.pdf"
+[[fr]]
+i = "onpe-classes-moy"
+k = "projet"
+t = "L’accompagnement des familles issues de classes moyennes et supérieures dans le cadre de la protection de l’enfance"
+o = "Université de Lille"
+d = "2024"
+x = "2027-04-30"
+u = "https://onpe.france-enfance-protegee.fr/wp-content/uploads/2026/03/les-recherches-soutenues-par-le-cs-depuis-2005.pdf"
+[[fr]]
+i = "onpe-participation"
+k = "projet"
+t = "L’épreuve de la participation en protection de l’enfance : vécus et représentations des parents et des professionnels"
+o = "MOOD LIVE"
+d = "2024"
+x = "2027-04-30"
+u = "https://onpe.france-enfance-protegee.fr/wp-content/uploads/2026/03/les-recherches-soutenues-par-le-cs-depuis-2005.pdf"
+[[fr]]
+i = "onpe-origines"
+k = "projet"
+t = "De la quête des origines aux réagencements des liens familiaux : outils, contextes et relations"
+o = "CNRS Toulouse"
+d = "2025"
+x = "2027-04-30"
+u = "https://onpe.france-enfance-protegee.fr/wp-content/uploads/2026/03/les-recherches-soutenues-par-le-cs-depuis-2005.pdf"
+[[fr]]
+i = "onpe-atable"
+k = "projet"
+t = "Dans et autour de l’assiette des enfants confiés. Pratiques et tensions sociales liées à l’alimentation (ATABLE)"
+o = "Université Rennes 2"
+d = "2025"
+x = "2027-04-30"
+u = "https://onpe.france-enfance-protegee.fr/wp-content/uploads/2026/03/les-recherches-soutenues-par-le-cs-depuis-2005.pdf"
+[[fr]]
+i = "onpe-agemi"
+k = "projet"
+t = "AGEMI : âge, genre, migration. Une enquête multi-située sur l’expérience des mineures non accompagnées"
+o = "Enseis"
+d = "2025"
+x = "2027-04-30"
+u = "https://onpe.france-enfance-protegee.fr/wp-content/uploads/2026/03/les-recherches-soutenues-par-le-cs-depuis-2005.pdf"
+
+# --- Drees, INTS, Cnaf: конкурс «Métiers du social», отобраны в декабре 2025 на два года. Названия с сайта Drees,
+# длинные обрезаны по фразе. ---
+[[fr]]
+i = "drees-mastodontes"
+k = "projet"
+t = "Les « mastodontes associatifs ». Étude de l’émergence de ces nouvelles grandes associations employeuses"
+o = "Cnam, Lise"
+d = "2025"
+x = "2027-12-31"
+u = "https://drees.solidarites-sante.gouv.fr/communique-de-presse-actualites-evenements/communique-de-presse/metiers-du-social-10-projets-de"
+[[fr]]
+i = "drees-contrepartie"
+k = "projet"
+t = "Le travail de la contrepartie. Une enquête sur les 15 heures d’activités obligatoires pour les allocataires du RSA dans trois départements"
+o = "IDHES"
+d = "2025"
+x = "2027-12-31"
+u = "https://drees.solidarites-sante.gouv.fr/communique-de-presse-actualites-evenements/communique-de-presse/metiers-du-social-10-projets-de"
+[[fr]]
+i = "drees-pluripro"
+k = "projet"
+t = "La (pluri)professionnalité à l’épreuve de la participation des publics et des vulnérabilités des alternants"
+o = "Enseis"
+d = "2025"
+x = "2027-12-31"
+u = "https://drees.solidarites-sante.gouv.fr/communique-de-presse-actualites-evenements/communique-de-presse/metiers-du-social-10-projets-de"
+[[fr]]
+i = "drees-vert"
+k = "projet"
+t = "Vers un travail social vert ? Pratiques, perceptions et perspectives des intervenants sociaux et des publics"
+o = "Université de Picardie Jules Verne, Criisea"
+d = "2025"
+x = "2027-12-31"
+u = "https://drees.solidarites-sante.gouv.fr/communique-de-presse-actualites-evenements/communique-de-presse/metiers-du-social-10-projets-de"
+[[fr]]
+i = "drees-marges"
+k = "projet"
+t = "Le travail social en ses marges : recompositions contemporaines de l’accompagnement des personnes précaires et migrantes"
+o = "Triangle"
+d = "2025"
+x = "2027-12-31"
+u = "https://drees.solidarites-sante.gouv.fr/communique-de-presse-actualites-evenements/communique-de-presse/metiers-du-social-10-projets-de"
+[[fr]]
+i = "drees-prisme"
+k = "projet"
+t = "Prisme-enquête. Analyse des transformations du travail social à l’aune de l’extension des problématiques de santé mentale"
+o = "Orspere-Samdarra"
+d = "2025"
+x = "2027-12-31"
+u = "https://drees.solidarites-sante.gouv.fr/communique-de-presse-actualites-evenements/communique-de-presse/metiers-du-social-10-projets-de"
+[[fr]]
+i = "drees-monoparentales"
+k = "projet"
+t = "Intervention sociale et familles monoparentales"
+o = "Montpellier Paul-Valéry, Leiris"
+d = "2025"
+x = "2027-12-31"
+u = "https://drees.solidarites-sante.gouv.fr/communique-de-presse-actualites-evenements/communique-de-presse/metiers-du-social-10-projets-de"
+[[fr]]
+i = "drees-impuissances"
+k = "projet"
+t = "[IM]PUISSANCES : agir en interdépendances. Ethnographies coopératives dans la métropole lyonnaise"
+o = "Lumière Lyon 2, Centre Max Weber"
+d = "2025"
+x = "2027-12-31"
+u = "https://drees.solidarites-sante.gouv.fr/communique-de-presse-actualites-evenements/communique-de-presse/metiers-du-social-10-projets-de"
+
+# --- Диссертации theses.fr, которые проходят по словам, но не социология (история математики, археология,
+# медицина, литературоведение), и повторы. Просмотрено 30.12.2026 двумя проверяющими. ----------------------
+[exclude]
+theses = [
+  "s449915", "s379066", "s354686", "s185342", "s439212", "s442493", "s442285", "s446051", "s320684",
+  "s320393", "s432458", "s417762", "s432556", "s447050", "s410626", "s411069", "s369136", "s407771",
+  "s438074", "s351527", "s400098", "s406611", "s382652", "s345063",
+]

@@ -777,8 +777,8 @@ html[data-device="desktop"] #installer .sec-head .actions { display: none; }
 .dots-legend li { display: inline-flex; align-items: center; gap: .5rem; }
 .dot { stroke-width: 1.5; }
 .dot-these, .dot-centre { fill: var(--blue); stroke: var(--blue); }
-.dot-projet { fill: #9db0e4; stroke: #9db0e4; }
-.dot-enquete { fill: var(--bg); stroke: var(--ink); }
+.dot-projet { fill: #7f9bea; stroke: #7f9bea; }
+.dot-enquete { fill: #e0653f; stroke: #e0653f; }   /* коралловый: отличим от обоих синих и при дальтонизме */
 .dots { list-style: none; margin: 0; padding: 0; }
 .dots li { display: grid; grid-template-columns: 14rem minmax(0, 1fr) 3.5rem; gap: 1.5rem; align-items: center; padding: .8rem 0; border-top: 1px solid var(--line); }
 .dots li:last-child { border-bottom: 1px solid var(--line); }
@@ -788,6 +788,9 @@ html[data-device="desktop"] #installer .sec-head .actions { display: none; }
 .dots-field svg { display: block; overflow: visible; }
 .dots-field circle { cursor: pointer; }
 .dots-field circle.on { stroke: var(--ink); stroke-width: 2; }
+.reg-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem; }
+.reg-pdf small { color: var(--grey); font-size: .9375rem; }
+@media (pointer: coarse) { .reg-kinds button, .reg-try button { min-height: 44px; } }
 .dot-tip { position: fixed; z-index: 60; max-width: 22rem; padding: .7rem .9rem; background: var(--ink); color: #fff; border-radius: 10px; font-size: .875rem; line-height: 1.4; pointer-events: none; box-shadow: var(--shadow-lift); }
 .dot-tip[hidden] { display: none; }
 .dot-tip small { display: block; margin-top: .3rem; color: var(--on-dark-2); }

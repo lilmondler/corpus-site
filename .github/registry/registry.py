@@ -86,6 +86,11 @@ def repair(text: str) -> str:
             text,
         )
     text = re.sub(r"(?<=\b[ldnscjmLDNSCJM])\?(?=\w)", "’", text)
+    # Греческие буквы на месте французских: «φléments», «Φtude», «Moyen νge», «Χtre», «GRATUITφ».
+    text = re.sub(r"(?<=[A-Z])φ|(?<=-)φ(?=[A-Z])|\bΦ(?=[a-zé])", "É", text)
+    text = re.sub(r"φ(?=[a-zé])", "é", text)
+    text = re.sub(r"\bνge\b", "Âge", re.sub(r"\b\u03a7tre\b", "Être", text))
+    text = re.sub(r"(?<=[a-zé])δ(?=[a-zé])", "·", text)  # «enseignantδeδs»
     return re.sub(r"\s*ε(?!\w)", " »", re.sub(r"₀\s*", "« ", text)) if "₀" in text and "ε" in text else text
 
 
@@ -162,14 +167,21 @@ def university(name: str) -> tuple[str, str]:
 
 
 THESES = "https://theses.fr/api/v1/theses/recherche/"
+# Социология и демография: одна секция (19) Национального совета университетов.
+THESES_WORDS = ("sociologie OR sociologique", "démographie OR démographique OR population")
 
 
 def fetch_theses(net: Net) -> list[dict]:
+    rows = {r["id"]: r for words in THESES_WORDS for r in theses_page(net, words)}
+    return parse_theses(list(rows.values()))
+
+
+def theses_page(net: Net, words: str) -> list[dict]:
     rows, total, start = [], 1, 0
     while start < total:
         page = net.json(
             THESES,
-            q="(sociologie OR sociologique) AND status:enCours",
+            q=f"({words}) AND status:enCours",
             debut=start,
             nombre=500,
             tri="dateDesc",
@@ -179,7 +191,7 @@ def fetch_theses(net: Net) -> list[dict]:
             break
         rows += page["theses"]
         start += 500
-    return parse_theses(rows)
+    return rows
 
 
 # Дисциплины, где «социология» только в ключевых словах обычно о социологии литературы или перевода.
@@ -191,17 +203,24 @@ FAR_FIELDS = re.compile(
 
 
 def is_sociology(thesis: dict) -> bool:
-    """Социология в дисциплине или в названии; в ключевых словах, если дисциплина не далёкая."""
+    """Социология в дисциплине или в названии; в ключевых словах, если дисциплина не далёкая. И демография."""
     field = thesis.get("discipline") or ""
-    if re.search(r"sociolog", field + " " + (thesis.get("titrePrincipal") or ""), re.I):
+    if re.search(r"d[ée]mograph", field, re.I):
+        return True
+    if re.search(r"sociolog", thesis.get("titrePrincipal") or "", re.I):
         return True
     words = " ".join(s.get("libelle") or "" for s in thesis.get("sujets") or [])
+    if re.search(r"sociolog", field, re.I):
+        # «Философия, история и социология наук»: там и Евклид, и Лейбниц. Нужно подтверждение в словах.
+        return not FAR_FIELDS.search(field) or bool(re.search(r"soci", words, re.I))
     return bool(re.search(r"sociolog", words, re.I)) and not FAR_FIELDS.search(field)
 
 
 def parse_theses(rows: list[dict]) -> list[dict]:
-    out = []
+    out, skip = [], excluded("theses")
     for r in rows:
+        if r["id"] in skip:
+            continue
         start = iso(r.get("datePremiereInscriptionDoctorat"))
         if not start or int(start[:4]) < FR_SINCE or not r.get("titrePrincipal") or not is_sociology(r):
             continue
@@ -322,7 +341,9 @@ SOCIAL_HZ = re.compile(
     re.I,
 )
 NOT_SOCIAL_HZ = re.compile(
-    r"roman\b|modernis|centur|\b1[0-8]\d\d\b|literature|livestock|species|leukaemia|forest|crop|farm", re.I
+    r"roman\b|modernis|centur|\b1[0-8]\d\d\b|literature|livestock|species|"
+    r"smart cities|economic policies|leukaemia|forest|crop|farm",
+    re.I,
 )
 
 
@@ -333,7 +354,28 @@ def fetch_horizon(net: Net) -> list[dict]:
         'search("SH3") or search("sociology")',
         "project_id,acronym,title,start_date,end_date,panel_code,country_name_fr,framework",
     )
-    return parse_horizon(rows)
+    found = parse_horizon(rows)
+    partners = {}
+    for i in range(0, len(found), 20):
+        ids = ", ".join(f'"{r["i"]}"' for r in found[i : i + 20])
+        for dataset in ("fr-esr-horizon-projects-entities", "fr-esr-h2020-projects-entities"):
+            for row in esr_records(
+                net,
+                dataset,
+                f'country_code="FRA" and project_id in ({ids})',
+                "project_id,entities_name,role",
+            ):
+                partners.setdefault(row["project_id"], []).append(row)
+    return with_french_partner(found, partners)
+
+
+def with_french_partner(records: list[dict], partners: dict[str, list[dict]]) -> list[dict]:
+    """Организация проекта: французский координатор, а если координатор не во Франции, то первый участник."""
+    for r in records:
+        rows = sorted(partners.get(r["i"], []), key=lambda p: p.get("role") not in ("Coordinator", "PI"))
+        if rows:
+            r["o"] = PLACES["horizon"].get(rows[0]["entities_name"], rows[0]["entities_name"])
+    return records
 
 
 def parse_horizon(rows: list[dict]) -> list[dict]:
@@ -342,7 +384,9 @@ def parse_horizon(rows: list[dict]) -> list[dict]:
         countries = r.get("country_name_fr") or []
         countries = [countries] if isinstance(countries, str) else countries
         name = f"{r['title']} {r.get('acronym') or ''}"
-        if not SOCIAL_HZ.search(name) or NOT_SOCIAL_HZ.search(name):
+        # SH3: комиссия ERC «Социальный мир и его взаимодействия», её проекты берём все.
+        ours = (r.get("panel_code") or "").startswith("SH3")
+        if not ours and (not SOCIAL_HZ.search(name) or NOT_SOCIAL_HZ.search(name)):
             continue
         if "France" in countries and (r.get("end_date") or "") >= dt.date.today().isoformat():
             out[r["project_id"]] = item(
@@ -358,6 +402,73 @@ def parse_horizon(rows: list[dict]) -> list[dict]:
     return list(out.values())
 
 
+IRESP = "https://iresp.net/projets-finances/"
+
+
+def fetch_iresp(net: Net) -> list[dict]:
+    """Проекты Института исследований общественного здоровья, где среди дисциплин есть социология."""
+    rows = [r for r in parse_iresp_list(net.get(IRESP)) if iresp_social(r)]
+    return [r for r in (parse_iresp_card(row, net.get(row["url"])) for row in rows) if r]
+
+
+def parse_iresp_list(page: str) -> list[dict]:
+    rows = []
+    for card in page.split('<div class="projet_finance">')[1:]:
+        link = re.search(
+            r'class="titre">\s*<a href="(https://iresp\.net/projets_finances/[^"]+)"[^>]*>(.*?)</a>',
+            card,
+            re.S,
+        )
+        year = re.search(r"<i>\s*(\d{4})\s*</i>", card)
+        fields = re.search(r'class="disciplines">(.*?)</div>', card, re.S)
+        if link and year:
+            rows.append(
+                {
+                    "url": link.group(1),
+                    "t": link.group(2),
+                    "year": int(year.group(1)),
+                    "fields": clean(fields.group(1)) if fields else "",
+                }
+            )
+    return rows
+
+
+def iresp_social(row: dict) -> bool:
+    text = f"{row['fields']} {row['t']}"
+    return row["year"] >= dt.date.today().year - 5 and bool(
+        re.search(r"sociolog|sciences sociales|d[ée]mograph", text, re.I)
+    )
+
+
+def parse_iresp_card(row: dict, page: str) -> dict | None:
+    text = clean(page[page.find("<body") :] if "<body" in page else page)
+    state = re.search(r"[ÉE]tat du projet\s*(En cours|Clos|Termin[ée])", text)
+    months = re.search(r"Dur[ée]e\s*(\d+)\s*mois", text)
+    if not state or state.group(1) != "En cours":
+        return None
+    # Пометку «En cours» снимают не всегда: через год после расчётного конца проект не показываем.
+    if months and row["year"] + -(-int(months.group(1)) // 12) + 1 < dt.date.today().year:
+        return None
+    # Имя руководителя стоит до слов «Structure administrative», поэтому берём только то, что после.
+    host = re.search(
+        r"Structure administrative de rattachement\s*:\s*(.{2,90}?)\s*(?:Laboratoire ou |N° RNSR|Autres)",
+        text,
+    )
+    lab = re.search(
+        r"Laboratoire ou [ée]quipe\s*:\s*(.{2,110}?)\s*(?:N° RNSR|Autres [ée]quipes|Vous [êe]tes)", text
+    )
+    return item(
+        "iresp",
+        row["url"].rstrip("/").rsplit("/", 1)[1][:90],
+        "these" if re.search(r"Contrat doctoral|ann[ée]e de th[èe]se", text) else "projet",
+        row["t"],
+        u=row["url"],
+        o=clean(host.group(1)) if host else "",
+        l=clean(lab.group(1)) if lab else "",
+        d=str(row["year"]),
+    )
+
+
 CNIS = "https://www.cnis.fr/enquetes/"
 # Не обследования людей: бюллетени актов гражданского состояния, лесной и земельный учёт, цены участков.
 CNIS_SKIP = re.compile(
@@ -368,10 +479,16 @@ CNIS_SKIP = re.compile(
 def fetch_cnis(net: Net, known: dict[str, dict] | None = None) -> list[dict]:
     rows, page = [], 1
     while page < 60:
-        batch = parse_cnis_list(net.get(f"{CNIS}page/{page}/" if page > 1 else CNIS))
-        if not batch or batch[0]["url"] in {r["url"] for r in rows}:
+        try:
+            batch = parse_cnis_list(net.get(f"{CNIS}page/{page}/" if page > 1 else CNIS))
+        except urllib.error.HTTPError as error:
+            if error.code == 404 and page > 1:  # за последней страницей
+                break
+            raise
+        if not batch:
             break
-        rows += batch
+        known = {r["url"] for r in rows}  # соседние страницы иногда повторяют строку
+        rows += [r for r in batch if r["url"] not in known]
         page += 1
     out = []
     for row in rows:
@@ -886,17 +1003,19 @@ def parse_rscf(rows: list[dict]) -> list[dict]:
 # --- Сборка -----------------------------------------------------------------------------------
 
 LANG_SOURCES = {
-    "fr": ("theses", "cnis", "anr", "horizon"),
+    "fr": ("theses", "cnis", "anr", "horizon", "iresp"),
     "en": ("nsf", "ukri", "sshrc", "arc"),
     "ru": ("rscf",),
 }
-# Портал ARC (Австралия) ни разу не проверен вживую: запускается только по имени, --only arc.
-ON_REQUEST = {"arc"}
+# Только по имени (--only …): портал ARC ни разу не проверен вживую, а theses.fr не принимает соединения
+# от серверов GitHub (проверено 30.12.2026), его обходим отдельно, с обычного компьютера.
+ON_REQUEST = {"arc", "theses"}
 FETCH = {
     "theses": fetch_theses,
     "cnis": fetch_cnis,
     "anr": fetch_anr,
     "horizon": fetch_horizon,
+    "iresp": fetch_iresp,
     "nsf": fetch_nsf,
     "ukri": fetch_ukri,
     "sshrc": fetch_sshrc,
@@ -909,7 +1028,7 @@ def load_themes() -> dict:
     with open(HERE / "themes.toml", "rb") as f:
         themes = tomllib.load(f)
     return {
-        lang: [(slug, re.compile(pattern, re.I)) for slug, pattern in group.items()]
+        lang: [(slug, re.compile(rf"\b(?:{pattern})", re.I)) for slug, pattern in group.items()]
         for lang, group in themes["words"].items()
     }
 
@@ -917,21 +1036,52 @@ def load_themes() -> dict:
 THEMES = load_themes()
 
 
+FRENCH = re.compile(r"\b(?:les|des|une|dans|aux|du|chez|sur|et|au|en|le|la)\b", re.I)
+ENGLISH = re.compile(r"\b(?:the|of|and|in|to|for|with|on|an|from|by)\b", re.I)
+
+
+RARE_FIRST = (
+    "religion numerique justice savoirs inegalites migrations economie ecole genre culture famille "
+    "environnement ville sante travail politique"
+).split()
+
+
 def tag(record: dict, lang: str) -> list[str]:
-    """До трёх тем: сначала по названию, затем по ключевым словам."""
-    title, rest = record["t"], record.get("w", "")
-    first = [slug for slug, rx in THEMES[lang] if rx.search(title)]
-    if record["k"] == "labo":
-        hits = Counter(slug for slug, rx in THEMES[lang] for _ in rx.findall(rest))
-        return [slug for slug, _ in hits.most_common(3)]
-    return (first + [slug for slug, rx in THEMES[lang] if slug not in first and rx.search(rest)])[:3]
+    """До трёх тем. Слово в названии весит втрое больше слова из списка ключевых."""
+    # В Канаде часть проектов на французском, во Франции часть диссертаций на английском.
+    if lang != "ru":
+        french, english = len(FRENCH.findall(record["t"])), len(ENGLISH.findall(record["t"]))
+        lang = "fr" if french > english else "en" if english > french else lang
+    title = record["t"]
+    if lang == "fr":  # «Etat», «Economie», «Ecologisation» без знака над заглавной
+        title = re.sub(
+            r"\bE(?=tat|cole|colo|cono|duca|nerg|lect|glis|tudia|pid[ée]m|l[èe]ve|lite|vang)", "É", title
+        )
+    score = Counter()
+    for slug, rx in THEMES[lang]:
+        found = {m.group().lower() for m in rx.finditer(title)}
+        rest = [m.group().lower() for m in rx.finditer(record.get("w", ""))]
+        if points := 3 * len(found) + (len(rest) if record["k"] == "labo" else len(set(rest) - found)):
+            score[slug] = points
+    # При равенстве вперёд идёт более редкая тема: частая и так заметна, а «религию» легко потерять.
+    return sorted(score, key=lambda slug: (-score[slug], RARE_FIRST.index(slug)))[:3]
+
+
+def excluded(source: str) -> set[str]:
+    with open(HERE / "curated.toml", "rb") as f:
+        return set(tomllib.load(f).get("exclude", {}).get(source, []))
 
 
 def curated(lang: str) -> list[dict]:
     with open(HERE / "curated.toml", "rb") as f:
         rows = tomllib.load(f).get(lang, [])
     today = dt.date.today().isoformat()
-    return [dict(r, s="manuel") for r in rows if r.get("e", "9999") >= today]
+    # x: день, после которого ручную запись нужно перепроверить; до проверки она не показывается.
+    return [
+        {**{k: v for k, v in r.items() if k != "x"}, "s": "manuel"}
+        for r in rows
+        if min(r.get("e", "9999"), r.get("x", "9999")) >= today
+    ]
 
 
 def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str) -> dict:
@@ -940,7 +1090,7 @@ def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str)
     for r in old.get("items", []):
         before.setdefault(r["s"], []).append(r)
     seen = {(r["s"], r["i"]): r.get("n") for r in old.get("items", [])}
-    items, sources, notes = [], {}, []
+    items, sources, notes, titles = [], {}, [], set()
     for name in LANG_SOURCES[lang]:
         rows, last = fresh.get(name), old.get("sources", {}).get(name, {})
         previous = before.get(name, [])
@@ -970,7 +1120,7 @@ def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str)
             low = 0
         rows = [r for r in rows if r.get("e", "9999") >= today]
         first_time = not previous
-        kept, titles = {}, set()
+        kept = {}
         rows.sort(key=lambda r: (r["s"], r["i"]) not in seen)  # из двух номеров остаётся уже известный
         for r in rows:
             r = dict(r)
@@ -985,6 +1135,8 @@ def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str)
                 r["n"] = today
             elif known:
                 r["n"] = known
+            if r.get("o"):
+                r["o"] = PLACES["organisations"].get(fold(r["o"]), r["o"])
             if "h" not in r:
                 r["h"] = tag(r, lang)
             for key in ("w", "f"):

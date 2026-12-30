@@ -1,43 +1,46 @@
-# Темы: слово-ключ → регулярное выражение. Порядок важен: у записи не больше трёх тем.
-# Подписи на трёх языках: [labels]. Темы ставятся по словам, без ИИ; ошибся ключ — поправьте здесь.
+# Темы: ключ → слова. Подписи на трёх языках: [labels]. Темы ставятся по словам, без ИИ.
+# Каждый образец ищется с НАЧАЛА слова (границу \b добавляет registry.py): «cultur» находит «culturel»,
+# но не «agriculture». Производные с приставкой пишутся явно: «(?:post|dé)coloni».
+# Чем больше слов темы в названии, тем она выше; у записи не больше трёх тем (registry.tag).
+# Изменили слова: запустите tests/test_registry.py, там собраны прежние ошибки.
 [labels.fr]
-travail = "Travail et emploi"
+travail = "Travail, emploi, professions"
 genre = "Genre et sexualités"
-migrations = "Migrations et racisme"
-famille = "Famille et âges de la vie"
+migrations = "Migrations, racisme, discriminations"
+famille = "Famille, âges de la vie, démographie"
 sante = "Santé et handicap"
 ecole = "École et formation"
 ville = "Ville et territoires"
-environnement = "Environnement et alimentation"
+environnement = "Environnement, agriculture, alimentation"
 culture = "Culture, médias, sport"
 numerique = "Numérique"
-politique = "Politique et action publique"
-justice = "Justice et violences"
+politique = "Politique, mobilisations, action publique"
+justice = "Droit, déviance, violences"
 religion = "Religions"
-inegalites = "Classes sociales et pauvreté"
+inegalites = "Classes, inégalités, politiques sociales"
 economie = "Économie et consommation"
-savoirs = "Sciences et professions"
+savoirs = "Savoirs, sciences, techniques"
 
 [labels.en]
-travail = "Work and employment"
+travail = "Work and professions"
 genre = "Gender and sexuality"
-migrations = "Migration and race"
-famille = "Family and life course"
+migrations = "Migration, race, Indigenous peoples"
+famille = "Family, life course, demography"
 sante = "Health and disability"
 ecole = "Education"
-ville = "Cities and housing"
+ville = "Cities, housing, regions"
 environnement = "Environment and food"
 culture = "Culture, media, sport"
 numerique = "Digital life"
 politique = "Politics and policy"
-justice = "Crime and justice"
+justice = "Law, crime, violence"
 religion = "Religion"
-inegalites = "Class and poverty"
+inegalites = "Class, inequality, welfare"
 economie = "Economy and consumption"
-savoirs = "Science and professions"
+savoirs = "Science, technology, knowledge"
 
 [labels.ru]
-travail = "Труд и занятость"
+travail = "Труд и профессии"
 genre = "Гендер"
 migrations = "Миграция и этничность"
 famille = "Семья и поколения"
@@ -48,62 +51,62 @@ environnement = "Экология"
 culture = "Культура и ценности"
 numerique = "Цифровая жизнь"
 politique = "Политика и общество"
-justice = "Право и преступность"
+justice = "Право и безопасность"
 religion = "Религия"
 inegalites = "Неравенство и бедность"
 economie = "Экономика и потребление"
 savoirs = "Наука и методы"
 
 [words.fr]
-travail = '\btravail(?! social| de terrain)|travailleu|emploi(?! du temps)|salari|syndica|chôm|métiers?\b|carri[eè]re|ouvri|manage|entrepren|insertion prof|télétravail|précari'
-genre = '\bgenre|femmes?\b|féminis|féminin|masculin|sexu|lgbt|queer|gay|lesb|\btrans(?:genre|identit)|procréati|contracept|conjugal|mères?\b|maternit'
-migrations = 'migra|exil|réfugi|racis|racial|racisé|\brace\b|diaspora|étrangers?\b|discriminat|postcolon|colonial|frontière|\broms?\b'
-famille = 'famil|parent|enfan|jeunes|adolescen|vieill|âgées?\b|retrait|génération|couple|adoption|petite enfance|budget de famille'
-sante = 'sant[ée]|malad|médec|médic|soin|handicap|hôpita|hospital|psych|autis|cancer|\bcare\b|addict|drogue|épidém|covid|vaccin|mort\b|deuil|infirmi|périnat|nutrition|corpulence'
-ecole = 'scolai|école|élèves?|étudian|universit|enseign|éducat|lycé|collèg|apprenti|formation|diplôm|parcoursup|se former'
-ville = 'urbain|urban|\bvilles?\b|quartier|logement|habit(?:at|er|ant)|territoir|métropol|rural|campagne|banlieue|mobilité|transport|voisin|tourism|loyers'
-environnement = 'environnement|écolog|climat(?! scolaire)|énerg|agric|aliment|paysan|\bagro|biodivers|\beaux?\b|forêt|déchet|pollution|\bdurable|animal|animaux|transition'
-culture = 'cultur|artist|\barts?\b|musi|litt[ée]r|cinéma|théât|patrimoin|musée|média|journalis|sport|danse|lecture|jeux? vidéo|loisir'
-numerique = 'numéri|digital|intelligence artific|algorithm|plateforme|réseaux socionum|internet|données|en ligne|big data|robot|usages du num'
-politique = 'politi|militan|mobilis|engagement|citoyen|démocra|élector|élus?\b|\bétat\b|action publique|associati|mouvements? soci|partis?\b|gouvern|bénévol|administrat|primo-arrivant'
-justice = 'polic|prison|pénal|justice|judiciair|violen|crimin|délinqu|\bdroits?\b|juridi|victim|sécurit|radicalis|terroris|féminicid|harcèl'
-religion = 'religi|islam|musulm|cathol|protestan|juif|juda|laïc|chrét|croyan|évang|spiritu|bouddh|soufi'
-inegalites = 'inégalit|pauvre|\bclasses?\b|précari|exclusion|sans.abri|sans domicile|bourgeoi|\bélites?\b|populaires|mobilité sociale|vulnérab|stratific|reproduction sociale|ressources et (?:les )?conditions de vie|travail social|aide sociale'
-economie = 'économi|marché|consomm|financ|entreprise|argent|\bdettes?\b|commerc|industri|\bdons?\b|épargne|capitalis|impôt|conjoncture'
-savoirs = 'scientifi|science|savoir|expert|profession|recherche|innovation|technolog|chercheu|épistém|méthodolog|ingénieu'
+travail = 'travail(?! soci| de terrain| de deuil| de mémoire| de la comm| de descr| d.écrit)|travailleu(?:rs?|ses?)\b(?! soci)|télétravail|emplois?\b(?! du temps)|employé|salari|syndic|chôm|métiers?\b|professionn|professions?\b|carri[eè]res?\b|ouvri[eè]r|manage|ressources humaines|(?:auto-?)?entrepren|ubéris|grèves?\b|insertion prof|employabilit|infrastructures? de travail'
+genre = 'genres?\b(?! humain| littér| music| ciné)|genré|femmes?\b|fémin|masculin|sexu|sexis|(?:homo|hétéro|bi|a|trans)sexu|lgbt|queers?\b|gays?\b|lesb|trans(?:genre|identit)|procréa|contracep|violences? conjugale|sexes?\b|maternité|mères?\b|gynéco|avortement|ivg\b|endométr|menstru|patriarca|féconditi|parcours de fécondité'
+migrations = 'migr|(?:im|é|trans)migr|exil|réfugié|asile\b|(?:anti)?racis|racia|race\b|diaspor|(?<!langue )(?<!langues )étrang[eè]re?s?\b|xénophob|(?:inter)?ethni(?!ograph)|(?:anti)?discrimina|(?:post|dé|néo)?-?coloni|frontali|(?:contrôles?|régimes?|aux) (?:aux |de |des )?frontières? (?:national|europ|extér|franco)|roms?\b|tsigan|gens du voyage|primo-arrivant|mineurs? (?:non accomp|isol)|sans-papiers|afrodescend'
+famille = '(?:intra)?famil|(?:mono|homo|co|grands?-?)?parent|enfan|jeunes?\b|jeunesse|adolescen|vieill|âgée?s?\b|grand âge|retrait(?:e|es|é|és|ée|ées)\b|(?:inter|multi)?génération|couples?\b|fratri|divorc|mariage|budget de famille|seniors?\b|âges? de la vie|fécondité|natalité|(?:socio-?)?démograph|veuv|veuf|conjuga|incest'
+sante = 'santé|malad|médec|(?:bio|para|télé)?médic|soins?\b|soign|handicap|hôpita|hospitali(?:er|ère|s)|(?:anti)?psychi|psycholog|psychotrop|psychoac|psychostim|psychédél|autis|neurodiv|cancer|care\b|addict|drogu|épidém|pandém|covid|vaccin|fin de vie|palliati|suicid|infirmi|aides?-soignant|opioïd|overdose|orthophon|dyslexi|sommeil|ehpad|réduction des risques|harm reduction|périnat|nutrition|corpulence|obésit|vih\b|sida\b|patients?\b|thérap|gynéco|endométr|antibio|génétique|anorexi|boulimi|cliniques?\b|symptôm|pathologi|mortalité|organoïd|sanitaire'
+ecole = '(?:pré|péri|dé|extra)?-?scolai|(?:dé)?scolaris|écoles?\b(?! (?:française|de pensée|de chicago|de francfort))|élèves?\b|étudiant|universit|enseign|(?:co)?éducat|lycé|coll[eè]g(?:e|es|ien)|apprentissage|apprenti(?:e|s|es)?\b|formations?\b(?! (?:du |de la |de l|sociale|précoce|des corps|discurs))|se former|diplôm|parcoursup|pédagog|baccalauréat|doctorants?\b|maternelle|collégial'
+ville = 'urbain|urbani|(?:péri|sub|rur)-?urbain|(?:péri)?urbanis|villes?\b|quartier|logement|loyers?\b|hébergement|habitats?\b|habiter|habitants?\b|territoi?r|métropol|rural|campagnes?\b(?! (?:élect|de |d.|prés))|banlieue|mobilités?\b(?! (?:soci|prof|scol|étud|univ|acad))|transports?\b|voisin|(?:agri|sur)?touris|gentrif|squat|espaces? publics?\b|architect|immobilier|aménagement (?:du terr|de l.esp|urb|rur)|aménageu|cohabitation|voyages|voitures?\b|automobil|vélos?\b|bords? de mer'
+environnement = 'environnement(?! (?:num|soci|famil|de trav|prof|scol))|(?:agro|socio-?)?écolog(?!ie de l.atten)|agro(?!alim)|climat(?! (?:scol|soci|de ))|climati|énerg|agric|agri(?:tour|cul)|viticul|aquacul|pêcheu|pastoral|éleveu|élevage|aliment|paysan|biodivers|eaux?\b|cours d.eau|fleuves?\b|littora(?:l|ux)\b|forêt|forest|déchet|pollu|durab|soutenab|animal|animaux|transitions? (?:écol|éner|agro|alim|socio-?éc|envir|juste|clim|bas|durab)|nucléaire|éolien|risques? (?:natur|indus)|catastroph|sobriété|viande|chasse|méthanis|bien.?être animal|biocontrôle|inondation|bords? de mer|solutions fondées sur la nature'
+culture = '(?:inter|multi|contre-?|sous-?)?(?<!socio-)cultur(?!ale)|artist|arts?\b|musi[qc]|littérat|littérair|écrivain|cinéma|films?\b|audiovisuel|théât|patrimoin|musées?\b|muséal|médias?\b|médiati(?:q|s)|presse\b|journalis|sporti(?:f|v)|sports?\b|dans(?:e|es|eur|euse)s?\b|lecteurs?\b|livres?\b|bibliothèq|jeux? vidéo|loisir|rap\b|reggae|festival|football|rugby|surf\b|crossfit|télévis|langues?\b(?! étr)|linguist|plurilingu|bilingu|traducti|bande dessinée|k-?pop|hallyu|mode\b(?! de | d.)|mémoire de|mémoriel|jeux olymp|fictions?\b|hip-?hop|olympi'
+numerique = 'numéri(?!que des)|digital|intelligences? artificielle|ia\b|algorithm|(?:multi)?plateform|réseaux socio?(?:num|aux num)|réseaux sociaux|internet|web\b|données (?:mass|num|perso|ouv|de santé)|big data|en ligne|(?:nécro)?robot|cyber|influenceu|jeux? vidéo|chatgpt|technologies de l.information|reconnaissance faciale|reconnaissance et analyse faciales'
+politique = '(?:socio-?|géo|bio|dé|re)?politi|militan|(?:dé)?mobilisations?\b|se mobiliser|engagement(?! (?:corp|sport|écol|envir))|citoyen|démocra|élect(?:eur|ora|ion)|élus?\b|état\b(?! (?:de santé|d.esprit|de l.art|des lieux|civil|psych))|action publique|services? publics?|associati|bénévol|mouvements? soci|partis?\b(?! pris)|partisan|gouvern|administrat|fonction publique|fonctionnaire|populis|révolution|extrême.droite|nationalis|diplomat|parlement|guerre|participation (?:des|de la soc|cito)|société civile|militaire|armées?\b|défense nat'
+justice = 'polici|police\b|prison|carcér|incarcér|péna(?:l|ux)|(?<!in)justice(?! (?:soci|envir|clim|spat|alim))|judiciai|judiciar|tribuna|magistrat|avocat|juges?\b|violen|crimin|délinqu|droits?\b|(?:socio-?)?juridi|législat|victim|sécurit(?!é sociale)|insécurit|radicalis|terroris|féminicid|harcèl|déviance|surveillance(?! méd)|trafic|gendarm|pédocrim|peines?\b|probat|condamn'
+religion = 'religi|islam|musulm|catholi|protestan|juifs?\b|juives?\b|juda|antisémit|laïc|laïq|chrét|christian|croyan|évang|spiritu|bouddh|soufi|églises?\b|pentecôt|exorcis|rastafar|prêtres?\b|mosqu|prédicat|missionnaire|divinat|rites?\b|rituel|théolog|obsèques'
+inegalites = 'inégal|pauvre|classes? (?:soci|popul|moyen|supér|domin|ouvr)|sociologie des classes|précari|exclusion|sans.abri|sans.domicile|sdf\b|bourgeoi|élites?\b|(?:milieux?|quartiers?|catégories?|familles?|femmes) (?:sociales? )?popul|mobilité sociale|ascension sociale|transfuge|déclass|vulnérab|stratific|reproduction sociale|ressources et (?:les )?conditions de vie|travail soci|travailleu(?:rs?|ses?) soci|(?:intervention|action|aide|protection) sociale|aide alimentaire|solidarit|assistance|minima sociaux|non.recours'
+economie = '(?:socio-?|géo|bio)?économi|marchés?\b(?! du travail)|marchand|financ|consomm|(?:micro-?)?entreprises?\b|argent\b|monnai|monéta|dettes?\b|endettement|crédits?\b|commerc|(?:dés|ré)?industri|dons?\b|épargne|capitalis|impôt|fiscal|conjoncture|bancaire|banques?\b|assurances?\b|start-?up|coopérativ|luxe\b|franchis|coopératif|marketing'
+savoirs = 'scientifi|sociologie des sciences|sciences? et (?:des )?techni|sciences participatives|savoirs?\b|expertises?\b|experts?\b|chercheu|recherche (?:scien|publ|clin|acad|parti|act)|innovati|(?:bio|nano)?technolog|technosci|épistém|ingénieur|connaissances?\b|controverse|sts\b|méthodolog|sociologues?\b|intellectuel|neurosci|quantification|sociologie de la connaissance|théorie sociolog|mathémat|histoire des sciences|sociologie de la sociolog|sociologie (?:chinoise|française|coréenne)'
 
 [words.en]
-travail = 'work(?!shop)|labou?r|employ|occupation|job|union|career|precar|wage|gig econom'
-genre = 'gender|women|girl|femin|mascul|men\b|sexual|lgbt|queer|\btrans\b|transgender|gay|lesbian|matern|reproducti|fertil'
-migrations = 'migra|refugee|asylum|diaspora|border|racial|raci[sz]|\brace\b|ethnic|black|latin[oax]|coloni|settler|indigen|deport'
-famille = 'famil|parent|child|youth|young|adolescen|ageing|aging|older|marriage|coupl|grandparent|generation|caregiv|life course|kin'
-sante = 'health|illness|disab|medic|care\b|disease|mortality|mental|covid|pandemic|drug|opioid|dementia|autis|hospital|well.?being|suicid|death'
-ecole = 'school|educat|student|universit|college|teach|learning|academic|stem\b'
-ville = 'urban|cit(?:y|ies)|neighbou?rhood|hous(?:e|ing)|homeless|rural|gentrif|place|communit|evict|segregat|transport|mobility'
-environnement = 'climate|environment|energy|food|agricult|farm|water|disaster|sustainab|ecolog|flood|wildfire|animal|green'
-culture = 'cultur|music|\barts?\b|artist|media|sport|literat|film|museum|heritage|fashion|creative|leisure|time use'
-numerique = 'digital|online|\bai\b|artificial intell|algorithm|platform|internet|social media|data(?!base)|robot|gaming|comput'
-politique = 'politic|activis|movement|democra|protest|vot(?:e|ing)|citizen|govern|policy|state\b|civic|trust|public opinion|organi[sz]ation|populis|nationalis'
-justice = 'crim|polic(?:e|ing)|prison|incarcerat|violen|legal|\blaw|justice|court|surveill|victim|harass|abuse|safety'
-religion = 'religi|islam|muslim|christian|church|jewish|spiritual|faith|secular|evangelic'
-inegalites = 'inequal|poverty|\bclass\b|stratif|wealth|elite|income|disadvantag|social mobility|welfare|deprivation|cost.of.living|living conditions|assets'
-economie = 'econom|market|financ|consum|debt|business|firm|corporat|capitalis|industr|trade|insurance|money|expenditure'
-savoirs = 'scien|knowledge|expert|profession|research|technolog|innovation|method|epistem|network anal'
+travail = 'work\b(?! with)|workers?\b|workplaces?\b|workforce|co-?workers?|working (?:cond|hours|li[fv]|time|from home|poor|parents|mothers)|labou?r\b|(?:un|self-)?employ|occupation|jobs?\b|unions?\b|unioni[sz]|careers?\b|precarity|precarious|wages?\b|gig econom|profession|managers?\b|entrepreneur|strikes?\b|tradeswomen'
+genre = 'gender|wom[ae]n|girls?\b|femini|(?:post-?|eco-?|anti-?)?feminis|(?:neo)?mascul|mens?\b|boys?\b|fathers?\b|mothers?\b|motherhood|fatherhood|sexual|sexis|(?:2s)?lgbt|(?:neuro)?queer|trans\b|transgender|non-?binary|gays?\b|lesbian|matern|abortion|reproductive (?:health|just|right|tech|lab)|(?:in)?fertility|menstru|gyna?ecol'
+migrations = '(?:im|e)?migra|migratory|refugee|asylum|diaspor|border(?!line)|(?:mono|multi)?racial|(?:anti-?)?raci[sz]|race\b|(?:inter-?)?ethnic|black\b|blackness|latin[oax]s?\b|asian (?:amer|canad)|(?:post-?|de-?)?coloni|settlers?\b|indigen|first nations|inuit|aborigin|deport|newcomers?|undocumented'
+famille = 'famil|(?:grand)?parent|child|youths?\b|young|teenage|adolescen|age?ing\b|older (?:adu|peo|per|wom|men|work|canad|aus)|later life|seniors?\b|marriage|marital|divorc|couples?\b|(?:inter)?generations?\b|(?:inter)?generational|caregiv|life.?course|kin\b|kinship|elder|retire|sibling|stepfamil|inter-?marriage|widow|demograph|ageing'
+sante = 'health|unhealthy|illness|disab|(?:bio)?medic|care\b|disease|mortality|mental|covid|pandemic|drugs?\b|opioid|dementia|autis|hospitals?\b|well-?being|suicid|end of life|dying|cancer|hiv\b|patients?\b|vaccin|neurodiv|developmental div|obesity|nurs(?:e|es|ing)\b|addict|therap|miscarriage|life expectancy|perinatal|menopaus|perimenopaus|tuberculos|epidemic|breathless'
+ecole = '(?:home)?school|educat|students?\b|universit|colleges?\b|teach|academi|(?<!machine )(?<!deep )learning\b(?! from)|classroom|campus|curricul|literacy'
+ville = 'urban|suburb|cit(?:y|ies)\b|cityscape|neighbou?rhood|hous(?:e|es|ing)\b|homeless|rural|gentrif|place-?making|place-based|public space|evict|segregat|transport(?!ation to)|(?<!social )(?<!generational )mobility|displace(?:d|ment)|towns?\b|regional|infrastructure|touris|rent(?:al|ers?)\b|landlord|tenant'
+environnement = 'climate|(?<!built )environment(?:al|s)?\b|energy|food|agricult|agro|farm|water|disaster|sustainab|ecolog(?!ical moment)|biodivers|flood|wildfire|animals?\b|green(?:space|house|ing)?\b|extractiv|mining|fossil|pollution|waste|forest|conservation|fisher|carbon|net.zero|nature\b|pollinat|landscape|more-than-human'
+culture = '(?:inter|multi|counter|sub-?)?cultur(?!ally resp)|music|arts?\b|artist|media\b|sports?\b|sporting|athlet|literature|literary|films?\b|cinema|museum|heritage|fashion\b|creative|leisure|time use|theatre|danc|television|photograph|journalis|games?\b|languages?\b|linguist|translat|comics|sculpture|philharm|football|hockey|rugby|artefact'
+numerique = 'digital|online|ai\b|artificial intell|algorithm|platforms?\b|internet|social media|big data|data(?:fi| justice| gov| cent| sci)|machine learning|robot|gaming|comput|cyber|tiktok|automat|chatbot'
+politique = '(?:geo|bio|necro|de)?politic|activis|social movements?|democra|protest|vot(?:e|es|er|ers|ing)\b|elect(?:ion|oral)|citizen|govern|polic(?:y|ies)\b|policymak|state\b(?! of)|civic|civil society|trust\b|public opinion|populis|nationalis|volunteer|nonprofit|far.right|solidarit|peacebuild|human rights|radical|counter-?terror|participation|deliberat|authoritarian|military'
+justice = 'crim|police\b|policing|prison|incarcerat|carceral|violen|legal|sociolegal|laws?\b|(?<!social )(?<!climate )(?<!environmental )(?<!data )(?<!reproductive )justice|courts?\b|surveill|victim|harass|abus|public safety|trafficking|homicide|gangs?\b|punish|parole|guns?\b|judicia'
+religion = 'religi|islam|muslim|christian|church|jewish|judaism|antisemit|spiritual|faith|secular|evangelic|catholic|hindu|buddhis|sikh'
+inegalites = 'inequalit|unequal|inequit|poverty|(?:social|working|middle|upper|ruling|lower).class|class\b|stratif|wealth|elites?\b|incomes?\b|disadvantag|social mobility|intergenerational mobility|welfare|deprivation|cost.of.living|living conditions|social assistance|redistribut|food insecurity|social work|stigmatiz|empowerment|marginali[sz]'
+economie = '(?:socio-?|macro)?econom|markets?\b|marketplace|financ|consum(?:er|pt|ing)|debt|credit\b|business|firms?\b|corporat|capitalis|(?<!post-)industr|trade\b|insurance|money|expenditure|tax|cooperatives?\b'
+savoirs = 'scien(?:ce|ces|tific|tists?)\b|knowledge|expertise|(?:bio)?technolog|innovation|epistem|methodolog|(?<!mixed-)(?<!mixed )methods?\b|network analys|researchers?\b|research (?:data|infra|meth|cult|eth)|quantif|statistic'
 
 [words.ru]
-travail = 'труд|работник|работающ|занятост|професси|рабоч|безработ|карьер|кадр|прекар'
+travail = 'труд|работник|работающ|занятост|безработ|професси|рабоч(?:ие|их|его|ий)\b|карьер|кадр|прекар'
 genre = 'гендер|женщин|мужчин|маскулин|материн|отцов|репродуктив'
-migrations = 'мигра|этнич|этнос|этно|националь|диаспор|народ(?!он)|межнацион|соотечествен'
-famille = 'семь|семей|родител|дет(?:и|ей|ств)|молод[её]ж|поколен|пожил|старен|старш|возраст|рождаем|брак|демограф'
+migrations = 'мигра|(?:поли|меж)?этнич|этнос|этно|националь(?!ный исслед|ные цел|ных цел)|межнацион|диаспор|народ(?:ы|ов|а|ам)\b|соотечествен'
+famille = '(?:внутри)?семь|семей|родител|дет(?:и|ей|ств|ям|ск)|молод[её]ж|(?:меж)?поколен|пожил|старен|старш(?:его|их)|рождаем|брак|брач|демограф|материн|отцов'
 sante = 'здоров|медиц|инвалид|болезн|смертност|пациент|долголет|благополуч|психич|врач'
-ecole = 'образован|студент|школ|универси|учител|учащ|вуз|педагог'
-ville = 'город|урбан|сельск|регион|территор|жиль|жилищ|арктик|простран|локальн|посел|сел[оа]\b|провинц'
+ecole = 'образован|студен|школ|университет|учител|учащ|вуз|педагог'
+ville = 'город|урбан|сельск|(?:макро|меж)?регион|территор|жиль|жилищ|арктик|локальн|посел|сел[оае]\b|провинц|агломерац'
 environnement = 'эколог|климат|природ|энергет|окружающ'
-culture = 'культур|ценност|идентичн|памят|искусств|наслед|спорт|досуг|туризм|медиа'
-numerique = 'цифров|онлайн|интернет|искусственн|алгоритм|социальных сет|сетев|платформ|больши[хе] данн'
-politique = 'полити|граждан|общественн|государств|доверие|доверия|солидарн|волонт|доброволь|социальн\w+ (?:контракт|поддерж|политик)|власт|патриот|мнени'
-justice = 'прав(?:о|а|ов|ос)|преступ|полици|насил|безопасност|коррупц|девиант'
-religion = 'религ|православ|ислам|мусульман|верующ|конфесси|церк'
-inegalites = 'неравенств|бедност|бедны|страт|средн\w+ класс|социальн\w+ (?:мобильн|структур|уязвим)|доход|качеств\w+ жизн|уровень жизни|положени'
-economie = 'эконом|рын(?:ок|к)|потреб|финанс|предприним|бизнес|хозяйств'
-savoirs = 'наук|науч|методолог|метод(?:ы|ик)|теори|социологическ|знани|технолог|уч[её]н'
+culture = '(?:социо)?культур|ценност|идентичн|(?:пост)?памят|искусств(?!енн)|наслед|спорт|досуг|туризм|медиа'
+numerique = 'цифров|онлайн|интернет|искусственн\w+ интеллект|алгоритм|социальн\w+ сет|сетев|платформ|больши[хе] данн'
+politique = '(?:гео)?полити|граждан|общественн\w+ (?:мнени|движен|организ|участ)|государств|довери|солидарн|волонт|доброволь|социальн\w+ (?:контракт|поддерж)|власт|патриот'
+justice = 'прав(?:о|а|ов)\b|правосуд|правов|преступ|полици|насил|безопасност|коррупц|девиант'
+religion = 'религ|православ|ислам|мусульман|верующ|(?:меж)?конфесси|церк'
+inegalites = 'неравенств|бедност|бедны|стратифик|средн\w+ класс|социальн\w+ (?:мобильн|структур|уязвим)|доход|качеств\w+ жизн|уров\w+ жизни'
+economie = '(?:социально-)?эконом|рынок|рынк|рыноч|потреб|финанс|предприним|бизнес|хозяйств'
+savoirs = 'наук|науч|методолог|методик|теори|знани|технолог|уч[её]н(?:ы|ог)'

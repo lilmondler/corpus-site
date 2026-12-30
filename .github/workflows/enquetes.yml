@@ -4,7 +4,7 @@
 # сюда их кладёт deploy/push-site.sh. Править там, не здесь.
 #
 # Включён по решению владелицы 30.12.2026. Выключатель без правки кода: переменная репозитория
-# REGISTRY_LIVE=0 (Settings → Secrets and variables → Actions → Variables).
+# REGISTRY_LIVE=off (Settings → Secrets and variables → Actions → Variables).
 # Остановить ещё можно так: Actions → enquetes → «…» → Disable workflow. Откатить данные: git revert последнего
 # коммита «База исследований», затем deploy с only=enquetes.
 name: enquetes
@@ -28,7 +28,7 @@ concurrency:            # та же очередь, что у deploy: две в�
 
 jobs:
   update:
-    if: vars.REGISTRY_LIVE != '0'
+    if: vars.REGISTRY_LIVE != 'off'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -40,13 +40,19 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: |
           if [[ -z "$ONLY" && "$(date -u +%u)" != "1" ]]; then
-            ONLY="theses,cnis,anr,horizon,nsf,ukri,sshrc"
+            ONLY="cnis,anr,horizon,iresp,nsf,ukri,sshrc"
           fi
           python3 .github/registry/registry.py --data enquetes/data --only "$ONLY"
+      - name: Отчёт в PDF (по понедельникам и при ручном запуске)
+        run: |
+          if [[ "$(date -u +%u)" == "1" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            python3 .github/registry/report.py --data enquetes/data --fonts fonts \
+              --logo brand/wordmark-paper.svg --out enquetes/rapport
+          fi
       - name: Записать изменения
         id: save
         run: |
-          git add enquetes/data
+          git add enquetes/data enquetes/rapport
           if git diff --cached --quiet; then
             echo "changed=no" >> "$GITHUB_OUTPUT"
           else
@@ -56,7 +62,7 @@ jobs:
             echo "changed=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: Выложить на OVH только папку enquetes
-        if: steps.save.outputs.changed == 'yes'
+        if: steps.save.outputs.changed == 'yes' && github.ref_name == 'main'   # с другой ветки: только проба
         env:
           OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
           OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
