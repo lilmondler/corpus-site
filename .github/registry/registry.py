@@ -77,9 +77,36 @@ class Net:
 # --- Мелочи ----------------------------------------------------------------------------------
 
 
+# Слово и прилипшее к нему следующее: «des|Personnes», «écoles|Schèmes». Акронимы вроде «foRêt» не трогаем.
+GLUED = re.compile(r"(?<![^\W\d_])([a-zà-ÿœ]{2,})(?=[A-ZÀ-Ý][a-zà-ÿœ]{4,})")
+SMALL_WORDS = {"des", "les", "aux", "sur", "pour", "dans", "chez", "une", "the", "and", "for", "with"}
+
+
 def spaced(text: str) -> str:
-    """«frontière,du genre» → «frontière, du genre»; «intérieur »La» → «intérieur » La»."""
-    return re.sub(r"(?<=»)(?=[A-ZÀ-Ý])", " ", re.sub(r"(?<=[a-zà-ÿ]),(?=[a-zà-ÿ])", ", ", text))
+    """Пропавшие пробелы: «frontière,du genre», «intérieur »La», «migration.Une», «desPersonnes».
+
+    «professeur des écolesSchèmes, appropriations»: в реестре между названием и подзаголовком был перенос
+    строки, ставим двоеточие. Несколько таких мест сразу бывают только у акронимов, их не трогаем.
+    """
+    text = re.sub(r"(?<=[a-zà-ÿ]),(?=[a-zà-ÿ])", ", ", text)
+    text = re.sub(r"(?<=»)(?=[A-ZÀ-Ý])", " ", text)
+    text = re.sub(r"(?<=[a-zà-ÿ]{3})\.(?=[A-ZÀ-Ý][a-zà-ÿ])", ". ", text)
+    if len(re.findall(r"[a-zà-ÿœ][A-ZÀ-Ý]", text)) == 1 and (m := GLUED.search(text)):
+        word = m.group(1)
+        if word in SMALL_WORDS:
+            text = text[: m.end()] + " " + text[m.end() :]
+        elif len(word) >= 4:
+            text = text[: m.end()] + " : " + text[m.end() :]
+    return text
+
+
+def fixes() -> dict[str, str]:
+    """Слова, которые в источнике слиплись или искажены: curated.toml, [words]."""
+    with open(HERE / "curated.toml", "rb") as f:
+        return tomllib.load(f).get("words", {})
+
+
+FIXES = fixes()
 
 
 def repair(text: str) -> str:
@@ -90,13 +117,23 @@ def repair(text: str) -> str:
             lambda m: m.group().encode("latin-1").decode("utf-8", "ignore"),
             text,
         )
-    text = re.sub(r"(?<=\b[ldnscjmLDNSCJM])\?(?=\w)", "’", text)
+    text = re.sub(r"(?<=\b[ldnscjmLDNSCJM])[?‘](?=\w)", "’", text)
+    text = unicodedata.normalize("NFC", text.replace("\u036d", "ë"))  # буква и знак над ней порознь
+    text = re.sub("[\u200b-\u200f\u2060\ufeff\u00ad]", "", text).replace("\u02f8", ":")
+    text = re.sub("(?<=\\w)[\u2219\u2022\u2027\u22c5](?=\\w)", "·", text)  # «étudiant∙es», «ancien•ne•s»
+    text = re.sub(r"\be- (?=[a-zé])", "e-", text)
+    for wrong, right in FIXES.items():
+        text = text.replace(wrong, right)
     # Греческие буквы на месте французских: «φléments», «Φtude», «Moyen νge», «Χtre», «GRATUITφ».
     text = re.sub(r"(?<=[A-Z])φ|(?<=-)φ(?=[A-Z])|\bΦ(?=[a-zé])", "É", text)
     text = re.sub(r"φ(?=[a-zé])", "é", text)
-    text = re.sub(r"\bνge\b", "Âge", re.sub(r"\b\u03a7tre\b", "Être", text))
+    text = re.sub(r"\bνge\b", "Âge", re.sub(r"\b[\u03a7\u03c7]tre\b", "Être", text))
     text = re.sub(r"(?<=[a-zé])δ(?=[a-zé])", "·", text)  # «enseignantδeδs»
     return re.sub(r"\s*ε(?!\w)", " »", re.sub(r"₀\s*", "« ", text)) if "₀" in text and "ε" in text else text
+
+
+# «Titre : …», «… (titre provisoire)», «… (Resubmission)»: пометки для себя, а не часть названия.
+DRAFT = re.compile(r"^titre\s*:\s*|\s*\((?:titre )?(?:provisoire|de travail)\)$|\s*\(resubmission\)$", re.I)
 
 
 def clean(text: str | None) -> str:
@@ -107,6 +144,7 @@ def clean(text: str | None) -> str:
     text = spaced(re.sub(r"\s+", " ", text).strip().strip('"').strip())
     text = re.sub(r"\s*:\s*:\s*", ": ", text)
     text = re.sub(r"''+", "'", text)
+    text = DRAFT.sub("", text)
     text = re.sub(r"(?<=[\w)»])\s*\.$", "", text)  # точка в конце названия
     if len(text) > 12 and text.isupper():  # КРИЧАЩИЕ заголовки
         text = text[0] + text[1:].lower()
@@ -162,6 +200,7 @@ def load_places() -> dict:
 
 
 PLACES = load_places()
+CITIES = {city for _, city in PLACES["universities"].values()}
 
 
 def university(name: str) -> tuple[str, str]:
@@ -254,6 +293,12 @@ def lab_name(name: str) -> str:
     # «LISE - Laboratoire…» → «Laboratoire… (LISE)»
     if m := re.match(r"([A-Z][\w&]{2,14}(?:-[A-Z]+)?)\s*[-_:]\s*([A-ZÉ].{11,})$", name):
         name = f"{m.group(2).strip()} ({m.group(1)})"
+    # «(Nanterre ; 2004-...)», «(Paris)»: пометки каталога. Сокращение в скобках остаётся.
+    while (m := re.search(r"\s*\(([^()]*)\)$", name)) and (re.search(r"[ ;\d]", m[1]) or m[1] in CITIES):
+        name = name[: m.start()]
+    name = (
+        PLACES["labs"].get(fold(name)) or PLACES["labs"].get(fold(re.sub(r"\([^()]*\)$", "", name))) or name
+    )
     return name[:1].upper() + name[1:]
 
 
@@ -310,7 +355,7 @@ ORG_WORD = re.compile(
 def organisation_only(name: str) -> str:
     """В реестре вместо организации иногда стоит имя человека: такое не берём."""
     name = re.sub(r"\s+", " ", (name or "").split("__")[0]).strip()
-    return clean(name) if ORG_WORD.search(name) else ""
+    return clean(name) if ORG_WORD.search(name) or fold(name) in PLACES["organisations"] else ""
 
 
 INSTITUTION = re.compile(
@@ -341,9 +386,9 @@ def parse_anr(rows: list[dict]) -> list[dict]:
         if not title or not (re.search(r"-CE(41|55)-", r["id"]) or re.search(r"sociolog", text, re.I)):
             continue
         people = _loads(r.get("participants")) or []
-        lead = next(
-            (p for p in people if "coord" in (p.get("role") or "").lower()), people[0] if people else {}
-        )
+        # Сначала координатор; если у него записан человек, то следующий участник-организация.
+        people = sorted(people, key=lambda p: "coord" not in (p.get("role") or "").lower())
+        names = [organisation_only((p.get("label") or {}).get("default", "")) for p in people]
         flat = [w for group in words.values() if isinstance(group, list) for w in group]
         out[r["id"]] = item(
             "anr",
@@ -351,7 +396,7 @@ def parse_anr(rows: list[dict]) -> list[dict]:
             "projet",
             title,
             d=f"{r['year']}",
-            o=organisation_only((lead.get("label") or {}).get("default", "")),
+            o=next((name for name in names if name), ""),
             a=clean(_loads(r.get("acronym")).get("default", "")),
             w=" | ".join(flat[:12]),
         )
@@ -642,6 +687,16 @@ def directory_index(directory: list[dict]) -> dict[frozenset, dict]:
 def find_lab(key: frozenset, index: dict[frozenset, dict], acronym: str = "") -> dict:
     if key in index:
         return index[key]
+    # То же сокращение и общие слова: «AGIR» есть и у агрономов, и у медиков.
+    same = [
+        (other, row)
+        for other, row in index.items()
+        if len(acronym) >= 4
+        and fold(row.get("sigle") or "") == acronym
+        and len(key & other) >= (1 if len(acronym) > 4 else 2)
+    ]
+    if len(same) == 1:
+        return same[0][1]
     near = [
         row
         for other, row in index.items()
@@ -674,7 +729,7 @@ def build_labs(theses: list[dict], directory: list[dict]) -> list[dict]:
         name = Counter(r["l"] for r in rows).most_common(1)[0][0]
         acronym = re.search(r"\(([\w.&-]{2,15})\)$", name)
         row = find_lab(key, index, fold(acronym.group(1)) if acronym else "")
-        site = row.get("site_web") or ""
+        site = PLACES["lab_sites"].get(name) or row.get("site_web") or ""
         if re.match(r"https?://(?:www\.)?cnrs\.fr", site):  # общий адрес CNRS, а не лаборатории
             site = ""
         city = Counter(r["p"] for r in rows if r.get("p")).most_common(1)
@@ -1149,7 +1204,9 @@ def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str)
         for r in rows:
             r = dict(r)
             # Одна работа под двумя номерами: одно длинное название. Короткие бывают у разных работ.
-            title = fold(r["t"]).replace(" ", "")
+            # «R2D2-MH_Risk…», «Risk… (R2D2-MH)»: один проект, у каждого партнёра своя запись.
+            title = re.sub(r"^[\w-]{3,20}(?:_(?=[A-Z])|\s*:\s| - )|\s*\([\w-]{3,20}\)$", "", r["t"])
+            title = fold(title).replace(" ", "")
             if r["k"] != "labo" and len(title) > 30:
                 if title in titles:
                     continue

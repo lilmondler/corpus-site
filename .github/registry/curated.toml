@@ -772,3 +772,11 @@ theses = [
   "s320393", "s432458", "s417762", "s432556", "s447050", "s410626", "s411069", "s369136", "s407771",
   "s438074", "s351527", "s400098", "s406611", "s382652", "s345063",
 ]
+
+# Слова, слипшиеся или искажённые в самом источнике. Замена действует на все названия.
+[words]
+"dynamiquesrelationnelles" = "dynamiques relationnelles"
+"travailleursafrodescendants" = "travailleurs afrodescendants"
+"chezles " = "chez les "
+"dumarché" = "du marché"
+"GolfePersique" = "Golfe Persique"

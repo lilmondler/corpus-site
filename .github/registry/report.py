@@ -4,6 +4,9 @@
     python site/registry/report.py --data site/static/enquetes/data --fonts site/static/fonts \\
         --out site/static/enquetes/rapport
 
+Заодно рисует картинки: apercu-<язык>.png (её видно, когда страницу отправляют ссылкой) и
+affiche-<язык>.png (вертикальная, чтобы приложить к записи).
+
 Все числа считаются из тех же файлов данных, что и страница: в тексте нет ни одной цифры, вписанной руками.
 HTML собирает эта программа (только стандартная библиотека), в PDF его печатает Google Chrome.
 """
@@ -39,7 +42,7 @@ TEXT = {
         "lead": "Ce que montrent les registres publics : sujets, lieux, laboratoires, enquêtes.",
         "state": "Données du {date}",
         "kinds": {
-            "these": "thèses en préparation, commencées depuis 2021",
+            "these": "thèses en préparation, inscrites à partir de 2021",
             "projet": "projets financés",
             "enquete": "enquêtes statistiques",
             "labo": "laboratoires",
@@ -273,6 +276,17 @@ def simple_bars(rows: list[tuple[str, int]], lang: str, color: str = "#2546a8") 
     )
 
 
+def faces(fonts: Path) -> str:
+    return "".join(
+        f"@font-face{{font-family:Onest;font-weight:100 900;src:url('{(fonts / name).resolve().as_uri()}');"
+        f"unicode-range:{span}}}"
+        for name, span in (
+            ("onest-latin-wght-normal.woff2", "U+0000-03FF,U+2000-22FF"),
+            ("onest-cyrillic-wght-normal.woff2", "U+0400-04FF,U+2116"),
+        )
+    )
+
+
 def figures(data: dict, labels: dict) -> dict:
     """Все числа отчёта. Отдельно от вёрстки, чтобы их можно было проверить тестом."""
     items = data["items"]
@@ -446,17 +460,113 @@ def render(lang: str, data: dict, labels: dict, fonts: Path, logo: str) -> str:
     last += section("method", "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in t["method_t"]) + "</ul>")
     page(last)
 
-    faces = "".join(
-        f"@font-face{{font-family:Onest;font-weight:100 900;src:url('{(fonts / name).resolve().as_uri()}');"
-        f"unicode-range:{span}}}"
-        for name, span in (
-            ("onest-latin-wght-normal.woff2", "U+0000-03FF,U+2000-22FF"),
-            ("onest-cyrillic-wght-normal.woff2", "U+0400-04FF,U+2116"),
-        )
-    )
     return (
         f'<!DOCTYPE html><html lang="{lang}"><meta charset="utf-8"><title>{esc(t["title"])} · Corpus</title>'
-        f"<style>{faces}{CSS}</style><body>{''.join(pages)}</body></html>"
+        f"<style>{faces(fonts)}{CSS}</style><body>{''.join(pages)}</body></html>"
+    )
+
+
+# --- Картинка для соцсетей -----------------------------------------------------------------------
+
+COVER = {
+    "fr": {
+        "eyebrow": "Enquêtes en cours · France",
+        "title": "Ce que la sociologie étudie en ce moment",
+        "kinds": {
+            "these": "thèses",
+            "projet": "projets financés",
+            "enquete": "enquêtes statistiques",
+            "labo": "laboratoires",
+        },
+    },
+    "en": {
+        "eyebrow": "Studies under way · US, Canada, UK, Australia",
+        "title": "What sociology is studying right now",
+        "kinds": {"projet": "funded projects", "these": "doctoral projects", "enquete": "official surveys"},
+    },
+    "ru": {
+        "eyebrow": "Идущие исследования · ЕАЭС",
+        "title": "Что сейчас изучают социологи",
+        "kinds": {"projet": "проекты с грантами", "enquete": "регулярные опросы", "centre": "центры"},
+    },
+}
+# Имя файла → ширина и высота. Первая показывается, когда страницу отправляют ссылкой, вторую удобно
+# приложить к записи самой: вертикальная картинка в ленте крупнее.
+COVER_SIZES = {"apercu": (1200, 630), "affiche": (1080, 1350)}
+COVER_CSS = """
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font-family: Onest, sans-serif; color: #1a1917; background: #fafaf8; -webkit-font-smoothing: antialiased }
+main { position: absolute; left: 0; top: 0; overflow: hidden; display: flex }
+.say { display: flex; flex-direction: column }
+.logo svg { display: block; height: 100%; width: auto }
+.eyebrow { color: #2546a8; font-weight: 600 }
+h1 { font-weight: 680; letter-spacing: -.03em; line-height: 1.04; text-wrap: balance }
+dl { display: flex; flex-wrap: wrap }
+dt { font-weight: 680; letter-spacing: -.02em; line-height: 1 }
+dd { color: #5c5852; line-height: 1.2 }
+dd i { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .4em }
+.url { font-weight: 600 }
+.rows { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0 }
+.rows p { font-weight: 600; line-height: 1.15 }
+.rows p b { font-weight: 500; color: #5c5852 }
+.rows svg { display: block }
+.apercu { width: 1200px; height: 630px }
+.apercu .say { width: 590px; padding: 52px 0 46px 60px }
+.apercu .logo { height: 54px }
+.apercu .eyebrow { font-size: 23px; margin-top: 34px }
+.apercu h1 { font-size: 62px; margin-top: 12px }
+.apercu dl { gap: 18px 38px; margin-top: auto }
+.apercu dt { font-size: 46px }
+.apercu dd { font-size: 21px; margin-top: 4px }
+.apercu .url { display: none }
+.apercu .rows { background: #fff; border-left: 1px solid #e7e4de; margin-left: 40px; padding: 50px 44px 46px 40px }
+.apercu .rows p { font-size: 21px; margin-bottom: 9px }
+.affiche { width: 1080px; height: 1350px; flex-direction: column }
+.affiche .say { padding: 64px 72px 0 }
+.affiche .logo { height: 66px }
+.affiche .eyebrow { font-size: 31px; margin-top: 38px }
+.affiche h1 { font-size: 84px; margin-top: 14px }
+.affiche dl { gap: 40px; margin-top: 40px; flex-wrap: nowrap; white-space: nowrap }
+.affiche dt { font-size: 62px }
+.affiche dd { font-size: 25px; margin-top: 6px }
+.affiche .url { order: 9; position: absolute; left: 72px; bottom: 48px; font-size: 31px; color: #2546a8 }
+.affiche .rows { padding: 52px 72px 122px }
+.affiche .rows p { font-size: 28px; margin-bottom: 12px }
+"""
+
+
+def dots(parts: Counter, width: int, step: float) -> str:
+    """Поле точек одной темы: столбцами, как на странице. Одна точка: одно исследование."""
+    kinds = [k for k in COLORS for _ in range(parts[k])]
+    per_row = int(width // step)
+    circles = "".join(
+        f'<circle cx="{(i % per_row + 0.5) * step:.1f}" cy="{(i // per_row + 0.5) * step:.1f}" '
+        f'r="{step * 0.36:.2f}" fill="{COLORS[k]}"/>'
+        for i, k in enumerate(kinds)
+    )
+    height = -(-len(kinds) // per_row) * step
+    return f'<svg width="{width}" height="{height:.0f}" viewBox="0 0 {width} {height:.0f}">{circles}</svg>'
+
+
+def cover(lang: str, data: dict, labels: dict, fonts: Path, logo: str, name: str) -> str:
+    t, f = COVER[lang], figures(data, labels)
+    big = "".join(
+        f"<div><dt>{number(f['kinds'][k], lang)}</dt><dd>"
+        + (f'<i style="background:{COLORS[k]}"></i>' if k in COLORS else "")
+        + f"{esc(label)}</dd></div>"
+        for k, label in t["kinds"].items()
+    )
+    small = f["total"] < 200  # в российской базе точек мало, рисуем крупнее
+    width, step = (486, 18 if small else 9) if name == "apercu" else (936, 26 if small else 13.4)
+    fields = "".join(
+        f"<div><p>{esc(labels[h])} <b>{number(sum(p.values()), lang)}</b></p>{dots(p, width, step)}</div>"
+        for h, p in f["themes"][:5]
+    )
+    return (
+        f'<!DOCTYPE html><html lang="{lang}"><meta charset="utf-8"><style>{faces(fonts)}{COVER_CSS}</style>'
+        f'<body><main class="{name}"><div class="say"><div class="logo">{logo}</div>'
+        f'<p class="eyebrow">{esc(t["eyebrow"])}</p><h1>{esc(t["title"])}</h1><dl>{big}</dl>'
+        f'<p class="url">{TEXT[lang]["url"]}</p></div><div class="rows">{fields}</div></main></body></html>'
     )
 
 
@@ -465,6 +575,17 @@ def chrome() -> str:
         if path := shutil.which(name):
             return path
     raise SystemExit("Нужен Google Chrome или Chromium")
+
+
+def browser(page: Path, *options: str) -> None:
+    root = ["--no-sandbox"] if os.geteuid() == 0 else []
+    command = [chrome(), "--headless=new", *root, "--disable-gpu", "--virtual-time-budget=5000", *options]
+    subprocess.run([*command, page.as_uri()], check=True, capture_output=True, timeout=120)
+
+
+def drawing(path: Path | None) -> str:
+    text = path.read_text("utf-8") if path and path.is_file() else ""
+    return text[text.find("<svg") :] if "<svg" in text else ""
 
 
 def main() -> int:
@@ -477,8 +598,8 @@ def main() -> int:
     args = parser.parse_args()
     with open(HERE / "themes.toml", "rb") as f:
         labels = tomllib.load(f)["labels"]
-    logo = args.logo.read_text("utf-8") if args.logo else ""
-    logo = logo[logo.find("<svg") :] if "<svg" in logo else ""
+    logo = drawing(args.logo)
+    color_logo = drawing(args.logo.with_name("wordmark.svg") if args.logo else None)  # цветной, рядом с белым
     args.out.mkdir(parents=True, exist_ok=True)
     for lang in TEXT:
         data = json.loads((args.data / f"{lang}.json").read_text("utf-8"))
@@ -486,11 +607,14 @@ def main() -> int:
             page = Path(tmp) / "report.html"
             page.write_text(render(lang, data, labels[lang], args.fonts, logo), "utf-8")
             target = args.out / f"corpus-enquetes-{lang}.pdf"
-            subprocess.run(
-                [chrome(), "--headless=new", *(["--no-sandbox"] if os.geteuid() == 0 else []), "--disable-gpu", "--no-pdf-header-footer",
-                 "--virtual-time-budget=5000", f"--print-to-pdf={target.resolve()}", page.as_uri()],
-                check=True, capture_output=True, timeout=120,
-            )  # fmt: skip
+            browser(page, "--no-pdf-header-footer", f"--print-to-pdf={target.resolve()}")
+            for name, (w, h) in COVER_SIZES.items() if color_logo else ():
+                sheet = Path(tmp) / "cover.html"
+                sheet.write_text(cover(lang, data, labels[lang], args.fonts, color_logo, name), "utf-8")
+                picture = args.out / f"{name}-{lang}.png"
+                browser(
+                    sheet, "--hide-scrollbars", f"--window-size={w},{h}", f"--screenshot={picture.resolve()}"
+                )
             if args.html:
                 shutil.copy(page, args.out / f"{lang}.html")
         print(f"{target.name}: {target.stat().st_size // 1024} КБ")
