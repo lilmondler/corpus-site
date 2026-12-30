@@ -917,3 +917,7 @@ html[data-device="desktop"] #installer .sec-head .actions { display: none; }
 .reg-add .link-quiet { font-size: 1rem; color: var(--on-dark-2); text-decoration-color: rgba(255, 255, 255, .3); }
 .reg-add .link-quiet:hover { color: #fff; }
 @media (max-width: 600px) { .src-list li { grid-template-columns: 1fr; } .src-list .src-meta { text-align: left; } .src-meta b { display: inline; font-size: 1rem; } }
+
+/* Страница «Команда»: блок о сотрудничестве. Список в карточке читается слева, а не по центру. */
+.collab-sheet .collab-list { text-align: left; max-width: 38rem; margin: 1.25rem auto 1.5rem; }
+.collab-sheet .cta { gap: .75rem; flex-wrap: wrap; }

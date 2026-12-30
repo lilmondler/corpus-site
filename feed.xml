@@ -13,7 +13,7 @@
     <pubDate>Tue, 20 Oct 2026 09:00:00 +0000</pubDate>
     <category>méthodes</category>
     <description>Pas à pas : noter les liens évoqués en entretien dans un tableau à trois colonnes, l’importer dans Corpus, choisir une disposition, calculer les indicateurs et les interpréter correctement.</description>
-    <content:encoded><![CDATA[<p>En entretien, les gens citent sans cesse d’autres gens. « Un gars de mon village m’a fait venir sur un chantier. » « Mon frère m’a aidé à trouver un logement. » « Ma colocataire m’a trouvé mon premier boulot. » Avec ces mentions, on peut construire un réseau, à condition de les noter toujours de la même façon. Voici comment le faire dans Corpus, et ce qu’il faut garder en tête pour l’interprétation.</p>
+    <content:encoded><![CDATA[<p>En entretien, les gens citent sans cesse d’autres gens. « Un gars de mon village m’a fait venir sur un chantier. » « Mon frère m’a aidé à trouver un logement. » « Ma colocataire m’a trouvé mon premier boulot. » La sociologie le sait depuis longtemps : l’information sur l’emploi circule par les relations personnelles, y compris les liens faibles (Granovetter, 1973). Avec ces mentions, on peut construire un réseau, à condition de les noter toujours de la même façon. Voici comment le faire dans Corpus, et ce qu’il faut garder en tête pour l’interprétation.</p>
 <h2 id="étape-1-un-tableau-à-trois-colonnes">Étape 1. Un tableau à trois colonnes</h2>
 <p>Les données de départ sont un tableau à trois colonnes. Une ligne, un lien :</p>
 <table>
@@ -63,8 +63,8 @@
 <h2 id="étape-3-disposer">Étape 3. Disposer</h2>
 <p>Une disposition (layout), c’est une façon de placer les points sur l’image. Il en existe plusieurs, et elles répondent à des questions différentes :</p>
 <ul>
-<li><strong>par forces</strong> : les nœuds liés s’attirent, les autres se repoussent ; les groupes denses ressortent bien ;</li>
-<li><strong>Kamada-Kawai</strong> : cherche à ce que la distance sur l’image ressemble à la distance dans le réseau ;</li>
+<li><strong>par forces</strong> : les nœuds liés s’attirent, les autres se repoussent ; les groupes denses ressortent bien (Fruchterman et Reingold, 1991) ;</li>
+<li><strong>Kamada-Kawai</strong> : cherche à ce que la distance sur l’image ressemble à la distance dans le réseau (Kamada et Kawai, 1989) ;</li>
 <li><strong>en cercle</strong> : tous les nœuds sur une circonférence ; pour les petits réseaux, où il importe de voir chaque lien ;</li>
 <li><strong>par groupes</strong> : les nœuds d’un même groupe sont rapprochés, par exemple selon la région d’origine.</li>
 </ul>
@@ -72,7 +72,7 @@
 <p class="aside">l’image n’est pas une conclusion, c’est une invitation à retourner au tableau.</p>
 <p>Une disposition peut faire apparaître un groupe là où il n’y en a pas, et cacher un lien derrière un autre nœud. Tout ce que vous avez vu sur l’image, vérifiez-le par les chiffres.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/network.webp?v=5a833c0d" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/network.webp?v=02660da1" alt="« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces" loading="lazy" decoding="async">
 <figcaption>« qui a aidé à l’arrivée » : 17 nœuds, disposition par forces</figcaption>
 </figure>
 <h2 id="étape-4-calculer">Étape 4. Calculer</h2>
@@ -80,17 +80,17 @@
 <ul>
 <li><strong>La densité</strong> : la part des liens effectivement présents parmi tous les liens possibles. Dans un réseau de 20 personnes, 190 liens non orientés sont possibles ; s’il y en a 19, la densité est de 0,1.</li>
 <li><strong>Le degré</strong> : le nombre de liens d’un nœud. Les nœuds de degré élevé sont les « centres » les plus visibles du réseau.</li>
-<li><strong>L’intermédiarité</strong> (betweenness) : la fréquence à laquelle un nœud se trouve sur le plus court chemin entre deux autres. Dans les réseaux migratoires, c’est souvent la personne arrivée la première et qui « connaît tout le monde ». Par elle passent le travail, le logement et les nouvelles, et son retrait peut fragmenter le réseau.</li>
-<li><strong>Les communautés</strong> : des groupes plus fortement liés en interne qu’avec le reste du réseau.</li>
+<li><strong>L’intermédiarité</strong> (betweenness) : la fréquence à laquelle un nœud se trouve sur le plus court chemin entre deux autres (Freeman, 1977). Dans les réseaux migratoires, c’est souvent la personne arrivée la première et qui « connaît tout le monde ». Par elle passent le travail, le logement et les nouvelles, et, sans elle, le réseau peut se fragmenter.</li>
+<li><strong>Les communautés</strong> : des groupes plus fortement liés en interne qu’avec le reste du réseau. Corpus les repère en optimisant la modularité (Clauset, Newman et Moore, 2004).</li>
 </ul>
-<p>Et la réserve la plus importante. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
+<p>Et la réserve la plus importante. Un réseau reconstitué à partir de vingt entretiens n’est pas le réseau d’une communauté : c’est le réseau de ce qui a été raconté. Y figurent les personnes dont on s’est souvenu et qu’on a choisi de nommer. Ce n’est pas une précaution de principe : les travaux sur le rappel montrent que l’on oublie une part non négligeable de ses relations (Brewer, 2000). Un nœud absent n’est pas ici une donnée manquante au hasard, mais un fait sociologique, qui mérite d’être noté dans un mémo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/fr/net-metrics.webp?v=3cc4aca7" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/fr/net-metrics.webp?v=b1ab3f9d" alt="les indicateurs du même réseau, avec un rappel de lecture" loading="lazy" decoding="async">
 <figcaption>les indicateurs du même réseau, avec un rappel de lecture</figcaption>
 </figure>
 <h2 id="étape-5-enregistrer-pour-retrouver-dans-un-an">Étape 5. Enregistrer pour retrouver dans un an</h2>
 <p>L’image peut être exportée en PNG ou en SVG (le SVG pour l’impression et la retouche), copiée dans le presse-papiers pour des diapositives, ou enregistrée sous forme d’instantané dans la galerie ou dans les archives de terrain de l’enquête. L’instantané garde sa date : dans un an, on saura quelle version du réseau figure dans le chapitre 3.</p>
-<p>Pour la suite de l’analyse, le réseau s’exporte en GraphML et en GEXF, en matrice et en script R. Par exemple :</p>
+<p>Pour la suite de l’analyse, le réseau s’exporte en GraphML et en GEXF, en matrice et en script R, pour le paquet igraph (Csárdi et Nepusz, 2006). Par exemple :</p>
 <pre><code class="language-r">library(igraph)
 g &lt;- read_graph(&quot;network.graphml&quot;, format = &quot;graphml&quot;)
 sort(betweenness(g), decreasing = TRUE)[1:5]
@@ -105,7 +105,18 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <li>Rédiger un mémo : ce qui manque dans ce réseau, et pourquoi.</li>
 <li>Enregistrer un instantané dans les archives.</li>
 </ol>
-<p>Chaque étape (import du tableau, disposition, capture) est conservée dans l’enquête : un an plus tard, on sait à partir de quelles données a été construit le réseau du chapitre.</p>]]></content:encoded>
+<p>Chaque étape (import du tableau, disposition, capture) est conservée dans l’enquête : un an plus tard, on sait à partir de quelles données a été construit le réseau du chapitre.</p>
+<h2 id="références">Références</h2>
+<ul>
+<li>Granovetter, M. S. (1973). The strength of weak ties. <em>American Journal of Sociology</em>, 78(6), 1360-1380. <a href="https://doi.org/10.1086/225469">doi:10.1086/225469</a></li>
+<li>Freeman, L. C. (1977). A set of measures of centrality based on betweenness. <em>Sociometry</em>, 40(1), 35-41. <a href="https://doi.org/10.2307/3033543">doi:10.2307/3033543</a></li>
+<li>Kamada, T. et Kawai, S. (1989). An algorithm for drawing general undirected graphs. <em>Information Processing Letters</em>, 31(1), 7-15. <a href="https://doi.org/10.1016/0020-0190(89)90102-6">doi:10.1016/0020-0190(89)90102-6</a></li>
+<li>Fruchterman, T. M. J. et Reingold, E. M. (1991). Graph drawing by force-directed placement. <em>Software: Practice and Experience</em>, 21(11), 1129-1164. <a href="https://doi.org/10.1002/spe.4380211102">doi:10.1002/spe.4380211102</a></li>
+<li>Clauset, A., Newman, M. E. J. et Moore, C. (2004). Finding community structure in very large networks. <em>Physical Review E</em>, 70, 066111. <a href="https://doi.org/10.1103/PhysRevE.70.066111">doi:10.1103/PhysRevE.70.066111</a></li>
+<li>Brewer, D. D. (2000). Forgetting in the recall-based elicitation of personal and social networks. <em>Social Networks</em>, 22(1), 29-43. <a href="https://doi.org/10.1016/S0378-8733(99)00017-9">doi:10.1016/S0378-8733(99)00017-9</a></li>
+<li>Csárdi, G. et Nepusz, T. (2006). The igraph software package for complex network research. <em>InterJournal, Complex Systems</em>, 1695.</li>
+<li>Pour une introduction en français : Mercklé, P. (2016). <em>Sociologie des réseaux sociaux</em> (3e éd.). Paris : La Découverte, « Repères ».</li>
+</ul>]]></content:encoded>
   </item>
   <item>
     <title>Ce que la sociologie peut apprendre des essais cliniques</title>
@@ -115,9 +126,9 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
     <category>méthodes</category>
     <description>ALCOA+, historique des modifications, contrôles de saisie, requêtes, double saisie et gel de la base : de quoi s’agit-il, et en quoi cela concerne aussi bien les qualitativistes que les quantitativistes ?</description>
     <content:encoded><![CDATA[<p>Dans un essai clinique, une erreur dans les données peut coûter la santé de quelqu’un : si la mauvaise tension artérielle ou la mauvaise dose se glisse dans le tableau, c’est la conclusion sur le médicament qui devient fausse. En quelques décennies, toute une culture du traitement des données s’y est donc construite, avec ses règles, ses rôles et ses contrôles. Vue de l’extérieur, elle ressemble à de la bureaucratie. Vue de l’intérieur, c’est un ensemble d’habitudes qui permettent, des années plus tard, de répondre à la question « d’où vient ce chiffre ? » à partir des documents, et non de mémoire.</p>
-<p>Les données sociologiques portent elles aussi sur des personnes. Une erreur y a rarement des conséquences aussi graves, mais elle peut déplacer les conclusions sans que personne ne s’en aperçoive. Voici six pratiques cliniques qui, à mon avis, méritent d’être reprises en sociologie. Pas à l’identique, mais dans leur logique.</p>
+<p>Les données sociologiques portent elles aussi sur des personnes. Une erreur y a rarement des conséquences aussi graves, mais elle peut déplacer les conclusions sans que personne ne s’en aperçoive. La question de la vérifiabilité des résultats traverse d’ailleurs les sciences sociales elles-mêmes (Freese et Peterson, 2017). Voici six pratiques cliniques qui, à mon avis, méritent d’être reprises en sociologie. Pas à l’identique, mais dans leur logique.</p>
 <h2 id="alcoa-neuf-questions-à-poser-à-chaque-donnée">ALCOA+ : neuf questions à poser à chaque donnée</h2>
-<p>L’acronyme est né à la FDA, l’autorité sanitaire américaine, et s’est enrichi depuis d’un « + ». Chaque lettre renvoie, en anglais, à une qualité attendue d’une donnée fiable. Ensemble, elles se lisent comme une liste de questions à poser à n’importe quelle donnée d’une enquête :</p>
+<p>L’acronyme a été forgé au début des années 1990 par Stan Woollen, alors en poste à la FDA, l’autorité sanitaire américaine (Woollen, 2010). Les quatre critères du « + » ont été ajoutés en 2010 par l’Agence européenne des médicaments ; sa ligne directrice de 2023 y ajoute la traçabilité. Chaque lettre renvoie, en anglais, à une qualité attendue d’une donnée fiable. Ensemble, elles se lisent comme une liste de questions à poser à n’importe quelle donnée d’une enquête :</p>
 <table>
 <thead>
 <tr>
@@ -176,7 +187,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 </table>
 <p>Aucun de ces points n’exige une technique sophistiquée. Il faut seulement que la réponse à chaque question existe ailleurs que dans une tête : à côté des données.</p>
 <h2 id="lhistorique-des-modifications-une-trace-qui-ne-sefface-pas">L’historique des modifications : une trace qui ne s’efface pas</h2>
-<p>Dans un essai clinique, toute modification d’une donnée laisse une trace : qui, quand, l’ancienne valeur, la nouvelle, le motif. En anglais, on parle d’audit trail. La trace ne peut pas être effacée ; on peut seulement ajouter une nouvelle modification par-dessus.</p>
+<p>Dans un essai clinique, toute modification d’une donnée laisse une trace : qui, quand, l’ancienne valeur, la nouvelle, le motif. Les bonnes pratiques cliniques internationales en font une exigence (ICH E6(R3), 2025). En anglais, on parle d’audit trail. La trace ne peut pas être effacée ; on peut seulement ajouter une nouvelle modification par-dessus.</p>
 <p>Comparez avec le travail ordinaire dans un tableur. Vous remplacez « Seine-St-Denis » par « Seine-Saint-Denis » dans deux cents cellules, et c’est tout : le tableau est propre, mais on a perdu l’information qu’il ne l’était pas. Pour un seul remplacement, ce n’est pas grave. Pour quarante remplacements faits par trois personnes en six mois, c’est déjà un autre tableau, dont personne ne pourra reconstituer l’origine.</p>
 <p>Cet historique peut être tenu automatiquement. Et si chaque entrée contient en plus l’empreinte de la précédente (une chaîne de hachage), une modification faite directement dans la base rompt la chaîne, ce que la vérification fait apparaître.</p>
 <h2 id="les-contrôles-de-saisie-attraper-lerreur-tant-que-tout-le-monde-sen-souvient">Les contrôles de saisie : attraper l’erreur tant que tout le monde s’en souvient</h2>
@@ -186,15 +197,26 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <p>Quand le gestionnaire de données d’un essai clinique tombe sur une valeur étrange, il ne la corrige pas lui-même. Il ouvre une requête (query en anglais) : une question adressée à la personne qui a saisi la donnée : « Âge 214 : faute de frappe ? Merci de vérifier sur le document source. » La réponse et la correction sont conservées avec la question.</p>
 <p>En sociologie, la transposition est presque littérale. Le codeur lit dans un verbatim « je suis arrivé en France en 2009 », alors que, d’après le questionnaire, la personne enquêtée y est arrivée en 2015 : on pose la question à l’enquêtrice, on ne corrige pas de sa propre initiative. La personne qui a fait la transcription a noté « [inaudible 00:14:32] » : on interroge celle ou celui qui a mené l’entretien et qui s’en souvient peut-être. La différence est mince, mais elle est de principe : c’est la personne qui a un motif de corriger qui corrige, et ce motif reste consigné.</p>
 <h2 id="la-double-saisie-deux-saisies-indépendantes">La double saisie : deux saisies indépendantes</h2>
-<p>En recherche clinique, les formulaires papier sont souvent saisis deux fois, par deux personnes indépendantes, puis les écarts sont confrontés au papier. C’est coûteux, mais le nombre d’erreurs de saisie baisse fortement.</p>
-<p>En analyse qualitative, cette pratique a depuis longtemps une cousine : le double codage et le coefficient d’accord inter-codeurs (le kappa de Cohen, par exemple). La logique est la même : une seule paire d’yeux se trompe sans que cela se voie, deux paires se trompent de façon visible.</p>
+<p>En recherche clinique, les formulaires papier sont souvent saisis deux fois, par deux personnes indépendantes, puis les écarts sont confrontés au papier. C’est coûteux, mais efficace : dans une expérience contrôlée, la double saisie a laissé nettement moins d’erreurs que la saisie simple ou la relecture à l’écran (Barchard et Pace, 2011).</p>
+<p>En analyse qualitative, cette pratique a depuis longtemps une cousine : le double codage et le coefficient d’accord inter-codeurs (le kappa de Cohen, 1960, par exemple). La logique est la même : une seule paire d’yeux se trompe sans que cela se voie, deux paires se trompent de façon visible.</p>
 <h2 id="le-gel-de-la-base-le-moment-après-lequel-on-najuste-plus">Le gel de la base : le moment après lequel on n’ajuste plus</h2>
-<p>Avant l’analyse, la base d’un essai clinique est « gelée » : une fois le gel prononcé, toute modification passe par un dégel documenté. Cela protège contre la plus humaine des tentations : retoucher les données après avoir vu le résultat.</p>
+<p>Avant l’analyse, la base d’un essai clinique est « gelée » : une fois le gel prononcé, toute modification passe par un dégel documenté. Cela protège contre la plus humaine des tentations : retoucher les données après avoir vu le résultat. La latitude laissée dans le choix des observations et des analyses suffit, elle aussi, à produire des résultats « significatifs » qui n’existent pas (Simmons, Nelson et Simonsohn, 2011).</p>
 <p>En sociologie, le gel n’est pas une interdiction de changer d’avis. Une grille de codes qualitative vit et évolue, et c’est normal. Geler, c’est marquer un moment : « le chapitre 3 a été écrit à partir de ces données et de cette version des règles ». Si quelque chose change ensuite, on sait au moins sur quoi le chapitre s’appuyait.</p>
 <h2 id="ce-quil-vaut-mieux-ne-pas-importer">Ce qu’il vaut mieux ne pas importer</h2>
 <p>La culture clinique des données s’est développée dans un univers de régulateurs, d’assurances et de budgets considérables. Des procédures opératoires standardisées pour chaque geste, une signature sur chaque page, une validation coûteuse des logiciels : la sociologie n’en a pas besoin, et n’en a pas les moyens. Ce qui lui est utile, c’est la logique : la source reste intacte, les modifications sont visibles, les décisions sont justifiées, les données sont vérifiées tôt.</p>
 <h2 id="comment-cest-fait-dans-corpus">Comment c’est fait dans Corpus</h2>
-<p>Dans Corpus, ces pratiques sont intégrées de façon à ce qu’on n’ait pas à y penser : le journal des actions, avec sa chaîne de hachage, se tient tout seul ; corriger un texte, c’est en créer une nouvelle version ; le nettoyage des questionnaires passe par des règles motivées, appliquées par-dessus les réponses brutes. Les contrôles de saisie, les requêtes, la double saisie des questionnaires papier, la vérification par rapport à la source et le gel des données avant l’analyse sont réunis dans le <a href="../../features/#quality">module de contrôle de la qualité des données</a>.</p>]]></content:encoded>
+<p>Dans Corpus, ces pratiques sont intégrées de façon à ce qu’on n’ait pas à y penser : le journal des actions, avec sa chaîne de hachage, se tient tout seul ; corriger un texte, c’est en créer une nouvelle version ; le nettoyage des questionnaires passe par des règles motivées, appliquées par-dessus les réponses brutes. Les contrôles de saisie, les requêtes, la double saisie des questionnaires papier, la vérification par rapport à la source et le gel des données avant l’analyse sont réunis dans le <a href="../../features/#quality">module de contrôle de la qualité des données</a>.</p>
+<h2 id="références">Références</h2>
+<ul>
+<li>Woollen, S. W. (2010). Data Quality and the Origin of ALCOA. <em>The Compass</em>, Southern Regional Chapter of the Society of Quality Assurance, été 2010.</li>
+<li>European Medicines Agency (2010). <em>Reflection paper on expectations for electronic source data and data transcribed to electronic data collection tools in clinical trials</em>, EMA/INS/GCP/454280/2010.</li>
+<li>European Medicines Agency (2023). <em>Guideline on computerised systems and electronic data in clinical trials</em>, EMA/INS/GCP/112288/2023. <a href="https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-electronic-data-clinical-trials_en.pdf">ema.europa.eu</a></li>
+<li>International Council for Harmonisation (2025). <em>Guideline for Good Clinical Practice E6(R3)</em>.</li>
+<li>Barchard, K. A. et Pace, L. A. (2011). Preventing human error: The impact of data entry methods on data accuracy and statistical results. <em>Computers in Human Behavior</em>, 27(5), 1834-1839. <a href="https://doi.org/10.1016/j.chb.2011.04.004">doi:10.1016/j.chb.2011.04.004</a></li>
+<li>Cohen, J. (1960). A coefficient of agreement for nominal scales. <em>Educational and Psychological Measurement</em>, 20(1), 37-46. <a href="https://doi.org/10.1177/001316446002000104">doi:10.1177/001316446002000104</a></li>
+<li>Simmons, J. P., Nelson, L. D. et Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <em>Psychological Science</em>, 22(11), 1359-1366. <a href="https://doi.org/10.1177/0956797611417632">doi:10.1177/0956797611417632</a></li>
+<li>Freese, J. et Peterson, D. (2017). Replication in social science. <em>Annual Review of Sociology</em>, 43, 147-165. <a href="https://doi.org/10.1146/annurev-soc-060116-053450">doi:10.1146/annurev-soc-060116-053450</a></li>
+</ul>]]></content:encoded>
   </item>
   <item>
     <title>Qu’est-ce que Corpus, et à quoi sert-il ?</title>
@@ -202,7 +224,7 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
     <guid isPermaLink="true">https://moncorpus.fr/blog/corpus/</guid>
     <pubDate>Tue, 06 Oct 2026 09:00:00 +0000</pubDate>
     <category>nouvelles du produit</category>
-    <description>Les tâches de l’enquête sociologique que la plateforme prend en charge, les logiciels qu’elle remplace, la gestion des données et leur hébergement.</description>
+    <description>Les tâches de l’enquête sociologique que la plateforme prend en charge, les logiciels qu’elle réunit, la gestion des données et leur hébergement.</description>
     <content:encoded><![CDATA[<p><strong>Corpus</strong> est une plateforme web pour conduire une enquête sociologique empirique. Elle réunit des outils que l’on trouve d’ordinaire dans des logiciels séparés : registre des personnes enquêtées et des consentements, entretiens et transcriptions, notes de terrain, questionnaires, données de réseau, codage, verbatims, bibliographie et export des données pour l’analyse statistique. Voici le problème qu’elle résout et comment elle fonctionne.</p>
 <h2 id="le-problème-une-enquête-de-nombreux-logiciels">Le problème : une enquête, de nombreux logiciels</h2>
 <p>Une enquête classique par entretiens et questionnaire se présente ainsi. Les enregistrements sont sur un dictaphone ou dans un service en ligne. Les transcriptions sont dans un traitement de texte, souvent en plusieurs versions. Le codage se fait dans un logiciel d’analyse qualitative. Le questionnaire passe par un service en ligne, et les réponses sont nettoyées à la main dans un tableur. Les réseaux sont dessinés dans un logiciel de graphes, la bibliographie est dans un gestionnaire de références, et les consentements signés dans un classeur papier.</p>
@@ -223,7 +245,9 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <li><strong>les questionnaires</strong> : éditeur, collecte par lien, saisie des questionnaires papier, règles de nettoyage et export vers R ;</li>
 <li><strong>le codage et les verbatims</strong> : grille de codes, codage des extraits, tableaux codes × entretiens, accord entre codeurs ;</li>
 <li><strong>les réseaux</strong> : un tableau « individu, type de lien, individu 2 » devient un graphe, avec ses indicateurs ;</li>
-<li><strong>la bibliographie</strong> : import RIS et CSL-JSON depuis un gestionnaire de références, mise en forme ISO 690 ou APA 7.</li>
+<li><strong>la bibliographie</strong> : import RIS et CSL-JSON depuis un gestionnaire de références, mise en forme ISO 690 ou APA 7 ;</li>
+<li><strong>les statistiques</strong> : tris à plat, tableaux croisés, régressions, chaque calcul avec son code R ;</li>
+<li><strong>l’Atelier et la Rédaction</strong> : citations, tableaux et idées deviennent des blocs, puis un chapitre exporté vers Word.</li>
 </ul>
 <p>Tous les matériaux sont reliés par le code de la personne enquêtée. Sa fiche donne accès à ses entretiens, ses réponses au questionnaire, ses verbatims et son consentement.</p>
 <h2 id="la-gestion-des-données">La gestion des données</h2>
@@ -238,9 +262,16 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <h2 id="lhébergement-des-données">L’hébergement des données</h2>
 <p>Le serveur de la plateforme n’est pas encore en service et aucune donnée réelle n’est hébergée. Il est prévu d’héberger la plateforme et les données d’enquête dans l’Union européenne, sans transfert hors de l’Union. L’établissement (université ou organisme de recherche) sera responsable du traitement des données personnelles au sens du RGPD ; le rôle de chacun sera fixé par un contrat (art. 28 du RGPD) conclu avant tout dépôt de données réelles. La connexion se fait par mot de passe et code à usage unique reçu par e-mail.</p>
 <h2 id="ce-que-corpus-nest-pas">Ce que Corpus n’est pas</h2>
-<p>Corpus n’analyse pas les entretiens à la place du chercheur : l’interprétation reste son travail. La plateforme ne remplace ni les logiciels statistiques, ni les langages de programmation, ni le traitement de texte : les données s’exportent dans des formats ouverts (CSV, JSON, DOCX, GraphML, script R) et restent exploitables sans Corpus.</p>
+<p>Corpus n’analyse pas les entretiens à la place du chercheur : l’interprétation reste son travail. La plateforme ne vous enferme pas non plus : chaque calcul est livré avec son code R, le manuscrit s’exporte vers Word, et les données s’exportent dans des formats ouverts (CSV, JSON, DOCX, GraphML, script R), exploitables sans Corpus, dans l’esprit des principes FAIR (Wilkinson et al., 2016).</p>
 <h2 id="comment-essayer">Comment essayer</h2>
-<p>Un pilote fermé avec des équipes de recherche est en préparation. L’accès se fera sur invitation. Écrivez à l’adresse indiquée sur la page <a href="../../contacts/">contact</a> : nous vous présenterons la plateforme sur une enquête de démonstration aux données fictives.</p>]]></content:encoded>
+<p>Un pilote fermé avec des équipes de recherche est en préparation. L’accès se fera sur invitation. Écrivez à l’adresse indiquée sur la page <a href="../../contacts/">contact</a> : nous vous présenterons la plateforme sur une enquête de démonstration aux données fictives.</p>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<ul>
+<li>Sur les règles venues des essais cliniques, avec leurs sources : <a href="../clinical-rigor/">Ce que la sociologie peut apprendre des essais cliniques</a>.</li>
+<li>Wilkinson, M. D. et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. <em>Scientific Data</em>, 3, 160018. <a href="https://doi.org/10.1038/sdata.2016.18">doi:10.1038/sdata.2016.18</a></li>
+<li>Freese, J. et Peterson, D. (2017). Replication in social science. <em>Annual Review of Sociology</em>, 43, 147-165. <a href="https://doi.org/10.1146/annurev-soc-060116-053450">doi:10.1146/annurev-soc-060116-053450</a></li>
+<li>Règlement (UE) 2016/679 du 27 avril 2016 (RGPD), notamment l’article 28 sur la sous-traitance. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">eur-lex.europa.eu</a></li>
+</ul>]]></content:encoded>
   </item>
 </channel>
 </rss>

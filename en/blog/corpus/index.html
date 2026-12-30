@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What Corpus is and why it exists · Corpus notebook</title>
-  <meta name="description" content="Which research tasks the platform covers, which programs it replaces, how it handles data and where the data is stored.">
+  <title>What Corpus is and why it exists · Corpus blog</title>
+  <meta name="description" content="Which research tasks the platform covers, which programs it brings together, how it handles data and where the data is stored.">
   <meta name="author" content="Snezhana Galimova">
   <meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="https://moncorpus.fr/en/blog/corpus/">  <link rel="alternate" hreflang="fr" href="https://moncorpus.fr/blog/corpus/">
@@ -14,12 +14,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=4393671c">
-  <link rel="stylesheet" href="/css/site.css?v=4393671c">
+  <link rel="stylesheet" href="/css/fonts.css?v=df213afb">
+  <link rel="stylesheet" href="/css/site.css?v=df213afb">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="What Corpus is and why it exists · Corpus notebook">
-  <meta property="og:description" content="Which research tasks the platform covers, which programs it replaces, how it handles data and where the data is stored.">
+  <meta property="og:title" content="What Corpus is and why it exists · Corpus blog">
+  <meta property="og:description" content="Which research tasks the platform covers, which programs it brings together, how it handles data and where the data is stored.">
   <meta property="og:url" content="https://moncorpus.fr/en/blog/corpus/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
   <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=4393671c"></script>
-  <script src="/js/gallery.js?v=4393671c" defer></script>
+  <script src="/js/site.js?v=df213afb"></script>
+  <script src="/js/gallery.js?v=df213afb" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -68,7 +68,7 @@
   <header class="post-head">
     <p class="kicker"><a href="/en/blog/">blog</a> / <a href="/en/blog/rubric/nouvelles/"><span class="rubric">§ 04 · product news</span></a></p>
     <h1>What Corpus is and why it exists</h1>
-    <p class="post-summary">Which research tasks the platform covers, which programs it replaces, how it handles data and where the data is stored.</p>
+    <p class="post-summary">Which research tasks the platform covers, which programs it brings together, how it handles data and where the data is stored.</p>
     <dl class="post-meta">
       <div><dt>date</dt><dd><time datetime="2026-10-06">October 6, 2026</time></dd></div>
       <div><dt>reading</dt><dd>5 min read</dd></div>
@@ -97,7 +97,9 @@
 <li><strong>surveys</strong>: a builder, collection by link, entry of paper questionnaires, cleaning rules and export to R;</li>
 <li><strong>coding and quotes</strong>: a codebook, coding of passages, codes × interviews tables, agreement between coders;</li>
 <li><strong>networks</strong>: an “individual, tie type, individual 2” table becomes a graph with its measures;</li>
-<li><strong>bibliography</strong>: RIS and CSL-JSON import from reference managers, ISO 690 or APA 7 formatting.</li>
+<li><strong>bibliography</strong>: RIS and CSL-JSON import from reference managers, ISO 690 or APA 7 formatting;</li>
+<li><strong>statistics</strong>: frequencies, crosstabs, regressions, each calculation with its R code;</li>
+<li><strong>the Workshop and the manuscript</strong>: quotes, tables and ideas become blocks, then a chapter exported to Word.</li>
 </ul>
 <p>All materials are linked through the participant code. A participant’s page opens their interviews, survey answers, quotes and consent.</p>
 <h2 id="how-data-is-handled">How data is handled</h2>
@@ -112,9 +114,16 @@
 <h2 id="where-the-data-is-stored">Where the data is stored</h2>
 <p>The platform’s server is not yet in service and no real data is hosted. The plan is to host the platform and study data in the European Union, with no transfer outside the EU. The institution (university or research organisation) will be the data controller under the GDPR; each party’s role will be set out in a contract (GDPR art. 28) signed before any real data is uploaded. Sign-in uses a password and a one-time code sent by email.</p>
 <h2 id="what-corpus-is-not">What Corpus is not</h2>
-<p>Corpus does not analyse interviews for the researcher: interpretation remains their work. It does not replace statistical packages, programming languages or a word processor: data exports to open formats (CSV, JSON, DOCX, GraphML, an R script) and stays readable without Corpus.</p>
+<p>Corpus does not analyse interviews for the researcher: interpretation remains their work. Nor does it lock you in: every calculation comes with its R code, the manuscript exports to Word, and data exports to open formats (CSV, JSON, DOCX, GraphML, an R script) that stay readable without Corpus, in the spirit of the FAIR principles (Wilkinson et al., 2016).</p>
 <h2 id="how-to-try-it">How to try it</h2>
 <p>A closed pilot for research teams is being prepared; access will be by invitation. Write to the address on the <a href="../../contacts/">contact</a> page: we will show you the platform on a demo study with fictional data.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>On the rules borrowed from clinical trials, with their sources: <a href="../clinical-rigor/">What sociologists can learn from clinical trials</a>.</li>
+<li>Wilkinson, M. D. et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. <em>Scientific Data</em>, 3, 160018. <a href="https://doi.org/10.1038/sdata.2016.18">doi:10.1038/sdata.2016.18</a></li>
+<li>Freese, J. &amp; Peterson, D. (2017). Replication in social science. <em>Annual Review of Sociology</em>, 43, 147-165. <a href="https://doi.org/10.1146/annurev-soc-060116-053450">doi:10.1146/annurev-soc-060116-053450</a></li>
+<li>Regulation (EU) 2016/679 of 27 April 2016 (GDPR), in particular Article 28 on processors. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">eur-lex.europa.eu</a></li>
+</ul>
   </div>
 
   <footer class="post-foot">

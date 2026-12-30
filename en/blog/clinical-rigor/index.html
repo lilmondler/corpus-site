@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What sociologists can learn from clinical trials · Corpus notebook</title>
+  <title>What sociologists can learn from clinical trials · Corpus blog</title>
   <meta name="description" content="ALCOA+, audit trails, edit checks, queries, double data entry and database lock: what they are, and why they matter to qualitative and quantitative researchers alike.">
   <meta name="author" content="Snezhana Galimova">
   <meta name="theme-color" content="#fafaf8">
@@ -14,11 +14,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=4393671c">
-  <link rel="stylesheet" href="/css/site.css?v=4393671c">
+  <link rel="stylesheet" href="/css/fonts.css?v=df213afb">
+  <link rel="stylesheet" href="/css/site.css?v=df213afb">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="What sociologists can learn from clinical trials · Corpus notebook">
+  <meta property="og:title" content="What sociologists can learn from clinical trials · Corpus blog">
   <meta property="og:description" content="ALCOA+, audit trails, edit checks, queries, double data entry and database lock: what they are, and why they matter to qualitative and quantitative researchers alike.">
   <meta property="og:url" content="https://moncorpus.fr/en/blog/clinical-rigor/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
@@ -28,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=4393671c"></script>
-  <script src="/js/gallery.js?v=4393671c" defer></script>
+  <script src="/js/site.js?v=df213afb"></script>
+  <script src="/js/gallery.js?v=df213afb" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -71,16 +71,16 @@
     <p class="post-summary">ALCOA+, audit trails, edit checks, queries, double data entry and database lock: what they are, and why they matter to qualitative and quantitative researchers alike.</p>
     <dl class="post-meta">
       <div><dt>date</dt><dd><time datetime="2026-10-13">October 13, 2026</time></dd></div>
-      <div><dt>reading</dt><dd>6 min read</dd></div>
+      <div><dt>reading</dt><dd>8 min read</dd></div>
       <div><dt>author</dt><dd>Snezhana Galimova</dd></div>
     </dl>
   </header>
 
   <div class="prose">
     <p>In a clinical trial, an error in the data can cost someone their health: if the wrong blood pressure or the wrong dose ends up in the spreadsheet, the conclusion about the drug will be wrong. Over the decades, a whole culture of data handling has grown up there, with its own rules, roles and checks. From the outside, it looks like bureaucracy. From the inside, it is a set of habits that make it possible, years later, to answer the question “where does this figure come from?” from the records rather than from memory.</p>
-<p>Sociological data is about people too. An error in it rarely has consequences that serious, but it can shift the conclusions without anyone noticing. Below are six clinical practices that I think are worth bringing into sociology. Not wholesale, but in spirit.</p>
+<p>Sociological data is about people too. An error in it rarely has consequences that serious, but it can shift the conclusions without anyone noticing. Whether results can be checked is, after all, a live question within the social sciences themselves (Freese and Peterson, 2017). Below are six clinical practices that I think are worth bringing into sociology. Not wholesale, but in spirit.</p>
 <h2 id="alcoa-nine-questions-for-any-record">ALCOA+: nine questions for any record</h2>
-<p>The acronym originated at the FDA, the US regulator, and has since acquired a plus. It reads well as a checklist of questions to ask of any record in a study:</p>
+<p>The acronym was coined in the early 1990s by Stan Woollen, then at the FDA, the US regulator (Woollen, 2010). The four “plus” criteria were added in 2010 by the European Medicines Agency, whose 2023 guideline adds traceability. Each letter stands for a quality expected of reliable data. Together they read as a checklist of questions to ask of any record in a study:</p>
 <table>
 <thead>
 <tr>
@@ -139,7 +139,7 @@
 </table>
 <p>None of these points requires sophisticated technology. All that is required is that the answer to each question exists next to the data, not in someone’s head.</p>
 <h2 id="the-audit-trail-a-record-that-cannot-be-erased">The audit trail: a record that cannot be erased</h2>
-<p>In a clinical trial, every change to a record leaves a trace: who, when, the old value, the new value, the reason. This is called an audit trail. The trace cannot be deleted; you can only add a new change on top.</p>
+<p>In a clinical trial, every change to a record leaves a trace: who, when, the old value, the new value, the reason. International good clinical practice makes this a requirement (ICH E6(R3), 2025). This is called an audit trail. The trace cannot be deleted; you can only add a new change on top.</p>
 <p>Compare this with ordinary work in a spreadsheet. You replace “Manc” with “Manchester” in two hundred cells, and that’s it: the spreadsheet is clean, and the knowledge that it was ever messy is gone. For a single replacement, that doesn’t matter much. For forty replacements made by three people over six months, it is a different spreadsheet altogether, and nobody will be able to reconstruct where it came from.</p>
 <p>The log can be kept automatically. And if each entry also contains a fingerprint of the previous one (a hash chain), an edit made behind the system’s back breaks the chain, and the check shows it.</p>
 <h2 id="edit-checks-catch-the-error-while-everyone-still-remembers">Edit checks: catch the error while everyone still remembers</h2>
@@ -149,15 +149,26 @@
 <p>When a clinical data manager sees an odd value, they don’t correct it themselves. They raise a query, a question to whoever entered the data: “Age 214: a typo? Please check against the source document.” The answer and the correction are stored together with the question.</p>
 <p>In sociology this carries over almost word for word. A coder reads “I arrived in France in 2009” in a transcript, but according to the questionnaire the participant arrived there in 2015: that is a question for the interviewer, not something to correct on one’s own initiative. A transcriber has marked “[inaudible 00:14:32]”: that is a question for the person who conducted the interview and may remember. The difference is small but fundamental: the correction is made by the person who has grounds for it, and those grounds stay on record.</p>
 <h2 id="double-data-entry-two-independent-entries">Double data entry: two independent entries</h2>
-<p>In clinical trials, paper forms are often entered twice, by two people working independently, and the discrepancies are then checked against the paper. It is expensive, but the number of entry errors drops dramatically.</p>
-<p>In qualitative analysis this practice has long had a close relative: double coding and inter-coder agreement (Cohen’s kappa, for example). The logic is the same: one pair of eyes makes mistakes unnoticed; two pairs make them noticeable.</p>
+<p>In clinical trials, paper forms are often entered twice, by two people working independently, and the discrepancies are then checked against the paper. It is expensive, but it works: in a controlled experiment, double entry left markedly fewer errors than single entry or checking by eye (Barchard and Pace, 2011).</p>
+<p>In qualitative analysis this practice has long had a close relative: double coding and inter-coder agreement (Cohen’s kappa, 1960, for example). The logic is the same: one pair of eyes makes mistakes unnoticed; two pairs make them noticeable.</p>
 <h2 id="database-lock-the-point-after-which-nothing-gets-adjusted">Database lock: the point after which nothing gets adjusted</h2>
-<p>Before analysis, a clinical database is “locked”: after the lock, changes are possible only through a documented unlock. This guards against the most human of temptations: tweaking the data once you have seen the result.</p>
+<p>Before analysis, a clinical database is “locked”: after the lock, changes are possible only through a documented unlock. This guards against the most human of temptations: tweaking the data once you have seen the result. Leeway in which observations and analyses to keep is, likewise, enough to produce “significant” results that are not there (Simmons, Nelson and Simonsohn, 2011).</p>
 <p>For a sociologist, a lock is not a ban on changing your mind. A qualitative codebook lives and changes, and that is fine. A lock fixes a moment: “chapter 3 was written on this data and this version of the rules”. If something changes later, you at least know what the chapter was based on.</p>
 <h2 id="what-is-not-worth-importing">What is not worth importing</h2>
 <p>Clinical data culture grew up in a world of regulators, insurers and enormous budgets. Standard operating procedures for every action, a signature on every page, software validation at great expense: sociology does not need any of this and could not afford it anyway. What it needs is the logic: the source stays intact, changes are visible, decisions are explained, and data is checked early.</p>
 <h2 id="how-it-works-in-corpus">How it works in Corpus</h2>
 <p>In Corpus, these practices are built in so that you don’t have to remember them: the hash-chained activity log keeps itself, correcting a text creates a new version, and cleaning survey data means applying rules, each with a reason, on top of the raw responses. Edit checks, queries, double entry of paper questionnaires, source verification and data lock before analysis are all part of the <a href="../../features/#quality">“checks and queries”</a> module.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Woollen, S. W. (2010). Data Quality and the Origin of ALCOA. <em>The Compass</em>, Southern Regional Chapter of the Society of Quality Assurance, Summer 2010.</li>
+<li>European Medicines Agency (2010). <em>Reflection paper on expectations for electronic source data and data transcribed to electronic data collection tools in clinical trials</em>, EMA/INS/GCP/454280/2010.</li>
+<li>European Medicines Agency (2023). <em>Guideline on computerised systems and electronic data in clinical trials</em>, EMA/INS/GCP/112288/2023. <a href="https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/guideline-computerised-systems-electronic-data-clinical-trials_en.pdf">ema.europa.eu</a></li>
+<li>International Council for Harmonisation (2025). <em>Guideline for Good Clinical Practice E6(R3)</em>.</li>
+<li>Barchard, K. A. &amp; Pace, L. A. (2011). Preventing human error: The impact of data entry methods on data accuracy and statistical results. <em>Computers in Human Behavior</em>, 27(5), 1834-1839. <a href="https://doi.org/10.1016/j.chb.2011.04.004">doi:10.1016/j.chb.2011.04.004</a></li>
+<li>Cohen, J. (1960). A coefficient of agreement for nominal scales. <em>Educational and Psychological Measurement</em>, 20(1), 37-46. <a href="https://doi.org/10.1177/001316446002000104">doi:10.1177/001316446002000104</a></li>
+<li>Simmons, J. P., Nelson, L. D. &amp; Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <em>Psychological Science</em>, 22(11), 1359-1366. <a href="https://doi.org/10.1177/0956797611417632">doi:10.1177/0956797611417632</a></li>
+<li>Freese, J. &amp; Peterson, D. (2017). Replication in social science. <em>Annual Review of Sociology</em>, 43, 147-165. <a href="https://doi.org/10.1146/annurev-soc-060116-053450">doi:10.1146/annurev-soc-060116-053450</a></li>
+</ul>
   </div>
 
   <footer class="post-foot">

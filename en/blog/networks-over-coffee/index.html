@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Network analysis in Corpus: from a tie table to a graph and its measures · Corpus notebook</title>
+  <title>Network analysis in Corpus: from a tie table to a graph and its measures · Corpus blog</title>
   <meta name="description" content="Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.">
   <meta name="author" content="Snezhana Galimova">
   <meta name="theme-color" content="#fafaf8">
@@ -14,11 +14,11 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=4393671c">
-  <link rel="stylesheet" href="/css/site.css?v=4393671c">
+  <link rel="stylesheet" href="/css/fonts.css?v=df213afb">
+  <link rel="stylesheet" href="/css/site.css?v=df213afb">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Network analysis in Corpus: from a tie table to a graph and its measures · Corpus notebook">
+  <meta property="og:title" content="Network analysis in Corpus: from a tie table to a graph and its measures · Corpus blog">
   <meta property="og:description" content="Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.">
   <meta property="og:url" content="https://moncorpus.fr/en/blog/networks-over-coffee/">
   <meta property="og:image" content="https://moncorpus.fr/og.png">
@@ -28,8 +28,8 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=4393671c"></script>
-  <script src="/js/gallery.js?v=4393671c" defer></script>
+  <script src="/js/site.js?v=df213afb"></script>
+  <script src="/js/gallery.js?v=df213afb" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
@@ -71,13 +71,13 @@
     <p class="post-summary">Step by step: how to record the ties mentioned in interviews in a three-column table, upload it to Corpus, choose a layout, compute the measures and interpret them correctly.</p>
     <dl class="post-meta">
       <div><dt>date</dt><dd><time datetime="2026-10-20">October 20, 2026</time></dd></div>
-      <div><dt>reading</dt><dd>6 min read</dd></div>
+      <div><dt>reading</dt><dd>7 min read</dd></div>
       <div><dt>author</dt><dd>Snezhana Galimova</dd></div>
     </dl>
   </header>
 
   <div class="prose">
-    <p>In interviews, people constantly mention other people. “A guy from my home town got me onto a building site.” “My brother helped me find a place to live.” “My flatmate found me my first job.” These mentions can be turned into a network, as long as you record them the same way every time. Here is how to do it in Corpus, and what to keep in mind when interpreting the result.</p>
+    <p>In interviews, people constantly mention other people. “A guy from my home town got me onto a building site.” “My brother helped me find a place to live.” “My flatmate found me my first job.” Sociology has known this for a long time: news about jobs travels through personal contacts, weak ties included (Granovetter, 1973). These mentions can be turned into a network, as long as you record them the same way every time. Here is how to do it in Corpus, and what to keep in mind when interpreting the result.</p>
 <h2 id="step-1-a-three-column-table">Step 1. A three-column table</h2>
 <p>The starting point is a three-column table. One row, one tie:</p>
 <table>
@@ -127,8 +127,8 @@
 <h2 id="step-3-lay-it-out">Step 3. Lay it out</h2>
 <p>A layout is a way of placing the dots in the picture. There are several, and they answer different questions:</p>
 <ul>
-<li><strong>force-directed</strong>: connected nodes attract, unconnected ones repel; dense groups stand out clearly;</li>
-<li><strong>Kamada-Kawai</strong>: tries to make distance in the picture resemble distance in the network;</li>
+<li><strong>force-directed</strong>: connected nodes attract, unconnected ones repel; dense groups stand out clearly (Fruchterman and Reingold, 1991);</li>
+<li><strong>Kamada-Kawai</strong>: tries to make distance in the picture resemble distance in the network (Kamada and Kawai, 1989);</li>
 <li><strong>circle</strong>: all the nodes around a circle; for small networks where you need to see every tie;</li>
 <li><strong>by group</strong>: nodes from the same group are placed together, for example by region of origin.</li>
 </ul>
@@ -136,7 +136,7 @@
 <p class="aside">a picture is not a finding, it’s a reason to look at the table.</p>
 <p>A layout can make a group appear where there is none, and hide a tie behind another node. Whatever you see in the picture, check it with numbers.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/network.webp?v=2f2d09f9" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/network.webp?v=5a7634f0" alt="“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout" loading="lazy" decoding="async">
 <figcaption>“Qui a aidé à l’arrivée” (who helped on arrival): 17 nodes, force-directed layout</figcaption>
 </figure>
 <h2 id="step-4-run-the-numbers">Step 4. Run the numbers</h2>
@@ -144,17 +144,17 @@
 <ul>
 <li><strong>Density</strong>: the share of ties present out of all possible ties. In a network of 20 people, 190 undirected ties are possible; if there are 19, the density is 0.1.</li>
 <li><strong>Degree</strong>: how many ties a node has. Nodes with a high degree are the most visible “centres” of the network.</li>
-<li><strong>Betweenness</strong>: how often a node lies on the shortest path between others. In migration networks, this is often the person who arrived first and “knows everyone”. Work, housing and news pass through them, and removing them can fragment the network.</li>
-<li><strong>Communities</strong>: groups that are more closely connected internally than to the rest.</li>
+<li><strong>Betweenness</strong>: how often a node lies on the shortest path between others (Freeman, 1977). In migration networks, this is often the person who arrived first and “knows everyone”. Work, housing and news pass through them, and removing them can fragment the network.</li>
+<li><strong>Communities</strong>: groups that are more closely connected internally than to the rest. Corpus finds them by optimising modularity (Clauset, Newman and Moore, 2004).</li>
 </ul>
-<p>And the main caveat. A network built from twenty interviews is not the network of a community; it is a network of what was told. It contains the people who were remembered and whom the interviewees chose to name. A missing node here is not a random gap but a sociological fact, and one worth noting in a memo.</p>
+<p>And the main caveat. A network built from twenty interviews is not the network of a community; it is a network of what was told. It contains the people who were remembered and whom the interviewees chose to name. This is not a caveat for form’s sake: studies of recall show that people forget a non-trivial share of their ties (Brewer, 2000). A missing node here is not a random gap but a sociological fact, and one worth noting in a memo.</p>
 <figure class="polaroid post-shot">
-<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=e3a8cc53" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
+<img class="polaroid-photo" src="/shots/en/net-metrics.webp?v=35d6a9bc" alt="metrics for the same network, with a reading guide" loading="lazy" decoding="async">
 <figcaption>metrics for the same network, with a reading guide</figcaption>
 </figure>
 <h2 id="step-5-save-it-so-you-can-find-it-in-a-year">Step 5. Save it so you can find it in a year</h2>
 <p>You can export the picture as PNG or SVG (SVG for print and editing), copy it to the clipboard for slides, or save it as a snapshot in the gallery or the study’s field archive. A snapshot remembers its date, so a year from now it will be clear which version of the network is in chapter 3.</p>
-<p>For further analysis, the network can be exported to GraphML and GEXF, to a matrix and to an R script. For example:</p>
+<p>For further analysis, the network can be exported to GraphML and GEXF, to a matrix and to an R script for the igraph package (Csárdi and Nepusz, 2006). For example:</p>
 <pre><code class="language-r">library(igraph)
 g &lt;- read_graph(&quot;network.graphml&quot;, format = &quot;graphml&quot;)
 sort(betweenness(g), decreasing = TRUE)[1:5]
@@ -170,6 +170,17 @@ sort(betweenness(g), decreasing = TRUE)[1:5]
 <li>Save a snapshot to the archive.</li>
 </ol>
 <p>Every step (table upload, layout, snapshot) is kept in the study, so a year later you can see which data the network in your chapter was built from.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Granovetter, M. S. (1973). The strength of weak ties. <em>American Journal of Sociology</em>, 78(6), 1360-1380. <a href="https://doi.org/10.1086/225469">doi:10.1086/225469</a></li>
+<li>Freeman, L. C. (1977). A set of measures of centrality based on betweenness. <em>Sociometry</em>, 40(1), 35-41. <a href="https://doi.org/10.2307/3033543">doi:10.2307/3033543</a></li>
+<li>Kamada, T. &amp; Kawai, S. (1989). An algorithm for drawing general undirected graphs. <em>Information Processing Letters</em>, 31(1), 7-15. <a href="https://doi.org/10.1016/0020-0190(89)90102-6">doi:10.1016/0020-0190(89)90102-6</a></li>
+<li>Fruchterman, T. M. J. &amp; Reingold, E. M. (1991). Graph drawing by force-directed placement. <em>Software: Practice and Experience</em>, 21(11), 1129-1164. <a href="https://doi.org/10.1002/spe.4380211102">doi:10.1002/spe.4380211102</a></li>
+<li>Clauset, A., Newman, M. E. J. &amp; Moore, C. (2004). Finding community structure in very large networks. <em>Physical Review E</em>, 70, 066111. <a href="https://doi.org/10.1103/PhysRevE.70.066111">doi:10.1103/PhysRevE.70.066111</a></li>
+<li>Brewer, D. D. (2000). Forgetting in the recall-based elicitation of personal and social networks. <em>Social Networks</em>, 22(1), 29-43. <a href="https://doi.org/10.1016/S0378-8733(99)00017-9">doi:10.1016/S0378-8733(99)00017-9</a></li>
+<li>Csárdi, G. &amp; Nepusz, T. (2006). The igraph software package for complex network research. <em>InterJournal, Complex Systems</em>, 1695.</li>
+<li>For an introduction in French: Mercklé, P. (2016). <em>Sociologie des réseaux sociaux</em> (3rd ed.). Paris: La Découverte (Repères).</li>
+</ul>
   </div>
 
   <footer class="post-foot">
