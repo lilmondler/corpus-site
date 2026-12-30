@@ -18,12 +18,15 @@ import argparse
 import datetime as dt
 import html
 import json
+import math
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import tomllib
+import unicodedata
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
@@ -65,6 +68,22 @@ TEXT = {
         "trend_l": "Part de chaque thème dans les thèses commencées en {y1} et en {y2}. Certaines thèses de {y1} sont déjà soutenues et ne figurent plus ici : un petit écart ne prouve rien.",
         "pairs": "Les sujets qui se croisent",
         "pairs_l": "Les couples de thèmes qui apparaissent le plus souvent ensemble.",
+        "leads": "Ce que la liste raconte",
+        "leads_l": "Des repères pour situer un sujet. Une recherche a trois thèmes au plus et quitte la liste une fois terminée : ces chiffres décrivent les travaux en cours, pas ceux déjà publiés.",
+        "l_recent": "thèses qui citent l’intelligence artificielle ou les algorithmes dans leur titre ont commencé en {y} ou après, contre {base} de l’ensemble des thèses",
+        "l_climate": "titres de thèse citent l’écologie, le climat ou l’environnement",
+        "l_question": "titres de thèse posent une question",
+        "of": "{a} sur {n}",
+        "rare": "Des croisements rares",
+        "rare_l": "Deux thèmes fréquents, peu de recherches en cours qui les réunissent. À droite : leur nombre, contre celui qu’on attendrait si les thèmes se croisaient au hasard.",
+        "versus": "{a} contre {b}",
+        "cities": "Des villes et leurs sujets",
+        "cities_l": "Un thème nettement plus présent dans les thèses d’une ville que dans l’ensemble. Villes d’au moins 40 thèses, écarts peu probables par simple hasard.",
+        "city_v": "{a} sur {n} thèses, {x} contre {m}",
+        "countries": "Les pays cités",
+        "countries_l": "Titres de thèse qui nomment un pays ou l’une de ses villes ou régions, hors France.",
+        "people": "Qui est étudié",
+        "people_l": "Groupes nommés dans les titres, tous types de recherche confondus.",
         "years": "Les thèses en cours, par année d’inscription",
         "years_l": "Ce n’est pas le nombre d’inscriptions de chaque année : les thèses soutenues ou abandonnées ont quitté la liste.",
         "places": "Les villes",
@@ -124,6 +143,17 @@ TEXT = {
         "orgs": "Institutions",
         "orgs_l": "Studies per lead institution, all types.",
         "polls": "National surveys of people and households",
+        "leads": "What the list tells you",
+        "leads_l": "Pointers for placing a topic. A study has three topics at most and leaves the list once finished: these figures say nothing about published work.",
+        "l_recent": "studies that name artificial intelligence or algorithms in their title started in {y} or later, against {base} of the whole list",
+        "l_housing": "titles name housing or homelessness",
+        "l_question": "titles contain a question",
+        "of": "{a} of {n}",
+        "rare": "Rare crossings",
+        "rare_l": "Two frequent topics, few current studies that bring them together. On the right: how many there are, against how many you would expect if topics met at random.",
+        "versus": "{a} against {b}",
+        "people": "Who is studied",
+        "people_l": "Groups named in the titles, all types of study together.",
         "years": "Studies by start year",
         "years_l": "Only studies still under way. Those that have finished have left the list.",
         "sources": "Sources",
@@ -187,6 +217,8 @@ TEXT = {
         "foot": "Corpus · Что изучают социологи · {date}",
     },
 }
+with open(HERE / "themes.toml", "rb") as rules_file:
+    RULES = tomllib.load(rules_file).get("leads", {})
 PLACE = {"US": "United States", "CA": "Canada", "GB": "United Kingdom", "AU": "Australia"}
 CSS = """
 @page { size: A4; margin: 0 }
@@ -237,6 +269,19 @@ section + section, .two + section { margin-top: 11mm }
 .list span { color: #5c5852; text-align: right; flex: none }
 .trend .bar { grid-template-columns: 62mm 1fr 36mm }
 .trend svg { display: block; width: 100%; height: 4.6mm; overflow: visible }
+.facts { display: flex; gap: 8mm; margin-bottom: 9mm }
+.facts div { flex: 1; border-top: .5mm solid #1a1917; padding-top: 2.5mm; color: #5c5852; font-size: 9.5pt; line-height: 1.35 }
+.facts b { display: block; font-size: 20pt; line-height: 1.2; letter-spacing: -.02em; color: #1a1917 }
+.leads section + section, .leads .two { margin-top: 7mm }
+.leads .two section + section { margin-top: 0 }
+.leads .facts { margin-bottom: 0 }
+.leads .list div { padding: 1.3mm 0 }
+.leads h2 { font-size: 15pt }
+.leads .first > h2 { font-size: 19pt }
+.leads .sub { margin-bottom: 3mm; font-size: 9.5pt }
+.chips { line-height: 1.75 }
+.chips span { white-space: nowrap; margin-right: 4mm }
+.chips b { font-weight: 600; font-variant-numeric: tabular-nums }
 ul { list-style: none; display: grid; gap: 2mm }
 li { padding-left: 5mm; position: relative }
 li::before { content: ""; position: absolute; left: 0; top: 2.5mm; width: 2.2mm; height: .4mm; background: #2546a8 }
@@ -295,6 +340,9 @@ def figures(data: dict, labels: dict) -> dict:
     by_theme = {h: Counter(r["k"] for r in studies if h in r["h"]) for h in labels}
     pairs = Counter(p for r in studies for p in combinations(sorted(r["h"]), 2))
     year = int(data["updated"][:4])
+    # Опросы следующего года; в январе их ещё нет, тогда показываем начавшиеся в этом.
+    cnis = [r for r in studies if r["s"] == "cnis" and r.get("d")]
+    soon_year = year + 1 if any(r["d"][:4] == str(year + 1) for r in cnis) else year
     early = [r for r in theses if year - 5 <= int(r.get("d", "0")[:4] or 0) <= year - 3]
     late = [r for r in theses if year - 2 <= int(r.get("d", "0")[:4] or 0) <= year]
     trend = []
@@ -315,10 +363,70 @@ def figures(data: dict, labels: dict) -> dict:
         "theses": theses,
         "studies": studies,
         "labs": sorted((r for r in items if r["k"] == "labo"), key=lambda r: -r["c"]),
-        "soon": sorted(
-            (r for r in studies if r["s"] == "cnis" and r["d"][:4] == str(year + 1)), key=lambda r: r["t"]
-        ),
+        "soon": sorted((r for r in cnis if r["d"][:4] == str(soon_year)), key=lambda r: r["t"]),
+        "soon_year": soon_year,
         "year": year,
+    }
+
+
+def fold(text: str) -> str:
+    """Как fold() в enquetes.js: нижний регистр, без диакритики, пробел вместо апострофа."""
+    plain = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
+    return re.sub("[’']", " ", plain)
+
+
+def leads(f: dict, labels: dict, rules: dict) -> dict:
+    """Наблюдения по названиям и темам: недавние темы, редкие пары, темы городов, страны и группы людей."""
+    studies, theses = f["studies"], f["theses"]
+    titles = {id(r): fold(r["t"]) for r in studies}
+
+    def hits(pool: list, key: str) -> list:
+        rx = re.compile(rules["pick"][key][1])
+        return [r for r in pool if rx.search(titles[id(r)])]
+
+    # Простое произведение долей завышает ожидание: у записи не больше трёх тем. scale это поправляет.
+    size = Counter(h for r in studies for h in r["h"])
+    both = Counter(p for r in studies for p in combinations(sorted(r["h"]), 2))
+    every = list(combinations(sorted(h for h in size if h in labels), 2))
+    naive = {(a, b): size[a] * size[b] / len(studies) for a, b in every}
+    scale = sum(both[p] for p in every) / (sum(naive.values()) or 1)
+    found = []
+    for p in every:
+        expected, n = scale * naive[p], both[p]
+        if expected >= rules["expected"] and n >= 2 and n / expected <= rules["rare"]:
+            found.append((n / expected, p, n, round(expected)))
+    used, rare = Counter(), []
+    for _, p, n, expected in sorted(found):
+        if len(rare) < 5 and all(used[h] < 2 for h in p):
+            used.update(p)
+            rare.append((p, n, expected))
+
+    # Город: тема встречается чаще, чем в среднем, и случайный перекос исключён (z от 3).
+    mean = Counter(h for r in theses for h in r["h"])
+    towns: dict[str, list] = {}
+    for r in theses:
+        if r.get("p"):
+            towns.setdefault(r["p"], []).append(r)
+    cities = []
+    for name, rows in towns.items():
+        best = None
+        for h, n in Counter(h for r in rows for h in r["h"]).items():
+            m = mean[h] / len(theses)
+            z = (n / len(rows) - m) / math.sqrt(m * (1 - m) / len(rows)) if 0 < m < 1 else 0
+            if len(rows) >= 40 and n >= 8 and z >= 3 and (not best or n / len(rows) / m > best[0]):
+                best = (n / len(rows) / m, name, h, n, len(rows), m)
+        if best:
+            cities.append(best)
+    ranked = {}
+    for key, pool in (("countries", theses), ("people", studies)):
+        rows = sorted(((rules["pick"][s][0], len(hits(pool, s))) for s in rules[key]), key=lambda t: -t[1])
+        floor = max(4, rows[13][1] if len(rows) > 13 else 0)
+        ranked[key] = [(name, n) for name, n in rows if n >= floor]
+    return {
+        "hits": hits,
+        "rare": sorted(rare, key=lambda t: t[1]),
+        "cities": [c[1:] for c in sorted(cities, reverse=True)[:5]],
+        **ranked,
     }
 
 
@@ -396,6 +504,72 @@ def render(lang: str, data: dict, labels: dict, fonts: Path, logo: str) -> str:
     listed = "".join(f"<div>{esc(a)}<span>{number(n, lang)}</span></div>" for a, n in pairs)
     page(themes + section("pairs", f'<div class="list">{listed}</div>'))
 
+    # --- Наблюдения: только там, где в themes.toml есть образцы
+    observed = ""
+    rules = RULES.get(lang)
+    if rules and len(f["studies"]) >= 500:
+        found = leads(f, labels, rules)
+        pool = f["theses"] if lang == "fr" else f["studies"]
+        since = "2025"
+        recent = [r for r in pool if r.get("d", "")[:4] >= since]
+        ai = "ia" if lang == "fr" else "ai"
+        named, late = len(found["hits"](pool, ai)), len(found["hits"](recent, ai))
+        facts = []
+        if named >= 10 and late / named >= 1.2 * len(recent) / len(pool):
+            text = t["l_recent"].format(y=since, base=percent(len(recent), len(pool), lang))
+            facts.append((t["of"].format(a=late, n=named), text))
+        for key, name in (("climat", "l_climate"), ("housing", "l_housing"), ("question", "l_question")):
+            if name in t:
+                n = len(found["hits"](pool, key))
+                value = t["of"].format(a=number(n, lang), n=number(len(pool), lang))
+                facts.append((value, t[name]))
+        body = '<div class="facts">'
+        body += "".join(f"<div><b>{esc(a)}</b>{esc(b)}</div>" for a, b in facts) + "</div>"
+        body = section("leads", body).replace("<section>", '<section class="first">', 1)
+
+        def rows(lines: list[tuple[str, str]]) -> str:
+            return (
+                '<div class="list">'
+                + "".join(f"<div>{esc(a)}<span>{esc(b)}</span></div>" for a, b in lines)
+                + "</div>"
+            )
+
+        if found["rare"]:
+            body += section(
+                "rare",
+                rows(
+                    [
+                        (f"{labels[a]} + {labels[b]}", t["versus"].format(a=n, b=e))
+                        for (a, b), n, e in found["rare"]
+                    ]
+                ),
+            )
+        if found["cities"] and "cities" in t:
+            lines = [
+                (
+                    f"{name} · {labels[h]}",
+                    t["city_v"].format(a=n, n=size, x=percent(n, size, lang), m=percent(m, 1, lang)),
+                )
+                for name, h, n, size, m in found["cities"]
+            ]
+            body += section("cities", rows(lines))
+        chips = {
+            key: section(
+                key,
+                '<div class="chips">'
+                + " ".join(f"<span>{esc(a)} <b>{number(n, lang)}</b></span>" for a, n in found[key])
+                + "</div>",
+            )
+            for key in ("countries", "people")
+            if found[key]
+        }
+        body += (
+            f'<div class="two">{"".join(chips.values())}</div>'
+            if len(chips) == 2
+            else "".join(chips.values())
+        )
+        observed = body
+
     # --- 3. Что меняется, годы
     y1, y2 = f["spans"]
     parts3 = ""
@@ -426,6 +600,8 @@ def render(lang: str, data: dict, labels: dict, fonts: Path, logo: str) -> str:
 
     # --- 4. Где
     if lang == "fr":
+        if observed:
+            page(observed, "leads")
         page(parts3)
         where = (
             '<div class="two">'
@@ -437,6 +613,9 @@ def render(lang: str, data: dict, labels: dict, fonts: Path, logo: str) -> str:
         listed = "".join(f"<div>{esc(a)}<span>{number(n, lang)}</span></div>" for a, n in labs)
         page(where + section("labs", f'<div class="list">{listed}</div>'))
     else:
+        if observed:  # без городов и стран страница короткая: годы встают сюда же
+            page(observed + parts3, "leads")
+            parts3 = ""
         where = section("places", simple_bars(places.most_common(), lang)) if "places" in t else ""
         shown = [(a, n) for a, n in orgs.most_common(12) if n > 1]
         page(parts3 + where + section("orgs", simple_bars(shown, lang)))
@@ -444,8 +623,11 @@ def render(lang: str, data: dict, labels: dict, fonts: Path, logo: str) -> str:
     # --- 5. Опросы, источники, как читать
     last = ""
     if f["soon"] and "surveys" in t:
-        listed = "".join(f"<div>{esc(r['t'])}<span>{esc(r['o'])}</span></div>" for r in f["soon"][:14])
-        last += section("surveys", f'<div class="list">{listed}</div>', y=f["year"] + 1)
+        fits = 11 if len(f["soon"]) <= 11 else 10  # больше строк налезают на подвал
+        listed = "".join(f"<div>{esc(r['t'])}<span>{esc(r['o'])}</span></div>" for r in f["soon"][:fits])
+        if len(f["soon"]) > fits:
+            listed += f"<div>+ {len(f['soon']) - fits}<span>{t['url']}</span></div>"
+        last += section("surveys", f'<div class="list">{listed}</div>', y=f["soon_year"])
     elif "polls" in t:
         polls = sorted((r for r in f["studies"] if r["k"] in ("enquete", "centre")), key=lambda r: r["t"])
         listed = "".join(f"<div>{esc(r['t'])}<span>{esc(r['o'])}</span></div>" for r in polls[:13])

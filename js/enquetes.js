@@ -8,7 +8,7 @@
   if (!root || !window.fetch) return;
   var lang = root.getAttribute("data-lang");
   var T = JSON.parse(root.querySelector("[data-texts]").textContent);
-  var PAGE = 20, SVG = "http://www.w3.org/2000/svg";
+  var PAGE = 10, SVG = "http://www.w3.org/2000/svg";
   var LINKS = {
     theses: "https://theses.fr/{i}", anr: "https://anr.fr/Projet-{i}", horizon: "https://cordis.europa.eu/project/id/{i}",
     nsf: "https://www.nsf.gov/awardsearch/show-award?AWD_ID={i}", rscf: "https://rscf.ru/project/{i}/",
@@ -18,11 +18,8 @@
   var all = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
   var number = new Intl.NumberFormat(lang === "en" ? "en-GB" : lang);
   var locale = lang === "en" ? "en-GB" : lang;
-  /* s: готовая выборка из раздела «Зацепки» (слово в названии), h: тема или две темы через «+». */
-  var state = { q: "", k: "", h: "", p: "", y: "", s: "", shown: PAGE };
-  var KEYS = ["q", "k", "h", "p", "y", "s"], PICK = Object.create(null);
-  Object.keys(T.pick || {}).forEach(function (s) { PICK[s] = { label: T.pick[s][0], rx: new RegExp(T.pick[s][1]) }; });
-  function only(change) { var c = { q: "", k: "", h: "", p: "", y: "", s: "" }; Object.keys(change).forEach(function (key) { c[key] = change[key]; }); return c; }
+  var state = { q: "", k: "", h: "", p: "", y: "", shown: PAGE };
+  var KEYS = ["q", "k", "h", "p", "y"];
   var items = [], labels = Object.create(null), kinds = Object.create(null), places = Object.create(null), years = Object.create(null), found = [];
 
   function el(tag, cls, text) {
@@ -98,8 +95,7 @@
     return li;
   }
   function matches(r, words, skip) {
-    return (skip === "k" || !state.k || r.k === state.k) && (!state.h || state.h.split("+").every(function (h) { return r.h.indexOf(h) !== -1; })) &&
-      (!state.s || PICK[state.s].rx.test(r._t)) && (r.k !== "labo" || (!state.s && state.h.indexOf("+") === -1)) &&
+    return (skip === "k" || !state.k || r.k === state.k) && (!state.h || r.h.indexOf(state.h) !== -1) &&
       (!state.p || r.p === state.p) && (!state.y || (r.d || "").slice(0, 4) === state.y) &&
       words.every(function (w) { return r._.indexOf(w) !== -1; });
   }
@@ -109,10 +105,9 @@
     var list = $("[data-list]");
     list.textContent = "";
     found.slice(0, state.shown).forEach(function (r) { list.appendChild(row(r)); });
-    var picked = [state.s && PICK[state.s].label, state.h.indexOf("+") > 0 && state.h.split("+").map(function (h) { return labels[h]; }).join(" + ")].filter(Boolean).join(" · ");
-    $("[data-total]").textContent = (found.length ? plural("found", found.length) : T.none) + (picked ? " · " + picked : "");
+    $("[data-total]").textContent = found.length ? plural("found", found.length) : T.none;
     $("[data-more]").hidden = found.length <= state.shown;
-    $("[data-reset]").hidden = !KEYS.some(function (key) { return state[key]; });
+    $("[data-reset]").hidden = !(state.q || state.k || state.h || state.p || state.y);
     var kinds = items.filter(function (r) { return matches(r, words, "k"); });
     all("[data-kind]").forEach(function (b) {
       var k = b.getAttribute("data-kind");
@@ -120,13 +115,7 @@
       var small = b.querySelector("small") || b.appendChild(el("small"));
       small.textContent = number.format(kinds.filter(function (r) { return !k || r.k === k; }).length);
     });
-    var themes = $("[data-theme-select]"), pair = themes.querySelector("[data-pair]");
-    if (pair) themes.removeChild(pair);
-    if (state.h.indexOf("+") > 0) {  // две темы сразу: в выборе тем нет такой строки, добавляем на время
-      pair = el("option", "", state.h.split("+").map(function (h) { return labels[h]; }).join(" + "));
-      pair.value = state.h; pair.setAttribute("data-pair", ""); themes.appendChild(pair);
-    }
-    themes.value = state.h; $("[data-place-select]").value = state.p; $("[data-year-select]").value = state.y;
+    $("[data-theme-select]").value = state.h; $("[data-place-select]").value = state.p; $("[data-year-select]").value = state.y;
     [$("#reg-q"), $("[data-q2]")].forEach(function (i) { if (i.value !== state.q && document.activeElement !== i) i.value = state.q; });
     if (focusFrom !== undefined && list.children[focusFrom]) {
       var target = list.children[focusFrom].querySelector("a");
@@ -142,10 +131,10 @@
     } catch (e) { /* адрес не обновился: не страшно */ }
   }
   function recall() {
-    var query = new URLSearchParams(location.search), known = { k: kinds, h: labels, p: places, y: years, s: PICK };
+    var query = new URLSearchParams(location.search), known = { k: kinds, h: labels, p: places, y: years };
     KEYS.forEach(function (key) {
       var value = query.get(key) || "";
-      state[key] = known[key] && !value.split(key === "h" ? "+" : "\n").every(function (v) { return known[key][v]; }) ? "" : value;
+      state[key] = known[key] && !known[key][value] ? "" : value;
     });
   }
   function set(change, jump, typing) {
@@ -216,96 +205,6 @@
   }
   function tipOff() { tip.hidden = true; all("circle.on").forEach(function (n) { n.classList.remove("on"); }); }
 
-  /* --- Зацепки --- */
-  function facts() {
-    var box = $("[data-facts]");
-    if (!box) return;
-    var studies = items.filter(function (r) { return r.k !== "labo"; });
-    var theses = studies.filter(function (r) { return r.k === "these"; });
-    var count = function (list, s) { return list.filter(function (r) { return PICK[s].rx.test(r._t); }).length; };
-    var share = function (a, b) { return Math.round(100 * a / b) + (lang === "en" ? "%" : "\u00a0%"); };
-    var add = function (list, change, parts) {
-      var li = el("li"), b = el("button");
-      b.type = "button";
-      parts.forEach(function (part) { b.appendChild(part); });
-      b.addEventListener("click", function () { $("#reg-q").value = $("[data-q2]").value = ""; set(only(change), true); });
-      li.appendChild(b); list.appendChild(li);
-    };
-    /* Крупные числа. since: сколько из них начато с такого года и доля таких во всём списке; one: одно из скольких. */
-    var numbers = $("[data-fact-numbers]");
-    T.numbers.forEach(function (f) {
-      var pool = f.k === "these" ? theses : studies, n = count(pool, f.s), big = "", text = f.text;
-      if (f.type === "since") {
-        var recent = pool.filter(function (r) { return (r.d || "").slice(0, 4) >= f.y; }), late = count(recent, f.s);
-        if (n < 10 || late / n < 1.2 * recent.length / pool.length) return;
-        text = text.replace("{y}", f.y).replace("{base}", share(recent.length, pool.length));
-        big = f.big.replace("{a}", number.format(late)).replace("{n}", number.format(n));
-      } else {
-        if (n < 10) return;
-        big = f.big.replace("{x}", number.format(Math.round(pool.length / n)));
-      }
-      add(numbers, { s: f.s, k: f.k || "" }, [el("b", "", big), document.createTextNode(text)]);
-    });
-    /* Редкие пересечения: обе темы частые, а вместе встречаются намного реже, чем вышло бы случайно.
-       Простое произведение долей завышает ожидание: у записи не больше трёх тем. Поэтому поправка на общее
-       число пар: scale = сколько пар есть всего / сколько вышло бы по произведениям. */
-    var list = $('[data-fact-list="pairs"]'), size = {}, both = {}, slugs, used = {}, shown = 0;
-    if (list) {
-      studies.forEach(function (r) {
-        r.h.forEach(function (h) { size[h] = (size[h] || 0) + 1; });
-        r.h.slice().sort().forEach(function (x, i, hs) { hs.slice(i + 1).forEach(function (y) { both[x + "+" + y] = (both[x + "+" + y] || 0) + 1; }); });
-      });
-      slugs = Object.keys(size).filter(function (h) { return labels[h]; }).sort();
-      var pairs = [], seen = 0, naive = 0;
-      slugs.forEach(function (x, i) { slugs.slice(i + 1).forEach(function (y) { seen += both[x + "+" + y] || 0; naive += size[x] * size[y] / studies.length; }); });
-      var scale = seen / naive;
-      slugs.forEach(function (x, i) { slugs.slice(i + 1).forEach(function (y) {
-        var expected = scale * size[x] * size[y] / studies.length, n = both[x + "+" + y] || 0;
-        if (expected >= T.expected && n >= 2) pairs.push({ h: x + "+" + y, x: x, y: y, n: n, e: Math.round(expected), rate: n / expected });
-      }); });
-      pairs.sort(function (a, b) { return a.rate - b.rate; }).filter(function (p) {
-        if (shown === 6 || p.rate > T.rare || used[p.x] === 2 || used[p.y] === 2) return false;
-        used[p.x] = (used[p.x] || 0) + 1; used[p.y] = (used[p.y] || 0) + 1; shown++;
-        return true;
-      }).sort(function (a, b) { return a.n - b.n; }).forEach(function (p) {
-        add(list, { h: p.h }, [el("span", "", labels[p.x] + " + " + labels[p.y]), el("span", "", T.versus.replace("{a}", number.format(p.n)).replace("{b}", number.format(p.e)))]);
-      });
-    }
-    /* У какого города какая тема встречается заметно чаще, чем в среднем. Случайные перекосы отсекает z ≥ 3. */
-    list = $('[data-fact-list="cities"]');
-    if (list) {
-      var mean = {}, towns = {}, best = [];
-      theses.forEach(function (r) { r.h.forEach(function (h) { mean[h] = (mean[h] || 0) + 1; }); if (r.p) (towns[r.p] = towns[r.p] || []).push(r); });
-      Object.keys(towns).forEach(function (p) {
-        var here = {}, top = null, n = towns[p].length;
-        if (n < 40) return;
-        towns[p].forEach(function (r) { r.h.forEach(function (h) { here[h] = (here[h] || 0) + 1; }); });
-        Object.keys(here).forEach(function (h) {
-          var a = here[h] / n, m = mean[h] / theses.length, rate = a / m, z = (a - m) / Math.sqrt(m * (1 - m) / n);
-          if (labels[h] && here[h] >= 8 && z >= 3 && (!top || rate > top.rate)) top = { p: p, h: h, rate: rate, a: a, m: m, x: here[h], n: n };
-        });
-        if (top) best.push(top);
-      });
-      best.sort(function (a, b) { return b.rate - a.rate; }).slice(0, 6).forEach(function (c) {
-        var name = el("span", "", place({ p: c.p }));
-        name.appendChild(el("small", "", labels[c.h] + " · " + T.part.replace("{a}", number.format(c.x)).replace("{n}", number.format(c.n))));
-        add(list, { k: "these", p: c.p, h: c.h }, [name, el("span", "", T.versus.replace("{a}", share(c.a, 1)).replace("{b}", share(c.m, 1)))]);
-      });
-    }
-    /* Страны и люди, названные в заголовках. */
-    ["countries", "people"].forEach(function (key) {
-      var target = $('[data-fact-list="' + key + '"]');
-      if (!target) return;
-      var kind = key === "countries" ? "these" : "", pool = kind ? theses : studies;
-      T[key].map(function (s) { return { s: s, n: count(pool, s) }; }).filter(function (c) { return c.n >= 4; })
-        .sort(function (a, b) { return b.n - a.n; }).filter(function (c, i, list) { return i < 14 || c.n === list[13].n; }).forEach(function (c) {
-          add(target, { s: c.s, k: kind }, [document.createTextNode(PICK[c.s].label), el("small", "", number.format(c.n))]);
-        });
-    });
-    all("[data-fact-list]").forEach(function (ul) { ul.parentNode.hidden = !ul.children.length; });
-    box.hidden = false;
-  }
-
   function options(select, values, name) {
     values.forEach(function (v) { var o = el("option", "", name(v)); o.value = v; select.appendChild(o); });
   }
@@ -316,7 +215,6 @@
     items = data.items.filter(function (r) { return !r.e || r.e >= today; });
     items.forEach(function (r) {
       r._ = fold([r.t, r.o, r.l, r.a, place(r), r.f, r.i].join(" "));
-      r._t = fold(r.t);
       kinds[r.k] = (kinds[r.k] || 0) + 1;
       if (r.p) places[r.p] = (places[r.p] || 0) + 1;
       if (r.d) years[r.d.slice(0, 4)] = 1;
@@ -344,15 +242,15 @@
     [$("#reg-q"), $("[data-q2]")].forEach(function (input) {
       input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { set({ q: input.value.trim() }, false, true); }, 150); });
     });
-    $("[data-search]").addEventListener("submit", function (event) { event.preventDefault(); clearTimeout(timer); set(only({ q: $("#reg-q").value.trim() }), true); });
-    all("[data-word]").forEach(function (b) { b.addEventListener("click", function () { set(only({ q: b.getAttribute("data-word") }), true); }); });
+    $("[data-search]").addEventListener("submit", function (event) { event.preventDefault(); clearTimeout(timer); set({ q: $("#reg-q").value.trim(), k: "", h: "", p: "", y: "" }, true); });
+    all("[data-word]").forEach(function (b) { b.addEventListener("click", function () { set({ q: b.getAttribute("data-word"), k: "", h: "", p: "", y: "" }, true); }); });
     all("[data-kind]").forEach(function (b) { b.addEventListener("click", function () { set({ k: b.getAttribute("data-kind") }); }); });
-    all("[data-kind-link]").forEach(function (a) { a.addEventListener("click", function (event) { event.preventDefault(); set(only({ k: a.getAttribute("data-kind-link") }), true); }); });
-    all("[data-theme-link]").forEach(function (a) { a.addEventListener("click", function (event) { event.preventDefault(); set(only({ h: a.getAttribute("data-theme-link") }), true); }); });
+    all("[data-kind-link]").forEach(function (a) { a.addEventListener("click", function (event) { event.preventDefault(); set({ k: a.getAttribute("data-kind-link"), q: "", h: "", p: "", y: "" }, true); }); });
+    all("[data-theme-link]").forEach(function (a) { a.addEventListener("click", function (event) { event.preventDefault(); set({ h: a.getAttribute("data-theme-link"), q: "", k: "", p: "", y: "" }, true); }); });
     [["[data-theme-select]", "h"], ["[data-place-select]", "p"], ["[data-year-select]", "y"]].forEach(function (pair) {
       $(pair[0]).addEventListener("change", function (event) { var c = {}; c[pair[1]] = event.target.value; set(c); });
     });
-    $("[data-reset]").addEventListener("click", function () { $("#reg-q").value = $("[data-q2]").value = ""; set(only({})); $("[data-q2]").focus({ preventScroll: true }); });
+    $("[data-reset]").addEventListener("click", function () { $("#reg-q").value = $("[data-q2]").value = ""; set({ q: "", k: "", h: "", p: "", y: "" }); $("[data-q2]").focus({ preventScroll: true }); });
     $("[data-more] button").addEventListener("click", function () { var from = state.shown; state.shown += PAGE; draw(from); });
 
     document.body.appendChild(tip);
@@ -366,7 +264,6 @@
       if (r && link(r) && matchMedia("(hover: hover)").matches) window.open(link(r), "_blank", "noopener");
     });
     field();
-    facts();
     var last = dots.clientWidth, wait;
     window.addEventListener("resize", function () { clearTimeout(wait); wait = setTimeout(function () { if (dots.clientWidth !== last) { last = dots.clientWidth; field(); } }, 150); });
     draw();
