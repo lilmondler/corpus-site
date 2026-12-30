@@ -169,6 +169,243 @@ d = "2026-11-01"
 e = "2027-06-30"
 u = "https://www.abs.gov.au/participate-survey/household-survey/multipurpose-household-survey"
 h = ["famille", "travail"]
+# Nuffield Foundation (страницы проектов, 30.12.2026) и большие панельные обследования.
+[[en]]
+i = "uk-ukhls"
+k = "enquete"
+t = "Understanding Society: The UK Household Longitudinal Study"
+o = "University of Essex, Institute for Social and Economic Research"
+p = "GB"
+u = "https://www.understandingsociety.ac.uk/about"
+h = ["famille", "inegalites"]
+[[en]]
+i = "au-hilda"
+k = "enquete"
+t = "Household, Income and Labour Dynamics in Australia (HILDA) Survey"
+o = "University of Melbourne, Melbourne Institute"
+p = "AU"
+x = "2029-12-31"
+u = "https://melbourneinstitute.unimelb.edu.au/hilda"
+h = ["famille", "travail", "inegalites"]
+[[en]]
+i = "au-tentomen"
+k = "enquete"
+t = "Ten to Men: The Australian Longitudinal Study on Male Health, Wave 6"
+o = "Australian Institute of Family Studies"
+p = "AU"
+x = "2027-04-30"
+u = "https://aifs.gov.au/tentomen"
+h = ["sante", "genre"]
+[[en]]
+i = "nuf-temporary-migration-and-conditional-settlement-in-post-brexi"
+k = "projet"
+t = "Temporary migration and conditional settlement in post-Brexit Britain"
+o = "University of Birmingham"
+p = "GB"
+d = "2027-01-01"
+e = "2028-12-28"
+u = "https://www.nuffieldfoundation.org/project/temporary-migration-and-conditional-settlement-in-post-brexit-britain"
+h = ["migrations", "politique"]
+[[en]]
+i = "nuf-from-rivers-of-blood-to-rising-seas-attitudes-to-climate-mig"
+k = "projet"
+t = "From rivers of blood to rising seas: Attitudes to climate migration"
+o = "University of Nottingham"
+p = "GB"
+d = "2027-02-01"
+e = "2029-01-28"
+u = "https://www.nuffieldfoundation.org/project/from-rivers-of-blood-to-rising-seas-attitudes-to-climate-migration"
+h = ["migrations", "environnement"]
+[[en]]
+i = "nuf-religion-and-belief-related-harassment-in-secondary-schools"
+k = "projet"
+t = "Religion and belief-related harassment in secondary schools"
+o = "Regent’s Park College, Oxford"
+p = "GB"
+d = "2027-01-01"
+e = "2029-06-28"
+u = "https://www.nuffieldfoundation.org/project/religion-and-belief-related-harassment-in-secondary-schools"
+h = ["religion", "ecole"]
+[[en]]
+i = "nuf-exploring-experiences-and-impacts-of-journeys-to-settlement"
+k = "projet"
+t = "Exploring experiences and impacts of journeys to settlement"
+o = "Institute for Public Policy Research"
+p = "GB"
+d = "2026-09-01"
+e = "2029-12-28"
+u = "https://www.nuffieldfoundation.org/project/exploring-experiences-and-impacts-of-journeys-to-settlement"
+h = ["migrations"]
+[[en]]
+i = "nuf-african-and-caribbean-perspectives-on-navigating-modern-slav"
+k = "projet"
+t = "African and Caribbean perspectives on navigating modern slavery"
+o = "University of Birmingham"
+p = "GB"
+d = "2026-09-01"
+e = "2027-12-28"
+u = "https://www.nuffieldfoundation.org/project/african-and-caribbean-perspectives-on-navigating-modern-slavery"
+h = ["justice", "migrations"]
+[[en]]
+i = "nuf-projecting-future-ethnic-diversity-and-social-attitudes-in-b"
+k = "projet"
+t = "Projecting future ethnic diversity and social attitudes in Britain"
+o = "London School of Economics and Political Science"
+p = "GB"
+d = "2026-09-01"
+e = "2027-08-28"
+u = "https://www.nuffieldfoundation.org/project/projecting-future-ethnic-diversity-and-social-attitudes-in-britain"
+h = ["migrations", "famille"]
+[[en]]
+i = "nuf-the-financial-challenges-of-adoption-practice-policy-implica"
+k = "projet"
+t = "The financial challenges of adoption: Practice and policy implications"
+o = "Newcastle University"
+p = "GB"
+d = "2026-09-01"
+e = "2028-02-28"
+u = "https://www.nuffieldfoundation.org/project/the-financial-challenges-of-adoption-practice-policy-implications"
+h = ["famille", "inegalites"]
+[[en]]
+i = "nuf-from-policy-to-impact-racial-equity-practices-in-ftse-350-fi"
+k = "projet"
+t = "From policy to impact: Racial equity practices in FTSE 350 firms"
+o = "Nottingham Trent University"
+p = "GB"
+d = "2026-07-01"
+e = "2028-06-28"
+u = "https://www.nuffieldfoundation.org/project/from-policy-to-impact-racial-equity-practices-in-ftse-350-firms"
+h = ["migrations", "travail"]
+[[en]]
+i = "nuf-job-mobility-for-older-workers-in-semi-routine-and-routine-o"
+k = "projet"
+t = "Job mobility for mid-to-late career workers in semi-routine and routine occupations"
+o = "Institute for Employment Studies"
+p = "GB"
+d = "2026-07-01"
+e = "2028-06-28"
+u = "https://www.nuffieldfoundation.org/project/job-mobility-for-older-workers-in-semi-routine-and-routine-occupations"
+h = ["travail"]
+[[en]]
+i = "nuf-ethnic-diversity-in-englands-education-workforce"
+k = "projet"
+t = "Ethnic diversity in England’s education workforce"
+o = "National Foundation for Educational Research"
+p = "GB"
+d = "2026-07-01"
+e = "2028-07-28"
+u = "https://www.nuffieldfoundation.org/project/ethnic-diversity-in-englands-education-workforce"
+h = ["ecole", "migrations", "travail"]
+[[en]]
+i = "nuf-the-digital-lives-of-care-experienced-children"
+k = "projet"
+t = "The digital lives of care-experienced children"
+o = "University of Oxford"
+p = "GB"
+d = "2026-06-01"
+e = "2028-05-28"
+u = "https://www.nuffieldfoundation.org/project/the-digital-lives-of-care-experienced-children"
+h = ["numerique", "famille"]
+[[en]]
+i = "nuf-examining-gender-pension-gaps-trajectories-over-time-in-the"
+k = "projet"
+t = "Examining gender pension gaps: trajectories over time in the UK"
+o = "University of Birmingham"
+p = "GB"
+d = "2026-02-01"
+e = "2028-04-28"
+u = "https://www.nuffieldfoundation.org/project/examining-gender-pension-gaps-trajectories-over-time-in-the-uk"
+h = ["genre", "inegalites"]
+[[en]]
+i = "nuf-permanently-progressing-phase-3-adolescence-and-early-adulth"
+k = "projet"
+t = "Permanently Progressing Phase 3: Adolescence and early adulthood"
+o = "University of Stirling"
+p = "GB"
+d = "2026-02-01"
+e = "2028-01-28"
+u = "https://www.nuffieldfoundation.org/project/permanently-progressing-phase-3-adolescence-and-early-adulthood"
+h = ["famille"]
+[[en]]
+i = "nuf-exploring-the-child-arrangements-of-separated-families"
+k = "projet"
+t = "Exploring the child arrangements of separated families"
+o = "University of Warwick"
+p = "GB"
+d = "2026-01-01"
+e = "2028-01-28"
+u = "https://www.nuffieldfoundation.org/project/exploring-the-child-arrangements-of-separated-families"
+h = ["famille", "justice"]
+[[en]]
+i = "nuf-racial-equality-since-devolution-divergences-outcomes-and-fr"
+k = "projet"
+t = "Racial equality since devolution: Divergences, outcomes and frontiers"
+o = "University of Glasgow"
+p = "GB"
+d = "2026-01-01"
+e = "2027-12-28"
+u = "https://www.nuffieldfoundation.org/project/racial-equality-since-devolution-divergences-outcomes-and-frontiers"
+h = ["migrations", "politique"]
+[[en]]
+i = "nuf-diverse-disabilities-accessibility-and-justice-in-the-tribun"
+k = "projet"
+t = "Diverse disabilities: Accessibility and justice in the tribunal"
+o = "Birkbeck, University of London"
+p = "GB"
+d = "2026-01-01"
+e = "2027-12-28"
+u = "https://www.nuffieldfoundation.org/project/diverse-disabilities-accessibility-and-justice-in-the-tribunal"
+h = ["sante", "justice"]
+[[en]]
+i = "nuf-education-pathways-for-unaccompanied-asylum-seeking-children"
+k = "projet"
+t = "Education pathways for unaccompanied asylum-seeking children"
+o = "University of Exeter"
+p = "GB"
+d = "2026-01-01"
+e = "2027-12-28"
+u = "https://www.nuffieldfoundation.org/project/education-pathways-for-unaccompanied-asylum-seeking-children"
+h = ["ecole", "migrations"]
+[[en]]
+i = "nuf-racial-inequalities-in-access-to-professional-careers-what-m"
+k = "projet"
+t = "Racial inequalities in access to professional careers – what matters?"
+o = "University College London"
+p = "GB"
+d = "2025-10-01"
+e = "2027-12-28"
+u = "https://www.nuffieldfoundation.org/project/racial-inequalities-in-access-to-professional-careers-what-matters"
+h = ["migrations", "travail", "inegalites"]
+[[en]]
+i = "nuf-decline-to-renewal-race-deindustrialisation-and-working-live"
+k = "projet"
+t = "Decline to renewal: Race, deindustrialisation and working lives"
+o = "Runnymede Trust"
+p = "GB"
+d = "2025-09-01"
+e = "2028-02-28"
+u = "https://www.nuffieldfoundation.org/project/decline-to-renewal-race-deindustrialisation-and-working-lives"
+h = ["travail", "migrations"]
+[[en]]
+i = "nuf-better-mixing-supporting-scotlands-diverse-future"
+k = "projet"
+t = "Better mixing: Supporting Scotland’s diverse future"
+o = "Migration Policy Scotland"
+p = "GB"
+d = "2025-09-01"
+e = "2028-08-28"
+u = "https://www.nuffieldfoundation.org/project/better-mixing-supporting-scotlands-diverse-future"
+h = ["migrations", "ville"]
+[[en]]
+i = "nuf-disengagement-from-the-uk-asylum-system"
+k = "projet"
+t = "Disengagement from the UK asylum system"
+o = "University of Oxford"
+p = "GB"
+d = "2025-09-01"
+e = "2027-11-28"
+u = "https://www.nuffieldfoundation.org/project/disengagement-from-the-uk-asylum-system"
+h = ["migrations", "politique"]
 [[en]]
 i = "au-lsac"
 k = "enquete"
@@ -540,16 +777,265 @@ o = "ANR, sélection 2026"
 d = "2026"
 u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
 
-# --- Institut Robert Badinter (droit et justice) : liste des recherches en cours, janvier 2026 ---------
+# --- Laboratoires : projets relevés sur leurs pages (LISST, LEST, Cresppa, Curapp-ESS, Labers), 30.12.2026 ---
+# o: кто ведёт проект; лаборатория, на чьей странице он найден, может быть только участником.
+# d из одного года: лаборатория указывает только годы; e: конец последнего года.
+[[fr]]
+i = "lisst-coradio"
+k = "projet"
+a = "CORADIO"
+t = "Co-recherches en radio et santé mentale en Europe : faire collectif, porter nos voix (Marseille-Barcelone)"
+o = "Toulouse Jean Jaurès, LISST"
+d = "2026"
+e = "2028-12-31"
+u = "https://lisst.univ-tlse2.fr/accueil/projets-recherche"
+h = ["sante", "culture"]
+[[fr]]
+i = "lisst-agecare"
+k = "projet"
+a = "THE L-AGECARE"
+t = "Lesbian Ageing and Care: Rethinking the Social Organisation of Care through Cis and Trans Lesbian Experiences"
+o = "Toulouse Jean Jaurès, LISST"
+d = "2026"
+e = "2029-12-31"
+u = "https://lisst.univ-tlse2.fr/accueil/projets-recherche"
+h = ["genre", "famille"]
+[[fr]]
+i = "lisst-origines"
+k = "projet"
+t = "Les outils informels de la recherche des origines dans l’adoption en France : tests ADN et nouveaux experts"
+o = "Toulouse Jean Jaurès, LISST"
+d = "2026"
+e = "2028-12-31"
+u = "https://lisst.univ-tlse2.fr/accueil/projets-recherche"
+h = ["famille", "savoirs"]
+[[fr]]
+i = "lisst-safe-place"
+k = "projet"
+a = "TOULOUSE SAFE PLACE"
+t = "Analyser l’activité scientifique et son pilotage politique"
+o = "Toulouse Jean Jaurès, LISST"
+d = "2026"
+e = "2028-12-31"
+u = "https://lisst.univ-tlse2.fr/accueil/projets-recherche"
+h = ["savoirs", "politique"]
+[[fr]]
+i = "lisst-doumotherchina"
+k = "projet"
+a = "DOUMOTHERCHINA"
+t = "From Double Motherhood to Surrogacy. Anthropology of Kinship, Gender and Globalization in Contemporary Urban China"
+o = "Toulouse Jean Jaurès, LISST"
+d = "2026"
+e = "2031-12-31"
+u = "https://lisst.univ-tlse2.fr/accueil/projets-recherche"
+h = ["famille", "genre"]
+[[fr]]
+i = "lisst-cartosav"
+k = "projet"
+a = "CARTOSAV"
+t = "Cartographie sensible des relations entre les habitants et les arbres en ville : une enquête interdisciplinaire pour la transition"
+o = "Toulouse Jean Jaurès, LISST"
+d = "2025"
+e = "2029-12-31"
+u = "https://lisst.univ-tlse2.fr/accueil/projets-recherche"
+h = ["ville", "environnement"]
+[[fr]]
+i = "lisst-feminetal"
+k = "projet"
+a = "FeMineTal"
+t = "Faire face à la mine urbaine dans la transition énergétique"
+o = "Toulouse Jean Jaurès, LISST"
+d = "2024"
+e = "2027-12-31"
+u = "https://lisst.univ-tlse2.fr/accueil/projets-recherche"
+h = ["environnement", "savoirs"]
+[[fr]]
+i = "lisst-auvi"
+k = "projet"
+a = "AUVI"
+t = "Ancrer l’autonomie de vie (AUVI / ANVIDROIts) : une approche pragmatiste par les droits humains"
+o = "Toulouse Jean Jaurès, LISST"
+d = "2024"
+e = "2029-12-31"
+u = "https://lisst.univ-tlse2.fr/accueil/projets-recherche"
+h = ["sante", "justice"]
+[[fr]]
+i = "lest-worklives"
+k = "projet"
+a = "WORKLIVES"
+t = "The Work Lives of Immigrants in Cross-National Perspective"
+o = "Aix-Marseille Université, LEST"
+d = "2026"
+e = "2029-12-31"
+u = "https://www.lest.fr/projet/worklives/"
+h = ["travail", "migrations"]
+[[fr]]
+i = "lest-projet4121"
+k = "projet"
+a = "Projet4121"
+t = "Observer et évaluer les effets d’une démarche fondée sur l’écoute des salariés"
+o = "Aix-Marseille Université, LEST"
+d = "2026"
+e = "2029-12-31"
+u = "https://www.lest.fr/projet/projet4121/"
+h = ["travail"]
+[[fr]]
+i = "lest-tracoortex"
+k = "projet"
+a = "TRACOORTEX"
+t = "Trajectoires de coopération et de responsabilité territoriale pour l’expérimentation des transitions systémiques"
+o = "Université de Limoges, CREOP"
+d = "2026"
+e = "2028-12-31"
+u = "https://www.lest.fr/projet/tracoortex-trajectoires-de-cooperation-et-de-responsabilite-territoriale-pour-lexperimentation-des-transitions-systemiques/"
+h = ["environnement", "ville"]
+[[fr]]
+i = "lest-coaltera"
+k = "projet"
+a = "CO-ALTERA"
+t = "Les organisations à l’épreuve de l’Anthropocène : coopérations et alternatives pour la transformation éco-sociale"
+o = "Aix-Marseille Université, LEST"
+d = "2024"
+e = "2029-12-31"
+u = "https://www.lest.fr/projet/co-altera-les-organisations-a-lepreuve-de-lanthropocene-cooperations-et-alternatives-pour-la-transformation-eco-social/"
+h = ["environnement", "travail"]
+[[fr]]
+i = "lest-agorafood"
+k = "projet"
+a = "AGORAFOOD"
+t = "MultiStakeholders Cooperatives: an Agora for Food Democracy"
+o = "Aix-Marseille Université, CERGAM"
+d = "2025"
+e = "2029-12-31"
+u = "https://www.lest.fr/projet/agorafood/"
+h = ["environnement", "politique"]
+[[fr]]
+i = "lest-caasecou"
+k = "projet"
+a = "CAASECOU"
+t = "Coexister dans les alpages : une approche sensible de l’engagement citoyen face au loup"
+o = "Aix-Marseille Université, LEST"
+d = "2026"
+e = "2029-12-31"
+u = "https://www.lest.fr/projet/caasecou/"
+h = ["environnement", "politique"]
+[[fr]]
+i = "lest-enviterra"
+k = "projet"
+a = "ENVITERRA"
+t = "Analyse des enjeux économiques, climatiques et sociaux des terres agricoles"
+o = "IRD, Aix-Marseille Université, LPED"
+d = "2023"
+e = "2027-12-31"
+u = "https://www.lest.fr/projet/enviterra-the-ecological-climatic-and-social-stakes-of-agricultural-land-protection-an-analysis-of-territorial-citizen-mobilizations-in-the-mediterranean/"
+h = ["environnement", "politique"]
+[[fr]]
+i = "lest-wiseshift"
+k = "projet"
+a = "WISESHiFT"
+t = "Work Integration Social Enterprises for Inclusive and Sustainable Socio-Economic Transition"
+o = "UCLouvain ; LEST, Aix-Marseille Université"
+d = "2025-03-01"
+e = "2029-02-28"
+u = "https://www.lest.fr/projet/wiseshift-work-integration-social-enterprises-for-inclusive-and-sustainable-socio-economic-transition/"
+h = ["travail", "economie"]
+[[fr]]
+i = "cresppa-facta"
+k = "projet"
+a = "FACTA"
+t = "Franco-Chinese Research on the Transformation of Audiovisual Industries"
+o = "CNRS, Cresppa"
+d = "2026-01-01"
+e = "2030-12-28"
+u = "https://www.cresppa.cnrs.fr/projet-de-recherche/franco-chinese-research-on-the-transformation-of-audiovisual-industries-facta/"
+h = ["culture", "economie"]
+[[fr]]
+i = "cresppa-awasa"
+k = "projet"
+a = "AWASA"
+t = "Advancing Women’s Access to Safe Abortion in Sub-Saharan Africa"
+o = "CNRS, Cresppa"
+d = "2023-01-01"
+e = "2027-12-28"
+u = "https://www.cresppa.cnrs.fr/projet-de-recherche/advancing-womens-access-to-safe-abortion-in-sub-saharan-africa-awasa/"
+h = ["genre", "sante"]
+[[fr]]
+i = "cresppa-grabs"
+k = "projet"
+a = "GRABS"
+t = "Grandir aux frontières (Growing Up Across Borders)"
+o = "CNRS, Cresppa"
+d = "2024-09-01"
+e = "2029-09-28"
+u = "https://www.cresppa.cnrs.fr/projet-de-recherche/grandir-aux-frontieres-grabs/"
+h = ["migrations", "famille"]
+[[fr]]
+i = "cresppa-parties-prenantes"
+k = "projet"
+t = "Gouverner par les « parties-prenantes ». Opérations de taxonomie et nouvelle politique du conflit dans les organisations internationales"
+o = "CNRS, Cresppa"
+d = "2023-02-01"
+e = "2029-02-28"
+u = "https://www.cresppa.cnrs.fr/projet-de-recherche/gouverner-par-les-parties-prenantes/"
+h = ["politique"]
+[[fr]]
+i = "cresppa-terrasses"
+k = "projet"
+t = "La ville vue des terrasses : espace public, commerces et réforme urbaine"
+o = "CNRS, Cresppa"
+d = "2021-09-01"
+e = "2029-09-28"
+u = "https://www.cresppa.cnrs.fr/projet-de-recherche/la-ville-vue-des-terrasses/"
+h = ["ville", "economie"]
+[[fr]]
+i = "curapp-adolescence"
+k = "projet"
+t = "Les trajectoires d’entrée dans l’adolescence. Entre famille, école et groupes de pairs"
+o = "Picardie Jules Verne, Curapp-ESS"
+d = "2025"
+e = "2027-12-31"
+u = "https://extra.u-picardie.fr/outilscurapp/outils/recherchecedospo"
+h = ["famille", "ecole"]
+[[fr]]
+i = "labers-aventure"
+k = "projet"
+a = "AVENTURE"
+t = "Analyse des valeurs environnementales dans les sports de nature"
+o = "Université de Bretagne Occidentale, Labers"
+d = "2025"
+e = "2028-12-31"
+u = "https://www.univ-brest.fr/labers/fr/programmes-de-recherche-en-cours"
+h = ["culture", "environnement"]
+[[fr]]
+i = "labers-innovcare"
+k = "projet"
+a = "INNOVCARE"
+t = "L’innovation tirée par le care : le cas des soins aux personnes âgées en France et au Japon"
+o = "EHESS"
+d = "2024"
+e = "2029-12-31"
+u = "https://www.univ-brest.fr/labers/fr/programmes-de-recherche-en-cours"
+h = ["sante", "famille"]
+[[fr]]
+i = "labers-cigarettes"
+k = "projet"
+t = "Vendre et acheter des cigarettes dans la rue : comprendre pour agir"
+o = "Université de Bretagne Occidentale, Labers"
+d = "2024"
+e = "2027-12-31"
+u = "https://www.univ-brest.fr/labers/fr/programmes-de-recherche-en-cours"
+h = ["economie", "sante", "justice"]
+
+# --- Institut Robert Badinter (droit et justice) : liste des recherches en cours, octobre 2026 ---------
 # Только работы, где среди методов или лабораторий есть социология. e: месяц ожидаемого отчёта.
 [[fr]]
 i = "irb-rapport-justice"
 k = "projet"
 t = "Les dimensions sociales du rapport à la justice. Représentations, usages et non-recours"
 o = "EHESS, Iris"
-d = "2025-02-01"
+d = "2026-02-01"
 e = "2028-01-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-inclusion-scolaire"
 k = "projet"
@@ -557,7 +1043,7 @@ t = "Rendre inclusif : recourir à la justice ? Une comparaison franco-canadienn
 o = "CNRS, Triangle"
 d = "2026-04-01"
 e = "2029-09-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-demain"
 k = "projet"
@@ -565,7 +1051,7 @@ t = "Dispositif d’étude et de mesure des attitudes et des inégalités au sei
 o = "CNRS, Printemps"
 d = "2025-12-01"
 e = "2028-04-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-transfo-num"
 k = "projet"
@@ -573,7 +1059,7 @@ t = "La « transformation numérique » de la justice, de l’administration cen
 o = "CNRS, Printemps"
 d = "2025-11-01"
 e = "2027-09-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-condamnes"
 k = "projet"
@@ -581,15 +1067,70 @@ t = "Condamnés à l’épreuve : le processus d’exécution des peines et mesu
 o = "Nantes Université, CENS"
 d = "2026-02-01"
 e = "2028-06-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
+[[fr]]
+i = "irb-exploitation-sexuelle"
+k = "projet"
+t = "Récits subjectifs de jeunes en situation d’exploitation sexuelle et dilemmes professionnels : analyse processuelle des parcours, contextes et discours"
+o = "Université de Rouen Normandie"
+d = "2026-11-01"
+e = "2028-10-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
+h = ["justice", "famille"]
+[[fr]]
+i = "irb-contester-juges"
+k = "projet"
+t = "Contester les juges : médias et liberté d’expression"
+o = "CNRS, Centre Maurice Halbwachs"
+d = "2026-11-01"
+e = "2027-11-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
+h = ["justice", "culture"]
+[[fr]]
+i = "irb-infractions-intime"
+k = "projet"
+t = "Les mineurs auteurs d’infractions de l’intime"
+o = "Aix-Marseille Université, Laboratoire de droit privé et de sciences criminelles"
+d = "2026-10-01"
+e = "2028-11-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
+h = ["justice", "famille"]
+[[fr]]
+i = "irb-jurisco"
+k = "projet"
+a = "JURISCO"
+t = "Recherche interdisciplinaire sur les effets de l’encadrement des mesures d’isolement et de contention en psychiatrie"
+o = "Jean Monnet Saint-Étienne, Cercrid"
+d = "2026-04-01"
+e = "2028-03-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
+h = ["sante", "justice"]
+[[fr]]
+i = "irb-ehpad"
+k = "projet"
+t = "Ehpad et droits fondamentaux. Quelle connaissance par les acteurs ? Quelle effectivité pour les personnes résidentes ?"
+o = "Paris Nanterre, CTAD"
+d = "2026-01-01"
+e = "2027-06-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
+h = ["sante", "famille", "justice"]
+[[fr]]
+i = "irb-mjagbf"
+k = "projet"
+t = "Justice et redistribution : des grilles de lecture différenciées des besoins ? Focus sur la MJAGBF dans un environnement dématérialisé"
+o = "Rennes 2, LiRIS"
+d = "2025-11-01"
+e = "2027-08-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
+h = ["justice", "inegalites", "numerique"]
 [[fr]]
 i = "irb-avocates"
 k = "projet"
 t = "Avocates au Conseil d’État et à la Cour de cassation. Des robes comme les autres ?"
 o = "CNRS, Centre Maurice Halbwachs"
 d = "2025-11-01"
-e = "2027-09-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+e = "2028-09-28"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-hierarchies"
 k = "projet"
@@ -597,7 +1138,7 @@ t = "Hiérarchies genrées et inégalités intra-genre dans la profession d’av
 o = "CNRS, EconomiX"
 d = "2025-11-01"
 e = "2028-09-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-polynesie"
 k = "projet"
@@ -605,7 +1146,7 @@ t = "L’accès au travail des personnes placées sous main de justice aux marge
 o = "Université Paris Cité, Urmis"
 d = "2025-02-01"
 e = "2027-02-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-etape"
 k = "projet"
@@ -613,7 +1154,7 @@ t = "ETAPE - Effets sur les parcours d’insertion, Travail et Accompagnement en
 o = "Askoria"
 d = "2025-01-01"
 e = "2027-01-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-normapat"
 k = "projet"
@@ -621,7 +1162,7 @@ t = "Innovations normatives pour l’environnement et la santé dans les projets
 o = "CNRS, Droit et changement social"
 d = "2025-02-01"
 e = "2027-02-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-juvic"
 k = "projet"
@@ -629,7 +1170,7 @@ t = "Les violences dans le couple au XXIe siècle en France : quel rapport des v
 o = "Nantes Université, CENS"
 d = "2024-08-01"
 e = "2027-09-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-parente-trans"
 k = "projet"
@@ -637,7 +1178,7 @@ t = "La parenté procréative transgenre"
 o = "Université Lumière Lyon 2"
 d = "2024-06-01"
 e = "2027-06-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 [[fr]]
 i = "irb-env-bfc"
 k = "projet"
@@ -645,7 +1186,7 @@ t = "L’exécution des décisions en matière environnementale en Bourgogne Fra
 o = "Université de Bourgogne, Credespo et Credimi"
 d = "2024-05-01"
 e = "2027-05-28"
-u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/01/irb-rech-encours-jan26.pdf"
+u = "https://ierdj.fra1.digitaloceanspaces.com/media_library/2026/10/Recherches_EN_COURS_octobre_2026.pdf"
 
 # --- ONPE (защита детства): список на 5 марта 2026, помечены «en cours». Срока нет: x, день перепроверки -
 [[fr]]

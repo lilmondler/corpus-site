@@ -39,7 +39,7 @@ TEXT = {
     "fr": {
         "title": "La sociologie en cours",
         "place": "France",
-        "lead": "Ce que montrent les registres publics : sujets, lieux, laboratoires, enquêtes.",
+        "lead": "Ce que montre la liste : sujets, lieux, laboratoires, enquêtes.",
         "state": "Données du {date}",
         "kinds": {
             "these": "thèses en préparation, inscrites à partir de 2021",
@@ -78,7 +78,7 @@ TEXT = {
         "sources": "Les sources",
         "method": "Comment lire ces chiffres",
         "method_t": [
-            "Les données viennent de registres publics. La liste est large, mais elle n’est pas exhaustive : il manque les mémoires de master, les recherches sans financement dédié et une grande partie des contrats.",
+            "Les données viennent de registres publics et de pages officielles d’organismes. La liste est large, mais elle n’est pas exhaustive : il manque les mémoires de master, les recherches sans financement dédié et une grande partie des contrats.",
             "Les thèmes sont attribués d’après les mots du titre et les mots-clés, sans IA. Une erreur est possible.",
             "Une thèse abandonnée peut rester « en préparation » dans le registre national.",
             "Aucun nom de personne n’est repris.",
@@ -89,7 +89,7 @@ TEXT = {
             "anr": "Agence nationale de la recherche, via scanR",
             "horizon": "Horizon Europe et Horizon 2020",
             "iresp": "Institut pour la recherche en santé publique",
-            "manuel": "Listes relevées à la main (ANR 2026, Institut Robert Badinter, ONPE, Drees)",
+            "manuel": "Listes relevées à la main (ANR 2026, Institut Robert Badinter, ONPE, Drees, laboratoires)",
         },
         "entries": "entrées",
         "url": "moncorpus.fr/enquetes",
@@ -98,14 +98,14 @@ TEXT = {
     "en": {
         "title": "Sociology under way",
         "place": "United States, Canada, United Kingdom, Australia",
-        "lead": "What public registers show: topics, countries, institutions, surveys.",
+        "lead": "What the list shows: topics, countries, institutions, surveys.",
         "state": "Data as of {date}",
         "kinds": {
             "projet": "funded projects",
             "these": "doctoral projects, United Kingdom",
-            "enquete": "official surveys",
+            "enquete": "national surveys",
         },
-        "legend": {"these": "doctoral projects", "projet": "funded projects", "enquete": "official surveys"},
+        "legend": {"these": "doctoral projects", "projet": "funded projects", "enquete": "national surveys"},
         "keys": "Key points",
         "k_theme": "Most frequent topic",
         "k_theme_v": "{a}, in {p} of studies",
@@ -123,13 +123,13 @@ TEXT = {
         "places_l": "The registers differ: Canada publishes whole competitions, Australia only a few entries. These numbers do not compare the size of sociology in each country.",
         "orgs": "Institutions",
         "orgs_l": "Studies per lead institution, all types.",
-        "polls": "Official surveys of people and households",
+        "polls": "National surveys of people and households",
         "years": "Studies by start year",
         "years_l": "Only studies still under way. Those that have finished have left the list.",
         "sources": "Sources",
         "method": "How to read these numbers",
         "method_t": [
-            "The data comes from public registers. The list is wide, but it is not complete: research without a public grant is rarely in any register.",
+            "The data comes from public registers and official web pages. The list is wide, but it is not complete: research without a public grant is rarely in any register.",
             "Topics are assigned from the words in the title, without AI. Mistakes are possible.",
             "For Canada we select projects by the words in their titles, because the council does not publish the discipline.",
             "No personal names are included.",
@@ -138,7 +138,7 @@ TEXT = {
             "nsf": "National Science Foundation, United States",
             "ukri": "Gateway to Research (UKRI), United Kingdom",
             "sshrc": "Social Sciences and Humanities Research Council, Canada",
-            "manuel": "Added by hand (statistical offices, Australia)",
+            "manuel": "Added by hand (Nuffield Foundation, national surveys, Australia)",
         },
         "entries": "entries",
         "url": "moncorpus.fr/en/enquetes",
@@ -482,7 +482,7 @@ COVER = {
     "en": {
         "eyebrow": "Studies under way · US, Canada, UK, Australia",
         "title": "What sociology is studying right now",
-        "kinds": {"projet": "funded projects", "these": "doctoral projects", "enquete": "official surveys"},
+        "kinds": {"projet": "funded projects", "these": "doctoral projects", "enquete": "national surveys"},
     },
     "ru": {
         "eyebrow": "Идущие исследования · ЕАЭС",
