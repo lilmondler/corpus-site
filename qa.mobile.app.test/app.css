@@ -346,6 +346,10 @@ html, body { min-height: 100%; }
 .app.has-tabs { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
 .app.has-tabs main { padding-bottom: 36px; }
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--dark); box-shadow: var(--tab-line); border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); z-index: 3; }
+/* iPhone, application installée (barre d'état translucide) : il arrive que la zone d'affichage soit comptée plus courte que
+   l'écran, et « bottom: 0 » laisse alors les onglets au-dessus d'une bande vide. 100vh reste la hauteur de l'écran. */
+.ios-app .app { min-height: 100vh; }
+.ios-app .tabs { bottom: auto; top: 100vh; transform: translateY(-100%); }
 .tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; text-decoration: none; color: var(--on-dark-2); font-size: 12px; font-weight: 500; }
 .tabs a svg { width: 22px; height: 22px; }
 .tabs a.on { color: #fff; font-weight: 600; }

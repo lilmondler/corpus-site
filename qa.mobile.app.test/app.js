@@ -3,7 +3,7 @@
    le « paquet » corpus-terrain v1 que la plateforme importe (docs/product/terrain-package-v1.md). */
 'use strict';
 (function () {
-  var VERSION = '0.3.4';
+  var VERSION = '0.3.5';
   /* Chrome refuse une valeur IndexedDB de plus de 127 Mo environ : la limite reste en dessous. */
   var MAX_FILE = 120 * 1024 * 1024;
   var MAIL_LIMIT = 20 * 1024 * 1024;
@@ -447,6 +447,8 @@
     else document.documentElement.removeAttribute('data-theme');
   }
   applyTheme();
+  /* iPhone, application installée : voir .ios-app dans app.css (onglets accrochés à la vraie hauteur de l'écran). */
+  if (navigator.standalone === true) document.documentElement.classList.add('ios-app');
 
   /* ------------------------------------------------------------------ outils */
   function h(tag, attrs) {
