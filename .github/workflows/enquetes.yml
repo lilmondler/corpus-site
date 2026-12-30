@@ -44,6 +44,7 @@ jobs:
           fi
           python3 .github/registry/registry.py --data enquetes/data --only "$ONLY"
       - name: Отчёт в PDF (по понедельникам и при ручном запуске)
+        continue-on-error: true   # не напечатался отчёт: данные всё равно записываются
         run: |
           if [[ "$(date -u +%u)" == "1" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
             python3 .github/registry/report.py --data enquetes/data --fonts fonts \

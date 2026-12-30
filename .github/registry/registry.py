@@ -77,6 +77,11 @@ class Net:
 # --- Мелочи ----------------------------------------------------------------------------------
 
 
+def spaced(text: str) -> str:
+    """«frontière,du genre» → «frontière, du genre»; «intérieur »La» → «intérieur » La»."""
+    return re.sub(r"(?<=»)(?=[A-ZÀ-Ý])", " ", re.sub(r"(?<=[a-zà-ÿ]),(?=[a-zà-ÿ])", ", ", text))
+
+
 def repair(text: str) -> str:
     """Следы чужих перекодировок: «IntÃ©rÃªts», «l?apprentissage», «₀ mot ε» вместо кавычек."""
     if re.search(r"Ã[\x80-\xbf]", text):
@@ -99,7 +104,7 @@ def clean(text: str | None) -> str:
     text = repair(html.unescape(re.sub(r"<[^>]+>", " ", text or "")))
     text = text.replace("\x97", ":").replace("\x96", "-").replace("\x92", "’").replace("\x9c", "œ")
     text = re.sub(r"[\x00-\x1f\x7f-\x9f]", " ", text)
-    text = re.sub(r"\s+", " ", text).strip().strip('"').strip()
+    text = spaced(re.sub(r"\s+", " ", text).strip().strip('"').strip())
     text = re.sub(r"\s*:\s*:\s*", ": ", text)
     text = re.sub(r"''+", "'", text)
     text = re.sub(r"(?<=[\w)»])\s*\.$", "", text)  # точка в конце названия
@@ -308,6 +313,25 @@ def organisation_only(name: str) -> str:
     return clean(name) if ORG_WORD.search(name) else ""
 
 
+INSTITUTION = re.compile(
+    r"universi|college|school|institut|academy|council|centre|center|museum|trust|society|polytech|laborator|"
+    r"foundation|association|hospital|c[ée]gep|[ée]cole|office|ministr|service|agency|limited|h[ôo]pita|\bchu\b|conseil|\bhec\b|monnet|\bltd\b|\binc\b",
+    re.I,
+)
+
+
+def institution_only(name: str) -> str:
+    """Последний заслон от имён людей в реестрах, где рядом с организацией стоит руководитель.
+
+    «Birkbeck CollegeSupervisor:Ann Example» → «Birkbeck College»; «Ann Example», «Responsable : …» → пусто.
+    """
+    name = re.sub(r"\s+", " ", name or "").strip()
+    if ":" in name:
+        name = re.sub(r"\s*(?:\w+ )?[A-Z]?[a-zéè]+$", "", name.split(":")[0].rstrip()).strip()
+    one_word = bool(name) and " " not in name  # «Askoria», «Handéo»: имя человека одним словом не пишут
+    return name if one_word or ORG_WORD.search(name) or INSTITUTION.search(name) else ""
+
+
 def parse_anr(rows: list[dict]) -> list[dict]:
     out = {}
     for r in rows:
@@ -463,8 +487,8 @@ def parse_iresp_card(row: dict, page: str) -> dict | None:
         "these" if re.search(r"Contrat doctoral|ann[ée]e de th[èe]se", text) else "projet",
         row["t"],
         u=row["url"],
-        o=clean(host.group(1)) if host else "",
-        l=clean(lab.group(1)) if lab else "",
+        o=clean(institution_only(host.group(1))) if host else "",
+        l=clean(institution_only(lab.group(1))) if lab else "",
         d=str(row["year"]),
     )
 
@@ -800,7 +824,7 @@ def ukri_item(ident: str, title: str, facts: dict) -> dict | None:
         p="GB",
         d=start,
         e=end,
-        o=org.strip(),
+        o=institution_only(org),
     )
 
 
@@ -870,7 +894,7 @@ def sshrc_item(title: str, org: str, year: int, years: int, url: str) -> dict:
         fold(title).replace(" ", "-")[:90],
         "projet",
         title,
-        o=org,
+        o=institution_only(org),
         p="CA",
         d=str(year),
         e=f"{year + years}-12-31" if years else "",

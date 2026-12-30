@@ -15,6 +15,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -486,7 +487,7 @@ def main() -> int:
             page.write_text(render(lang, data, labels[lang], args.fonts, logo), "utf-8")
             target = args.out / f"corpus-enquetes-{lang}.pdf"
             subprocess.run(
-                [chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+                [chrome(), "--headless=new", *(["--no-sandbox"] if os.geteuid() == 0 else []), "--disable-gpu", "--no-pdf-header-footer",
                  "--virtual-time-budget=5000", f"--print-to-pdf={target.resolve()}", page.as_uri()],
                 check=True, capture_output=True, timeout=120,
             )  # fmt: skip

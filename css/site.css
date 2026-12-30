@@ -765,6 +765,12 @@ html[data-device="desktop"] #installer .sec-head .actions { display: none; }
 .reg-try button:hover { color: #fff; text-decoration-color: #fff; }
 .reg-hero :focus-visible { outline-color: #fff; }
 .reg-counts { list-style: none; margin: clamp(2.75rem, 6vw, 4.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); border-top: 1px solid rgba(255, 255, 255, .16); text-align: left; }
+/* Четыре счётчика: в ряд только там, где помещаются все, иначе два на два. */
+@media (min-width: 601px) and (max-width: 940px) {
+  .reg-counts:has(li:nth-child(4)) { grid-template-columns: 1fr 1fr; }
+  .reg-counts:has(li:nth-child(4)) li:nth-child(odd) a { padding-left: 0; border-left: 0; }
+  .reg-counts:has(li:nth-child(4)) li:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, .16); }
+}
 .reg-counts a { display: grid; align-content: start; gap: .2rem; height: 100%; padding: 1.5rem 1.25rem 1.25rem 0; color: #fff; text-decoration: none; }
 .reg-counts li + li a { padding-left: 1.5rem; border-left: 1px solid rgba(255, 255, 255, .16); }
 .reg-counts b { font-size: clamp(2.25rem, 4.6vw, 3.5rem); font-weight: 650; letter-spacing: -.04em; line-height: 1.05; }
