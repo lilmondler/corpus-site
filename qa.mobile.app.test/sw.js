@@ -40,6 +40,35 @@ function offlinePage() {
     '</body></html>', {status: 503, headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'}});
 }
 
+/* Un fichier n'entre dans le cache que s'il est bien ce qu'on attend : le bon type, et pour la page, celle du carnet.
+   Une page d'attente de l'hébergeur ou d'un proxy, servie avec le code 200, n'y entre jamais. */
+const KINDS = {js: 'javascript', css: 'text/css', json: 'json', png: 'image/png', svg: 'image/svg', woff2: 'font'};
+async function sound(asset, res) {
+  if (!res || !res.ok || res.redirected) return false;
+  const type = (res.headers.get('Content-Type') || '').toLowerCase();
+  const ext = (new URL(asset, self.location.href).pathname.match(/\.([a-z0-9]+)$/) || [])[1] || 'html';
+  if (ext !== 'html') return KINDS[ext] === 'font' ? /font|octet-stream/.test(type) : type.includes(KINDS[ext] || '\u0000');
+  if (!type.includes('text/html')) return false;
+  const text = await res.clone().text();
+  return text.includes('app.js?v=') && text.includes('Corpus terrain');
+}
+/* Le cache a été vidé : dès qu'il y a du réseau, tout ce qui manque y revient, une fois, sous ses propres adresses. */
+let refilling = null;
+function refill() {
+  if (refilling) return refilling;
+  refilling = (async () => {
+    const cache = await caches.open(CACHE);
+    for (const asset of ASSETS) {
+      try {
+        if (await cache.match(asset)) continue;
+        const res = await fetch(new Request(asset, {cache: 'reload'}));
+        if (await sound(asset, res)) await cache.put(asset, res);
+      } catch (e) { /* pas de réseau ou pas de place : au prochain passage */ }
+    }
+  })().then(() => { refilling = null; }, () => { refilling = null; });
+  return refilling;
+}
+
 async function answer(event) {
   const req = event.request;
   const nav = req.mode === 'navigate';
@@ -49,19 +78,16 @@ async function answer(event) {
     const hit = await cache.match(req, {ignoreSearch: nav});
     if (hit) return hit;
   } catch (e) { /* cache illisible : on passe par le réseau */ }
-  try {
-    const res = await fetch(req);
-    const url = new URL(req.url);
-    if (cache && res.ok && !res.redirected && PATHS.has(url.pathname)) {
-      const copy = res.clone();
-      event.waitUntil(cache.put(nav ? url.origin + url.pathname : req, copy).catch(() => {}));
-    }
+  let res = null;
+  try { res = await fetch(req); } catch (e) { res = null; }
+  if (res) {
+    try { if (res.ok && PATHS.has(new URL(req.url).pathname)) event.waitUntil(refill()); } catch (e) { /* la réponse part quand même */ }
     return res;
-  } catch (e) {
-    if (!nav) return Response.error();
-    const page = cache && await cache.match('index.html').catch(() => null) || cache && await cache.match('./').catch(() => null);
-    return page || offlinePage();
   }
+  if (!nav) return Response.error();
+  let page = null;
+  try { page = cache && (await cache.match('index.html') || await cache.match('./')); } catch (e) { page = null; }
+  return page || offlinePage();
 }
 
 self.addEventListener('fetch', (event) => {
