@@ -1,0 +1,541 @@
+# Записи, которых нет ни в одном машиночитаемом источнике. Добавлены вручную, у каждой есть ссылка
+# на официальную страницу. Поля: i (ключ), k (enquete | projet | centre), t (название), o (кто проводит),
+# p (страна или город), d / e (начало / окончание, если известны), u (ссылка), h (темы).
+# Запись с прошедшей датой e на сайт не попадает.
+# Проверено 30.12.2026.
+
+# --- США, Великобритания, Канада, Австралия -------------------------------------------------------
+[[en]]
+i = "us-acs"
+k = "enquete"
+t = "American Community Survey"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/acs/respond.html"
+h = ["ville", "inegalites"]
+[[en]]
+i = "us-cps"
+k = "enquete"
+t = "Current Population Survey"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/cps/information-for-respondents.html"
+h = ["travail"]
+[[en]]
+i = "us-ncvs"
+k = "enquete"
+t = "National Crime Victimization Survey"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/ncvs.html"
+h = ["justice"]
+[[en]]
+i = "us-nhis"
+k = "enquete"
+t = "National Health Interview Survey"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/nhis.html"
+h = ["sante"]
+[[en]]
+i = "us-ce"
+k = "enquete"
+t = "Consumer Expenditure Survey"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/ce.html"
+h = ["economie"]
+[[en]]
+i = "us-atus"
+k = "enquete"
+t = "American Time Use Survey"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/atus.html"
+h = ["famille", "travail"]
+[[en]]
+i = "us-ahs"
+k = "enquete"
+t = "American Housing Survey"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/ahs/about/respondent-information.html"
+h = ["ville"]
+[[en]]
+i = "us-sipp"
+k = "enquete"
+t = "Survey of Income and Program Participation"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/sipp/information.html"
+h = ["inegalites", "famille"]
+[[en]]
+i = "us-htops"
+k = "enquete"
+t = "Household Trends and Outlook Pulse Survey"
+o = "U.S. Census Bureau"
+p = "US"
+u = "https://www.census.gov/programs-surveys/htops.html"
+h = ["economie", "travail"]
+[[en]]
+i = "uk-csew"
+k = "enquete"
+t = "Crime Survey for England and Wales"
+o = "Office for National Statistics"
+p = "GB"
+u = "https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/crimesurveyforenglandandwales"
+h = ["justice"]
+[[en]]
+i = "uk-frs"
+k = "enquete"
+t = "Family Resources Survey"
+o = "Office for National Statistics"
+p = "GB"
+u = "https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/familyresourcessurvey"
+h = ["famille", "inegalites"]
+[[en]]
+i = "uk-has"
+k = "enquete"
+t = "Household Assets Survey"
+o = "Office for National Statistics"
+p = "GB"
+u = "https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/householdassetssurvey"
+h = ["inegalites", "economie"]
+[[en]]
+i = "uk-lfs"
+k = "enquete"
+t = "Labour Force Survey"
+o = "Office for National Statistics"
+p = "GB"
+u = "https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/labourforcesurvey"
+h = ["travail"]
+[[en]]
+i = "uk-lcf"
+k = "enquete"
+t = "Living Costs and Food Survey"
+o = "Office for National Statistics"
+p = "GB"
+u = "https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/livingcostsandfoodsurvey"
+h = ["economie", "environnement"]
+[[en]]
+i = "uk-opn"
+k = "enquete"
+t = "Opinions and Lifestyle Study"
+o = "Office for National Statistics"
+p = "GB"
+u = "https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/opinionsandlifestylestudyopn"
+h = ["politique"]
+[[en]]
+i = "uk-slc"
+k = "enquete"
+t = "Survey on Living Conditions"
+o = "Office for National Statistics"
+p = "GB"
+u = "https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/surveyonlivingconditions"
+h = ["inegalites", "ville"]
+[[en]]
+i = "uk-ypss"
+k = "enquete"
+t = "Young Person’s Safety Survey"
+o = "Office for National Statistics"
+p = "GB"
+u = "https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/youngpersonssafetysurvey"
+h = ["justice", "famille"]
+[[en]]
+i = "ca-gss-2026"
+k = "enquete"
+t = "General Social Survey: Well-being and Unpaid Care"
+o = "Statistics Canada"
+p = "CA"
+d = "2026-04-01"
+e = "2026-12-31"
+u = "https://www.statcan.gc.ca/en/survey/household/4502"
+h = ["famille", "sante"]
+[[en]]
+i = "ca-lmi"
+k = "enquete"
+t = "Labour Market Indicators"
+o = "Statistics Canada"
+p = "CA"
+u = "https://www.statcan.gc.ca/en/survey/household/5375"
+h = ["travail"]
+[[en]]
+i = "au-mphs"
+k = "enquete"
+t = "Multipurpose Household Survey"
+o = "Australian Bureau of Statistics"
+p = "AU"
+d = "2026-11-01"
+e = "2027-06-30"
+u = "https://www.abs.gov.au/participate-survey/household-survey/multipurpose-household-survey"
+h = ["famille", "travail"]
+[[en]]
+i = "au-lsac"
+k = "enquete"
+t = "Growing Up in Australia: The Longitudinal Study of Australian Children"
+o = "Australian Institute of Family Studies"
+p = "AU"
+u = "https://aifs.gov.au/growing-up-in-australia"
+h = ["famille"]
+[[en]]
+i = "FT260101810"
+k = "projet"
+t = "Understanding men’s pathways to non-violence"
+o = "Charles Darwin University"
+p = "AU"
+d = "2026"
+e = "2030-06-30"
+u = "https://dataportal.arc.gov.au/RGS/Web/Grants"
+h = ["genre", "justice"]
+[[en]]
+i = "au-syd-trust"
+k = "projet"
+t = "Understanding the impact of information disorder on public trust and voting"
+o = "University of Sydney"
+p = "AU"
+d = "2027"
+u = "https://www.sydney.edu.au/arts/news-and-events/news/2026/12/18/fass-researchers-secure-7-million-in-arc-funding-to-tackle-major-societal-challenges.html"
+h = ["politique", "numerique"]
+[[en]]
+i = "au-syd-cost"
+k = "projet"
+t = "Shining new light on Australia’s cost-of-living crisis"
+o = "University of Sydney"
+p = "AU"
+d = "2027"
+u = "https://www.sydney.edu.au/arts/news-and-events/news/2026/12/18/fass-researchers-secure-7-million-in-arc-funding-to-tackle-major-societal-challenges.html"
+h = ["inegalites", "economie"]
+[[en]]
+i = "au-anu-fertility"
+k = "projet"
+t = "Online Social Connections, Mental Well-Being, and Declining Fertility"
+o = "Australian National University"
+p = "AU"
+u = "https://cass.anu.edu.au/news/cass-researchers-awarded-nearly-5m-arc-discovery-projects"
+h = ["famille", "numerique", "sante"]
+[[en]]
+i = "au-anu-migration"
+k = "projet"
+t = "Temporary migration, visa pathways and integration outcomes"
+o = "University of Queensland"
+p = "AU"
+u = "https://cass.anu.edu.au/news/cass-researchers-awarded-nearly-5m-arc-discovery-projects"
+h = ["migrations"]
+
+# --- ЕАЭС -----------------------------------------------------------------------------------------
+[[ru]]
+i = "ru-rlms"
+k = "enquete"
+t = "Российский мониторинг экономического положения и здоровья населения (РМЭЗ)"
+o = "НИУ ВШЭ"
+p = "RU"
+u = "https://www.hse.ru/rlms/"
+f = "Ежегодный опрос одних и тех же домохозяйств. Данные 34-й волны (2025 год) опубликованы в сентябре 2026 года."
+h = ["inegalites", "sante", "travail"]
+[[ru]]
+i = "ru-wciom"
+k = "centre"
+t = "ВЦИОМ: всероссийские телефонные опросы и панель «ВЦИОМ-Онлайн»"
+o = "Аналитический центр ВЦИОМ"
+p = "RU"
+u = "https://wciom.ru/o-kompanii/metodlaboratorija/metody-issledovanii/oprosy-v-internete-s-pomoshchju-paneli-vciomonlain"
+f = "Записаться в панель самому нельзя: участников приглашают по случайно выбранным номерам."
+h = ["politique"]
+[[ru]]
+i = "by-iso"
+k = "centre"
+t = "Институт социологии НАН Беларуси: республиканские опросы"
+o = "Национальная академия наук Беларуси"
+p = "BY"
+u = "https://socio.bas-net.by/institut-sotsiologii-natsionalnoj-akademii-nauk-belarusi-informiruet/"
+f = "Объявления о том, какие опросы идут сейчас, институт публикует на своём сайте."
+h = ["politique"]
+[[ru]]
+i = "by-accr"
+k = "centre"
+t = "Организации, аккредитованные для опросов общественного мнения"
+o = "Комиссия по опросам при НАН Беларуси"
+p = "BY"
+u = "https://nasb.gov.by/rus/docs/sovety/list_accr.pdf"
+f = "Официальный список центров с номерами свидетельств: по нему можно проверить, кто проводит опрос."
+h = ["savoirs"]
+[[ru]]
+i = "kz-kior"
+k = "enquete"
+t = "Ежеквартальный опрос по ключевым индикаторам общественно-политической ситуации"
+o = "Казахстанский институт общественного развития"
+p = "KZ"
+u = "https://kazpravda.kz/n/kazahstantsy-vysoko-otsenivayut-dostupnost-sotsialnoy-infrastruktury-kisi/"
+f = "Личные интервью, 2 400 человек старше 18 лет, каждый квартал."
+h = ["politique"]
+[[ru]]
+i = "kz-kisi"
+k = "enquete"
+t = "Опросы общественного мнения Казахстанского института стратегических исследований"
+o = "КИСИ"
+p = "KZ"
+u = "https://www.inform.kz/ru/uroven-doveriya-kazahstantsev-prezidentu-dostig-918-kisi-9346f261"
+f = "В 2026 году опросы шли весной, летом и осенью. Последний: октябрь и ноябрь, 8 105 человек."
+h = ["politique"]
+[[ru]]
+i = "am-cb"
+k = "enquete"
+t = "Кавказский барометр"
+o = "CRRC-Armenia"
+p = "AM"
+u = "https://crrc.am/en/caucasus-barometer/"
+f = "Общенациональный опрос домохозяйств, обычно раз в два года, с 2004 года. Данные открыты."
+h = ["politique", "inegalites"]
+[[ru]]
+i = "kg-lik"
+k = "enquete"
+t = "Жизнь в Кыргызстане (Life in Kyrgyzstan)"
+o = "Консорциум исследовательских институтов"
+p = "KG"
+u = "https://www.lifeinkyrgyzstan.org/"
+f = "Около 3 000 домохозяйств и 8 000 человек с 2010 года. Последняя волна собрана в 2025 году."
+h = ["famille", "migrations", "inegalites"]
+
+# --- Франция: проекты ANR 2026 года ----------------------------------------------------------------
+# Отобраны летом 2026, в открытых данных scanR их ещё нет (последняя выгрузка: декабрь 2025). Источник:
+# список ANR, комитеты CE41 и CE55, основные списки. Появятся в scanR: записи отсюда уйдут сами (по акрониму).
+[[fr]]
+i = "anr-2026-agropo"
+k = "projet"
+a = "AGROPO"
+t = "Travail, classe et vote : rapport au politique des ouvriers et ouvrières de l’agroalimentaire"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-algorgan"
+k = "projet"
+a = "AlgOrgan"
+t = "Allouer des organes à l’ère des décisions soutenues par des algorithmes"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-ecotra"
+k = "projet"
+a = "ECOTRA"
+t = "L’écologie au travail. Socialisations, engagements et luttes écologiques dans la sphère professionnelle"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-endowork"
+k = "projet"
+a = "ENDOWORK"
+t = "Endométriose et trajectoires professionnelles : impacts et stratégies d’intervention"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-ferti-frict"
+k = "projet"
+a = "FERTI-FRICT"
+t = "Écologiser les fertilisants agricoles : frictions et reconfigurations au sein des mondes agroindustriels"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-maps"
+k = "projet"
+a = "MAPS"
+t = "Cartographier l’activité physique des adolescents à l’école"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-mircom"
+k = "projet"
+a = "MIRCOM"
+t = "De l’aliénation à l’appartenance ? Les minorités religieuses et les « communautés imaginées » nationales"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-nemo"
+k = "projet"
+a = "NEMO"
+t = "Réseaux, engagement et milieu en Occitanie"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-travom"
+k = "projet"
+a = "TRAVOM"
+t = "Travailleurs intermédiaires et rapports sociaux dans l’emploi public en Outre-mer"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-visible"
+k = "projet"
+a = "VISIBLE"
+t = "Parité politique, visibilité des femmes, transformations intrafamiliales au Sénégal"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-eface"
+k = "projet"
+a = "eFace"
+t = "Reconnaissance et analyse faciales : pratiques et enjeux sociaux"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-evidanses"
+k = "projet"
+a = "EVIDanses"
+t = "Entre reproduction et déstabilisation du genre, ce que révèlent les pratiques de danses amateures"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-idem"
+k = "projet"
+a = "IDEM"
+t = "Identités déformées par l’erreur administrative et ses mécanismes : profils, inégalités et réponses institutionnelles"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-medlib"
+k = "projet"
+a = "MEDLIB"
+t = "Médias indépendants, démocratie et liberté d’expression en France (1995-2029)"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-odiespor"
+k = "projet"
+a = "ODIESPOR"
+t = "Observer les différenciations des espaces des sports"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-ogres"
+k = "projet"
+a = "OGRES"
+t = "Organisation des réseaux d’exploitation sexuelle des enfants"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-sextent"
+k = "projet"
+a = "SEXTENT"
+t = "Sexualités en mouvements : éducations, normes et technologies"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-fargo"
+k = "projet"
+a = "FARGO"
+t = "Familles, arrangements conjugaux, genre et orientations sexuelles"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-altes"
+k = "projet"
+a = "ALTES"
+t = "Simulation de paysages agricoles pour la durabilité des territoires"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-negasset"
+k = "projet"
+a = "NegASSET"
+t = "Analyse comparative de la propriété, de la transmission et de la gestion des actifs immobiliers résidentiels à valeur négative dans les pays vieillissants"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-rewild"
+k = "projet"
+a = "REWILD"
+t = "Une géographie socio-écologique des espaces en libre évolution"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-silinat"
+k = "projet"
+a = "SILINAT"
+t = "La silenciation des inégalités d’accès à la nature. Une approche par l’espace"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-trash"
+k = "projet"
+a = "TRASH"
+t = "Les temps de ruines : histoires socioenvironnementales de la guerre, des déchets et des débris au Proche-Orient"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-abims"
+k = "projet"
+a = "ABIMS"
+t = "Agrégation des stocks bilatéraux de migrants internationaux : une réponse aux incohérences de mesure"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-cotratop"
+k = "projet"
+a = "COTRATOP"
+t = "Habiter en connaissance de lieux"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-deliworld"
+k = "projet"
+a = "DELIWORLD"
+t = "Plateformisation du commerce transnational et ses impacts sur les États, les villes et les acteurs sociaux"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-leslie"
+k = "projet"
+a = "LESLIE"
+t = "Étudier les infrastructures de stockage à long terme : immobilisations territoriales, circulations spatiales et politiques de conservation dans un contexte de crise climatique et environnementale"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-uc-planb"
+k = "projet"
+a = "UC-PlanB"
+t = "La propreté urbaine face aux limites planétaires"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-urbavie"
+k = "projet"
+a = "URBAVIE"
+t = "Urbanisme de la vie : instruments et expérimentations pour l’adaptation des milieux urbains"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"
+[[fr]]
+i = "anr-2026-optiam"
+k = "projet"
+a = "OPTIAM"
+t = "Optimisation et aménagement du territoire"
+o = "ANR, sélection 2026"
+d = "2026"
+u = "https://anr.fr/fileadmin/aap/2026/selection/aapg-2026-selection.pdf"

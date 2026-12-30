@@ -1,0 +1,1080 @@
+#!/usr/bin/env python3
+"""База «Enquêtes en cours» для сайта: обходит открытые источники и обновляет три файла данных.
+
+    python site/registry/registry.py --data site/static/enquetes/data            # всё
+    python site/registry/registry.py --data … --only theses,cnis                 # часть источников
+    python site/registry/registry.py --data … --raw папка                        # из сохранённых ответов
+
+Правила те же, что у Клиномира (просьба владелицы 30.12.2026):
+  - расписания у источников нет, поэтому робот проверяет их каждый день и берёт, что изменилось;
+  - у каждого источника своя дата обновления, она видна на странице;
+  - повторы сводятся в одну запись; у новой записи есть дата появления в базе;
+  - закончившееся (дата окончания прошла) с витрины уходит само;
+  - источник не ответил или отдал подозрительно мало: остаются прежние записи и прежняя дата.
+
+Имён людей в базе нет: ни аспирантов, ни руководителей. Только тема, организация, даты и ссылка
+на официальную карточку. Темы расставляются по словам из themes.toml, без ИИ.
+Только стандартная библиотека: робот работает в открытом репозитории corpus-site без установки пакетов.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import re
+import sys
+import time
+import tomllib
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter
+from http.cookiejar import CookieJar
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+AGENT = "CorpusRegistry/1.0 (+https://moncorpus.fr/enquetes/; contact@moncorpus.fr)"
+KEEP_SHARE = 0.6  # меньше 60 % от прошлого раза: похоже на сбой источника, а не на новость
+MISSES = 3  # столько проверок подряд запись может пропадать из ответа источника, потом уходит
+LOW_LIMIT = 5  # столько проверок подряд источник отдаёт мало: значит, это не сбой, а новость
+NEW_DAYS = 21  # сколько дней запись считается новой
+FR_SINCE = 2021  # диссертации, начатые раньше, часто остаются в реестре незакрытыми
+
+
+# --- Сеть ------------------------------------------------------------------------------------
+
+
+class Net:
+    """Вежливый клиент: называет себя, ждёт между запросами, повторяет один раз."""
+
+    def __init__(self, delay: float = 0.6):
+        self.delay = delay
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+
+    def get(self, url: str, data: dict | None = None, headers: dict | None = None) -> str:
+        if not url.startswith("https://"):
+            raise ValueError(f"только https: {url}")
+        body = urllib.parse.urlencode(data).encode() if data is not None else None
+        request = urllib.request.Request(url, data=body, headers={"User-Agent": AGENT, **(headers or {})})
+        for attempt in (1, 2):
+            time.sleep(self.delay)
+            try:
+                with self.opener.open(request, timeout=60) as response:
+                    return response.read().decode("utf-8", "replace")
+            except (urllib.error.URLError, TimeoutError):
+                if attempt == 2:
+                    raise
+                time.sleep(5)
+        raise RuntimeError("недостижимо")
+
+    def json(self, url: str, **params):
+        return json.loads(self.get(url + ("?" + urllib.parse.urlencode(params) if params else "")))
+
+
+# --- Мелочи ----------------------------------------------------------------------------------
+
+
+def repair(text: str) -> str:
+    """Следы чужих перекодировок: «IntÃ©rÃªts», «l?apprentissage», «₀ mot ε» вместо кавычек."""
+    if re.search(r"Ã[\x80-\xbf]", text):
+        text = re.sub(
+            r"(?:[\xc3\xc2][\x80-\xbf])+",
+            lambda m: m.group().encode("latin-1").decode("utf-8", "ignore"),
+            text,
+        )
+    text = re.sub(r"(?<=\b[ldnscjmLDNSCJM])\?(?=\w)", "’", text)
+    return re.sub(r"\s*ε(?!\w)", " »", re.sub(r"₀\s*", "« ", text)) if "₀" in text and "ε" in text else text
+
+
+def clean(text: str | None) -> str:
+    """Одна строка без разметки и управляющих знаков (в theses.fr встречается \\x97)."""
+    text = repair(html.unescape(re.sub(r"<[^>]+>", " ", text or "")))
+    text = text.replace("\x97", ":").replace("\x96", "-").replace("\x92", "’").replace("\x9c", "œ")
+    text = re.sub(r"[\x00-\x1f\x7f-\x9f]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip().strip('"').strip()
+    text = re.sub(r"\s*:\s*:\s*", ": ", text)
+    text = re.sub(r"''+", "'", text)
+    text = re.sub(r"(?<=[\w)»])\s*\.$", "", text)  # точка в конце названия
+    if len(text) > 12 and text.isupper():  # КРИЧАЩИЕ заголовки
+        text = text[0] + text[1:].lower()
+    return text[:1].upper() + text[1:]
+
+
+def fold(text: str) -> str:
+    """Для сравнения: без регистра, диакритики и знаков."""
+    text = unicodedata.normalize("NFKD", text.lower())
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"[^a-zа-я0-9]+", " ", text).strip()
+
+
+def iso(value: str | None, order: str = "dmy") -> str:
+    """Дата источника → ГГГГ-ММ-ДД. order: dmy (Франция) или mdy (США)."""
+    value = (value or "").strip()
+    if m := re.match(r"(\d{4})-(\d\d)-(\d\d)", value):
+        return "-".join(m.groups())
+    if m := re.match(r"(\d\d)/(\d\d)/(\d{4})$", value):
+        a, b, year = m.groups()
+        day, month = (a, b) if order == "dmy" else (b, a)
+        return f"{year}-{month}-{day}"
+    return ""
+
+
+MONTH_NUMBER = {
+    m: i
+    for i, m in enumerate(
+        "January February March April May June July August September October November December".split(), 1
+    )
+}
+
+
+def month_range(text: str) -> tuple[str, str]:
+    """«October 2026 to May 2030» → ("2026-10-01", "2030-05-28")."""
+    found = re.findall(r"([A-Z][a-z]+) (\d{4})", text)
+    days = [f"{y}-{MONTH_NUMBER[m]:02d}" for m, y in found if m in MONTH_NUMBER]
+    return (days[0] + "-01" if days else "", days[1] + "-28" if len(days) > 1 else "")
+
+
+def item(source: str, ident: str, kind: str, title: str, **more) -> dict:
+    record = {"s": source, "i": ident, "k": kind, "t": clean(title)}
+    record.update({k: v for k, v in more.items() if v})
+    return record
+
+
+# --- Франция ---------------------------------------------------------------------------------
+
+
+def load_places() -> dict:
+    with open(HERE / "places.toml", "rb") as f:
+        return tomllib.load(f)
+
+
+PLACES = load_places()
+
+
+def university(name: str) -> tuple[str, str]:
+    """Название вуза в theses.fr → (привычное название, город)."""
+    key = re.sub(r"\s*\((?:EPE ; )?\d{4}-.*?\)", "", name or "").strip()
+    label, city = PLACES["universities"].get(key, [key, ""])
+    return label, city
+
+
+THESES = "https://theses.fr/api/v1/theses/recherche/"
+
+
+def fetch_theses(net: Net) -> list[dict]:
+    rows, total, start = [], 1, 0
+    while start < total:
+        page = net.json(
+            THESES,
+            q="(sociologie OR sociologique) AND status:enCours",
+            debut=start,
+            nombre=500,
+            tri="dateDesc",
+        )
+        total = page["totalHits"]
+        if not page["theses"]:
+            break
+        rows += page["theses"]
+        start += 500
+    return parse_theses(rows)
+
+
+# Дисциплины, где «социология» только в ключевых словах обычно о социологии литературы или перевода.
+FAR_FIELDS = re.compile(
+    r"litt[ée]r|langu|langage|philosoph|histoire|musi|\barts?\b|anglophone|th[ée]olog|m[ée]cani|g[ée]nie|informati(?!on)|"
+    r"g[ée]oscience|biom[ée]d|math[ée]m|physique|chimie",
+    re.I,
+)
+
+
+def is_sociology(thesis: dict) -> bool:
+    """Социология в дисциплине или в названии; в ключевых словах, если дисциплина не далёкая."""
+    field = thesis.get("discipline") or ""
+    if re.search(r"sociolog", field + " " + (thesis.get("titrePrincipal") or ""), re.I):
+        return True
+    words = " ".join(s.get("libelle") or "" for s in thesis.get("sujets") or [])
+    return bool(re.search(r"sociolog", words, re.I)) and not FAR_FIELDS.search(field)
+
+
+def parse_theses(rows: list[dict]) -> list[dict]:
+    out = []
+    for r in rows:
+        start = iso(r.get("datePremiereInscriptionDoctorat"))
+        if not start or int(start[:4]) < FR_SINCE or not r.get("titrePrincipal") or not is_sociology(r):
+            continue
+        labs = [p["nom"] for p in r.get("partenairesDeRecherche") or [] if p.get("type") == "Laboratoire"]
+        words = [s["libelle"] for s in r.get("sujets") or [] if s.get("langue") == "fr"]
+        label, city = university(r.get("etabSoutenanceN", ""))
+        out.append(
+            item(
+                "theses",
+                r["id"],
+                "these",
+                r["titrePrincipal"],
+                o=label,
+                p=city,
+                d=start,
+                l=lab_name(labs[0]) if labs else "",
+                w=" | ".join(dict.fromkeys(words)),
+            )
+        )
+    return out
+
+
+def lab_name(name: str) -> str:
+    name = clean(name)
+    name = re.sub(r"^(?:UMR|UR|ULR|EA|UPR)\s*\d+\s*[-:]\s*", "", name)
+    # «LISE - Laboratoire…» → «Laboratoire… (LISE)»
+    if m := re.match(r"([A-Z][\w&]{2,14}(?:-[A-Z]+)?)\s*[-_:]\s*([A-ZÉ].{11,})$", name):
+        name = f"{m.group(2).strip()} ({m.group(1)})"
+    return name[:1].upper() + name[1:]
+
+
+ESR = "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/"
+
+
+def esr_records(net: Net, dataset: str, where: str, select: str = "") -> list[dict]:
+    rows, total = [], 1
+    while len(rows) < total and len(rows) < 5000:
+        params = {"limit": 100, "offset": len(rows), "where": where}
+        if select:
+            params["select"] = select
+        page = net.json(f"{ESR}{dataset}/records", **params)
+        total = page["total_count"]
+        if not page["results"]:
+            break
+        rows += page["results"]
+    return rows
+
+
+def fetch_anr(net: Net) -> list[dict]:
+    """Проекты ANR двух комитетов о современном обществе (CE41, CE55) и все с «социологией» в описании."""
+    this_year = dt.date.today().year
+    years = ",".join(f'"{y}"' for y in range(this_year - 4, this_year + 1))
+    dataset = "export-des-financements-exposes-dans-scanr"
+    rows = esr_records(
+        net, dataset, f'type="ANR" and year in ({years}) and (id like "CE41" or id like "CE55")'
+    )
+    rows += esr_records(
+        net,
+        dataset,
+        f'type="ANR" and year in ({years}) and (search("sociologie") or '
+        f'search("sociologique") or search("sociology"))',
+    )
+    return parse_anr(rows)
+
+
+def _loads(value):
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except ValueError:
+            return {}
+    return value or {}
+
+
+ORG_WORD = re.compile(
+    r"\d|(?i:\b(?:univ|centre\b|center\b|labo(?:ratoire)?s?\b|instit|[ée]coles?\b|cnrs|inserm|inra|unit[ée]s?\b|umr|"
+    r"maison d|fondation|[ée]quipe|soci[ée]t[ée]|recherches?\b|[ée]tudes|sciences|observatoire|groupe?s?\b))"
+    r"|^[A-Z][A-Z0-9-]{2,}$"
+)
+
+
+def organisation_only(name: str) -> str:
+    """В реестре вместо организации иногда стоит имя человека: такое не берём."""
+    name = re.sub(r"\s+", " ", (name or "").split("__")[0]).strip()
+    return clean(name) if ORG_WORD.search(name) else ""
+
+
+def parse_anr(rows: list[dict]) -> list[dict]:
+    out = {}
+    for r in rows:
+        label, words = _loads(r.get("label")), _loads(r.get("keywords"))
+        title = label.get("fr") or label.get("default") or label.get("en")
+        text = json.dumps([label, words], ensure_ascii=False)
+        if not title or not (re.search(r"-CE(41|55)-", r["id"]) or re.search(r"sociolog", text, re.I)):
+            continue
+        people = _loads(r.get("participants")) or []
+        lead = next(
+            (p for p in people if "coord" in (p.get("role") or "").lower()), people[0] if people else {}
+        )
+        flat = [w for group in words.values() if isinstance(group, list) for w in group]
+        out[r["id"]] = item(
+            "anr",
+            r["id"],
+            "projet",
+            title,
+            d=f"{r['year']}",
+            o=organisation_only((lead.get("label") or {}).get("default", "")),
+            a=clean(_loads(r.get("acronym")).get("default", "")),
+            w=" | ".join(flat[:12]),
+        )
+    return list(out.values())
+
+
+# Поиск реестра отдаёт и далёкое (аквакультура, римские города), поэтому проверяем название.
+SOCIAL_HZ = re.compile(
+    r"sociolog|social|inequal|discriminat|gender|women|racis|migra|visa|generation|youth|famil|welfare|civic|participat|"
+    r"work|labour|behavio|legitim|religio|solidarit|poverty|educat|housing",
+    re.I,
+)
+NOT_SOCIAL_HZ = re.compile(
+    r"roman\b|modernis|centur|\b1[0-8]\d\d\b|literature|livestock|species|leukaemia|forest|crop|farm", re.I
+)
+
+
+def fetch_horizon(net: Net) -> list[dict]:
+    rows = esr_records(
+        net,
+        "fr-esr-all-projects-signed-informations",
+        'search("SH3") or search("sociology")',
+        "project_id,acronym,title,start_date,end_date,panel_code,country_name_fr,framework",
+    )
+    return parse_horizon(rows)
+
+
+def parse_horizon(rows: list[dict]) -> list[dict]:
+    out = {}
+    for r in rows:
+        countries = r.get("country_name_fr") or []
+        countries = [countries] if isinstance(countries, str) else countries
+        name = f"{r['title']} {r.get('acronym') or ''}"
+        if not SOCIAL_HZ.search(name) or NOT_SOCIAL_HZ.search(name):
+            continue
+        if "France" in countries and (r.get("end_date") or "") >= dt.date.today().isoformat():
+            out[r["project_id"]] = item(
+                "horizon",
+                r["project_id"],
+                "projet",
+                r["title"],
+                a=r.get("acronym"),
+                d=iso(r["start_date"]),
+                e=iso(r["end_date"]),
+                o=r.get("framework"),
+            )
+    return list(out.values())
+
+
+CNIS = "https://www.cnis.fr/enquetes/"
+# Не обследования людей: бюллетени актов гражданского состояния, лесной и земельный учёт, цены участков.
+CNIS_SKIP = re.compile(
+    r"Bulletin d.état civil|Inventaire forestier|Teruti|EPTB|fourniture par l.Insee|^Pilote ", re.I
+)
+
+
+def fetch_cnis(net: Net, known: dict[str, dict] | None = None) -> list[dict]:
+    rows, page = [], 1
+    while page < 60:
+        batch = parse_cnis_list(net.get(f"{CNIS}page/{page}/" if page > 1 else CNIS))
+        if not batch or batch[0]["url"] in {r["url"] for r in rows}:
+            break
+        rows += batch
+        page += 1
+    out = []
+    for row in rows:
+        if re.search(r"Entreprise|Etablissement|légale|Collectivité", row["unit"]) or CNIS_SKIP.search(
+            row["name"]
+        ):
+            continue
+        out.append(parse_cnis_card(row, net.get(row["url"])))
+    return [r for r in out if r]
+
+
+def parse_cnis_list(page: str) -> list[dict]:
+    rows = []
+    for tr in re.findall(r"<tr[^>]*data-seo-container.*?</tr>", page, re.S):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        link = re.search(r'href="(https://www\.cnis\.fr/enquetes/[^"#]+)"', tr)
+        if link and len(cells) >= 7:
+            rows.append(
+                {
+                    "url": link.group(1),
+                    "name": clean(cells[2]),
+                    "producer": clean(cells[3]),
+                    "period": clean(cells[5]),
+                    "unit": clean(cells[6]),
+                    "theme": clean(cells[1]),
+                }
+            )
+    return rows
+
+
+def survey_name(name: str) -> str:
+    """В таблице Cnis слово «Enquête» опущено: «Nationale en Collèges…» → «Enquête nationale en Collèges…»."""
+    if re.match(r"(?:Nationale|Longitudinale|Globale|Sur|Auprès)\b", name):
+        return "Enquête " + name[0].lower() + name[1:]
+    return name
+
+
+def producer_name(name: str) -> str:
+    if m := re.search(
+        r"\(((?:Insee|Ined|Céreq|OFDT|OVE|Inserm|Irdes|Drees|Depp|Dares|INJEP|SSMSI|SDES|Sies|DSED|"
+        r"SSER))\)|(Dares|Drees|Depp|Sies)\b",
+        name,
+    ):
+        return m.group(1) or m.group(2)
+    if "SciencesPo" in name:
+        return "Sciences Po"
+    if "DEPSD" in name:
+        return "Ministère de la Culture"
+    return re.sub(r"^SSM ", "", name).split(" - ")[0]
+
+
+def parse_cnis_card(row: dict, page: str) -> dict | None:
+    dates = re.search(r"Du (\d\d/\d\d/\d{4}).{0,40}?au (\d\d/\d\d/\d{4})", page, re.S)
+    unit = re.search(r"Unité enquêtée</b>\s*<span[^>]*>(.*?)</span>", page, re.S)
+    if not dates or (unit and not re.search(r"Individu|Ménage", unit.group(1))):
+        return None
+    end = iso(dates.group(2))
+    if end < dt.date.today().isoformat():
+        return None
+    field = re.search(r"Champ statistique</h3>.*?<p>(.*?)</p>", page, re.S)
+    return item(
+        "cnis",
+        row["url"].rstrip("/").rsplit("/", 1)[1],
+        "enquete",
+        survey_name(row["name"]),
+        u=row["url"],
+        o=producer_name(row["producer"]),
+        d=iso(dates.group(1)),
+        e=end,
+        w=row["theme"],
+        f=clean(field.group(1))[:220] if field else "",
+    )
+
+
+def fetch_labs(net: Net) -> list[dict]:
+    """Справочник лабораторий: из него берём только сайт и город для лабораторий, где пишут диссертации."""
+    return net.json(
+        ESR + "fr-esr-structures-recherche-publiques-actives/exports/json",
+        select="libelle,sigle,site_web,commune",
+    )
+
+
+LAB_STOP = {
+    "de",
+    "des",
+    "du",
+    "d",
+    "l",
+    "la",
+    "le",
+    "les",
+    "et",
+    "en",
+    "sur",
+    "a",
+    "pour",
+    "laboratoire",
+    "centre",
+    "institut",
+    "recherche",
+    "recherches",
+    "umr",
+    "ur",
+    "ea",
+    "ulr",
+}
+
+
+def lab_key(name: str) -> frozenset:
+    name = re.sub(r"\([^)]*\)", " ", name)
+    return frozenset(w for w in fold(name).split() if w not in LAB_STOP and not w.isdigit() and len(w) > 1)
+
+
+def directory_index(directory: list[dict]) -> dict[frozenset, dict]:
+    """Ключ → строка справочника. Неоднозначные ключи выбрасываем: лучше без сайта, чем с чужим."""
+    index, twice = {}, set()
+    for row in directory:
+        key = lab_key(row.get("libelle") or "")
+        if len(key) < 2:
+            continue
+        if key in index and index[key].get("site_web") != row.get("site_web"):
+            twice.add(key)
+        index.setdefault(key, row)
+    return {k: v for k, v in index.items() if k not in twice}
+
+
+def find_lab(key: frozenset, index: dict[frozenset, dict], acronym: str = "") -> dict:
+    if key in index:
+        return index[key]
+    near = [
+        row
+        for other, row in index.items()
+        if min(len(key), len(other)) >= 3
+        and (key <= other or other <= key)
+        and abs(len(key) - len(other)) <= 2
+        and (not acronym or fold(row.get("sigle") or "") in ("", acronym))
+    ]
+    # Сокращения разные, а в адресе сайта лаборатории виден чужой: CEPEL и ceraps.univ-lille.fr.
+    if (
+        len(near) == 1
+        and acronym
+        and not near[0].get("sigle")
+        and acronym not in fold(near[0].get("site_web") or "")
+    ):
+        return {}
+    return near[0] if len(near) == 1 else {}
+
+
+def build_labs(theses: list[dict], directory: list[dict]) -> list[dict]:
+    index = directory_index(directory)
+    groups: dict[frozenset, list[dict]] = {}
+    for t in theses:
+        if t.get("l") and len(key := lab_key(t["l"])) >= 1:
+            groups.setdefault(key, []).append(t)
+    out = []
+    for key, rows in groups.items():
+        if len(rows) < 2:
+            continue
+        name = Counter(r["l"] for r in rows).most_common(1)[0][0]
+        acronym = re.search(r"\(([\w.&-]{2,15})\)$", name)
+        row = find_lab(key, index, fold(acronym.group(1)) if acronym else "")
+        site = row.get("site_web") or ""
+        if re.match(r"https?://(?:www\.)?cnrs\.fr", site):  # общий адрес CNRS, а не лаборатории
+            site = ""
+        city = Counter(r["p"] for r in rows if r.get("p")).most_common(1)
+        words = " | ".join(r["t"] + " " + r.get("w", "") for r in rows)
+        out.append(
+            item(
+                "theses",
+                "lab-" + "-".join(sorted(key))[:80],
+                "labo",
+                name,
+                o=Counter(r["o"] for r in rows).most_common(1)[0][0],
+                p=city[0][0] if city else "",
+                c=len(rows),
+                a=row.get("sigle") or "",
+                w=words,
+                u=site
+                if site.startswith(("http://", "https://"))
+                else "https://theses.fr/resultats?q=" + urllib.parse.quote(f'"{name}"'),
+            )
+        )
+    return out
+
+
+# --- США, Канада, Великобритания, Австралия ----------------------------------------------------
+
+NSF = "https://api.nsf.gov/services/v1/awards.json"
+SOCIAL_EN = re.compile(
+    r"sociolog|social|societ|inequal|migra|immigra|gender|famil|race|racial|poverty|labor|work|"
+    r"communit|demograph|crim|polic|health|educat|religio|politic|network",
+    re.I,
+)
+
+
+def fetch_nsf(net: Net) -> list[dict]:
+    rows = {}
+    fields = "id,title,awardeeName,awardeeStateCode,startDate,expDate,fundProgramName,orgLongName"
+    for name, value in (
+        ("fundProgramName", "Sociology"),
+        ("keyword", '"sociology"'),
+        ("keyword", "sociological"),
+    ):
+        offset, total = 0, 1
+        while offset < total and offset < 1000:
+            page = net.json(
+                NSF, ActiveAwards="true", rpp=25, offset=offset, printFields=fields, **{name: value}
+            )
+            total = page["response"].get("metadata", {}).get("totalCount", 0)
+            for award in page["response"].get("award", []):
+                rows[award["id"]] = award
+            offset += 25
+    return parse_nsf(list(rows.values()))
+
+
+def parse_nsf(rows: list[dict]) -> list[dict]:
+    out = []
+    for r in rows:
+        core = "Sociology" in (r.get("fundProgramName") or "")
+        social = "Social, Behav" in (r.get("orgLongName") or "")
+        if core or (social and SOCIAL_EN.search(r["title"])):
+            title = re.sub(
+                r"^(Collaborative Research|CAREER|Doctoral Dissertation Research|Conference|RAPID|EAGER)"
+                r"\s*:\s*",
+                "",
+                clean(r["title"]),
+            )
+            out.append(
+                item(
+                    "nsf",
+                    r["id"],
+                    "projet",
+                    title,
+                    o=clean(r["awardeeName"]),
+                    p="US",
+                    d=iso(r["startDate"], "mdy"),
+                    e=iso(r["expDate"], "mdy"),
+                )
+            )
+    unique = {}
+    for r in out:  # один совместный проект часто записан на несколько университетов
+        unique.setdefault(fold(r["t"]), r)
+    return list(unique.values())
+
+
+GTR = "https://gtr.ukri.org/find-research-and-innovation/explore-what-weve-funded/projects"
+GTR_QUERIES = ("sociology", "sociological", '"social inequality"', '"family sociology"')
+# Служебные названия стипендий вместо темы: «PhD Sociology Social Policy».
+GTR_GENERIC = re.compile(
+    r"^(?:(?:mphil|phd|dphil|mres|1|3|in|and|the|of|studies?|social|sociology|policy|work|research|"
+    r"criminology|demography|anthropology|studentship|pathway|programme|education|methods|"
+    r"politics|science|sciences|at|university|esrc|msc|ma|media)[\s/,&:+()-]*)+$",
+    re.I,
+)
+
+
+def fetch_ukri(net: Net) -> list[dict]:
+    rows = {}
+    for query in GTR_QUERIES:
+        page, total = 1, 1
+        while (page - 1) * 100 < total and page <= 8:
+            text = net.get(
+                GTR
+                + "?"
+                + urllib.parse.urlencode({"q": query, "status": "Active", "size": 100, "page": page})
+            )
+            total = int((re.search(r"Projects \(([\d,]+)\)", text) or [0, "0"])[1].replace(",", ""))
+            for r in parse_ukri(text):
+                rows[r["i"]] = r
+            page += 1
+    return list(rows.values())
+
+
+def parse_ukri(page: str) -> list[dict]:
+    out = []
+    for li in re.findall(r'<li class="gtr-result".*?</li>', page, re.S):
+        link = re.search(
+            r'href="/find-research-and-innovation/project/([0-9a-f-]{36})"[^>]*>(.*?)</a>', li, re.S
+        )
+        facts = {
+            clean(k).rstrip(":"): clean(v)
+            for k, v in re.findall(r"<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>", li, re.S)
+        }
+        if link:
+            out.append(ukri_item(link.group(1), link.group(2), facts))
+    return [r for r in out if r]
+
+
+def ukri_item(ident: str, title: str, facts: dict) -> dict | None:
+    title = clean(title)
+    # В ячейке организации бывает и руководитель: «Birkbeck CollegeProject manager:Имя Фамилия».
+    org = facts.get("Lead research organisation") or facts.get("Lead participant") or ""
+    org = re.split(
+        r"\s*(?:Project|Principal|Lead|Programme)?\s*(?:manager|lead|investigator|director)\s*:",
+        org,
+        flags=re.I,
+    )[0]
+    funder = facts.get("Funder", "")
+    social = re.search(r"ESRC|AHRC|UKRI|FLF", funder) or ("HEG" in funder and SOCIAL_EN.search(title))
+    if GTR_GENERIC.match(title) or not social:
+        return None
+    start, end = month_range(facts.get("Study period") or facts.get("Funded period") or "")
+    kind = "these" if "Study period" in facts else "projet"
+    return item(
+        "ukri",
+        ident,
+        kind,
+        title,
+        p="GB",
+        d=start,
+        e=end,
+        o=org.strip(),
+    )
+
+
+SSHRC = "https://sshrc-crsh.canada.ca"
+SOCIAL_CA = re.compile(
+    r"sociolog|inequal|inequit|migra|immigra|refugee|diaspora|racial|racis|gender|women|queer|lgbt|trans |"
+    r"famil|parent|"
+    r"poverty|homeless|housing|precar|labour|worker|employment|ageing|aging|older adults|youth|working class|"
+    r"social (?:movement|class|capital|network|mobility|support|inclusion|cohesion|justice|isolation)|"
+    r"polic(?:e|ing)|incarcerat|prison|settler|solidarit|stigma|care ?giv|carework|care work|masculinit|"
+    r"marriage|fertility",
+    re.I,
+)
+
+
+def fetch_sshrc(net: Net) -> list[dict]:
+    index = net.get(SSHRC + "/en/competition-results/award-recipients.aspx")
+    this_year, out = dt.date.today().year, []
+    pages = re.findall(
+        r'href="(/en/competition-results/award-recipients/(\d{4})/'
+        r"(?:insight-development-grants|insight-grants|partnership-grants|partnership-development-grants)"
+        r'\.aspx)"',
+        index,
+    )
+    for path, year in dict.fromkeys(pages):
+        if int(year) >= this_year - 2:
+            out += parse_sshrc(net.get(SSHRC + path), int(year), SSHRC + path)
+    return out
+
+
+def parse_sshrc(page: str, year: int, url: str) -> list[dict]:
+    """Две вёрстки: списки dt/dd (с 2025) и таблицы th/td (раньше). Имя заявителя отбрасываем сразу."""
+    out, org, title = [], "", ""
+    pairs = re.findall(r"<dt[^>]*>\s*(Applicant|Title|Years)\s*</dt>\s*<dd[^>]*>(.*?)</dd>", page, re.S)
+    if not pairs:
+        pairs = [
+            (k, v.replace("</td>", "; "))
+            for k, v in re.findall(r"<th[^>]*>\s*(Applicant|Title|Years)\s*</th>(.*?)</tr>", page, re.S)
+        ]
+    for key, value in pairs:
+        value = clean(value).strip("; ")
+        if key == "Applicant":
+            org, title = canadian_org(value), ""
+        elif key == "Title":
+            title = value
+        elif title and SOCIAL_CA.search(title):
+            years = int(value) if value.isdigit() else 0
+            out.append(sshrc_item(title, org, year, years, url))
+    return out
+
+
+def canadian_org(value: str) -> str:
+    """«Фамилия, Имя; Университет» → университет. Нет точки с запятой: берём часть со словом University."""
+    if ";" in value:
+        value = value.split(";")[-1].strip()
+    parts = [p.strip() for p in value.split(",")]
+    if len(parts) > 1:
+        value = next(
+            (p for p in parts if re.search(r"universit|college|institut|school|cegep|cégep", p, re.I)), ""
+        )
+    return value
+
+
+def sshrc_item(title: str, org: str, year: int, years: int, url: str) -> dict:
+    return item(
+        "sshrc",
+        fold(title).replace(" ", "-")[:90],
+        "projet",
+        title,
+        o=org,
+        p="CA",
+        d=str(year),
+        e=f"{year + years}-12-31" if years else "",
+        u=url,
+    )
+
+
+ARC = "https://dataportal.arc.gov.au/RGS/API/grants"
+
+
+def fetch_arc(net: Net) -> list[dict]:
+    """Гранты Australian Research Council с основным кодом 4410 «Sociology». Новые идут первыми."""
+    out, page = [], 1
+    while page <= 25:
+        data = net.json(ARC, **{"page[size]": 100, "page[number]": page})
+        for g in data.get("data", []):
+            a = g["attributes"]
+            if (a.get("primary-field-of-research") or "").startswith("4410") and a.get(
+                "grant-status"
+            ) == "Active":
+                out.append(
+                    item(
+                        "arc",
+                        g["id"],
+                        "projet",
+                        a["grant-title"],
+                        o=a.get("grantee"),
+                        p="AU",
+                        d=str(a.get("funding-commencement-year") or ""),
+                        e=iso(a.get("anticipated-end-date")),
+                    )
+                )
+        if page >= data.get("meta", {}).get("total-pages", 1):
+            break
+        page += 1
+    return out
+
+
+# --- Россия -----------------------------------------------------------------------------------
+
+RSCF = "https://rscf.ru"
+# За один запрос портал отдаёт до 25 карточек, поэтому спрашиваем по словам и оставляем
+# раздел классификатора 08-300 «Социология».
+RSCF_WORDS = (
+    "социология интервью миграция мигранты семья молодежь труд занятость неравенство город демография "
+    "рождаемость смертность этнос гендер ценности идентичность поколение бедность доверие старение пожилые "
+    "религия цифровизация студенты волонтеры инвалидность профессия потребление благополучие родительство "
+    "институты регион здоровье культура"
+).split() + ["социальные сети", "качество жизни", "социальный капитал", "общественное мнение"]
+
+
+def fetch_rscf(net: Net) -> list[dict]:
+    start = net.get(RSCF + "/project/")
+    token = re.search(r"bitrix_sessid['\"]?\s*:\s*['\"](\w+)", start)
+    if not token:
+        raise RuntimeError("РНФ: на странице поиска нет ключа сеанса")
+    rows, year = {}, dt.date.today().year
+    for y in (year, year - 1, year - 2):
+        for word in RSCF_WORDS:
+            answer = json.loads(
+                net.get(
+                    RSCF
+                    + "/bitrix/services/main/ajax.php?mode=class&nav=page-1&c=moveup%3Aproject&action=search",
+                    data={
+                        "year": y,
+                        "contest": "",
+                        "area": "08",
+                        "region": "",
+                        "priority": "",
+                        "keywords": word,
+                        "applicant": "",
+                        "org": "",
+                    },
+                    headers={
+                        "Bx-ajax": "true",
+                        "X-Bitrix-Csrf-Token": token.group(1),
+                        "X-Bitrix-Site-Id": "s1",
+                    },
+                )
+            )
+            for r in parse_rscf_table((answer.get("data") or {}).get("html") or ""):
+                rows[r["id"]] = r
+    return parse_rscf(list(rows.values()))
+
+
+def parse_rscf_table(table: str) -> list[dict]:
+    out = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        if len(cells) >= 6 and (ident := re.search(r"\d\d-\d\d-\d{5}", cells[1])):
+            title = re.split(r"<br\s*/?>|</a>|</p>|</div>", cells[2].strip())[0]
+            out.append(
+                {
+                    "id": ident.group(),
+                    "t": clean(title),
+                    "codes": clean(cells[3]),
+                    "k": clean(cells[4]),
+                    "o": clean(cells[5]),
+                }
+            )
+    return out
+
+
+def russian_org(name: str) -> str:
+    """«Федеральное государственное бюджетное учреждение науки …» → название без казённого начала."""
+    name = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", name or ""))).strip()
+    if quoted := re.search(r'"(.+)"', name):
+        name = quoted.group(1).replace('"', "")
+    name = re.sub(r"^.*?(?:образования|учреждение науки|наук[аи]|учреждение)\s+(?=[А-ЯЁ])", "", name)
+    for long, short in PLACES["russia"].items():
+        if long.lower() in name.lower():
+            return short
+    return name[:1].upper() + name[1:]
+
+
+def parse_rscf(rows: list[dict]) -> list[dict]:
+    out = []
+    for r in rows:
+        if not re.search(r"основной:\s*08-30[0-6]", r.get("codes") or "", re.I):
+            continue
+        year = 2000 + int(r["id"][:2])
+        # Срока в таблице нет. Гранты малых групп двухлетние, остальные трёхлетние и длиннее: по истечении
+        # этого времени проект с витрины уходит. Дату окончания на странице не показываем: её нет в источнике.
+        years = 2 if "малыми отдельными" in (r.get("k") or "").lower() else 3
+        if year + years > dt.date.today().year:
+            out.append(item("rscf", r["id"], "projet", r["t"], o=russian_org(r["o"]), p="RU", d=str(year)))
+    return out
+
+
+# --- Сборка -----------------------------------------------------------------------------------
+
+LANG_SOURCES = {
+    "fr": ("theses", "cnis", "anr", "horizon"),
+    "en": ("nsf", "ukri", "sshrc", "arc"),
+    "ru": ("rscf",),
+}
+# Портал ARC (Австралия) ни разу не проверен вживую: запускается только по имени, --only arc.
+ON_REQUEST = {"arc"}
+FETCH = {
+    "theses": fetch_theses,
+    "cnis": fetch_cnis,
+    "anr": fetch_anr,
+    "horizon": fetch_horizon,
+    "nsf": fetch_nsf,
+    "ukri": fetch_ukri,
+    "sshrc": fetch_sshrc,
+    "arc": fetch_arc,
+    "rscf": fetch_rscf,
+}
+
+
+def load_themes() -> dict:
+    with open(HERE / "themes.toml", "rb") as f:
+        themes = tomllib.load(f)
+    return {
+        lang: [(slug, re.compile(pattern, re.I)) for slug, pattern in group.items()]
+        for lang, group in themes["words"].items()
+    }
+
+
+THEMES = load_themes()
+
+
+def tag(record: dict, lang: str) -> list[str]:
+    """До трёх тем: сначала по названию, затем по ключевым словам."""
+    title, rest = record["t"], record.get("w", "")
+    first = [slug for slug, rx in THEMES[lang] if rx.search(title)]
+    if record["k"] == "labo":
+        hits = Counter(slug for slug, rx in THEMES[lang] for _ in rx.findall(rest))
+        return [slug for slug, _ in hits.most_common(3)]
+    return (first + [slug for slug, rx in THEMES[lang] if slug not in first and rx.search(rest)])[:3]
+
+
+def curated(lang: str) -> list[dict]:
+    with open(HERE / "curated.toml", "rb") as f:
+        rows = tomllib.load(f).get(lang, [])
+    today = dt.date.today().isoformat()
+    return [dict(r, s="manuel") for r in rows if r.get("e", "9999") >= today]
+
+
+def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str) -> dict:
+    """Новые данные поверх старых. fresh[источник] = None: источник не ответил, остаётся прежнее."""
+    before: dict[str, list[dict]] = {}
+    for r in old.get("items", []):
+        before.setdefault(r["s"], []).append(r)
+    seen = {(r["s"], r["i"]): r.get("n") for r in old.get("items", [])}
+    items, sources, notes = [], {}, []
+    for name in LANG_SOURCES[lang]:
+        rows, last = fresh.get(name), old.get("sources", {}).get(name, {})
+        previous = before.get(name, [])
+        base = [r for r in previous if r["k"] != "labo" and not r.get("m")]
+        got = None if rows is None else [r for r in rows if r["k"] != "labo"]
+        few = bool(base) and got is not None and len(got) < KEEP_SHARE * len(base)
+        low = last.get("low", 0) + 1 if few else 0
+        # Пустой ответ не принимаем никогда: так выглядит сменившаяся вёрстка источника.
+        if got is None or (few and (not got or low < LOW_LIMIT)):
+            if name in fresh:
+                notes.append(
+                    f"{name}: "
+                    + ("не ответил" if rows is None else f"вернул {len(got)} вместо {len(base)}")
+                    + ", оставлены прежние записи"
+                )
+            rows, updated = previous, last.get("updated", "")
+            low = low or last.get("low", 0)
+        else:
+            updated = today
+            # Источник иногда отдаёт не всё: пропавшая запись ждёт ещё несколько проверок.
+            here = {r["i"] for r in rows}
+            rows = rows + [
+                dict(r, m=r.get("m", 0) + 1)
+                for r in previous
+                if r["i"] not in here and r.get("m", 0) + 1 < MISSES and (r["k"] != "labo")
+            ]
+            low = 0
+        rows = [r for r in rows if r.get("e", "9999") >= today]
+        first_time = not previous
+        kept, titles = {}, set()
+        rows.sort(key=lambda r: (r["s"], r["i"]) not in seen)  # из двух номеров остаётся уже известный
+        for r in rows:
+            r = dict(r)
+            # Одна работа под двумя номерами: одно длинное название. Короткие бывают у разных работ.
+            title = fold(r["t"]).replace(" ", "")
+            if r["k"] != "labo" and len(title) > 30:
+                if title in titles:
+                    continue
+                titles.add(title)
+            known = seen.get((r["s"], r["i"]))
+            if not first_time and r["k"] != "labo" and (r["s"], r["i"]) not in seen:
+                r["n"] = today
+            elif known:
+                r["n"] = known
+            if "h" not in r:
+                r["h"] = tag(r, lang)
+            for key in ("w", "f"):
+                r.pop(key, None)
+            if r.get("n") and (dt.date.fromisoformat(today) - dt.date.fromisoformat(r["n"])).days > NEW_DAYS:
+                del r["n"]
+            kept[r["i"]] = r
+        items += kept.values()
+        if kept or updated:
+            sources[name] = {"updated": updated, "count": sum(r["k"] != "labo" for r in kept.values())}
+            if low:
+                sources[name]["low"] = low
+    hand = curated(lang)
+    known_titles = {fold(r["t"]) for r in items}
+    # Проект добавлен руками, а потом появился в открытых данных: остаётся запись из источника.
+    known_acronyms = {(fold(r["a"]), r.get("d", "")[:4]) for r in items if r.get("a")}
+    hand = [
+        r
+        for r in hand
+        if fold(r["t"]) not in known_titles
+        and (fold(r.get("a", "")), r.get("d", "")[:4]) not in known_acronyms
+    ]
+    for r in hand:
+        r.setdefault("h", tag(r, lang))
+        r.pop("w", None)
+    items += hand
+    items.sort(key=lambda r: (r.get("n", ""), r.get("d", "")), reverse=True)
+    return {
+        "lang": lang,
+        "updated": max([s["updated"] for s in sources.values()] or [today]),
+        "sources": sources,
+        "items": items,
+        "notes": notes,
+    }
+
+
+def save(path: Path, data: dict) -> bool:
+    """Записать, если изменились записи или даты. Одна запись на строку: в git видна правка."""
+    head = {k: v for k, v in data.items() if k not in ("items", "notes")}
+    lines = ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in data["items"])
+    text = json.dumps(head, ensure_ascii=False)[:-1] + ', "items": [\n' + lines + "\n]}\n"
+    if path.is_file() and path.read_text("utf-8") == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, "utf-8")
+    return True
+
+
+def labs_or_known(net: Net, theses: list[dict], old: dict) -> list[dict]:
+    """Лаборатории. Справочник не ответил: остаются прежние, а диссертации всё равно обновляются."""
+    try:
+        return build_labs(theses, fetch_labs(net))
+    except Exception as error:
+        print(f"::warning::справочник лабораторий: {type(error).__name__}: {error}")
+        return [r for r in old.get("items", []) if r["k"] == "labo"]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--data", required=True, type=Path, help="папка с fr.json, en.json, ru.json")
+    parser.add_argument("--only", default="", help="источники через запятую")
+    args = parser.parse_args()
+    today = dt.datetime.now(dt.UTC).date().isoformat()
+    only = {s for s in args.only.split(",") if s}
+    if unknown := only - set(FETCH):
+        parser.error(f"нет таких источников: {', '.join(sorted(unknown))}")
+    net, failures, asked = Net(), 0, 0
+    for lang, names in LANG_SOURCES.items():
+        path = args.data / f"{lang}.json"
+        old = json.loads(path.read_text("utf-8")) if path.is_file() else {}
+        fresh: dict[str, list[dict] | None] = {}
+        for name in names:
+            if name not in only if only else name in ON_REQUEST:
+                continue
+            asked += 1
+            try:
+                fresh[name] = FETCH[name](net)
+                if name == "theses":
+                    fresh[name] += labs_or_known(net, fresh[name], old)
+                print(f"{name}: {len(fresh[name])}")
+            except Exception as error:  # один упавший источник не должен останавливать остальные
+                fresh[name] = None
+                failures += 1
+                print(f"{name}: ошибка: {type(error).__name__}: {error}", file=sys.stderr)
+        data = merge(lang, fresh, old, today)
+        for note in data["notes"]:
+            print(f"::warning::{note}")
+        print(f"{lang}: {len(data['items'])} записей, {'записано' if save(path, data) else 'без изменений'}")
+    return 1 if asked and failures == asked else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

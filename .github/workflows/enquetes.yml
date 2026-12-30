@@ -1,0 +1,67 @@
+# Робот базы «Enquêtes en cours» (moncorpus.fr/enquetes/). Каждый день обходит открытые реестры,
+# записывает изменения в enquetes/data/*.json и выкладывает на хостинг только папку enquetes.
+# Исходник этого файла и программы: репозиторий corpus, deploy/corpus-site и site/registry;
+# сюда их кладёт deploy/push-site.sh. Править там, не здесь.
+#
+# Включён по решению владелицы 30.12.2026. Выключатель без правки кода: переменная репозитория
+# REGISTRY_LIVE=0 (Settings → Secrets and variables → Actions → Variables).
+# Остановить ещё можно так: Actions → enquetes → «…» → Disable workflow. Откатить данные: git revert последнего
+# коммита «База исследований», затем deploy с only=enquetes.
+name: enquetes
+
+on:
+  schedule:
+    - cron: "23 3 * * *"     # каждый день ночью; российский фонд проверяем по понедельникам (150 запросов)
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Только эти источники через запятую (пусто: все)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:            # та же очередь, что у deploy: две выкладки одновременно не идут
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: vars.REGISTRY_LIVE != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # последняя версия ветки, а не та, что была при постановке в очередь
+      - name: Обойти источники
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [[ -z "$ONLY" && "$(date -u +%u)" != "1" ]]; then
+            ONLY="theses,cnis,anr,horizon,nsf,ukri,sshrc"
+          fi
+          python3 .github/registry/registry.py --data enquetes/data --only "$ONLY"
+      - name: Записать изменения
+        id: save
+        run: |
+          git add enquetes/data
+          if git diff --cached --quiet; then
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+          else
+            git -c user.name="corpus-robot" -c user.email="lilmondler@users.noreply.github.com" \
+              commit -q -m "База исследований: обновление $(date -u +%F)"
+            git push -q
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Выложить на OVH только папку enquetes
+        if: steps.save.outputs.changed == 'yes'
+        env:
+          OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
+          OVH_FTP_USER: ${{ secrets.OVH_FTP_USER }}
+          OVH_FTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+          ONLY_DIR: enquetes
+        run: |
+          sudo apt-get install -y --no-install-recommends lftp
+          bash deploy.sh

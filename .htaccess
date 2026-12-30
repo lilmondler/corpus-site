@@ -36,6 +36,10 @@ AddType font/woff2 .woff2
   Header always set X-Frame-Options "DENY"
 </IfModule>
 
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
 <IfModule mod_expires.c>
   ExpiresActive On
   # CSS и JS подключаются с ?v=<отпечаток>, шрифты и скриншоты меняются редко.
