@@ -14,8 +14,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=7e3413a3">
-  <link rel="stylesheet" href="/css/site.css?v=7e3413a3">
+  <link rel="stylesheet" href="/css/fonts.css?v=4393671c">
+  <link rel="stylesheet" href="/css/site.css?v=4393671c">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sociology studies under way: US, Canada, UK, Australia · Corpus">
@@ -28,9 +28,9 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=7e3413a3"></script>
-  <script src="/js/gallery.js?v=7e3413a3" defer></script>
-<script src="/js/enquetes.js?v=7e3413a3" defer></script></head>
+  <script src="/js/site.js?v=4393671c"></script>
+  <script src="/js/gallery.js?v=4393671c" defer></script>
+<script src="/js/enquetes.js?v=4393671c" defer></script></head>
 <body>
   <a class="skip-link" href="#main">skip to content</a>
   <p class="stage-note" role="note">In development; closed pilot in preparation. No real data is hosted.</p>
@@ -119,10 +119,26 @@
   </div>
 </section>
 
-<section class="band band-soft" id="liste" aria-labelledby="list-title">
+<section class="band band-soft" id="pistes" aria-labelledby="facts-title" data-facts hidden>
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-no">02 · the list</p>
+      <p class="sec-no">02 · leads</p>
+      <h2 id="facts-title">What the list tells you.</h2>
+      <p class="sec-lead">Pointers for placing a topic or finding one. Click a line: the list opens with the studies behind it.</p>
+    </header>
+    <ul class="fact-numbers" data-fact-numbers></ul>
+    <div class="fact-grid">
+      <div><h3>Rare crossings</h3><p>Two frequent topics, few current studies that bring them together. On the right: how many there are, against how many you would expect if topics met at random.</p><ul class="fact-pairs" data-fact-list="pairs"></ul></div>
+      <div><h3>Who is studied</h3><p>Groups named in the titles, all types of study together.</p><ul class="fact-people" data-fact-list="people"></ul></div>
+    </div>
+    <p class="reg-note">Computed from the titles and topics in this list at every update. A study has three topics at most, and finished studies leave the list: the figures say nothing about published work. The registers differ from country to country, so these figures describe the list, not sociology as a whole.</p>
+  </div>
+</section>
+
+<section class="band" id="liste" aria-labelledby="list-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-no">03 · the list</p>
       <h2 id="list-title">Find a study.</h2>
       <p class="sec-lead">Use it to place your own topic, see who works on something close, or check that a survey is genuine.</p>
     </header>
@@ -160,10 +176,10 @@
 </section>
 
 
-<section class="band" id="participer" aria-labelledby="part-title">
+<section class="band band-soft" id="participer" aria-labelledby="part-title">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-no">03 · taking part</p>
+      <p class="sec-no">04 · taking part</p>
       <h2 id="part-title">Answering a survey.</h2>
       <p class="sec-lead">You cannot volunteer for most large surveys: households are picked at random. Some studies do accept volunteers.</p>
     </header>
@@ -189,10 +205,10 @@
   </div>
 </section>
 
-<section class="band band-soft" id="sources" aria-labelledby="src-title">
+<section class="band" id="sources" aria-labelledby="src-title">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-no">04 · sources</p>
+      <p class="sec-no">05 · sources</p>
       <h2 id="src-title">Where the data comes from.</h2>
       <p class="sec-lead">Public registers only: the list is wide, but it is not complete. On the right: the number of entries and the date of the last check.</p>
     </header>
@@ -225,7 +241,7 @@
     </p>
   </div>
 </section>
-<script type="application/json" data-texts>{"call": "since {d}", "found_few": "{n} results", "found_many": "{n} results", "found_one": "{n} result", "from": "from {d}", "kind": {"enquete": "official survey", "projet": "funded project", "these": "doctoral project"}, "new": "new", "none": "Nothing for this search. Try a shorter word or clear the filters.", "open": "opens the source", "places": {"AU": "Australia", "CA": "Canada", "GB": "United Kingdom", "US": "United States"}, "range": "{a} to {b}", "since": "since {d}", "theses_few": "{n} theses", "theses_many": "{n} theses", "theses_one": "{n} thesis", "until": "until {d}"}</script>
+<script type="application/json" data-texts>{"call": "since {d}", "expected": 8.6, "found_few": "{n} results", "found_many": "{n} results", "found_one": "{n} result", "from": "from {d}", "kind": {"enquete": "official survey", "projet": "funded project", "these": "doctoral project"}, "new": "new", "none": "Nothing for this search. Try a shorter word or clear the filters.", "numbers": [{"big": "{a} of {n}", "s": "ai", "text": "studies that name artificial intelligence or algorithms in their title started in {y} or later, against {base} of the whole list.", "type": "since", "y": "2025"}, {"big": "1 in {x}", "s": "housing", "text": "studies names housing or homelessness in its title.", "type": "one"}, {"big": "1 in {x}", "s": "question", "text": "titles contains a question.", "type": "one"}], "open": "opens the source", "people": ["group-women", "group-youth", "group-children", "group-students", "group-parents", "group-older", "group-immigrants", "group-indigenous", "group-black", "group-lgbtq", "group-workers", "group-disability", "group-caregivers", "group-farmers", "group-prisoners", "group-teachers"], "pick": {"ai": ["titles naming AI or algorithms", "(?:^|[^a-z])(?:ai\\b|genai|artificial intelligence|algorithm)"], "group-black": ["Black communities", "(?:^|[^a-z])(?:black\\b(?! sea| market| box| hole))"], "group-caregivers": ["caregivers, carers", "(?:^|[^a-z])(?:caregiv|carers?\\b)"], "group-children": ["children", "(?:^|[^a-z])(?:child(?:ren|hood)?\\b(?! (?:welfare|policy|protection)))"], "group-disability": ["disabled people", "(?:^|[^a-z])(?:disab|autis|deaf\\b)"], "group-farmers": ["farmers", "(?:^|[^a-z])(?:farmers?\\b|farmworkers?)"], "group-immigrants": ["immigrants, refugees", "(?:^|[^a-z])(?:immigrants?\\b|migrants?\\b|refugee|newcomer|asylum)"], "group-indigenous": ["Indigenous peoples", "(?:^|[^a-z])(?:indigenous|first nations?\\b|inuit|metis\\b|aboriginal)"], "group-lgbtq": ["LGBTQ+ people", "(?:^|[^a-z])(?:lgbt|queer|trans\\b(?!-)|transgender|gay\\b|lesbian|2slgbt)"], "group-older": ["older people", "(?:^|[^a-z])(?:older\\b(?! brothers?| siblings?)|elderly|later life|seniors?\\b(?! (?:high|manage|leader|officer))|ageing|aging\\b)"], "group-parents": ["parents", "(?:^|[^a-z])(?:parents?\\b|mothers?\\b|fathers?\\b|parenting|motherhood|fatherhood)"], "group-prisoners": ["people in prison", "(?:^|[^a-z])(?:prisoners?\\b|incarcerat|inmates?\\b|imprison|(?:in|after|from|leaving) prison\\b)"], "group-students": ["students", "(?:^|[^a-z])(?:students?\\b)"], "group-teachers": ["teachers", "(?:^|[^a-z])(?:teachers?\\b)"], "group-women": ["women", "(?:^|[^a-z])(?:wom[ae]n)"], "group-workers": ["workers", "(?:^|[^a-z])(?:workers?\\b)"], "group-youth": ["young people", "(?:^|[^a-z])(?:youth|young (?:people|adults|women|men)|adolescen|teen)"], "housing": ["titles naming housing or homelessness", "(?:^|[^a-z])(?:housing|homeless)"], "question": ["titles with a question", "\\?"]}, "places": {"AU": "Australia", "CA": "Canada", "GB": "United Kingdom", "US": "United States"}, "range": "{a} to {b}", "rare": 0.42, "since": "since {d}", "theses_few": "{n} theses", "theses_many": "{n} theses", "theses_one": "{n} thesis", "until": "until {d}", "versus": "{a} against {b}", "years": "{a} to {b}"}</script>
 </div>
 
   </main>

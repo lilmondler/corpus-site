@@ -14,8 +14,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=75863dde">
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=7e3413a3">
-  <link rel="stylesheet" href="/css/site.css?v=7e3413a3">
+  <link rel="stylesheet" href="/css/fonts.css?v=4393671c">
+  <link rel="stylesheet" href="/css/site.css?v=4393671c">
   <meta property="og:site_name" content="Corpus">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Enquêtes en cours en sociologie, France · Corpus">
@@ -28,9 +28,9 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="/js/site.js?v=7e3413a3"></script>
-  <script src="/js/gallery.js?v=7e3413a3" defer></script>
-<script src="/js/enquetes.js?v=7e3413a3" defer></script></head>
+  <script src="/js/site.js?v=4393671c"></script>
+  <script src="/js/gallery.js?v=4393671c" defer></script>
+<script src="/js/enquetes.js?v=4393671c" defer></script></head>
 <body>
   <a class="skip-link" href="#main">aller au contenu</a>
   <p class="stage-note" role="note">Projet en développement ; pilote fermé en préparation. Aucune donnée réelle n’est hébergée.</p>
@@ -120,10 +120,28 @@
   </div>
 </section>
 
-<section class="band band-soft" id="liste" aria-labelledby="list-title">
+<section class="band band-soft" id="pistes" aria-labelledby="facts-title" data-facts hidden>
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-no">02 · la liste</p>
+      <p class="sec-no">02 · pistes</p>
+      <h2 id="facts-title">Ce que la liste raconte.</h2>
+      <p class="sec-lead">Des repères pour situer un sujet ou en trouver un. Cliquez sur une ligne : la liste s’ouvre avec les recherches concernées.</p>
+    </header>
+    <ul class="fact-numbers" data-fact-numbers></ul>
+    <div class="fact-grid">
+      <div><h3>Des croisements rares</h3><p>Deux thèmes fréquents, peu de recherches en cours qui les réunissent. À droite : leur nombre, contre celui qu’on attendrait si les thèmes se croisaient au hasard.</p><ul class="fact-pairs" data-fact-list="pairs"></ul></div>
+      <div><h3>Des villes et leurs sujets</h3><p>Un thème nettement plus présent dans les thèses d’une ville que dans l’ensemble de la liste.</p><ul class="fact-cities" data-fact-list="cities"></ul></div>
+      <div><h3>Les pays cités</h3><p>Nombre de titres de thèse qui nomment un pays ou l’une de ses villes ou régions, hors France.</p><ul class="fact-countries" data-fact-list="countries"></ul></div>
+      <div><h3>Qui est étudié</h3><p>Les groupes nommés dans les titres, tous types de recherche confondus.</p><ul class="fact-people" data-fact-list="people"></ul></div>
+    </div>
+    <p class="reg-note">Calculé à partir des titres et des thèmes de cette liste, à chaque mise à jour. Une recherche a trois thèmes au plus, et celles qui sont terminées quittent la liste : ces chiffres décrivent les travaux en cours, pas ceux déjà publiés. Villes d’au moins 40 thèses, écarts peu probables par simple hasard.</p>
+  </div>
+</section>
+
+<section class="band" id="liste" aria-labelledby="list-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-no">03 · la liste</p>
       <h2 id="list-title">Trouver une recherche.</h2>
       <p class="sec-lead">Pour situer votre sujet, repérer qui travaille à côté de vous ou vérifier qu’une enquête est officielle.</p>
     </header>
@@ -160,10 +178,10 @@
   </div>
 </section>
 
-<section class="band" id="bientot" aria-labelledby="soon-title">
+<section class="band band-soft" id="bientot" aria-labelledby="soon-title">
   <div class="wrap reg-soon">
     <header class="sec-head">
-      <p class="sec-no">03 · bientôt</p>
+      <p class="sec-no">04 · bientôt</p>
       <h2 id="soon-title">Les enquêtes statistiques dont l’avis commence en 2027.</h2>
       <p class="sec-lead">L’avis est celui du Conseil national de l’information statistique (Cnis). Certaines enquêtes reviennent chaque année. Les dates exactes de collecte sont annoncées par chaque organisme.</p>
     </header>
@@ -172,10 +190,10 @@
   </div>
 </section>
 
-<section class="band band-soft" id="participer" aria-labelledby="part-title">
+<section class="band" id="participer" aria-labelledby="part-title">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-no">04 · participer</p>
+      <p class="sec-no">05 · participer</p>
       <h2 id="part-title">Répondre à une enquête.</h2>
       <p class="sec-lead">Pour les grandes enquêtes, on ne se porte pas volontaire : les personnes sont tirées au sort. D’autres recherches acceptent les candidatures.</p>
     </header>
@@ -200,10 +218,10 @@
   </div>
 </section>
 
-<section class="band" id="sources" aria-labelledby="src-title">
+<section class="band band-soft" id="sources" aria-labelledby="src-title">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-no">05 · les sources</p>
+      <p class="sec-no">06 · les sources</p>
       <h2 id="src-title">D’où viennent les données.</h2>
       <p class="sec-lead">Uniquement des registres publics : la liste est large, mais elle n’est pas exhaustive. À droite : le nombre d’entrées et la date de la dernière vérification.</p>
     </header>
@@ -238,7 +256,7 @@
     </p>
   </div>
 </section>
-<script type="application/json" data-texts>{"call": "financ\u00e9 en {d}", "found_few": "{n} r\u00e9sultats", "found_many": "{n} r\u00e9sultats", "found_one": "{n} r\u00e9sultat", "from": "\u00e0 partir de {d}", "kind": {"enquete": "enqu\u00eate statistique", "labo": "laboratoire", "projet": "projet financ\u00e9", "these": "th\u00e8se"}, "new": "nouveau", "none": "Rien pour cette recherche. Essayez un mot plus court ou effacez les filtres.", "open": "ouvre la source", "places": {}, "range": "avis valable de {a} \u00e0 {b}", "since": "depuis {d}", "theses_few": "{n} th\u00e8ses", "theses_many": "{n} th\u00e8ses", "theses_one": "{n} th\u00e8se", "until": "jusqu\u2019en {d}"}</script>
+<script type="application/json" data-texts>{"call": "financ\u00e9 en {d}", "countries": ["pays-senegal", "pays-canada", "pays-chine", "pays-bresil", "pays-maroc", "pays-italie", "pays-etats-unis", "pays-espagne", "pays-haiti", "pays-royaume-uni", "pays-japon", "pays-argentine", "pays-allemagne", "pays-colombie", "pays-belgique", "pays-mexique", "pays-cote-d-ivoire", "pays-coree", "pays-chili", "pays-egypte", "pays-russie", "pays-inde", "pays-congo", "pays-cameroun", "pays-benin", "pays-algerie", "pays-ukraine", "pays-turquie", "pays-madagascar", "pays-vietnam", "pays-tunisie", "pays-suisse", "pays-grece", "pays-burkina", "pays-mali", "pays-liban", "pays-iran", "pays-togo", "pays-guinee", "pays-tchad", "pays-niger", "pays-perou", "pays-portugal", "pays-pologne", "pays-roumanie", "pays-palestine", "pays-israel", "pays-afghanistan", "pays-gabon", "pays-taiwan", "pays-indonesie", "pays-rwanda", "pays-jordanie", "pays-cuba", "pays-equateur", "pays-bolivie", "pays-suede", "pays-pays-bas", "pays-syrie", "pays-armenie"], "expected": 18, "found_few": "{n} r\u00e9sultats", "found_many": "{n} r\u00e9sultats", "found_one": "{n} r\u00e9sultat", "from": "\u00e0 partir de {d}", "kind": {"enquete": "enqu\u00eate statistique", "labo": "laboratoire", "projet": "projet financ\u00e9", "these": "th\u00e8se"}, "new": "nouveau", "none": "Rien pour cette recherche. Essayez un mot plus court ou effacez les filtres.", "numbers": [{"big": "{a} sur {n}", "k": "these", "s": "ia", "text": "th\u00e8ses qui citent l\u2019intelligence artificielle ou les algorithmes dans leur titre ont commenc\u00e9 en {y} ou apr\u00e8s, contre {base} de l\u2019ensemble des th\u00e8ses de la liste.", "type": "since", "y": "2025"}, {"big": "1 titre sur {x}", "k": "these", "s": "climat", "text": "cite l\u2019\u00e9cologie, le climat ou l\u2019environnement, parmi les th\u00e8ses en cours.", "type": "one"}, {"big": "1 titre sur {x}", "k": "these", "s": "question", "text": "pose une question, parmi les th\u00e8ses en cours.", "type": "one"}], "open": "ouvre la source", "part": "{a} sur {n} th\u00e8ses", "people": ["groupe-femmes", "groupe-jeunes", "groupe-enfants", "groupe-etudiants", "groupe-eleves", "groupe-enseignants", "groupe-parents", "groupe-ages", "groupe-migrants", "groupe-handicap", "groupe-agriculteurs", "groupe-soignants", "groupe-artistes", "groupe-lgbt", "groupe-ouvriers", "groupe-detenus", "groupe-habitants", "groupe-militants", "groupe-classes-populaires"], "pick": {"climat": ["titres citant l\u2019\u00e9cologie, le climat ou l\u2019environnement", "(?:^|[^a-z])(?:ecolog(?!ies\\. |ie de l attention|ie professionnelle)|climat(?:e|s|ique|iques)?\\b(?! scolaire| social)|environnement(?:al|ale|ales|aux)?\\b|environmental|agro-?ecolog)"], "groupe-ages": ["personnes \u00e2g\u00e9es", "(?:^|[^a-z])(?:personnes? agee|(?:femmes|hommes|parents|adultes|migrants|immigres) agee?s|seniors?\\b|vieillesse|vieillissement|vieillissante?s?\\b|vieillir|grand age|retraitees?\\b|vieux\\b)"], "groupe-agriculteurs": ["agriculteurs, \u00e9leveurs", "(?:^|[^a-z])(?:agricult(?:eur|rice)|paysan|eleveu|vigneron|maraicher)"], "groupe-artistes": ["artistes", "(?:^|[^a-z])(?:artistes?\\b|musicien|danseu|comedien)"], "groupe-classes-populaires": ["classes populaires", "(?:^|[^a-z])(?:(?:classes?|milieux?|categories|familles|menages|fractions) populaires?|classes? ouvrieres?)"], "groupe-detenus": ["d\u00e9tenus", "(?:^|[^a-z])(?:detenu|prison|incarcer)"], "groupe-eleves": ["\u00e9l\u00e8ves", "(?:^|[^a-z])(?:eleves?\\b|collegien|lyceen|ecoliers?\\b)"], "groupe-enfants": ["enfants", "(?:^|[^a-z])(?:enfants?\\b(?! soldat)|enfance\\b)"], "groupe-enseignants": ["enseignants", "(?:^|[^a-z])(?:enseignant(?:e|s|es|\u00b7|\\.|\\b)|professeur)"], "groupe-etudiants": ["\u00e9tudiants", "(?:^|[^a-z])(?:etudiant)"], "groupe-femmes": ["femmes", "(?:^|[^a-z-])(?:femmes?\\b(?! et (?:les )?hommes))"], "groupe-habitants": ["habitants", "(?:^|[^a-z])(?:habitants?\\b|riverain)"], "groupe-handicap": ["personnes handicap\u00e9es", "(?:^|[^a-z])(?:handicap)"], "groupe-jeunes": ["jeunes, adolescents", "(?:^|[^a-z])(?:jeunes?\\b(?! enfants?\\b)|jeunesses?\\b|adolescen)"], "groupe-lgbt": ["personnes LGBTQ", "(?:^|[^a-z])(?:lgbt|queer|gays?\\b|lesbien|trans\\b(?!-)|transgenre|homosexu)"], "groupe-migrants": ["migrants, immigr\u00e9s, exil\u00e9s", "(?:^|[^a-z])(?:(?:im|e)?migre(?:e|s|es)?\\b|(?:im)?migrants?\\b|migrantes?\\b|exile(?:e|s|es)?\\b|primo-arrivant|refugie|refugees?\\b|demandeu(?:rs?|ses?) d asile|non[- ]accompagne|sans[- ]papiers)"], "groupe-militants": ["militants", "(?:^|[^a-z])(?:militant)"], "groupe-ouvriers": ["ouvriers", "(?:^|[^a-z])(?:ouvrier)"], "groupe-parents": ["parents", "(?:^|[^a-z])(?:parents?\\b|meres?\\b|peres?\\b)"], "groupe-soignants": ["soignants", "(?:^|[^a-z])(?:soignant|infirmi|medecins?\\b|sages-femmes)"], "ia": ["titres citant l\u2019IA ou les algorithmes", "(?:^|[^a-z])(?:ia\\b|intelligences? artificielles?|chatgpt|algorithm)"], "pays-afghanistan": ["Afghanistan", "(?:^|[^a-z])(?:afghanistan\\b)"], "pays-algerie": ["Alg\u00e9rie", "(?:^|[^a-z])(?:algerie\\b|algeria|alger\\b|oran\\b|kabylie)"], "pays-allemagne": ["Allemagne", "(?:^|[^a-z])(?:allemagne\\b|germany\\b|berlin\\b|hambourg|munich|leipzig)"], "pays-argentine": ["Argentine", "(?:^|[^a-z])(?:argentine\\b(?! d)|argentina\\b|buenos aires)"], "pays-armenie": ["Arm\u00e9nie", "(?:^|[^a-z])(?:armenie\\b)"], "pays-belgique": ["Belgique", "(?:^|[^a-z])(?:belgique\\b|belgium\\b|bruxelles|wallonie|anvers\\b|liege\\b)"], "pays-benin": ["B\u00e9nin", "(?:^|[^a-z])(?:benin\\b|cotonou)"], "pays-bolivie": ["Bolivie", "(?:^|[^a-z])(?:bolivie\\b)"], "pays-bresil": ["Br\u00e9sil", "(?:^|[^a-z])(?:bresil\\b|brazil\\b|rio de janeiro|sao paulo|salvador de bahia|amazonie bresilienne)"], "pays-burkina": ["Burkina Faso", "(?:^|[^a-z])(?:burkina|ouagadougou|bobo-dioulasso)"], "pays-cameroun": ["Cameroun", "(?:^|[^a-z])(?:cameroun\\b|cameroon|yaounde|douala)"], "pays-canada": ["Canada", "(?:^|[^a-z])(?:canada\\b|quebec\\b|montreal\\b|toronto|vancouver|ontario)"], "pays-chili": ["Chili", "(?:^|[^a-z])(?:chili\\b|chile\\b|santiago\\b|chicago boys)"], "pays-chine": ["Chine", "(?:^|[^a-z])(?:chine\\b|china\\b|hong kong|shanghai|pekin\\b|yunnan|canton\\b(?! de))"], "pays-colombie": ["Colombie", "(?:^|[^a-z])(?:colombie\\b(?!-britannique| britannique)|colombia\\b|bogota|medellin)"], "pays-congo": ["Congo", "(?:^|[^a-z])(?:congo\\b|rdc\\b|kinshasa|brazzaville)"], "pays-coree": ["Cor\u00e9e", "(?:^|[^a-z])(?:coree\\b|korea\\b|seoul)"], "pays-cote-d-ivoire": ["C\u00f4te d\u2019Ivoire", "(?:^|[^a-z])(?:cote d ivoire|ivory coast|abidjan|bouake\\b)"], "pays-cuba": ["Cuba", "(?:^|[^a-z])(?:cuba\\b)"], "pays-egypte": ["\u00c9gypte", "(?:^|[^a-z])(?:egypte\\b|egypt\\b|le caire|alexandrie)"], "pays-equateur": ["\u00c9quateur", "(?:^|[^a-z])(?:equateur\\b)"], "pays-espagne": ["Espagne", "(?:^|[^a-z])(?:espagne\\b|spain\\b|catalogne|barcelone|madrid|andalousie|seville\\b|melilla)"], "pays-etats-unis": ["\u00c9tats-Unis", "(?:^|[^a-z])(?:etats[- ]unis|(?:canada|mexico)-us\\b|united states|usa\\b|new york|californie|los angeles|chicago\\b(?! boys)|detroit\\b(?! de))"], "pays-gabon": ["Gabon", "(?:^|[^a-z])(?:gabon\\b)"], "pays-grece": ["Gr\u00e8ce", "(?:^|[^a-z])(?:grece\\b|greece\\b|athenes\\b|lesbos)"], "pays-guinee": ["Guin\u00e9e", "(?:^|[^a-z])(?:guinee\\b)"], "pays-haiti": ["Ha\u00efti", "(?:^|[^a-z])(?:haiti\\b|port-au-prince)"], "pays-inde": ["Inde", "(?:^|[^a-z])(?:inde\\b|india\\b|mumbai|new delhi|delhi\\b|kerala)"], "pays-indonesie": ["Indon\u00e9sie", "(?:^|[^a-z])(?:indonesie\\b)"], "pays-iran": ["Iran", "(?:^|[^a-z])(?:iran\\b|teheran)"], "pays-israel": ["Isra\u00ebl", "(?:^|[^a-z])(?:israel\\b)"], "pays-italie": ["Italie", "(?:^|[^a-z])(?:italie\\b|italy\\b|naples\\b|rome\\b|milan\\b|turin\\b|calabre|trieste|sicile|venise|bologne\\b)"], "pays-japon": ["Japon", "(?:^|[^a-z])(?:japon\\b|japan\\b|tokyo|kyoto|osaka)"], "pays-jordanie": ["Jordanie", "(?:^|[^a-z])(?:jordanie\\b|amman\\b)"], "pays-liban": ["Liban", "(?:^|[^a-z])(?:liban\\b|lebanon|beyrouth)"], "pays-madagascar": ["Madagascar", "(?:^|[^a-z])(?:madagascar\\b|antananarivo)"], "pays-mali": ["Mali", "(?:^|[^a-z])(?:mali\\b|bamako)"], "pays-maroc": ["Maroc", "(?:^|[^a-z])(?:maroc\\b|morocco|casablanca|marrakech|rabat\\b)"], "pays-mexique": ["Mexique", "(?:^|[^a-z])(?:mexique\\b|mexico\\b)"], "pays-niger": ["Niger", "(?:^|[^a-z])(?:niger\\b)"], "pays-palestine": ["Palestine", "(?:^|[^a-z])(?:palestine\\b|gaza\\b)"], "pays-pays-bas": ["Pays-Bas", "(?:^|[^a-z])(?:pays-bas)"], "pays-perou": ["P\u00e9rou", "(?:^|[^a-z])(?:perou\\b)"], "pays-pologne": ["Pologne", "(?:^|[^a-z])(?:pologne\\b)"], "pays-portugal": ["Portugal", "(?:^|[^a-z])(?:portugal\\b|lisbonne)"], "pays-roumanie": ["Roumanie", "(?:^|[^a-z])(?:roumanie\\b)"], "pays-royaume-uni": ["Royaume-Uni", "(?:^|[^a-z])(?:royaume[- ]uni|united kingdom|uk\\b|angleterre|england\\b|grande[- ]bretagne|londres|london\\b|manchester|ecosse|scotland|pays de galles)"], "pays-russie": ["Russie", "(?:^|[^a-z])(?:russie\\b|russia\\b|moscou|saint-petersbourg)"], "pays-rwanda": ["Rwanda", "(?:^|[^a-z])(?:rwanda\\b)"], "pays-senegal": ["S\u00e9n\u00e9gal", "(?:^|[^a-z])(?:senegal\\b|dakar|saint-louis du senegal|casamance)"], "pays-suede": ["Su\u00e8de", "(?:^|[^a-z])(?:suede\\b)"], "pays-suisse": ["Suisse", "(?:^|[^a-z])(?:suisse\\b|switzerland|geneve\\b|lausanne|zurich)"], "pays-syrie": ["Syrie", "(?:^|[^a-z])(?:syrie\\b)"], "pays-taiwan": ["Ta\u00efwan", "(?:^|[^a-z])(?:taiwan\\b)"], "pays-tchad": ["Tchad", "(?:^|[^a-z])(?:tchad\\b)"], "pays-togo": ["Togo", "(?:^|[^a-z])(?:togo\\b)"], "pays-tunisie": ["Tunisie", "(?:^|[^a-z])(?:tunisie\\b|tunisia|tunis\\b|sfax\\b)"], "pays-turquie": ["Turquie", "(?:^|[^a-z])(?:turquie\\b|turkey\\b|istanbul|ankara)"], "pays-ukraine": ["Ukraine", "(?:^|[^a-z])(?:ukraine\\b|kiev\\b|kyiv)"], "pays-vietnam": ["Vietnam", "(?:^|[^a-z])(?:viet ?nam\\b|hanoi|ho chi minh)"], "question": ["titres avec une question", "\\?"]}, "places": {}, "range": "avis valable de {a} \u00e0 {b}", "rare": 0.49, "since": "depuis {d}", "theses_few": "{n} th\u00e8ses", "theses_many": "{n} th\u00e8ses", "theses_one": "{n} th\u00e8se", "until": "jusqu\u2019en {d}", "versus": "{a} contre {b}", "years": "de {a} \u00e0 {b}"}</script>
 </div>
 
   </main>
