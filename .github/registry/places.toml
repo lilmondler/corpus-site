@@ -197,6 +197,7 @@
 "groupe d etudes des methodes de l analyse sociologique de la sorbonne" = "Groupe d’étude des méthodes de l’analyse sociologique de la Sorbonne (GEMASS)"
 "groupe de recherches sociologiques sur les societes contemporaines" = "Groupe de recherches sociologiques sur les sociétés contemporaines (GRESCO)"
 "unite de recherche migrations et societe" = "Unité de recherche migrations et société (URMIS)"
+"unite de recherche migrations et societes" = "Unité de recherche migrations et société (URMIS)"
 "umr d 205 umr 8245 um 114 unite de recherche migrations et societes" = "Unité de recherche migrations et société (URMIS)"
 "laboratoire de sociologie et d anthropologie de l ufc" = "Laboratoire de sociologie et d’anthropologie (LaSA)"
 "centre d economie et de sociologie appliquees a l agriculture et aux espaces ruraux" = "Centre d’économie et de sociologie appliquées à l’agriculture et aux espaces ruraux (CESAER)"
@@ -227,9 +228,17 @@
 "centre sociologie de l innovation" = "Centre de sociologie de l’innovation (CSI)"
 "centre d etudes et de recherches administratives politiques et sociales" = "Centre d’études et de recherches administratives, politiques et sociales (CERAPS)"
 
+"laboratoire des sciences sociales du politique" = "Laboratoire des sciences sociales du politique, Toulouse (LaSSP)"
+"centre d etudes politiques et sociales" = "Centre d’études politiques et sociales (CEPEL)"
+"centre pluridisciplinaire textes et cultures" = "Centre pluridisciplinaire textes et cultures (CPTC)"
+
 # Сайты, которых нет в справочнике лабораторий или которые по названию не находятся. Открыты 30.12.2026.
 [lab_sites]
 "Centre Émile Durkheim (CED)" = "https://www.centreemiledurkheim.fr/"
 "Laboratoire Professions, institutions, temporalités (PRINTEMPS)" = "https://www.printemps.uvsq.fr/"
 "Dispositifs d’information et de communication à l’ère numérique (Dicen-IDF)" = "https://dicen.org/"
 "Centre de recherche de l’Institut de démographie de Paris (CRIDUP)" = "https://cridup.pantheonsorbonne.fr/"
+
+# Диссертация записана за вузом с несколькими кампусами, а лаборатория в другом городе.
+[lab_city]
+"Centre d’économie et de sociologie appliquées à l’agriculture et aux espaces ruraux (CESAER)" = "Dijon"

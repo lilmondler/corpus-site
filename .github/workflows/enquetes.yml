@@ -53,13 +53,16 @@ jobs:
       - name: Записать изменения
         id: save
         run: |
+          # Файл не читается или почти пуст: ничего не записываем и не выкладываем.
+          python3 -c 'import json; [json.load(open(f"enquetes/data/{x}.json", encoding="utf-8"))["items"][9] for x in ("fr", "en", "ru")]'
           git add enquetes/data enquetes/rapport
           if git diff --cached --quiet; then
             echo "changed=no" >> "$GITHUB_OUTPUT"
           else
             git -c user.name="corpus-robot" -c user.email="lilmondler@users.noreply.github.com" \
               commit -q -m "База исследований: обновление $(date -u +%F)"
-            git push -q
+            # Пока робот работал, могла прийти выкладка сайта: подтягиваем её и пробуем ещё раз.
+            git push -q || { git -c user.name="corpus-robot" -c user.email="lilmondler@users.noreply.github.com" pull -q --rebase && git push -q; } || exit 1
             echo "changed=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: Выложить на OVH только папку enquetes

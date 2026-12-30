@@ -89,19 +89,24 @@ def spaced(text: str) -> str:
     строки, ставим двоеточие. Несколько таких мест сразу бывают только у акронимов, их не трогаем.
     """
     text = re.sub(r"(?<=[a-zà-ÿ]),(?=[a-zà-ÿ])", ", ", text)
-    text = re.sub(r"(?<=»)(?=[A-ZÀ-Ý])", " ", text)
+    text = re.sub(r"(?<=[»?])(?=[A-ZÀ-Ý])", " ", text)
+    text = re.sub(r"(?<=\s):(?=\w)", ": ", text)
+    text = re.sub(r"(?<=[a-zà-ÿ]{4}),(?=[A-ZÀ-Ý][a-zà-ÿ])", ", ", text)
+    text = re.sub(
+        r"(?<=[a-zà-ÿ]{4})(?=(?:Une?|Des|Les?|La|Du)\s[a-zà-ÿ])", " : ", text
+    )  # «visibilitéUne sociologie»
     text = re.sub(r"(?<=[a-zà-ÿ]{3})\.(?=[A-ZÀ-Ý][a-zà-ÿ])", ". ", text)
     if len(re.findall(r"[a-zà-ÿœ][A-ZÀ-Ý]", text)) == 1 and (m := GLUED.search(text)):
         word = m.group(1)
         if word in SMALL_WORDS:
             text = text[: m.end()] + " " + text[m.end() :]
-        elif len(word) >= 4:
+        elif len(word) >= 4 and not word.endswith("o"):  # «agroEcologie», «neuroMarketing»: одно слово
             text = text[: m.end()] + " : " + text[m.end() :]
     return text
 
 
 def fixes(table: str) -> dict[str, str]:
-    """Исправления для слипшихся слов ([words]) и названий опросов ([surveys]) из curated.toml."""
+    """Таблица из curated.toml: слипшиеся слова [words], названия опросов [surveys], сроки [anr_end]."""
     with open(HERE / "curated.toml", "rb") as f:
         return tomllib.load(f).get(table, {})
 
@@ -123,10 +128,11 @@ def repair(text: str) -> str:
     text = re.sub("[\u200b-\u200f\u2060\ufeff\u00ad]", "", text).replace("\u02f8", ":")
     text = re.sub("(?<=\\w)[\u2219\u2022\u2027\u22c5](?=\\w)", "·", text)  # «étudiant∙es», «ancien•ne•s»
     text = re.sub(r"\be- (?=[a-zé])", "e-", text)
-    for wrong, right in FIXES.items():
-        text = text.replace(wrong, right)
+    text = re.sub(r"(?<=[eau])`(?=\w)", "\u0300", re.sub(r"(?<=e)´(?=\w)", "\u0301", text))  # «mode`les»
+    text = unicodedata.normalize("NFC", re.sub(r"´E(?=\w)", "É", text))
     # Греческие буквы на месте французских: «φléments», «Φtude», «Moyen νge», «Χtre», «GRATUITφ».
     text = re.sub(r"(?<=[A-Z])φ|(?<=-)φ(?=[A-Z])|\bΦ(?=[a-zé])", "É", text)
+    text = re.sub(r"(?<=[.?!] )φ|φ(?=gypte|tats-Unis|tat\b)", "É", text)
     text = re.sub(r"φ(?=[a-zé])", "é", text)
     text = re.sub(r"\bνge\b", "Âge", re.sub(r"\b[\u03a7\u03c7]tre\b", "Être", text))
     text = re.sub(r"(?<=[a-zé])δ(?=[a-zé])", "·", text)  # «enseignantδeδs»
@@ -137,6 +143,9 @@ def repair(text: str) -> str:
 DRAFT = re.compile(r"^titre\s*:\s*|\s*\((?:titre )?(?:provisoire|de travail)\)$|\s*\(resubmission\)$", re.I)
 
 
+ACRONYMS = re.compile(r"\b(?:ia|onu|oms|ue|cnrs|vih|lgbt|lgbtq|rdc|pma|gpa|ong|rsa|ehpad|staps)\b")
+
+
 def clean(text: str | None) -> str:
     """Одна строка без разметки и управляющих знаков (в theses.fr встречается \\x97)."""
     text = repair(html.unescape(re.sub(r"<[^>]+>", " ", text or "")))
@@ -145,10 +154,15 @@ def clean(text: str | None) -> str:
     text = spaced(re.sub(r"\s+", " ", text).strip().strip('"').strip())
     text = re.sub(r"\s*:\s*:\s*", ": ", text)
     text = re.sub(r"''+", "'", text)
-    text = DRAFT.sub("", text)
     text = re.sub(r"(?<=[\w)»])\s*\.$", "", text)  # точка в конце названия
+    text = DRAFT.sub("", text)
+    if len(text) < 700:  # подзаголовок вписан несколько раз; на целой странице такой поиск слишком долгий
+        text = re.sub(r"(.{15,}?)(?:\s*:\s*\1)+$", r"\1", text)
     if len(text) > 12 and text.isupper():  # КРИЧАЩИЕ заголовки
-        text = text[0] + text[1:].lower()
+        text = re.sub(r"(?<=[.?!] )\w", lambda m: m.group().upper(), text[0] + text[1:].lower())
+        text = ACRONYMS.sub(lambda m: m.group().upper(), text)
+    for wrong, right in FIXES.items():
+        text = re.sub(rf"(?<!\w){re.escape(wrong)}(?!\w)", right, text)
     return text[:1].upper() + text[1:]
 
 
@@ -272,6 +286,7 @@ def parse_theses(rows: list[dict]) -> list[dict]:
         labs = [p["nom"] for p in r.get("partenairesDeRecherche") or [] if p.get("type") == "Laboratoire"]
         words = [s["libelle"] for s in r.get("sujets") or [] if s.get("langue") == "fr"]
         label, city = university(r.get("etabSoutenanceN", ""))
+        city = PLACES["lab_city"].get(lab_name(labs[0]), city) if labs else city
         out.append(
             item(
                 "theses",
@@ -282,20 +297,37 @@ def parse_theses(rows: list[dict]) -> list[dict]:
                 p=city,
                 d=start,
                 l=lab_name(labs[0]) if labs else "",
+                raw=labs[0] if labs else "",
                 w=" | ".join(dict.fromkeys(words)),
             )
         )
-    return out
+    unique = {}
+    for r in out:  # одна работа под двумя номерами; до подсчёта лабораторий, чтобы числа сходились
+        unique.setdefault(title_key(r["t"]) or r["i"], r)
+    return list(unique.values())
+
+
+def title_key(title: str) -> str:
+    """Для сведения повторов. Короткие названия бывают у разных работ: для них ключа нет.
+
+    «R2D2-MH_Risk…», «Risk… (R2D2-MH)»: один проект, у каждого партнёра своя запись.
+    """
+    title = re.sub(r"^[\w-]{3,20}(?:_(?=[A-Z])|\s*:\s| - )|\s*\([\w-]{3,20}\)$", "", title)
+    key = fold(title).replace(" ", "")
+    return key if len(key) > 30 else ""
 
 
 def lab_name(name: str) -> str:
     name = clean(name)
-    name = re.sub(r"^(?:UMR|UR|ULR|EA|UPR)\s*\d+\s*[-:]\s*", "", name)
+    name = re.sub(r"^(?:(?:UMR|UR|UM|ULR|EA|UPR)[_ ]?(?:D\s)?\d+[\s:-]*)+", "", name) or name  # номера в CNRS
+    name = re.sub(r"\s*\([^()]*;[^()]*\)", "", name)  # «(Nanterre ; 2004-...)»: пометка каталога
     # «LISE - Laboratoire…» → «Laboratoire… (LISE)»
-    if m := re.match(r"([A-Z][\w&]{2,14}(?:-[A-Z]+)?)\s*[-_:]\s*([A-ZÉ].{11,})$", name):
+    if m := re.match(r"([A-Z][\w&]{2,14}(?:-[A-Z]+)?)(?:\s*[_:]\s*|\s+-\s*|\s*-\s+)([A-ZÉ].{11,})$", name):
         name = f"{m.group(2).strip()} ({m.group(1)})"
-    # «(Nanterre ; 2004-...)», «(Paris)»: пометки каталога. Сокращение в скобках остаётся.
-    while (m := re.search(r"\s*\(([^()]*)\)$", name)) and (re.search(r"[ ;\d]", m[1]) or m[1] in CITIES):
+    # «(Paris)», «(Noisy-le-Grand)», «(France, 1998)»: тоже пометки. Сокращение в скобках остаётся.
+    while (m := re.search(r"\s*\(([^()]*)\)$", name)) and not re.fullmatch(r"[A-Z][A-Z\d]{2,}\s?\d?", m[1]):
+        if not (re.search(r"[ \d]|-l[ae]s?-|-sur-", m[1]) or m[1] in CITIES):
+            break
         name = name[: m.start()]
     name = (
         PLACES["labs"].get(fold(name)) or PLACES["labs"].get(fold(re.sub(r"\([^()]*\)$", "", name))) or name
@@ -322,8 +354,8 @@ def esr_records(net: Net, dataset: str, where: str, select: str = "") -> list[di
 
 def fetch_anr(net: Net) -> list[dict]:
     """Проекты ANR двух комитетов о современном обществе (CE41, CE55) и все с «социологией» в описании."""
-    this_year = dt.date.today().year
-    years = ",".join(f'"{y}"' for y in range(this_year - 4, this_year + 1))
+    # С 2022 года и без сдвига: законченные уходят сами по сроку, а проекты на 60 месяцев ещё идут.
+    years = ",".join(f'"{y}"' for y in range(2022, dt.date.today().year + 1))
     dataset = "export-des-financements-exposes-dans-scanr"
     rows = esr_records(
         net, dataset, f'type="ANR" and year in ({years}) and (id like "CE41" or id like "CE55")'
@@ -428,11 +460,11 @@ def anr_end(page: str, year: str) -> str:
 
 def with_anr_ends(net: Net, records: list[dict], old: dict) -> list[dict]:
     """Срок есть только на карточке проекта. Каждую читаем один раз: дата остаётся в нашей базе."""
-    ends = {r["i"]: r["e"] for r in old.get("items", []) if r["s"] == "anr" and r.get("e")}
+    ends = {r["i"]: r["e"] for r in old.get("items", []) if r["s"] == "anr" and r.get("e")} | fixes("anr_end")
     failed = 0
     for r in records:
         end = ends.get(r["i"], "")
-        if not end and failed < 5:  # карточки не отвечают: не стучимся дальше, срок появится в другой раз
+        if not end and failed < 2:  # карточки не отвечают: не стучимся дальше, срок появится в другой раз
             try:
                 end = anr_end(net.get(f"https://anr.fr/Projet-{r['i']}"), r["d"])
                 failed = 0
@@ -769,6 +801,9 @@ def build_labs(theses: list[dict], directory: list[dict]) -> list[dict]:
         if len(rows) < 2:
             continue
         name = Counter(r["l"] for r in rows).most_common(1)[0][0]
+        source_name = Counter(r.get("raw") or r["l"] for r in rows).most_common(1)[0][0]
+        for r in rows:  # в списке у всех диссертаций то же название, что у лаборатории
+            r["l"] = name
         acronym = re.search(r"\(([\w.&-]{2,15})\)$", name)
         row = find_lab(key, index, fold(acronym.group(1)) if acronym else "")
         site = PLACES["lab_sites"].get(name) or row.get("site_web") or ""
@@ -789,7 +824,7 @@ def build_labs(theses: list[dict], directory: list[dict]) -> list[dict]:
                 w=words,
                 u=site
                 if site.startswith(("http://", "https://"))
-                else "https://theses.fr/resultats?q=" + urllib.parse.quote(f'"{name}"'),
+                else "https://theses.fr/resultats?q=" + urllib.parse.quote(f'"{source_name}"'),
             )
         )
     return out
@@ -939,7 +974,7 @@ SOCIAL_CA = re.compile(
 
 def fetch_sshrc(net: Net) -> list[dict]:
     index = net.get(SSHRC + "/en/competition-results/award-recipients.aspx")
-    this_year, out = dt.date.today().year, []
+    out: list[dict] = []
     pages = re.findall(
         r'href="(/en/competition-results/award-recipients/(\d{4})/'
         r"(?:insight-development-grants|insight-grants|partnership-grants|partnership-development-grants)"
@@ -947,7 +982,7 @@ def fetch_sshrc(net: Net) -> list[dict]:
         index,
     )
     for path, year in dict.fromkeys(pages):
-        if int(year) >= this_year - 2:
+        if int(year) >= 2024:  # без сдвига по годам: гранты идут до семи лет, законченные уходят по сроку
             out += parse_sshrc(net.get(SSHRC + path), int(year), SSHRC + path)
     return out
 
@@ -1245,14 +1280,10 @@ def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str)
         rows.sort(key=lambda r: (r["s"], r["i"]) not in seen)  # из двух номеров остаётся уже известный
         for r in rows:
             r = dict(r)
-            # Одна работа под двумя номерами: одно длинное название. Короткие бывают у разных работ.
-            # «R2D2-MH_Risk…», «Risk… (R2D2-MH)»: один проект, у каждого партнёра своя запись.
-            title = re.sub(r"^[\w-]{3,20}(?:_(?=[A-Z])|\s*:\s| - )|\s*\([\w-]{3,20}\)$", "", r["t"])
-            title = fold(title).replace(" ", "")
-            if r["k"] != "labo" and len(title) > 30:
-                if title in titles:
-                    continue
-                titles.add(title)
+            title = title_key(r["t"]) if r["k"] != "labo" else ""
+            if title and title in titles:
+                continue
+            titles.add(title)
             known = seen.get((r["s"], r["i"]))
             if not first_time and r["k"] != "labo" and (r["s"], r["i"]) not in seen:
                 r["n"] = today
@@ -1262,7 +1293,7 @@ def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str)
                 r["o"] = PLACES["organisations"].get(fold(r["o"]), r["o"])
             if "h" not in r:
                 r["h"] = tag(r, lang)
-            for key in ("w", "f"):
+            for key in ("w", "f", "raw"):
                 r.pop(key, None)
             if r.get("n") and (dt.date.fromisoformat(today) - dt.date.fromisoformat(r["n"])).days > NEW_DAYS:
                 del r["n"]
@@ -1296,6 +1327,26 @@ def merge(lang: str, fresh: dict[str, list[dict] | None], old: dict, today: str)
     }
 
 
+def combine(first: dict, second: dict, today: str) -> dict:
+    """Два файла одного языка: каждый источник берём оттуда, где он новее, при равенстве из второго.
+
+    Нужно при выкладке: робот каждый день обновляет всё, кроме theses.fr, а исправления диссертаций
+    и ручные записи приходят со сборкой сайта. Раньше более новый файл побеждал целиком.
+    """
+    names = {**first["sources"], **second["sources"]}
+    day = {n: [d["sources"].get(n, {}).get("updated", "") for d in (first, second)] for n in names}
+    items = [r for r in first["items"] if r["s"] in day and day[r["s"]][0] > day[r["s"]][1]]
+    items += [r for r in second["items"] if r["s"] not in day or day[r["s"]][0] <= day[r["s"]][1]]
+    ends = fixes("anr_end")  # у прежнего робота сроков ANR могло не быть
+    items = [{**r, "e": ends[r["i"]]} if r["s"] == "anr" and r["i"] in ends else r for r in items]
+    items = [r for r in items if r.get("e", "9999") >= today]
+    items.sort(key=lambda r: (r.get("n", ""), r.get("d", "")), reverse=True)
+    sources = {n: dict((first if a > b else second)["sources"][n]) for n, (a, b) in day.items()}
+    for n in sources:
+        sources[n]["count"] = sum(r["s"] == n and r["k"] != "labo" for r in items)
+    return {**second, "updated": max(first["updated"], second["updated"]), "sources": sources, "items": items}
+
+
 def save(path: Path, data: dict) -> bool:
     """Записать, если изменились записи или даты. Одна запись на строку: в git видна правка."""
     head = {k: v for k, v in data.items() if k not in ("items", "notes")}
@@ -1321,8 +1372,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", required=True, type=Path, help="папка с fr.json, en.json, ru.json")
     parser.add_argument("--only", default="", help="источники через запятую")
+    parser.add_argument(
+        "--combine", type=Path, help="не обходить источники, а дополнить --data из этой папки"
+    )
     args = parser.parse_args()
     today = dt.datetime.now(dt.UTC).date().isoformat()
+    if args.combine:
+        for lang in LANG_SOURCES:
+            other, path = args.combine / f"{lang}.json", args.data / f"{lang}.json"
+            if other.is_file() and "items" in (robot := json.loads(other.read_text("utf-8"))):
+                save(path, combine(robot, json.loads(path.read_text("utf-8")), today))
+        return 0
     only = {s for s in args.only.split(",") if s}
     if unknown := only - set(FETCH):
         parser.error(f"нет таких источников: {', '.join(sorted(unknown))}")
